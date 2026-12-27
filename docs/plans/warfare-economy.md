@@ -1,0 +1,171 @@
+# New warfare and economy mechanics
+
+Design proposal, 2026-12-27. Not approved, built as a mod or tested in the game.
+
+## Recommendation
+
+Build pack 1 first: five data-only changes covering airlift, radar, earlier merged units, supply lines and commerce raiding. They add no scripts, so they carry the lowest desync risk. True multi-unit tiles should stay a separate experiment until the tests below pass.
+
+| Order | Mechanic | How it is made | Risk |
+| --- | --- | --- | --- |
+| Pack 1 | Airlift with Advanced Flight | Data | Low; one engine unknown |
+| Pack 1 | Radar sight and submarine detection | Data | Low |
+| Pack 1 | Corps and armies earlier | Data | Low |
+| Pack 1 | Supply lines | Data | Low; weakens computer attackers |
+| Pack 1 | Commerce raiding | Data | Low |
+| Pack 2 | Radar blips on the map | Interface script | Medium |
+| Pack 2 | Naval blockade | Gameplay script | Medium |
+| Experiment | Two combat units per tile | Data, interface and gameplay scripts | High |
+
+Nothing here has been loaded in the game. A draft of pack 1 ran without errors against a copy of a real game database, which confirms the names and links but not the behaviour in play. That database used Rise and Fall rules without Better Balanced Game.
+
+## Unit stacking
+
+**Use the game's own merging as the safe form of stacking.** Two units become a corps and three become an army, so combat, interface, saves and computer players already support it.
+
+- Corps and fleets move from Nationalism (Industrial) to Exploration (Renaissance).
+- Armies and armadas move from Mobilization (Modern) to Scorched Earth (Industrial).
+- Spain (at sea) and the Zulu (on land) still merge earlier than everyone else, at Mercenaries and Nationalism, but their lead shrinks.
+- The trade-off for players: a merged unit is stronger, but it holds one tile, attacks once and dies all at once.
+
+**Keep true stacking as an experiment.** The game has a units-per-tile setting, and raising it from 1 to 2 allows two of each kind. Players of earlier stacking mods report these problems:
+
+- Units [swap places instead of stacking](https://forums.civfanatics.com/threads/multiple-units-per-tile.603861/) unless an interface file is changed.
+- Computer players [do not appear to use stacks](https://forums.civfanatics.com/threads/multiple-units-per-tile.657776/latest).
+- Putting ranged units in their own class made them [die when attacked](https://forums.civfanatics.com/threads/combat-and-stacking-overhaul.608292/page-4) after a 2017 patch.
+
+If we try it, the rules would be: two combat units at most, one attack per unit, and splash damage to the second unit whenever the first is hit. Drop the idea if any of these fail:
+
+1. Units stack and unstack reliably without swapping.
+2. The defender is predictable, and killing it leaves the other unit alive.
+3. Capturing cities, buying units and embarking all work with stacks.
+4. Two players complete 50 turns, a save, a reload and a rejoin with no desync.
+
+## Airlift with Advanced Flight
+
+**Airlift arrives with the same technology as Fighters and Bombers.** Both cities still need an Aerodrome with an Airport, so it takes investment and gives the enemy a target.
+
+The game's help says airlift needs the [Rapid Deployment civic](https://www.civilopedia.net/rise-and-fall/civics/civic_rapid_deployment), an Atomic Era unlock. The Airport itself already comes with [Advanced Flight](https://www.civilopedia.net/rise-and-fall/buildings/building_airport). In the database we checked, the airlift command lists no requirement at all, so the civic rule may be built into the game's code.
+
+- **Test first:** reach Advanced Flight without Rapid Deployment, build two Airports and try an airlift.
+- **If it works:** the data change is enough. The help text needs updating to match.
+- **If it is blocked:** add our own airlift button through a gameplay script. That moves airlift to pack 2.
+
+## Radar
+
+**Radar starts with the Radio technology and has two layers.**
+
+- **Pack 1, longer sight:** Battleships, Destroyers, Missile Cruisers, Aircraft Carriers, Anti-Air Guns and Mobile SAMs see 2 tiles further. Carriers and Missile Cruisers also detect submarines, as Destroyers already do.
+- **Pack 2, radar blips:** enemy ships and aircraft within 6 tiles of a radar unit appear as a marker, without revealing the tile or unit type. Submarines stay hidden. The marker is drawn on each player's own screen and changes nothing in the shared game, so it should not cause a desync.
+
+Two things need checking in the game: whether longer sight shows aircraft based on a tile, and whether an interface script can read units the player cannot see. If the second fails, pack 1 is the whole radar feature.
+
+Counterplay is to sink the picket ship, use submarines, or strike from outside radar range.
+
+## Supply lines
+
+**Land units stop healing for free in enemy territory** (5 health a turn becomes 0). An invasion then needs Medics, captured ground, promotions or rotation home. Better Balanced Game's Battlefield Medicine card, which adds 10 healing there, becomes a real choice.
+
+## Commerce raiding
+
+**Foreign trade routes earn 3 more gold, and raiders steal 50% more.** The bonus applies to Privateers, submarines and light cavalry. Rich routes become worth escorting, and a navy can hurt an economy without taking a city. The bonus may also apply to pillaging tiles, which Better Balanced Game deliberately weakened, so 50% is a starting value to tune.
+
+## Naval blockade (pack 2)
+
+**Two enemy warships next to a Harbor cut that city's gold and trade income by half until driven off.** It needs a gameplay script that checks once at the start of each turn. Better Balanced Game already uses the same kind of script. The Harbor owner can break it with ships, aircraft or ranged land units.
+
+## Later ideas
+
+| Idea | What it adds | Why it waits |
+| --- | --- | --- |
+| War bonds | A city project that trades production for a larger sum of gold, at the cost of amenities | Needs balancing against existing city projects |
+| Strategic embargo | Ending a resource deal costs the seller too, so dependence becomes leverage | Trade deals may not be open to modding |
+| Air interdiction | Bombers damage rail and road links | Needs airlift and radar settled first |
+
+## Compatibility
+
+- **Better Balanced Game 7.5.1:** we found no change of its own to the general merge or airlift commands, or to base healing in enemy territory. It does replace the unit panel, so a new airlift button must build on its version.
+- **Trailing player:** every rule applies equally to both sides, and none helps whoever is behind.
+- **Desyncs:** pack 1 is data only. Pack 2 gameplay scripts must avoid local randomness, clocks and interface state.
+
+| Mechanic | Expected effect on computer players |
+| --- | --- |
+| Corps and armies earlier | Uses a built-in command; how well they use the earlier timing is untested |
+| Airlift | Assume they do not use it |
+| Radar sight | Applies automatically |
+| Radar blips | No benefit, because blips are drawn only for humans |
+| Supply lines | Their attacks probably weaken, because they may not plan around healing |
+| Commerce raiding | The same rules apply, but they may not seek routes out |
+| Two units per tile | Assume they cannot use it well |
+
+## Test order
+
+1. Load pack 1 with Better Balanced Game in a solo Gathering Storm game and check the logs for errors.
+2. Start in the Atomic Era and check airlift, radar sight, submarine detection, healing and plunder. Check the merge timing in an earlier start.
+3. Play 50 turns online with one save, one reload and one rejoin.
+4. Start pack 2 only after pack 1 passes.
+
+## Draft data for pack 1
+
+Not loaded in the game. Text for the two new abilities still has to be written.
+
+```sql
+-- Draft "Warfare and Economy, pack 1". Data only, no Lua. NOT yet loaded in the game.
+-- Load after Better Balanced Game (LoadOrder 300000000).
+
+-- 1. Airlift with Advanced Flight. Both cities still need an Airport.
+UPDATE UnitCommands SET PrereqTech='TECH_ADVANCED_FLIGHT', PrereqCivic=NULL
+WHERE CommandType='UNITCOMMAND_AIRLIFT';
+
+-- 2. Radar: with Radio, anti-air units, warships and carriers see 2 tiles further.
+INSERT INTO Tags (Tag, Vocabulary) VALUES ('CLASS_CIVVI_RADAR', 'ABILITY_CLASS');
+INSERT INTO Types (Type, Kind) VALUES ('ABILITY_CIVVI_RADAR', 'KIND_ABILITY');
+INSERT INTO TypeTags (Type, Tag) VALUES ('ABILITY_CIVVI_RADAR', 'CLASS_CIVVI_RADAR');
+INSERT INTO TypeTags (Type, Tag)
+SELECT UnitType, 'CLASS_CIVVI_RADAR' FROM Units WHERE UnitType IN
+('UNIT_BATTLESHIP', 'UNIT_BRAZILIAN_MINAS_GERAES', 'UNIT_DESTROYER', 'UNIT_MISSILE_CRUISER',
+ 'UNIT_AIRCRAFT_CARRIER', 'UNIT_ANTIAIR_GUN', 'UNIT_MOBILE_SAM');
+INSERT INTO UnitAbilities (UnitAbilityType, Name, Description) VALUES
+('ABILITY_CIVVI_RADAR', 'LOC_ABILITY_CIVVI_RADAR_NAME', 'LOC_ABILITY_CIVVI_RADAR_DESCRIPTION');
+INSERT INTO Requirements (RequirementId, RequirementType) VALUES
+('CIVVI_REQUIRES_RADIO', 'REQUIREMENT_PLAYER_HAS_TECHNOLOGY');
+INSERT INTO RequirementArguments (RequirementId, Name, Value) VALUES
+('CIVVI_REQUIRES_RADIO', 'TechnologyType', 'TECH_RADIO');
+INSERT INTO RequirementSets (RequirementSetId, RequirementSetType) VALUES
+('CIVVI_HAS_RADIO', 'REQUIREMENTSET_TEST_ALL');
+INSERT INTO RequirementSetRequirements (RequirementSetId, RequirementId) VALUES
+('CIVVI_HAS_RADIO', 'CIVVI_REQUIRES_RADIO');
+INSERT INTO Modifiers (ModifierId, ModifierType, SubjectRequirementSetId) VALUES
+('CIVVI_RADAR_SIGHT', 'MODIFIER_PLAYER_UNIT_ADJUST_SIGHT', 'CIVVI_HAS_RADIO');
+INSERT INTO ModifierArguments (ModifierId, Name, Value) VALUES ('CIVVI_RADAR_SIGHT', 'Amount', '2');
+INSERT INTO UnitAbilityModifiers (UnitAbilityType, ModifierId) VALUES
+('ABILITY_CIVVI_RADAR', 'CIVVI_RADAR_SIGHT');
+-- Carriers and Missile Cruisers also detect submarines, as Destroyers already do.
+INSERT OR IGNORE INTO TypeTags (Type, Tag) VALUES
+('UNIT_AIRCRAFT_CARRIER', 'CLASS_REVEAL_STEALTH'), ('UNIT_MISSILE_CRUISER', 'CLASS_REVEAL_STEALTH');
+
+-- 3. Safe stacking: merge two units at Exploration, three at Scorched Earth.
+UPDATE UnitCommands SET PrereqCivic='CIVIC_EXPLORATION' WHERE CommandType='UNITCOMMAND_FORM_CORPS';
+UPDATE UnitCommands SET PrereqCivic='CIVIC_SCORCHED_EARTH' WHERE CommandType='UNITCOMMAND_FORM_ARMY';
+
+-- 4. Supply lines: no free healing for land units in enemy territory.
+UPDATE GlobalParameters SET Value='0' WHERE Name='COMBAT_HEAL_LAND_ENEMY';
+
+-- 5. Commerce raiding: foreign routes earn 3 more gold, raiders plunder 50% more.
+INSERT INTO Modifiers (ModifierId, ModifierType) VALUES
+('CIVVI_FOREIGN_ROUTE_GOLD', 'MODIFIER_PLAYER_ADJUST_TRADE_ROUTE_YIELD_FOR_INTERNATIONAL'),
+('CIVVI_RAIDER_PLUNDER', 'MODIFIER_PLAYER_UNIT_ADJUST_PLUNDER_YIELDS');
+INSERT INTO ModifierArguments (ModifierId, Name, Value) VALUES
+('CIVVI_FOREIGN_ROUTE_GOLD', 'YieldType', 'YIELD_GOLD'),
+('CIVVI_FOREIGN_ROUTE_GOLD', 'Amount', '3'),
+('CIVVI_RAIDER_PLUNDER', 'Amount', '50');
+INSERT INTO TraitModifiers (TraitType, ModifierId) VALUES
+('TRAIT_LEADER_MAJOR_CIV', 'CIVVI_FOREIGN_ROUTE_GOLD');
+INSERT INTO Types (Type, Kind) VALUES ('ABILITY_CIVVI_RAIDER', 'KIND_ABILITY');
+INSERT INTO TypeTags (Type, Tag) VALUES
+('ABILITY_CIVVI_RAIDER', 'CLASS_NAVAL_RAIDER'), ('ABILITY_CIVVI_RAIDER', 'CLASS_LIGHT_CAVALRY');
+INSERT INTO UnitAbilities (UnitAbilityType, Name, Description) VALUES
+('ABILITY_CIVVI_RAIDER', 'LOC_ABILITY_CIVVI_RAIDER_NAME', 'LOC_ABILITY_CIVVI_RAIDER_DESCRIPTION');
+INSERT INTO UnitAbilityModifiers (UnitAbilityType, ModifierId) VALUES
+('ABILITY_CIVVI_RAIDER', 'CIVVI_RAIDER_PLUNDER');
+```
