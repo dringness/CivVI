@@ -1,10 +1,10 @@
 # Two Player Preset and small tweaks
 
-Status: design only, 2026-12-27. Nothing here has been built into the package or run in the game.
+Status on 2026-12-27: the Two Player Preset is written, in `drafts/TwoPlayerPreset`, and passes tests outside the game. It has not been loaded in Civilization VI. The other changes are ideas only.
 
 ## Ranked list
 
-Build a lobby preset first. It fills in the right settings for two rivals, so neither player has to remember them before each game.
+The lobby preset comes first. It fills in the right settings for two rivals, so neither player has to remember them before each game.
 
 The list sits on top of the chosen mods: Better Balanced Game 7.5.1 (BBG), Better Balanced Maps (BBM), Extended Policy Cards and Better Report Screen. It assumes the two players are opponents with about three computer civs in the game, and that a lead should stay decisive, so nothing here helps the trailing player.
 
@@ -31,7 +31,7 @@ Desync ratings are a judgement. Database changes are safe as long as both player
 - **War.** Simultaneous turns reward the fastest click, a [long-standing complaint](https://forums.civfanatics.com/threads/multiplayer-stable-click-race.691709/latest).
 - **Waiting.** Computer players [move after the humans](https://forums.civfanatics.com/threads/simultaneous-dynamic-turn-mode.603116), so each one added lengthens every turn.
 
-## Build first: Two Player Preset
+## Two Player Preset
 
 The mod changes lobby defaults only. The host can still change any setting before starting.
 
@@ -44,11 +44,11 @@ The mod changes lobby defaults only. The host can still change any setting befor
 | Territorial victory | Off | Off | Same as BBG Default |
 | Culture victory | Earliest | Earliest | Same as BBG Default |
 | Science victory | Standard | Standard | Same as BBG Default |
-| Score victory | 250 turns | 250 turns | Same as BBG Default |
+| Score victory | 250 turns | 250 turns | Same as BBG Default. The preset also sets the turn limit, because Custom would make it 500 |
 | Barbarian Tribes (BBG) | Balanced | Standard | Avoids code linked to a desync |
-| Map size | Small | Small | Built for 6 civs, so 5 have room. Tiny is built for 4 |
+| Map size | Small | Small | Built for 6 civs, so 5 have room. The [Rivals map](map-1v1.md) is designed for this size and player count |
 | Players on Small | 6 | 5 | Two humans plus three |
-| City-states on Small | 9 | 9 | Left alone; five civs compete for them |
+| City-states on Small | 9 | 9 | Left alone; five civs compete for them. Rivals was tested with 9 |
 | Game speed | Online | Online | Already the multiplayer default |
 | Turn mode | Simultaneous | Dynamic | Meant to alternate turns between warring players |
 
@@ -56,62 +56,37 @@ The mod changes lobby defaults only. The host can still change any setting befor
 
 **Dynamic turns.** Simultaneous turns reward the fastest click in a war. If Dynamic turns drag, use the game's own turn timer or switch back in the lobby.
 
+**Map type.** The preset leaves it to the host. Once Rivals passes its own tests, making it the default is a one-line change.
+
 **Already done elsewhere?** Multiplayer Helper has duel presets, but it is not in the chosen set and they restrict trades and alliances.
 
-### File 1: preset.sql
+### The files
 
-```sql
--- Lobby defaults for two rivals plus three computer civs. Runs after Better Balanced Game's own lobby file.
-UPDATE Parameters SET DefaultValue = '3' WHERE ParameterId = 'VictoryMasterSlider';      -- Requirements: Custom
-UPDATE Parameters SET DefaultValue = '0' WHERE ParameterId = 'VictoryReligiousSetting';  -- Standard
-UPDATE Parameters SET DefaultValue = '3' WHERE ParameterId = 'VictoryDiploSetting';      -- Off
-UPDATE Parameters SET DefaultValue = '3' WHERE ParameterId = 'VictoryDominationSetting'; -- Territorial: Off, as in BBG Default
-UPDATE Parameters SET DefaultValue = '0' WHERE ParameterId = 'VictoryConquestSetting';   -- On: every original capital
-UPDATE Parameters SET DefaultValue = '2' WHERE ParameterId = 'VictoryCulturalSetting';   -- Earliest, as in BBG Default
-UPDATE Parameters SET DefaultValue = '0' WHERE ParameterId = 'VictoryScienceSetting';    -- Standard
-UPDATE Parameters SET DefaultValue = '0' WHERE ParameterId = 'VictoryScoreSetting';      -- 250 turns
-UPDATE Parameters SET DefaultValue = '0' WHERE ParameterId = 'BarbariansSetting';        -- Standard
-UPDATE Parameters SET DefaultValue = 'MAPSIZE_SMALL' WHERE ParameterId = 'MapSize';
-UPDATE Parameters SET DefaultValue = 'GAMESPEED_ONLINE' WHERE ConfigurationId = 'GAME_SPEED_TYPE';
-UPDATE Parameters SET DefaultValue = 'TURNPHASE_DYNAMIC' WHERE ParameterId = 'TurnPhaseType';
-UPDATE MapSizes SET DefaultPlayers = 5 WHERE MapSizeType = 'MAPSIZE_SMALL' AND Domain IN ('StandardMapSizes', 'ExtraStandardMapSizes');
-```
+The mod is in [`drafts/TwoPlayerPreset`](../../drafts/TwoPlayerPreset): `preset.sql` holds the settings and `TwoPlayerPreset.modinfo` loads it after Better Balanced Game's own lobby file.
 
-This was run in a test database holding the real lobby rows from BBG 7.5.1 and BBM. Every BBG value it sets is one BBG allows, and the map size and player count rows match. It also ran cleanly against a copy of the base game's own lobby database, version 1.0.12.54, where the map size, speed, turn mode and player count lines all took effect. Whether the lobby shows the new values still needs the real game.
+Two details are easy to break:
 
-### File 2: TwoPlayerPreset.modinfo
+- **Leave numbers unquoted.** The lobby compares a default with its list of choices by type, so `'3'` does not match 3. An earlier draft of this plan quoted them. In the test below, Requirements then fell back to its first choice and Diplomatic victory stayed on.
+- **Set the turn limit.** BBG's Custom option switches the turn limit to a custom value, and the game's default for that is 500 turns. The preset sets it to 250.
 
-```xml
-<?xml version="1.0" encoding="utf-8"?>
-<Mod id="90893b94-48d8-4ff7-a89c-cf47fd219198" version="1">
-  <Properties>
-    <Name>Two Player Preset</Name>
-    <Description>Fills in the lobby settings for a two player rivalry on Better Balanced Game.</Description>
-    <Teaser>Lobby defaults for two rivals.</Teaser>
-    <Authors>CivVI two player package</Authors>
-    <CompatibleVersions>2.0</CompatibleVersions>
-  </Properties>
-  <Dependencies>
-    <Mod id="4873eb62-8ccc-4574-b784-dda455e74e68" title="Expansion: Gathering Storm"/>
-    <Mod id="cb84075d-5007-4207-b662-c35a5f7be260" title="Better Balanced Game"/>
-  </Dependencies>
-  <FrontEndActions>
-    <UpdateDatabase id="TWOP_Preset">
-      <Properties><LoadOrder>300000000</LoadOrder></Properties>
-      <File>preset.sql</File>
-    </UpdateDatabase>
-  </FrontEndActions>
-  <Files>
-    <File>preset.sql</File>
-  </Files>
-</Mod>
-```
+### Tests so far
+
+The lobby's setup script was run outside the game on a copy of a real lobby database, version 1.0.12.54, with the lobby files of BBG 7.5.1, BBM 1.40.1 and Rivals 0.3 added. The script was the copy that ships with [Multiplayer Helper](https://github.com/CivilizationVIBetterBalancedGame/MultiplayerHelper), which may differ from the game's own. The database came from a Rise and Fall install, so the Gathering Storm rules entry was added by hand. The test script is not in this repository.
+
+| Check | Result |
+| --- | --- |
+| New online lobby, with the Rivals map selected | Every row of the preset table holds, with 5 players, 9 city-states and a 250 turn limit |
+| New solo lobby | The same, apart from Dynamic turns, which only exist online |
+| Host changes Score victory to Early | The limit becomes 175 turns |
+| Host changes Requirements back to BBG Default | BBG's own victory settings return |
+
+This does not show that the game loads the mod, or what it does with the three spare slots.
 
 ### Tests
 
 1. **Loads.** Enable the four chosen mods and this one, then restart the game. `Database.log` shows no new errors.
 2. **Fills the lobby.** Create an online game and press Restore Defaults. Every row matches the Preset column above.
-3. **Turn limit holds.** BBG's Custom option also switches the turn limit to a custom value. Confirm the lobby still shows 250 turns. If not, set the limit in the preset too.
+3. **Turn limit holds.** BBG's Custom option also switches the turn limit to a custom value. Confirm the lobby shows a limit of 250 turns.
 4. **Reaches the game.** Set the three spare slots to computer players if the lobby leaves them open, then start. World Rankings shows Religious victory and no Diplomatic victory, with five civs in the game.
 5. **Both sides agree.** The second player joins and sees the same settings.
 6. **Dynamic turns work.** Declare war between the two humans and confirm turns alternate, then return to simultaneous at peace.

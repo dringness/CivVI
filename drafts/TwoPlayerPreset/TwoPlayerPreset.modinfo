@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Mod id="90893b94-48d8-4ff7-a89c-cf47fd219198" version="1">
+  <Properties>
+    <Name>Two Player Preset</Name>
+    <Teaser>Lobby defaults for two rivals.</Teaser>
+    <Description>Fills in the lobby settings for a two player rivalry on Better Balanced Game. The host can still change them.</Description>
+    <Authors>CivVI two player package</Authors>
+    <CompatibleVersions>2.0</CompatibleVersions>
+  </Properties>
+  <Dependencies>
+    <Mod id="4873eb62-8ccc-4574-b784-dda455e74e68" title="Expansion: Gathering Storm" />
+    <Mod id="cb84075d-5007-4207-b662-c35a5f7be260" title="Better Balanced Game" />
+  </Dependencies>
+  <FrontEndActions>
+    <UpdateDatabase id="TWOP_Preset">
+      <Properties>
+        <LoadOrder>300000000</LoadOrder>
+      </Properties>
+      <File>preset.sql</File>
+    </UpdateDatabase>
+  </FrontEndActions>
+  <Files>
+    <File>preset.sql</File>
+  </Files>
+</Mod>

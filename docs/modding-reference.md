@@ -88,6 +88,7 @@ UPDATE Units SET Cost = 25 WHERE UnitType = 'UNIT_SCOUT';
 - **`LoadOrder`** is a signed whole number, and lower numbers load earlier. Set it explicitly when you change something that the game or another mod also changes.
 - **`Files`** should list every file in the mod.
 - **`AffectsSavedGames`** set to `0` is used by some mods that don't change gameplay. Players report that it lets them be switched on or off for an existing save. Don't set it to `0` on a mod that changes gameplay.
+- **Lobby defaults** in the `Parameters` table are compared by type. Write numbers unquoted in SQL: `DefaultValue = 3` works, and `'3'` makes the lobby pick its first choice. This comes from reading the setup script that ships with Multiplayer Helper.
 
 ### Values used by the game's own content
 
