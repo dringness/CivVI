@@ -7,4 +7,5 @@ INSERT INTO Parameters (ParameterId, Name, Description, Domain, DefaultValue, Co
 ('CIVVI_WE_RADAR', 'LOC_CIVVI_WE_RADAR_NAME', 'LOC_CIVVI_WE_RADAR_DESC', 'CivviWarfareSwitch', '1', 'Game', 'CIVVI_WE_RADAR', 'GameOptions', 901),
 ('CIVVI_WE_MERGING', 'LOC_CIVVI_WE_MERGING_NAME', 'LOC_CIVVI_WE_MERGING_DESC', 'CivviWarfareSwitch', '1', 'Game', 'CIVVI_WE_MERGING', 'GameOptions', 902),
 ('CIVVI_WE_SUPPLY', 'LOC_CIVVI_WE_SUPPLY_NAME', 'LOC_CIVVI_WE_SUPPLY_DESC', 'CivviWarfareSwitch', '1', 'Game', 'CIVVI_WE_SUPPLY', 'GameOptions', 903),
-('CIVVI_WE_RAIDING', 'LOC_CIVVI_WE_RAIDING_NAME', 'LOC_CIVVI_WE_RAIDING_DESC', 'CivviWarfareSwitch', '1', 'Game', 'CIVVI_WE_RAIDING', 'GameOptions', 904);
+('CIVVI_WE_RAIDING', 'LOC_CIVVI_WE_RAIDING_NAME', 'LOC_CIVVI_WE_RAIDING_DESC', 'CivviWarfareSwitch', '1', 'Game', 'CIVVI_WE_RAIDING', 'GameOptions', 904),
+('CIVVI_WE_BRIDGES', 'LOC_CIVVI_WE_BRIDGES_NAME', 'LOC_CIVVI_WE_BRIDGES_DESC', 'CivviWarfareSwitch', '1', 'Game', 'CIVVI_WE_BRIDGES', 'GameOptions', 905);

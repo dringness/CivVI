@@ -5,5 +5,7 @@
     <Row Tag="LOC_ABILITY_CIVVI_RADAR_DESCRIPTION" Language="en_US"><Text>+2 sight once you have Radio.</Text></Row>
     <Row Tag="LOC_ABILITY_CIVVI_RAIDER_NAME" Language="en_US"><Text>Commerce Raider</Text></Row>
     <Row Tag="LOC_ABILITY_CIVVI_RAIDER_DESCRIPTION" Language="en_US"><Text>+50% yields from plundering.</Text></Row>
+    <Row Tag="LOC_IMPROVEMENT_CIVVI_PONTOON_BRIDGE_NAME" Language="en_US"><Text>Pontoon Bridge</Text></Row>
+    <Row Tag="LOC_IMPROVEMENT_CIVVI_PONTOON_BRIDGE_DESCRIPTION" Language="en_US"><Text>Built on coast and lake tiles by Military Engineers, also outside your borders. Land units on or next to it pay no extra movement to embark or disembark, and ignore cliffs. Every player can use it.</Text></Row>
   </LocalizedText>
 </GameData>

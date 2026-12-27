@@ -13,11 +13,12 @@ Build pack 1 first: five data-only changes covering airlift, radar, earlier merg
 | Pack 1 | Corps and armies earlier | Data | Low |
 | Pack 1 | Supply lines | Data | Low |
 | Pack 1 | Commerce raiding | Data | Low |
+| Bridges | Pontoon bridges by Military Engineers | Data, plus art | Medium; several engine unknowns |
 | Pack 2 | Radar blips on the map | Interface script | Medium |
 | Pack 2 | Naval blockade | Gameplay script | Medium |
 | Experiment | Two combat units per tile | Data, interface and gameplay scripts | High |
 
-Nothing here has been loaded in the game. A draft of pack 1 ran without errors against a copy of a real game database, which confirms the names and links but not the behaviour in play. That database used Rise and Fall rules without Better Balanced Game.
+Nothing here has been loaded in the game. A draft of pack 1 and the bridges ran without errors against a copy of a real game database, which confirms the names and links but not the behaviour in play. That database used Rise and Fall rules without Better Balanced Game.
 
 ## Unit stacking
 
@@ -74,6 +75,35 @@ Counterplay is to sink the picket ship, use submarines, or strike from outside r
 
 **Two enemy warships next to a Harbor cut that city's gold and trade income by half until driven off.** It needs a gameplay script that checks once at the start of each turn. Better Balanced Game already uses the same kind of script. The Harbor owner can break it with ships, aircraft or ranged land units.
 
+## Pontoon bridges
+
+**The game's data appears to allow a bridge that Military Engineers build on unowned water and ships pass through, with no gameplay script.** It is untested. Units still cross as embarked units, at no extra shore cost. They do not walk over the water.
+
+A walk-over crossing exists in the game, but it belongs to a building: the [Golden Gate Bridge](https://www.civilopedia.net/gathering-storm/wonders/building_golden_gate_bridge). The [BridgeSpan mod](https://github.com/civs6-mods/BridgeSpan) uses the same building flag for its bridges. Both need a city that owns the water, and BridgeSpan's script switches itself off in multiplayer.
+
+| Rule | Draft value |
+| --- | --- |
+| Builder | Military Engineer, one charge per tile |
+| Where | Coast and lake tiles without resources, inside or outside borders |
+| Technology | Military Engineering |
+| Length | Any number of tiles in a row; 3 charges make a 3-tile bridge |
+| Effect | Land units on or next to it pay no extra movement to embark or disembark, and ignore cliffs |
+| Who can use it | Everyone, including the enemy |
+
+- **Weak point for armies:** troops on the bridge count as embarked, so they defend poorly. Guard the crossing with ships and ranged units.
+- **Limit:** troops still need Shipbuilding to embark. Before that, nobody crosses.
+- **Missing:** the draft has no bridge model, so the bridge may be invisible on the map. It needs art before real use.
+- **Script fallback:** if the game refuses the improvement on unowned water, a custom engineer button could place it. That adds desync risk.
+
+Check these in the game before relying on bridges:
+
+1. An embarked engineer can build on unowned coast, and on the middle tile of a 3-tile crossing.
+2. Ships of both players sail through. Note whether a ship parked on a one-tile bridge blocks troops, and whether troops on it block ships.
+3. The movement saving applies at both shores and on the bridge itself, and stops when a unit leaves.
+4. Pillaging: whether it is possible, and whether it stops the effect while an army is crossing.
+5. Computer players do not litter the coast with bridges. Count them on turn 100.
+6. A save, a reload and a rejoin with a bridge on the map cause no desync.
+
 ## Later ideas
 
 | Idea | What it adds | Why it waits |
@@ -96,6 +126,7 @@ Counterplay is to sink the picket ship, use submarines, or strike from outside r
 | Radar blips | No benefit, because blips are drawn only for humans |
 | Supply lines | None, because the rule applies only to human players |
 | Commerce raiding | The same rules apply, but they may not seek routes out |
+| Pontoon bridges | May build stray ones, and may not plan routes over them. Give each a likely target on its own landmass |
 | Two units per tile | Assume they cannot use it well |
 
 ## Test order
@@ -106,7 +137,7 @@ Counterplay is to sink the picket ship, use submarines, or strike from outside r
 4. Repeat the rejoin with the computer holding the empty seat. The supply line rule depends on who is human, so it is the likeliest pack 1 desync.
 5. Start pack 2 only after pack 1 passes.
 
-## Draft data for pack 1
+## Draft data for pack 1 and bridges
 
 Not loaded in the game. Each part is a separate file in the draft mod, with its own on/off option in game setup.
 
@@ -181,4 +212,38 @@ INSERT INTO UnitAbilities (UnitAbilityType, Name, Description) VALUES
 ('ABILITY_CIVVI_RAIDER', 'LOC_ABILITY_CIVVI_RAIDER_NAME', 'LOC_ABILITY_CIVVI_RAIDER_DESCRIPTION');
 INSERT INTO UnitAbilityModifiers (UnitAbilityType, ModifierId) VALUES
 ('ABILITY_CIVVI_RAIDER', 'CIVVI_RAIDER_PLUNDER');
+
+-- 6. Pontoon bridges: a water improvement built by Military Engineers, one charge per tile, also outside borders.
+-- Ships should still sail through. Land units still embark on the bridge tile, but pay no embark or disembark cost.
+INSERT INTO Types (Type, Kind) VALUES ('IMPROVEMENT_CIVVI_PONTOON_BRIDGE', 'KIND_IMPROVEMENT');
+INSERT INTO Improvements (ImprovementType, Name, Description, Icon, PrereqTech, Buildable, PlunderType,
+  CanBuildOutsideTerritory, Domain, Workable) VALUES
+('IMPROVEMENT_CIVVI_PONTOON_BRIDGE', 'LOC_IMPROVEMENT_CIVVI_PONTOON_BRIDGE_NAME',
+ 'LOC_IMPROVEMENT_CIVVI_PONTOON_BRIDGE_DESCRIPTION', 'ICON_IMPROVEMENT_FORT', 'TECH_MILITARY_ENGINEERING', 1,
+ 'NO_PLUNDER', 1, 'DOMAIN_SEA', 0);
+INSERT INTO Improvement_ValidTerrains (ImprovementType, TerrainType) VALUES
+('IMPROVEMENT_CIVVI_PONTOON_BRIDGE', 'TERRAIN_COAST');
+INSERT INTO Improvement_ValidBuildUnits (ImprovementType, UnitType) VALUES
+('IMPROVEMENT_CIVVI_PONTOON_BRIDGE', 'UNIT_MILITARY_ENGINEER');
+-- Any player's land unit on or next to a bridge crosses the shore freely, cliffs included.
+-- Same pattern as Better Balanced Game's Golden Gate Bridge cliff fix.
+INSERT INTO Requirements (RequirementId, RequirementType) VALUES
+('CIVVI_REQUIRES_NEAR_BRIDGE', 'REQUIREMENT_PLOT_ADJACENT_IMPROVEMENT_TYPE_MATCHES'),
+('CIVVI_REQUIRES_BRIDGE_LAND_UNIT', 'REQUIREMENT_UNIT_DOMAIN_MATCHES');
+INSERT INTO RequirementArguments (RequirementId, Name, Value) VALUES
+('CIVVI_REQUIRES_NEAR_BRIDGE', 'ImprovementType', 'IMPROVEMENT_CIVVI_PONTOON_BRIDGE'),
+('CIVVI_REQUIRES_NEAR_BRIDGE', 'MinRange', '0'), ('CIVVI_REQUIRES_NEAR_BRIDGE', 'MaxRange', '1'),
+('CIVVI_REQUIRES_BRIDGE_LAND_UNIT', 'UnitDomain', 'DOMAIN_LAND');
+INSERT INTO RequirementSets (RequirementSetId, RequirementSetType) VALUES
+('CIVVI_LAND_UNIT_NEAR_BRIDGE', 'REQUIREMENTSET_TEST_ALL');
+INSERT INTO RequirementSetRequirements (RequirementSetId, RequirementId) VALUES
+('CIVVI_LAND_UNIT_NEAR_BRIDGE', 'CIVVI_REQUIRES_NEAR_BRIDGE'),
+('CIVVI_LAND_UNIT_NEAR_BRIDGE', 'CIVVI_REQUIRES_BRIDGE_LAND_UNIT');
+INSERT INTO Modifiers (ModifierId, ModifierType, SubjectRequirementSetId) VALUES
+('CIVVI_BRIDGE_SHORES', 'MODIFIER_ALL_UNITS_ATTACH_MODIFIER', 'CIVVI_LAND_UNIT_NEAR_BRIDGE'),
+('CIVVI_BRIDGE_CLIFFS', 'MODIFIER_ALL_UNITS_ATTACH_MODIFIER', 'CIVVI_LAND_UNIT_NEAR_BRIDGE');
+INSERT INTO ModifierArguments (ModifierId, Name, Value) VALUES
+('CIVVI_BRIDGE_SHORES', 'ModifierId', 'AMPHIBIOUS_BONUS_IGNORE_SHORES'),
+('CIVVI_BRIDGE_CLIFFS', 'ModifierId', 'COMMANDO_BONUS_IGNORE_CLIFF_WALLS');
+INSERT INTO GameModifiers (ModifierId) VALUES ('CIVVI_BRIDGE_SHORES'), ('CIVVI_BRIDGE_CLIFFS');
 ```

@@ -25,7 +25,7 @@ None of these mods has been tested in the game by us yet.
 | Two Player Preset | [Planned](plans/two-player-preset.md). Not built. |
 | Stronger computer players | [Planned](plans/ai-improvements.md). A draft mod, Sharper AI, is in `drafts/` and has never been loaded in the game. |
 | 1v1 map type | [Planned](plans/map-1v1.md). A draft mod, Rivals, is in `drafts/` and has never been loaded in the game. |
-| New warfare and economy mechanics | [Proposed](plans/warfare-economy.md), not approved. A draft mod of the first pack is in `drafts/` and has never been loaded in the game. |
+| New warfare and economy mechanics | [Proposed](plans/warfare-economy.md), not approved. A draft mod of the first pack and pontoon bridges is in `drafts/` and has never been loaded in the game. |
 
 Before you start on one of these, check with the other contributor. The current work may not be pushed yet.
 
