@@ -33,6 +33,7 @@ Nothing here has been tested in the game, including the chosen mods.
 | Work | State |
 | --- | --- |
 | One-step installer | Version 0.2.1 installs the two Better Balanced mods and points players to the two Steam mods. Its tests pass on a real Mac, using temporary folders and the real mod downloads. It has not been tested with the game. |
+| Automatic checks | GitHub runs `tests/run.sh` and `tests/check_mods.py` on a Mac for every pull request. They don't download the real mods or load the game. |
 | Two Player Preset | [Planned](plans/two-player-preset.md). Not built. |
 | Stronger computer players | [Planned](plans/ai-improvements.md). A draft mod, Sharper AI, is in `drafts/` and has never been loaded in the game. |
 | 1v1 map type | [Planned](plans/map-1v1.md). A draft mod, Rivals 0.3, is in `drafts/`. The players still need to review it, and it has never been loaded in the game. |
