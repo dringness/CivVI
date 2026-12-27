@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Mod id="806263c1-c99c-4c14-8f31-2208d7b4d3b0" version="1">
+<Mod id="806263c1-c99c-4c14-8f31-2208d7b4d3b0" version="2">
   <Properties>
     <Name>Sharper AI</Name>
-    <Teaser>Computer players value production, settle faster and bring real siege units.</Teaser>
-    <Description>Changes only how computer players weigh their choices. No bonuses, no rule changes, no scripts. Every player in an online game needs the same version. Do not combine with another AI mod.</Description>
+    <Teaser>Computer players build, fly, scout and negotiate better.</Teaser>
+    <Description>Changes how computer players weigh their choices and how they regard other leaders. Five groups of changes, each with its own option in game setup. No resource bonuses, no scripts. Every player in an online game needs the same version. Do not combine with another AI mod. Untested draft.</Description>
     <Authors>CivVI contributors</Authors>
     <CompatibleVersions>2.0</CompatibleVersions>
     <AffectsSavedGames>1</AffectsSavedGames>
@@ -12,19 +12,87 @@
     <Mod id="4873eb62-8ccc-4574-b784-dda455e74e68" title="Expansion: Gathering Storm" />
   </Dependencies>
   <ActionCriteria>
-    <Criteria id="GatheringStorm">
+    <Criteria id="SharperAI_Core">
       <RuleSetInUse>RULESET_EXPANSION_2</RuleSetInUse>
+      <ConfigurationValueMatches>
+        <Group>Game</Group>
+        <ConfigurationId>CIV2P_AI_CORE</ConfigurationId>
+        <Value>1</Value>
+      </ConfigurationValueMatches>
+    </Criteria>
+    <Criteria id="SharperAI_AirPower">
+      <RuleSetInUse>RULESET_EXPANSION_2</RuleSetInUse>
+      <ConfigurationValueMatches>
+        <Group>Game</Group>
+        <ConfigurationId>CIV2P_AI_AIR</ConfigurationId>
+        <Value>1</Value>
+      </ConfigurationValueMatches>
+    </Criteria>
+    <Criteria id="SharperAI_Nukes">
+      <RuleSetInUse>RULESET_EXPANSION_2</RuleSetInUse>
+      <ConfigurationValueMatches>
+        <Group>Game</Group>
+        <ConfigurationId>CIV2P_AI_NUKES</ConfigurationId>
+        <Value>1</Value>
+      </ConfigurationValueMatches>
+    </Criteria>
+    <Criteria id="SharperAI_Scouting">
+      <RuleSetInUse>RULESET_EXPANSION_2</RuleSetInUse>
+      <ConfigurationValueMatches>
+        <Group>Game</Group>
+        <ConfigurationId>CIV2P_AI_SCOUTING</ConfigurationId>
+        <Value>1</Value>
+      </ConfigurationValueMatches>
+    </Criteria>
+    <Criteria id="SharperAI_Diplomacy">
+      <RuleSetInUse>RULESET_EXPANSION_2</RuleSetInUse>
+      <ConfigurationValueMatches>
+        <Group>Game</Group>
+        <ConfigurationId>CIV2P_AI_DIPLOMACY</ConfigurationId>
+        <Value>1</Value>
+      </ConfigurationValueMatches>
     </Criteria>
   </ActionCriteria>
+  <FrontEndActions>
+    <UpdateText id="SharperAI_OptionsText"><File>Text/Options.xml</File></UpdateText>
+    <UpdateDatabase id="SharperAI_Options"><File>Config/Options.sql</File></UpdateDatabase>
+  </FrontEndActions>
   <InGameActions>
-    <UpdateDatabase id="SharperAIData" criteria="GatheringStorm">
-      <Properties>
-        <LoadOrder>300000100</LoadOrder>
-      </Properties>
-      <File>Data/SharperAI.sql</File>
+    <UpdateText id="SharperAI_InGameText"><File>Text/InGame.xml</File></UpdateText>
+    <UpdateDatabase id="SharperAI_Core_Data">
+      <Properties><LoadOrder>300000100</LoadOrder></Properties>
+      <Criteria>SharperAI_Core</Criteria>
+      <File>Data/Core.sql</File>
+    </UpdateDatabase>
+    <UpdateDatabase id="SharperAI_AirPower_Data">
+      <Properties><LoadOrder>300000100</LoadOrder></Properties>
+      <Criteria>SharperAI_AirPower</Criteria>
+      <File>Data/AirPower.sql</File>
+    </UpdateDatabase>
+    <UpdateDatabase id="SharperAI_Nukes_Data">
+      <Properties><LoadOrder>300000100</LoadOrder></Properties>
+      <Criteria>SharperAI_Nukes</Criteria>
+      <File>Data/Nukes.sql</File>
+    </UpdateDatabase>
+    <UpdateDatabase id="SharperAI_Scouting_Data">
+      <Properties><LoadOrder>300000100</LoadOrder></Properties>
+      <Criteria>SharperAI_Scouting</Criteria>
+      <File>Data/Scouting.sql</File>
+    </UpdateDatabase>
+    <UpdateDatabase id="SharperAI_Diplomacy_Data">
+      <Properties><LoadOrder>300000100</LoadOrder></Properties>
+      <Criteria>SharperAI_Diplomacy</Criteria>
+      <File>Data/Diplomacy.sql</File>
     </UpdateDatabase>
   </InGameActions>
   <Files>
-    <File>Data/SharperAI.sql</File>
+    <File>Config/Options.sql</File>
+    <File>Text/Options.xml</File>
+    <File>Text/InGame.xml</File>
+    <File>Data/Core.sql</File>
+    <File>Data/AirPower.sql</File>
+    <File>Data/Nukes.sql</File>
+    <File>Data/Scouting.sql</File>
+    <File>Data/Diplomacy.sql</File>
   </Files>
 </Mod>

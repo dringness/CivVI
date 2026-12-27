@@ -1,5 +1,4 @@
--- Sharper AI, version 1. Data only: AI preference tables, nothing a player's own turn uses.
--- Delete any numbered block to switch that change off.
+-- Sharper AI: core. Lobby switch: Stronger Basics.
 
 -- 1. Production first.
 -- Every computer civ values Production 60 points more, on top of the game's own 25.

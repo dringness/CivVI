@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+  <LocalizedText>
+    <Row Tag="LOC_CIV2P_AI_ON" Language="en_US"><Text>On</Text></Row>
+    <Row Tag="LOC_CIV2P_AI_OFF" Language="en_US"><Text>Off</Text></Row>
+    <Row Tag="LOC_CIV2P_AI_CORE_NAME" Language="en_US"><Text>Sharper AI: Stronger Basics</Text></Row>
+    <Row Tag="LOC_CIV2P_AI_CORE_DESC" Language="en_US"><Text>Computer players value production more, settle faster and bring real siege units and bombers against walls.</Text></Row>
+    <Row Tag="LOC_CIV2P_AI_AIR_NAME" Language="en_US"><Text>Sharper AI: Air Power</Text></Row>
+    <Row Tag="LOC_CIV2P_AI_AIR_DESC" Language="en_US"><Text>Computer players value aircraft more, train anti-air units and use fighters to defend and attack cities.</Text></Row>
+    <Row Tag="LOC_CIV2P_AI_NUKES_NAME" Language="en_US"><Text>Sharper AI: Nuclear Weapons</Text></Row>
+    <Row Tag="LOC_CIV2P_AI_NUKES_DESC" Language="en_US"><Text>Computer players value, build and use nuclear weapons more. They launch only while at war.</Text></Row>
+    <Row Tag="LOC_CIV2P_AI_SCOUTING_NAME" Language="en_US"><Text>Sharper AI: Active Scouting</Text></Row>
+    <Row Tag="LOC_CIV2P_AI_SCOUTING_DESC" Language="en_US"><Text>Computer players use more scouts and value spies more.</Text></Row>
+    <Row Tag="LOC_CIV2P_AI_DIPLOMACY_NAME" Language="en_US"><Text>Sharper AI: Reasonable Diplomacy</Text></Row>
+    <Row Tag="LOC_CIV2P_AI_DIPLOMACY_DESC" Language="en_US"><Text>Computer players trade more and need better odds to start a war. On Emperor and higher they are friendlier and avoid surprise wars.</Text></Row>
+  </LocalizedText>
+</GameData>
