@@ -1,6 +1,6 @@
 # New warfare and economy mechanics
 
-Design proposal, 2026-12-27. Not approved, built as a mod or tested in the game.
+Design proposal, 2026-12-27. Pack 1 exists as an untested draft mod. The mechanics are not yet approved.
 
 ## Recommendation
 
@@ -11,7 +11,7 @@ Build pack 1 first: five data-only changes covering airlift, radar, earlier merg
 | Pack 1 | Airlift with Advanced Flight | Data | Low; one engine unknown |
 | Pack 1 | Radar sight and submarine detection | Data | Low |
 | Pack 1 | Corps and armies earlier | Data | Low |
-| Pack 1 | Supply lines | Data | Low; weakens computer attackers |
+| Pack 1 | Supply lines | Data | Low |
 | Pack 1 | Commerce raiding | Data | Low |
 | Pack 2 | Radar blips on the map | Interface script | Medium |
 | Pack 2 | Naval blockade | Gameplay script | Medium |
@@ -64,7 +64,7 @@ Counterplay is to sink the picket ship, use submarines, or strike from outside r
 
 ## Supply lines
 
-**Land units stop healing for free in enemy territory** (5 health a turn becomes 0). An invasion then needs Medics, captured ground, promotions or rotation home. Better Balanced Game's Battlefield Medicine card, which adds 10 healing there, becomes a real choice.
+**Human players' land units stop healing for free in enemy territory** (5 health a turn becomes 0). Computer players are exempt, so their invasions do not weaken. An invasion then needs Medics, captured ground, promotions or rotation home. Better Balanced Game's Battlefield Medicine card, which adds 10 healing there, becomes a real choice.
 
 ## Commerce raiding
 
@@ -85,7 +85,7 @@ Counterplay is to sink the picket ship, use submarines, or strike from outside r
 ## Compatibility
 
 - **Better Balanced Game 7.5.1:** we found no change of its own to the general merge or airlift commands, or to base healing in enemy territory. It does replace the unit panel, so a new airlift button must build on its version.
-- **Trailing player:** every rule applies equally to both sides, and none helps whoever is behind.
+- **Trailing player:** every rule applies equally to both human players, and none helps whoever is behind.
 - **Desyncs:** pack 1 is data only. Pack 2 gameplay scripts must avoid local randomness, clocks and interface state.
 
 | Mechanic | Expected effect on computer players |
@@ -94,7 +94,7 @@ Counterplay is to sink the picket ship, use submarines, or strike from outside r
 | Airlift | Assume they do not use it |
 | Radar sight | Applies automatically |
 | Radar blips | No benefit, because blips are drawn only for humans |
-| Supply lines | Their attacks probably weaken, because they may not plan around healing |
+| Supply lines | None, because the rule applies only to human players |
 | Commerce raiding | The same rules apply, but they may not seek routes out |
 | Two units per tile | Assume they cannot use it well |
 
@@ -103,16 +103,14 @@ Counterplay is to sink the picket ship, use submarines, or strike from outside r
 1. Load pack 1 with Better Balanced Game in a solo Gathering Storm game and check the logs for errors.
 2. Start in the Atomic Era and check airlift, radar sight, submarine detection, healing and plunder. Check the merge timing in an earlier start.
 3. Play 50 turns online with one save, one reload and one rejoin.
-4. Start pack 2 only after pack 1 passes.
+4. Repeat the rejoin with the computer holding the empty seat. The supply line rule depends on who is human, so it is the likeliest pack 1 desync.
+5. Start pack 2 only after pack 1 passes.
 
 ## Draft data for pack 1
 
-Not loaded in the game. Text for the two new abilities still has to be written.
+Not loaded in the game. Each part is a separate file in the draft mod, with its own on/off option in game setup.
 
 ```sql
--- Draft "Warfare and Economy, pack 1". Data only, no Lua. NOT yet loaded in the game.
--- Load after Better Balanced Game (LoadOrder 300000000).
-
 -- 1. Airlift with Advanced Flight. Both cities still need an Airport.
 UPDATE UnitCommands SET PrereqTech='TECH_ADVANCED_FLIGHT', PrereqCivic=NULL
 WHERE CommandType='UNITCOMMAND_AIRLIFT';
@@ -148,8 +146,23 @@ INSERT OR IGNORE INTO TypeTags (Type, Tag) VALUES
 UPDATE UnitCommands SET PrereqCivic='CIVIC_EXPLORATION' WHERE CommandType='UNITCOMMAND_FORM_CORPS';
 UPDATE UnitCommands SET PrereqCivic='CIVIC_SCORCHED_EARTH' WHERE CommandType='UNITCOMMAND_FORM_ARMY';
 
--- 4. Supply lines: no free healing for land units in enemy territory.
-UPDATE GlobalParameters SET Value='0' WHERE Name='COMBAT_HEAL_LAND_ENEMY';
+-- 4. Supply lines: land units of human players heal 5 less a turn in enemy territory,
+-- which cancels the free healing. Computer players keep it, so their invasions do not weaken.
+INSERT INTO Requirements (RequirementId, RequirementType) VALUES
+('CIVVI_REQUIRES_HUMAN', 'REQUIREMENT_PLAYER_IS_HUMAN'),
+('CIVVI_REQUIRES_LAND_UNIT', 'REQUIREMENT_UNIT_DOMAIN_MATCHES');
+INSERT INTO RequirementArguments (RequirementId, Name, Value) VALUES
+('CIVVI_REQUIRES_LAND_UNIT', 'UnitDomain', 'DOMAIN_LAND');
+INSERT INTO RequirementSets (RequirementSetId, RequirementSetType) VALUES
+('CIVVI_IS_HUMAN', 'REQUIREMENTSET_TEST_ALL'), ('CIVVI_IS_LAND_UNIT', 'REQUIREMENTSET_TEST_ALL');
+INSERT INTO RequirementSetRequirements (RequirementSetId, RequirementId) VALUES
+('CIVVI_IS_HUMAN', 'CIVVI_REQUIRES_HUMAN'), ('CIVVI_IS_LAND_UNIT', 'CIVVI_REQUIRES_LAND_UNIT');
+INSERT INTO Modifiers (ModifierId, ModifierType, OwnerRequirementSetId, SubjectRequirementSetId) VALUES
+('CIVVI_NO_ENEMY_LAND_HEAL', 'MODIFIER_PLAYER_UNITS_ADJUST_HEAL_PER_TURN', 'CIVVI_IS_HUMAN', 'CIVVI_IS_LAND_UNIT');
+INSERT INTO ModifierArguments (ModifierId, Name, Value) VALUES
+('CIVVI_NO_ENEMY_LAND_HEAL', 'Type', 'ENEMY'), ('CIVVI_NO_ENEMY_LAND_HEAL', 'Amount', '-5');
+INSERT INTO TraitModifiers (TraitType, ModifierId) VALUES
+('TRAIT_LEADER_MAJOR_CIV', 'CIVVI_NO_ENEMY_LAND_HEAL');
 
 -- 5. Commerce raiding: foreign routes earn 3 more gold, raiders plunder 50% more.
 INSERT INTO Modifiers (ModifierId, ModifierType) VALUES

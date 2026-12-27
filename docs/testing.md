@@ -13,7 +13,7 @@ An agent can do this without the game running.
   ```
 
 - Every file named in an action is also listed under `Files` and exists, with the same upper and lower case.
-- The SQL runs against a **copy** of `Cache/DebugGameplay.sqlite`, and changes the rows you expect. See [Logs and caches](modding-reference.md#logs-and-caches) for its location. The file reflects the last game that was loaded, so start a Gathering Storm game first. If your mod was enabled in that game, its changes are already in there.
+- The SQL runs against a **copy** of `Cache/DebugGameplay.sqlite`, and changes the rows you expect. See [Logs and caches](modding-reference.md#logs-and-caches) for its location. The file reflects the last game that was loaded, so start a Gathering Storm game first. If your mod was enabled in that game, its changes are already in there. Some tables run the game's own `Make_Hash` function when you add rows, so register a stand-in first. In Python: `connection.create_function("Make_Hash", 1, lambda s: hash(s) & 0x7fffffff)`.
 
 ## 2. Load it alone
 

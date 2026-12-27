@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+  <LocalizedText>
+    <Row Tag="LOC_CIVVI_WE_ON" Language="en_US"><Text>On</Text></Row>
+    <Row Tag="LOC_CIVVI_WE_OFF" Language="en_US"><Text>Off</Text></Row>
+    <Row Tag="LOC_CIVVI_WE_AIRLIFT_NAME" Language="en_US"><Text>Airlift with Advanced Flight</Text></Row>
+    <Row Tag="LOC_CIVVI_WE_AIRLIFT_DESC" Language="en_US"><Text>Airlift unlocks with Advanced Flight. Both cities need an Airport.</Text></Row>
+    <Row Tag="LOC_CIVVI_WE_RADAR_NAME" Language="en_US"><Text>Radar</Text></Row>
+    <Row Tag="LOC_CIVVI_WE_RADAR_DESC" Language="en_US"><Text>With Radio, major warships, carriers and anti-air units see 2 tiles further. Carriers and Missile Cruisers detect submarines.</Text></Row>
+    <Row Tag="LOC_CIVVI_WE_MERGING_NAME" Language="en_US"><Text>Early Corps and Armies</Text></Row>
+    <Row Tag="LOC_CIVVI_WE_MERGING_DESC" Language="en_US"><Text>Corps and fleets unlock at Exploration, armies and armadas at Scorched Earth.</Text></Row>
+    <Row Tag="LOC_CIVVI_WE_SUPPLY_NAME" Language="en_US"><Text>Supply Lines</Text></Row>
+    <Row Tag="LOC_CIVVI_WE_SUPPLY_DESC" Language="en_US"><Text>Land units of human players do not heal for free in enemy territory. Computer players are exempt.</Text></Row>
+    <Row Tag="LOC_CIVVI_WE_RAIDING_NAME" Language="en_US"><Text>Commerce Raiding</Text></Row>
+    <Row Tag="LOC_CIVVI_WE_RAIDING_DESC" Language="en_US"><Text>Foreign trade routes earn 3 more Gold. Naval raiders and light cavalry plunder 50% more.</Text></Row>
+  </LocalizedText>
+</GameData>

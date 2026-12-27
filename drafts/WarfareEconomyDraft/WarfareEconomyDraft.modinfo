@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Mod id="19838545-50bd-4edd-9ae8-a2e865b6784b" version="1">
+  <Properties>
+    <Name>Warfare and Economy (draft)</Name>
+    <Teaser>Five switchable warfare and economy mechanics</Teaser>
+    <Description>Airlift, radar, early corps and armies, supply lines and commerce raiding. Each has its own option in game setup. Untested draft.</Description>
+    <Authors>CivVI contributors</Authors>
+    <CompatibleVersions>2.0</CompatibleVersions>
+    <AffectsSavedGames>1</AffectsSavedGames>
+  </Properties>
+  <Dependencies>
+    <Mod id="4873eb62-8ccc-4574-b784-dda455e74e68" title="Expansion: Gathering Storm" />
+  </Dependencies>
+  <ActionCriteria>
+    <Criteria id="WE_Airlift">
+      <RuleSetInUse>RULESET_EXPANSION_2</RuleSetInUse>
+      <ConfigurationValueMatches>
+        <Group>Game</Group>
+        <ConfigurationId>CIVVI_WE_AIRLIFT</ConfigurationId>
+        <Value>1</Value>
+      </ConfigurationValueMatches>
+    </Criteria>
+    <Criteria id="WE_Radar">
+      <RuleSetInUse>RULESET_EXPANSION_2</RuleSetInUse>
+      <ConfigurationValueMatches>
+        <Group>Game</Group>
+        <ConfigurationId>CIVVI_WE_RADAR</ConfigurationId>
+        <Value>1</Value>
+      </ConfigurationValueMatches>
+    </Criteria>
+    <Criteria id="WE_Merging">
+      <RuleSetInUse>RULESET_EXPANSION_2</RuleSetInUse>
+      <ConfigurationValueMatches>
+        <Group>Game</Group>
+        <ConfigurationId>CIVVI_WE_MERGING</ConfigurationId>
+        <Value>1</Value>
+      </ConfigurationValueMatches>
+    </Criteria>
+    <Criteria id="WE_SupplyLines">
+      <RuleSetInUse>RULESET_EXPANSION_2</RuleSetInUse>
+      <ConfigurationValueMatches>
+        <Group>Game</Group>
+        <ConfigurationId>CIVVI_WE_SUPPLY</ConfigurationId>
+        <Value>1</Value>
+      </ConfigurationValueMatches>
+    </Criteria>
+    <Criteria id="WE_CommerceRaiding">
+      <RuleSetInUse>RULESET_EXPANSION_2</RuleSetInUse>
+      <ConfigurationValueMatches>
+        <Group>Game</Group>
+        <ConfigurationId>CIVVI_WE_RAIDING</ConfigurationId>
+        <Value>1</Value>
+      </ConfigurationValueMatches>
+    </Criteria>
+  </ActionCriteria>
+  <FrontEndActions>
+    <UpdateText id="WE_OptionsText"><File>Text/Options.xml</File></UpdateText>
+    <UpdateDatabase id="WE_Options"><File>Config/Options.sql</File></UpdateDatabase>
+  </FrontEndActions>
+  <InGameActions>
+    <UpdateText id="WE_InGameText"><File>Text/InGame.xml</File></UpdateText>
+    <UpdateDatabase id="WE_Airlift_Data">
+      <Properties><LoadOrder>300000000</LoadOrder></Properties>
+      <Criteria>WE_Airlift</Criteria>
+      <File>Data/Airlift.sql</File>
+    </UpdateDatabase>
+    <UpdateDatabase id="WE_Radar_Data">
+      <Properties><LoadOrder>300000000</LoadOrder></Properties>
+      <Criteria>WE_Radar</Criteria>
+      <File>Data/Radar.sql</File>
+    </UpdateDatabase>
+    <UpdateDatabase id="WE_Merging_Data">
+      <Properties><LoadOrder>300000000</LoadOrder></Properties>
+      <Criteria>WE_Merging</Criteria>
+      <File>Data/Merging.sql</File>
+    </UpdateDatabase>
+    <UpdateDatabase id="WE_SupplyLines_Data">
+      <Properties><LoadOrder>300000000</LoadOrder></Properties>
+      <Criteria>WE_SupplyLines</Criteria>
+      <File>Data/SupplyLines.sql</File>
+    </UpdateDatabase>
+    <UpdateDatabase id="WE_CommerceRaiding_Data">
+      <Properties><LoadOrder>300000000</LoadOrder></Properties>
+      <Criteria>WE_CommerceRaiding</Criteria>
+      <File>Data/CommerceRaiding.sql</File>
+    </UpdateDatabase>
+  </InGameActions>
+  <Files>
+    <File>Config/Options.sql</File>
+    <File>Text/Options.xml</File>
+    <File>Text/InGame.xml</File>
+    <File>Data/Airlift.sql</File>
+    <File>Data/Radar.sql</File>
+    <File>Data/Merging.sql</File>
+    <File>Data/SupplyLines.sql</File>
+    <File>Data/CommerceRaiding.sql</File>
+  </Files>
+</Mod>
