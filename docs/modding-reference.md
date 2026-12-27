@@ -14,7 +14,7 @@ Each mod is a folder inside the game's `Mods` folder.
 | Windows, Steam | `Documents\My Games\Sid Meier's Civilization VI\Mods` | Widely reported, not checked by us |
 | Windows, Epic | `Documents\My Games\Sid Meier's Civilization VI (Epic)\Mods` | Reported by players, not checked by us |
 
-**The game's name appears twice in the macOS path.** Many guides, and version 0.1.0 of our installer, use `Sid Meier's Civilization VI/Mods`, with the name once. Both folders existed on the Mac we checked. The outer one had not changed since 2022, but the game was still updating its Hall of Fame file next to the inner one in December 2026. Both `Mods` folders were empty, so we have not seen a mod load from either. Confirm it with a test mod.
+**The game's name appears twice in the macOS path.** Many guides use `Sid Meier's Civilization VI/Mods`, with the name once. Both folders existed on the Mac we checked. The outer one had not changed since 2022, but the game was still updating its Hall of Fame file next to the inner one in December 2026. Both `Mods` folders were empty, so we have not seen a mod load from either. Confirm it with a test mod.
 
 On Windows, `Documents` may be redirected into OneDrive, so tools should ask Windows for its location instead of assuming it.
 

@@ -34,6 +34,8 @@ The installer is written but not in the repository yet. If `install.sh` is missi
 | `tests/run.sh` * | Installer tests, which use throwaway folders only |
 | `CONTRIBUTING.md` | Setup and workflow for the two contributors |
 | `docs/status.md` | Decisions, work in progress and open questions |
+| `docs/mods.md` | The chosen mods: versions, licenses, game settings, known problems and future additions |
+| `licenses/` | License and notice files of the mods we include |
 | `docs/modding-reference.md` | How Civ VI mods work, where files live, how to avoid desyncs |
 | `docs/testing.md` | How to test a mod, alone and online |
 

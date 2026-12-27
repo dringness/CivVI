@@ -29,10 +29,11 @@ An agent can do this without the game running.
 Gameplay changes need this before we call them ready.
 
 1. Compare the installer's match codes. The code doesn't cover Workshop mods, which mods are switched on, or the game version, so compare those and the enabled DLC too.
-2. Start a new game with only this package enabled. Don't test on an old save.
-3. Play at least 20 turns, and use the feature you changed. The turn count is a starting point, not a proven threshold.
-4. Save, have both players leave, then load the save and continue.
-5. Have one player disconnect and rejoin.
+2. Apply the [settings for every game](mods.md#settings-for-every-game).
+3. Start a new game with only the chosen mods and the mod you are testing enabled. Don't test on an old save.
+4. Play at least 20 turns, and use the feature you changed. The turn count is a starting point, not a proven threshold.
+5. Save, have both players leave, then load the save and continue.
+6. Have one player disconnect and rejoin.
 
 ### If the game desyncs
 
