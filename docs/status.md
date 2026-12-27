@@ -2,37 +2,55 @@
 
 Last updated: 2026-12-27
 
+The ordered to-do list is in [next-steps.md](next-steps.md).
+
 ## Decided
 
-- The package is for online games between two human players.
-- It targets the Gathering Storm rules. Both players own Rise and Fall and Gathering Storm.
-- Both players use the Steam version on a Mac, and the installer supports only that.
-- The players usually play against each other.
-- We don't help the player who is behind. A catch-up bonus was considered and rejected.
-- It is distributed from this GitHub repository, and installing it should take one step.
+**By the players.** Don't change these without asking them.
+
+- The package is for online games between two human players, who usually play against each other.
+- Both players own Rise and Fall and Gathering Storm, and both use the Steam version on a Mac.
+- Nothing helps the player who is behind.
+- It is distributed from this GitHub repository, and installing it should be trivial.
 - We start from the best existing mods, then tune them, then add our own.
-- The first version uses Better Balanced Game, Better Balanced Maps and Extended Policy Cards, plus Better Report Screen, which Extended Policy Cards needs. [mods.md](mods.md) has the versions, licenses, required game settings and known problems.
-- Each player subscribes to Extended Policy Cards and Better Report Screen on Steam, because we found no license that lets us include them.
+- The first version uses Better Balanced Game, Better Balanced Maps and Extended Policy Cards. City Lights is a future addition to test.
+- The package gets its own 1v1 map type, which makes a different world every game, is fair to both players and is built for war.
+
+**While building.** These are working choices that support the decisions above. Change them in a pull request if you find something better.
+
+- The target is the Gathering Storm rules, and the installer supports only Steam on a Mac.
+- Better Report Screen is included because Extended Policy Cards needs it.
+- Each player subscribes to those two on Steam, because we found no license that lets us include them.
+- The two Better Balanced mods are pinned to exact versions. [mods.md](mods.md) has the versions, licenses, game settings and known problems.
 - Our own changes go in separate mods. We don't edit the files of the mods above.
+- The plans assume about three computer players in each game.
 
-None of these mods has been tested in the game by us yet.
+## Built so far
 
-## In progress
+Nothing here has been tested in the game, including the chosen mods.
 
 | Work | State |
 | --- | --- |
 | One-step installer | Version 0.2.1 installs the two Better Balanced mods and points players to the two Steam mods. Its tests pass on a real Mac, using temporary folders and the real mod downloads. It has not been tested with the game. |
 | Two Player Preset | [Planned](plans/two-player-preset.md). Not built. |
 | Stronger computer players | [Planned](plans/ai-improvements.md). A draft mod, Sharper AI, is in `drafts/` and has never been loaded in the game. |
-| 1v1 map type | [Planned](plans/map-1v1.md). A draft mod, Rivals, is in `drafts/` and has never been loaded in the game. |
+| 1v1 map type | [Planned](plans/map-1v1.md). A draft mod, Rivals 0.2, is in `drafts/`. The players have not reviewed it, and it has never been loaded in the game. |
 | New warfare and economy mechanics | [Proposed](plans/warfare-economy.md), not approved. A draft mod of the first pack and pontoon bridges is in `drafts/` and has never been loaded in the game. |
 
-Before you start on one of these, check with the other contributor. The current work may not be pushed yet.
+Before you start on one of these, look at the open pull requests, so that two people don't do the same work.
 
 Mods to consider later, such as City Lights, are listed in [mods.md](mods.md#future-additions-to-test).
 
 ## Open questions
 
-- **Which macOS `Mods` folder does the game read?** Evidence from one Mac points to the inner of two folders, and the installer uses that one when it exists. No mod has been seen loading from it yet. See [Where files live](modding-reference.md#where-files-live). Both players are on Macs, so settle this first. It needs a Mac with the game installed.
-- Does either player own DLC beyond the two expansions? An earlier Better Balanced Game release failed without all of the DLC, so test 7.5.1 with only the two expansions.
+**For the players to decide:**
+
+- Which warfare and economy mechanics do we keep? The draft has airlift, radar, early corps and armies, supply lines, commerce raiding and pontoon bridges. None is approved.
+- Is the Waterways map design right? See the [map plan](plans/map-1v1.md), which has example maps.
+- Should capturing the rival's capital end the game? Under the normal rules, a player must hold every original capital, including those of the computer players. Ending it sooner needs a script and adds desync risk.
+- Do both players own New Frontier Pass, or any other DLC? Better Balanced Game needs only the two expansions according to its own files, but an earlier release failed without all of the DLC. BBG Expanded needs New Frontier Pass and more.
 - What license should our own work have? None has been chosen.
+
+**To find out in the game:**
+
+- **Which macOS `Mods` folder does the game read?** Evidence from one Mac points to the inner of two folders, and the installer uses that one when it exists. No mod has been seen loading from it yet. See [Where files live](modding-reference.md#where-files-live). Settle this first.

@@ -10,7 +10,13 @@ We are building a Civilization VI mod package for online games between exactly t
 2. Tune them for two players.
 3. Add a few new mods of our own.
 
-Read `docs/status.md` before you start. It separates what is decided from what is open. Do not treat an open item as decided.
+## Start here
+
+1. Read `docs/status.md`. It separates what is decided, and by whom, from what is open. Do not treat an open item as decided.
+2. Read `docs/next-steps.md` and take the first step that nobody is working on. It marks the steps that don't need the game.
+3. Read the plan or document that the step links to.
+
+Everything you need is in this repository and the public pages it links to. If something is missing, add it here.
 
 ## Requirements
 
@@ -33,8 +39,10 @@ Read `docs/status.md` before you start. It separates what is decided from what i
 | `mods/` | Our own mods, one folder each. It does not exist until we have one |
 | `VERSION` | The package version |
 | `tests/run.sh` | Installer tests, which use throwaway folders only |
+| `tests/check_mods.py` | Checks our own mods without the game |
 | `CONTRIBUTING.md` | Setup and workflow for the two contributors |
-| `docs/status.md` | Decisions, work in progress and open questions |
+| `docs/status.md` | Decisions, what is built and open questions |
+| `docs/next-steps.md` | The ordered to-do list |
 | `docs/mods.md` | The chosen mods: versions, licenses, game settings, known problems and future additions |
 | `licenses/` | Copies of the license and notice files of the mods the installer downloads |
 | `docs/modding-reference.md` | How Civ VI mods work, where files live, how to avoid desyncs |
@@ -51,6 +59,7 @@ After an install, players compare a short match code computed from all four mods
 - The repository is public. Don't commit secrets, personal data, saves, logs, or files from the game or its DLC.
 - Don't add third-party mod files without a license or permission that allows redistribution. Record the source, author, version and permission.
 - Keep a mod's `id` the same forever once it is released. Raise the mod's `version`, and the package's `VERSION`, whenever mod files change.
+- Run `python3 tests/check_mods.py` after changing a mod.
 - Run `tests/run.sh` after changing the installer, on a Mac if you can. It uses temporary folders only and needs a working `python3`. Before publishing, run `tests/run.sh --real`, which also downloads the real mods.
 - Report what you actually tested. Checking the XML and SQL is not the same as loading the game, and loading the game alone is not the same as a two-player online test.
-- Update `docs/status.md` when your change settles or opens a question.
+- Update `docs/status.md` when your change settles or opens a question, and `docs/next-steps.md` when it finishes or adds a step.

@@ -16,12 +16,12 @@ Two people work on this project, each with their own coding agent. These steps k
 
 A useful first prompt:
 
-> Read AGENTS.md and docs/status.md. Tell me what is in progress and what is open, then suggest something we can work on that does not overlap.
+> Read AGENTS.md, docs/status.md and docs/next-steps.md. Check the open pull requests, then tell me which step we should take next and whether it needs the game.
 
 ## Making a change
 
 1. Pull the latest `main`.
-2. Check [docs/status.md](docs/status.md) and the open pull requests, so that you don't both build the same thing.
+2. Check [docs/next-steps.md](docs/next-steps.md) and the open pull requests, so that you don't both build the same thing.
 3. Create a branch with a short descriptive name, such as `faster-early-turns`.
 4. Make one change per branch.
 5. Test it as described in [docs/testing.md](docs/testing.md).

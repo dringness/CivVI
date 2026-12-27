@@ -63,7 +63,7 @@ This removes only what the package installed. If a mod with the same folder name
 
 ## Help build it
 
-Start with [CONTRIBUTING.md](CONTRIBUTING.md). Coding agents should read [AGENTS.md](AGENTS.md). What is decided and what is still open is in [docs/status.md](docs/status.md).
+Start with [CONTRIBUTING.md](CONTRIBUTING.md). Coding agents should read [AGENTS.md](AGENTS.md). What to do next is in [docs/next-steps.md](docs/next-steps.md), and what is decided or still open is in [docs/status.md](docs/status.md).
 
 ## For maintainers
 

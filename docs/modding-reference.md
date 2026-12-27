@@ -31,6 +31,7 @@ On macOS with Steam these are in `~/Library/Application Support/Sid Meier's Civi
 | `Logs/UserInterface.log` | Interface messages |
 | `Logs/net_connection_debug.log`, `Logs/net_message_debug.log` | Network activity, useful for a desync |
 | `Cache/DebugGameplay.sqlite` | The gameplay database of the last game loaded, after its rules and mods were applied |
+| `Cache/DebugConfiguration.sqlite` | The game setup database, with the lobby options |
 | `Mods.sqlite` | Every mod the game knows about and what its `.modinfo` contains |
 
 Mod guides also mention `Logs/Lua.log` for Lua errors and `print` output. The Mac we checked had no such file.

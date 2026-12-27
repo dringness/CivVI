@@ -6,4 +6,4 @@ Mods of our own that are written but not ready for players. The installer ignore
 | --- | --- | --- |
 | `SharperAI` | [AI improvements](../docs/plans/ai-improvements.md) | Never loaded in the game |
 | `WarfareEconomyDraft` | [Warfare and economy](../docs/plans/warfare-economy.md) | Never loaded in the game. The mechanics are not approved yet |
-| `Rivals1v1` | [1v1 map type](../docs/plans/map-1v1.md) | Never loaded in the game. Its generator passed tests outside the game |
+| `Rivals1v1` | [1v1 map type](../docs/plans/map-1v1.md) | Version 0.2, waiting for the players' review. Never loaded in the game. Its generator passed tests outside the game |
