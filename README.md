@@ -71,7 +71,7 @@ Start with [CONTRIBUTING.md](CONTRIBUTING.md). Coding agents should read [AGENTS
 - `workshop.list` names the Steam Workshop mods.
 - `mods/` is for our own mods, one folder each. It does not exist until we have one.
 - Raise `VERSION` with every change. Run `tests/run.sh --real` before publishing.
-- To move a mod to a new version, change its commit in `mods.list` and run the install. It stops because the fingerprint is out of date. Compute the new one from a folder holding only the unpacked mod, named as in `mods.list`:
+- To move a mod to a new version, change its commit in `mods.list` and run the install. It stops because the fingerprint is out of date. Compute the new one from a folder holding only the unpacked mod, named as in `mods.list`. Do this on a Mac, because Linux can give a different fingerprint for a mod with accented file names, and the installer would then refuse that mod:
 
 ```
 LC_ALL=C; export LC_ALL; find FOLDER -type f ! -name .DS_Store ! -name '._*' -print0 | xargs -0 shasum -a 256 | sort -k2 | shasum -a 256
