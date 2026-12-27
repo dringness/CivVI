@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Mod id="5b1c7a52-9d0e-4f43-8a56-3f2a7f0c61d4" version="2">
+<Mod id="5b1c7a52-9d0e-4f43-8a56-3f2a7f0c61d4" version="3">
   <Properties>
     <Name>Rivals 1v1 Map</Name>
-    <Teaser>A mirrored, procedural map for two human opponents.</Teaser>
-    <Description>Adds the Rivals map type. Both players get identical land, rivers, resources and neighbours. Works with 0 to 5 computer players.</Description>
+    <Teaser>A procedural map for war between two human opponents.</Teaser>
+    <Description>Adds the Rivals map type: a new world every game, with land, resources and distances measured and kept even between the two humans.</Description>
     <Authors>CivVI two player package</Authors>
     <CompatibleVersions>2.0</CompatibleVersions>
   </Properties>

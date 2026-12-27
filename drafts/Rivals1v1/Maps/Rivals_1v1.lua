@@ -1,9 +1,13 @@
 ------------------------------------------------------------------------------
 -- Rivals: a procedural Civilization VI map for two human opponents.
 --
--- The world is an exact left-right mirror, so both players get the same land,
--- rivers, resources and neighbours. Computer players and city-states sit in
--- mirrored pairs, or on the centre line when their number is odd.
+-- Every game rolls a new skeleton: the direction the front runs, the course of
+-- two waterways, the starts, rivers, lakes and passes. The two sides are not
+-- copies of each other. Fairness is built in and then measured:
+--   * land, hills, mountains, climate and resources are dealt out in equal
+--     amounts to each human's side, at matching distances, in different places;
+--   * MeasureFairness checks the result against fixed limits, and a map that
+--     misses one is thrown away and rolled again.
 --
 -- Rules that keep online games in sync (do not break these):
 --   * All randomness comes from TerrainBuilder.GetRandomNumber.
@@ -14,9 +18,8 @@
 include "MapEnums"
 include "MapUtilities"
 
-local LAYOUT_RANDOM, LAYOUT_FRONTIER, LAYOUT_INLAND_SEA, LAYOUT_TWIN_SHORES = 0, 1, 2, 3
-local LAYOUT_WATERWAYS = 4
-local MAX_ATTEMPTS = 12
+local LAYOUT_RANDOM, LAYOUT_EAST_WEST, LAYOUT_DIAGONAL, LAYOUT_NORTH_SOUTH = 0, 1, 2, 3
+local MAX_ATTEMPTS, STRICT_ATTEMPTS = 80, 60 -- strict ones stop at the first problem, which is quick
 
 local W, H, N          -- grid size
 local P                -- the plan being built (plain data, no engine calls)
@@ -42,6 +45,8 @@ local function Clamp(v, lo, hi)
 	return v
 end
 
+local function Jitter(range) return (Rand(2001) - 1000) / 1000 * range end
+
 ------------------------------------------------------------------------------
 -- Hex grid. Odd rows are shifted half a tile right; y grows to the north.
 -- Index = y * W + x, the same as Map.GetPlotByIndex.
@@ -66,20 +71,6 @@ local function Neighbour(i, dir)
 	return y * W + x
 end
 
--- Twice the horizontal distance from the centre line. Negative is left, 0 is on it.
-local function Side(i)
-	local x, y = XY(i)
-	return 2 * x + (y % 2) - (W - 1)
-end
-
--- The mirrored plot. The last column of odd rows has no partner and stays ocean.
-local function Mirror(i)
-	local x, y = XY(i)
-	local mx = W - 1 - x - (y % 2)
-	if mx < 0 then return nil end
-	return y * W + mx
-end
-
 local function Distance(a, b)
 	local ax, ay = XY(a)
 	local bx, by = XY(b)
@@ -102,24 +93,17 @@ local function Ring(center, rMin, rMax)
 	return out
 end
 
--- Runs f on a plot and on its mirror.
-local function Both(i, f)
-	f(i)
-	local m = Mirror(i)
-	if m and m ~= i then f(m) end
-end
-
 ------------------------------------------------------------------------------
--- Noise. Sampled on the distance from the centre line, so it mirrors exactly.
+-- Noise and selection
 ------------------------------------------------------------------------------
 local function NewNoise(cell)
-	local gw = math.floor(W / 2 / cell) + 3
+	local gw = math.floor(W / cell) + 3
 	local gh = math.floor(H / cell) + 3
 	local g = {}
 	for k = 0, gw * gh - 1 do g[k] = Rand(1001) / 1000 end
 	return function(i)
-		local _, y = XY(i)
-		local fx, fy = math.abs(Side(i)) / 2 / cell, y / cell
+		local x, y = XY(i)
+		local fx, fy = (x + (y % 2) / 2) / cell, y / cell
 		local x0, y0 = math.floor(fx), math.floor(fy)
 		local tx, ty = fx - x0, fy - y0
 		tx = tx * tx * (3 - 2 * tx)
@@ -135,20 +119,28 @@ local function NewFractal(cell)
 	return function(i) return n1(i) * 0.55 + n2(i) * 0.3 + n3(i) * 0.15 end
 end
 
--- The plots with the highest score. Mirrored plots score the same and are kept together.
+-- The plots with the highest score.
 local function TopPlots(list, score, count)
 	local rows = {}
-	for _, i in ipairs(list) do
-		if Side(i) <= 0 then rows[#rows + 1] = { i = i, s = score(i) } end
-	end
+	for _, i in ipairs(list) do rows[#rows + 1] = { i = i, s = score(i) } end
 	table.sort(rows, function(a, b)
 		if a.s ~= b.s then return a.s > b.s end
 		return a.i < b.i
 	end)
-	local out, n = {}, 0
-	for _, r in ipairs(rows) do
-		if n >= count then break end
-		Both(r.i, function(j) out[#out + 1] = j; n = n + 1 end)
+	local out = {}
+	for k = 1, math.min(#rows, count) do out[k] = rows[k].i end
+	return out
+end
+
+-- The same share of plots from every group, and the same number for both humans: each human's side of the front, and
+-- each human's side of the land across the water. Keeps the sides equal in amount.
+local function TopShare(list, score, share)
+	local groups, out = { {}, {}, {}, {} }, {}
+	for _, i in ipairs(list) do local g = groups[P.group[i]]; g[#g + 1] = i end
+	for k = 1, 4 do
+		local twin = (k % 2 == 1) and k + 1 or k - 1
+		local count = math.floor((#groups[k] + #groups[twin]) / 2 * share + 0.5)
+		for _, i in ipairs(TopPlots(groups[k], score, count)) do out[#out + 1] = i end
 	end
 	return out
 end
@@ -225,42 +217,17 @@ local function Reachable(start)
 	return seen, #queue
 end
 
-------------------------------------------------------------------------------
--- Plan step 1: where everyone starts
-------------------------------------------------------------------------------
--- u: 0 on the centre line, 1 at the edge. v: -1 south, 1 north. Returns a left-side plot.
-local function PlotAt(u, v)
-	local y = Clamp(math.floor((v + 1) / 2 * (H - 1) + 0.5), 5, H - 6)
-	if u == 0 and (W - 1 - (y % 2)) % 2 ~= 0 then -- only every other row has a plot on the line
-		if y < H / 2 then y = y + 1 else y = y - 1 end
+-- Walking distance from a plot to every plot it can reach.
+local function WalkFrom(start)
+	local dist, queue, head = { [start] = 0 }, { start }, 1
+	while head <= #queue do
+		local u = queue[head]; head = head + 1
+		for d = 1, 6 do
+			local v = Neighbour(u, d)
+			if v and dist[v] == nil and IsPassable(v) then dist[v] = dist[u] + 1; queue[#queue + 1] = v end
+		end
 	end
-	local x = math.floor(((1 - u) * (W - 1) - (y % 2)) / 2 + 0.5)
-	return y * W + Clamp(x, 4, W - 5)
-end
-
-local function Jitter(range) return (Rand(2001) - 1000) / 1000 * range end
-
-local function PlanSites(numAI)
-	local gap = Clamp(0.41 * (W - 1), 20, 34) / (W - 1) -- tiles between the humans, as a share of the width
-	if P.layout == LAYOUT_INLAND_SEA then gap = gap * 1.1 end
-	P.human = PlotAt(gap + Jitter(0.02), P.waterways and Jitter(0.05) or Jitter(0.10))
-	P.north = (Rand(2) == 0) and 1 or -1 -- which end holds the centre-line computer player
-	P.majors = { P.human, Mirror(P.human) }
-	P.aiPairs, P.aiAxis = {}, nil
-	local left = numAI
-	if left % 2 == 1 then
-		P.aiAxis = PlotAt(0, P.north * (0.64 + Jitter(0.05)))
-		P.majors[#P.majors + 1] = P.aiAxis
-		left = left - 1
-	end
-	local spots = { { 0.70, -0.56 }, { 0.74, 0.58 }, { 0.93, 0.0 } }
-	if P.waterways then spots = { { 0.42, -0.70 }, { 0.62, 0.70 }, { 0.93, 0.0 } } end -- across the water from the humans
-	for k = 1, math.min(left / 2, #spots) do
-		local s = PlotAt(spots[k][1] + Jitter(0.03), P.north * (spots[k][2] + Jitter(0.05)))
-		P.aiPairs[#P.aiPairs + 1] = s
-		P.majors[#P.majors + 1] = s
-		P.majors[#P.majors + 1] = Mirror(s)
-	end
+	return dist
 end
 
 local function NearMajor(i, r)
@@ -271,82 +238,176 @@ local function NearMajor(i, r)
 end
 
 ------------------------------------------------------------------------------
--- Waterways layout. Two waterways run from the west ocean to the east ocean and
--- cut the land into three bands. Both humans share the middle band, so there is
--- a land front from turn 1 and ships can pass it on either side.
--- P.quarter: negative in the middle band, positive in the outer bands.
+-- Plan step 1: the skeleton
+--
+-- P.ax, P.ay is the direction from one human to the other. Everything is laid
+-- out in two coordinates: t runs along that direction, s across it, both in
+-- tiles from the middle of the front. The two waterways follow t, one on each
+-- side, so both humans share the band between them and can fight by land from
+-- turn 1. One waterway swings outwards to leave room for a computer player on
+-- the humans' landmass, equally far from both.
 ------------------------------------------------------------------------------
-local function PlanWaterways()
-	P.channel, P.quarter, P.bridges, P.bank = {}, {}, {}, {}
-	if not P.waterways then return end
-	local halfW, halfH = (W - 1) / 2, (H - 1) / 2
+local DIRECTIONS = {
+	[LAYOUT_EAST_WEST] = { { 1, 0 }, { 0.96, 0.28 }, { 0.96, -0.28 } },
+	[LAYOUT_DIAGONAL] = { { 0.8, 0.6 }, { 0.8, -0.6 }, { 0.64, 0.768 }, { 0.64, -0.768 } },
+	[LAYOUT_NORTH_SOUTH] = { { 0, 1 }, { 0.28, 0.96 }, { 0.28, -0.96 } },
+}
+
+local function ToTS(i)
+	local x, y = XY(i)
+	local px = x + (y % 2) / 2 - W / 2 + 0.25 - P.cx
+	local py = (y - (H - 1) / 2) * 0.866 - P.cy
+	return px * P.ax + py * P.ay, -px * P.ay + py * P.ax
+end
+
+-- The plot nearest to a (t, s) position, kept away from the map edge.
+local function AtTS(t, s, margin)
+	local px = t * P.ax - s * P.ay + P.cx
+	local py = t * P.ay + s * P.ax + P.cy
+	local y = Clamp(math.floor(py / 0.866 + (H - 1) / 2 + 0.5), margin, H - 1 - margin)
+	local x = Clamp(math.floor(px + W / 2 - 0.25 - (y % 2) / 2 + 0.5), margin, W - 1 - margin)
+	return y * W + x
+end
+
+local function PlanSkeleton(layout, numAI)
+	P.waterways = W >= 56 -- a Duel map has no room for them
+	P.layout = layout
+	if layout == LAYOUT_RANDOM or DIRECTIONS[layout] == nil then P.layout = 1 + Rand(3) end
+	local dir = DIRECTIONS[P.layout][1 + Rand(#DIRECTIONS[P.layout])]
+	P.ax, P.ay = dir[1], dir[2]
+	local scale = math.min(W / 74, H / 46)
+	P.lobe = (Rand(2) == 0) and -1 or 1 -- the side the computer player on the shared landmass is on
+	local tall = P.layout == LAYOUT_NORTH_SOUTH
+	local flat = P.layout == LAYOUT_EAST_WEST
+
+	-- The middle of the front moves around the map.
+	local roomS = (flat and 0.6 or (tall and 6 or 3)) * scale
+	local shiftS = Jitter(roomS) - P.lobe * (flat and 2.4 or 1.5) * scale
+	local shiftT = Jitter((tall and 0.7 or 2.0) * scale)
+	P.cx = shiftT * P.ax - shiftS * P.ay
+	P.cy = shiftT * P.ay + shiftS * P.ax
+
+	-- The waterways: base distance, bends, and the swing around the computer player.
 	P.course = {}
-	for _, half in ipairs({ -1, 1 }) do
-		-- Each waterway rolls its own distance, slant, bends and width.
-		local base, slant = halfH * (0.34 + Rand(121) / 1000), halfH * Jitter(0.15)
+	for _, k in ipairs({ -1, 1 }) do
+		local base = (7.4 + Rand(1001) / 1000 * (flat and 0.9 or 2.4)) * scale
 		local knots = {}
-		for k = 0, math.floor(halfW / 7) + 3 do knots[k] = Jitter(halfH * 0.13) end
-		P.course[half] = {
-			width = Clamp(W / 74, 0.8, 1.15) * (1.45 + Rand(701) / 1000),
-			at = function(a)
-				local k = math.floor(a / 7)
-				local t = a / 7 - k
-				t = t * t * (3 - 2 * t)
-				local bend = (k == 0 and 0.5 or 1) * knots[k] * (1 - t) + knots[k + 1] * t
-				return Clamp(base + slant * (a / halfW * 2 - 1) + bend, halfH * 0.28, halfH * 0.52)
+		for n = 0, 20 do knots[n] = Jitter(1.5 * scale) end
+		local swing = (k == P.lobe) and (6.2 + Rand(1501) / 1000) * scale or 0
+		local reach = (10 + Rand(3001) / 1000) * scale
+		P.course[k] = {
+			width = Clamp(scale, 0.8, 1.15) * (1.45 + Rand(601) / 1000),
+			at = function(t)
+				local n = t / 7 + 10
+				n = Clamp(n, 0, 19.99)
+				local a = math.floor(n)
+				local f = n - a
+				f = f * f * (3 - 2 * f)
+				local q = Clamp(1 - (t / reach) * (t / reach), 0, 1)
+				return k * (base + knots[a] * (1 - f) + knots[a + 1] * f + swing * q * q * (3 - 2 * q))
 			end,
 		}
 	end
+
+	-- The humans, then the computer player between them.
+	local gap = Clamp(0.405 * (W - 1), 20, 34) * (0.95 + Rand(101) / 1000)
+	if tall then gap = math.min(gap, 0.70 * H * 0.866) end
+	P.gap = gap
+	local side = 2.2 * scale
+	local function ToWater(t, s) return math.min(math.abs(P.course[1].at(t) - s), math.abs(P.course[-1].at(t) - s)) end
+	local sa, sb, bestGap = Jitter(side), 0, 99
+	for _ = 1, 8 do -- of eight places for the second start, the one as far from the water as the first
+		local s = Jitter(side)
+		local off = math.abs(ToWater(-gap / 2, sa) - ToWater(gap / 2, s))
+		if off < bestGap then sb, bestGap = s, off end
+	end
+	local a = AtTS(-gap / 2, sa, 5)
+	local b = AtTS(gap / 2, sb, 5)
+	P.humans = { a, b }
+	P.majors = { a, b }
+	P.landAI = nil
+	if numAI > 0 then
+		local spot = AtTS(0, P.lobe * (8.2 + Jitter(0.8)) * scale, 5)
+		local best, bestScore
+		for _, i in ipairs(Ring(spot, 0, 4)) do
+			local x, y = XY(i)
+			local score = math.abs(Distance(i, a) - Distance(i, b)) * 10 + Distance(i, spot)
+			if y >= 5 and y <= H - 6 and x >= 5 and x <= W - 6 and (best == nil or score < bestScore) then best, bestScore = i, score end
+		end
+		P.landAI = best
+		P.majors[3] = best
+	end
+
+	-- P.zone: 0 between the waterways, -1 or 1 beyond one of them.
+	-- P.group: 1 and 2 are the humans' halves of the middle, 3 and 4 their halves of the rest.
+	P.channel, P.zone, P.group, P.near = {}, {}, {}, {}
 	for i = 0, N - 1 do
-		local _, y = XY(i)
-		local half = (y < halfH) and -1 or 1
-		local a, c = math.abs(Side(i)) / 2, P.course[half]
-		local f = (math.abs(y - halfH) - c.at(a)) * 0.87
-		P.quarter[i] = f
-		if math.abs(f) <= c.width + math.max(0, a - halfW * 0.86) * 0.35 then P.channel[i] = true end
+		local t, s = ToTS(i)
+		P.zone[i] = 0
+		if P.waterways then
+			for _, k in ipairs({ -1, 1 }) do
+				local c = P.course[k]
+				local m = math.abs(c.at(t + 1) - c.at(t - 1)) / 2
+				local stretch = math.max(1, m) * 0.96 + math.min(1, m) * 0.4 -- close to sqrt(1 + m * m)
+				local off = (s - c.at(t)) * k
+				if off > 0 then P.zone[i] = k end
+				if math.abs(off) <= c.width * math.max(1, stretch) then P.channel[i] = k end
+			end
+		end
+		local da, db = Distance(i, a), Distance(i, b)
+		local mine = (da < db or (da == db and t < 0)) and 1 or 2
+		P.near[i] = math.min(da, db)
+		P.group[i] = mine + (P.zone[i] ~= 0 and 2 or 0)
 	end
 end
 
--- One-tile narrows, two mirrored pairs on each waterway (one pair on tiny maps). Ships still pass.
--- Both banks are flat and in line, so a bridge can stand there.
+-- One-tile narrows, on each waterway near each human. Ships still pass. Both
+-- banks are flat and in line, so a bridge can stand there.
+local AXES = { { E, WEST, 1, 0 }, { NE, SW, 0.5, 0.866 }, { NW, SE, -0.5, 0.866 } }
 local function PlanNarrows()
+	P.bridges, P.bank = {}, {}
 	if not P.waterways then return end
-	local halfW, halfH = (W - 1) / 2, (H - 1) / 2
-	for _, half in ipairs({ -1, 1 }) do
-		local spots = { 0.16 + Rand(181) / 1000 }
-		if W >= 60 then spots[2] = 0.56 + Rand(161) / 1000 end
-		for _, u in ipairs(spots) do
-			local a = u * halfW
-			local y = math.floor(halfH + half * P.course[half].at(a) + 0.5)
-			local x = math.floor(halfW - a)
-			local c = y * W + x
-			for dy = -3, 3 do
-				for dx = -2, 2 do
-					local i = (y + dy) * W + x + dx
-					local d = Distance(i, c)
-					if dy == 0 then Both(i, function(j) P.channel[j] = true end)
-					elseif d <= 2 then
-						Both(i, function(j) P.channel[j] = nil; P.bank[j] = d end)
+	for _, k in ipairs({ -1, 1 }) do
+		for _, sign in ipairs({ -1, 1 }) do
+			for n = 1, 2 do
+				local t = sign * P.gap / 2 * (n == 1 and 0.72 + Rand(301) / 1000 or 1.45 + Rand(301) / 1000)
+				local c = AtTS(t, P.course[k].at(t), 0)
+				local x, y = XY(c)
+				local clear = x >= 6 and x <= W - 7 and y >= 5 and y <= H - 6 and not NearMajor(c, 6)
+				for _, q in ipairs(P.bridges) do if Distance(c, q) < 7 then clear = false end end
+				if clear then
+					-- The hex direction closest to the way the channel runs here.
+					local m = (P.course[k].at(t + 1) - P.course[k].at(t - 1)) / 2
+					local dx, dy = P.ax - m * P.ay, P.ay + m * P.ax
+					local axis, bestDot = AXES[1], -1
+					for _, a in ipairs(AXES) do
+						local dot = math.abs(dx * a[3] + dy * a[4])
+						if dot > bestDot then axis, bestDot = a, dot end
 					end
+					for _, i in ipairs(Ring(c, 0, 2)) do P.channel[i] = nil; P.bank[i] = true end
+					for d = 1, 2 do
+						local u = c
+						for _ = 0, 3 do
+							P.channel[u] = k; P.bank[u] = nil
+							u = Neighbour(u, axis[d])
+						end
+					end
+					P.bridges[#P.bridges + 1] = c
 				end
 			end
-			Both(c, function(j) P.bridges[#P.bridges + 1] = j end)
 		end
 	end
 end
 
--- Rivers two or three tiles wide, with lakes along them. Those in the middle band end in a
--- lake, so they squeeze the land front into passes and never cut it. Those in the outer bands
--- join a waterway to the ocean.
+-- Rivers two or three tiles wide, with lakes along them. Those in the middle end in a lake, so
+-- they squeeze the land front into passes and never cut it. Those beyond the waterways reach the
+-- ocean. Each human gets the same number, in different places.
 local function PlanStreams()
 	P.stream, P.lakes = {}, 0
 	if not P.waterways then return end
-	local halfW, halfH = (W - 1) / 2, (H - 1) / 2
 	local rough, wide = NewNoise(4), NewNoise(3)
 	local function Water(i)
-		if i and not P.bank[i] and not NearMajor(i, 3) then
-			Both(i, function(j) if not P.channel[j] then P.channel[j] = true; P.stream[j] = true end end)
-		end
+		if i and not P.bank[i] and not NearMajor(i, 3) and not P.channel[i] then P.channel[i] = 9; P.stream[i] = true end
 	end
 	local function Lake(center, r)
 		P.lakes = P.lakes + 1
@@ -354,143 +415,148 @@ local function PlanStreams()
 			if Distance(i, center) < r or Rand(3) > 0 then Water(i) end
 		end
 	end
-	local function At(a, dy)
-		local y = Clamp(math.floor(halfH + dy + 0.5), 1, H - 2)
-		return y * W + Clamp(math.floor(halfW - a + 0.5 - (y % 2) / 2), 1, math.floor(halfW))
+	local cost = {}
+	local function Cost(v)
+		if cost[v] == nil then
+			cost[v] = 2 + rough(v) * 9 + (NearMajor(v, 4) and 80 or 0) + (P.bank[v] and 80 or 0)
+		end
+		return cost[v]
 	end
-	local function River(from, to, lakes)
+	local function River(from, to, share)
+		local reach = Distance(from, to) + 3
 		local path = FindPath(from, function(u)
 			local out = {}
 			for d = 1, 6 do
 				local v = Neighbour(u, d)
-				if v and Side(v) <= 0 then
-					local c = 2 + rough(v) * 9
-					if NearMajor(v, 4) then c = c + 80 end
-					if P.bank[v] then c = c + 80 end
-					out[#out + 1] = { v, c }
-				end
+				if v and Distance(v, to) <= reach and Distance(v, from) <= reach then out[#out + 1] = { v, Cost(v) } end
 			end
 			return out
 		end, function(u) return u == to end)
 		if not path then return end
 		for _, i in ipairs(path) do
 			Water(i); Water(Neighbour(i, E))
+			if P.layout ~= LAYOUT_EAST_WEST then Water(Neighbour(i, NE)) end
 			if wide(i) > 0.5 then Water(Neighbour(i, WEST)) end
 		end
-		for _, share in ipairs(lakes) do Lake(path[1 + math.floor((#path - 1) * share + 0.5)], 2) end
+		Lake(path[1 + math.floor((#path - 1) * share + 0.5)], 2)
 	end
-	-- Middle band: one or two inlets from each waterway, staggered so that they never face each other.
-	local first = (Rand(2) == 0) and -1 or 1
-	local slots = { { first, 0.10, 0.17 }, { -first, 0.26, 0.31 }, { first, 0.60, 0.68 }, { -first, 0.80, 0.88 } }
-	local count = 2 + Rand(3)
-	for k = 1, count do
-		local half, lo, hi = slots[k][1], slots[k][2], slots[k][3]
-		local a = halfW * (lo + (hi - lo) * Rand(101) / 100)
-		local edge = P.course[half].at(a)
-		local depth = 0.30 + Rand(26) / 100 -- how far towards the middle row
-		local a2 = Clamp(a + Jitter(halfW * 0.05), 3, halfW - 6)
-		River(At(a, half * edge), At(a2, half * edge * depth), { 1 })
-	end
-	-- Outer bands: rivers cut off the corners, or split an empty band down the middle.
-	for _, half in ipairs({ -1, 1 }) do
-		local alone = P.aiAxis and half == P.north
-		local shared = P.aiPairs[half == P.north and 2 or 1] -- a pair of players keeps its land in one piece
-		if not alone and not shared and Rand(4) > 0 then
-			River(At(0, half * P.course[half].at(0)), At(0, half * (halfH - 1)), { 0.55 })
-		else
-			local a = halfW * ((shared and 0.70 or 0.34) + Rand(121) / 1000)
-			River(At(a, half * P.course[half].at(a)), At(a + Jitter(5), half * (halfH - 1)), { 0.55 })
+	-- Between the waterways: an inlet at the front, sometimes another behind each capital.
+	local front, rear = Rand(4) > 0, Rand(3) > 0
+	if not front and not rear then front = true end
+	for _, sign in ipairs({ -1, 1 }) do
+		if front then
+			local t = sign * P.gap / 2 * (0.28 + Rand(301) / 1000)
+			local from = P.course[-P.lobe].at(t)
+			River(AtTS(t, from, 1), AtTS(t + Jitter(2), from * (0.30 + Rand(301) / 1000), 4), 1)
 		end
-		if W >= 70 and not shared and Rand(2) == 0 then
-			local a = halfW * (0.70 + Rand(81) / 1000)
-			River(At(a, half * P.course[half].at(a)), At(a + Jitter(3), half * (halfH - 1)), { 0.5 })
+		if rear then
+			local t = sign * P.gap / 2 * (1.45 + Rand(301) / 1000)
+			local from = P.course[(Rand(2) == 0) and -1 or 1].at(t)
+			local a, b = AtTS(t, from, 1), AtTS(t + Jitter(2), from * (0.25 + Rand(301) / 1000), 4)
+			if Distance(a, b) > 2 then River(a, b, 1) end
+		end
+	end
+	-- Beyond them.
+	for _, k in ipairs({ -1, 1 }) do
+		local spots = {}
+		if Rand(3) == 0 then spots[1] = Jitter(4)
+		else
+			for _, sign in ipairs({ -1, 1 }) do spots[#spots + 1] = sign * P.gap / 2 * (1.00 + Rand(601) / 1000) end
+		end
+		for _, t in ipairs(spots) do
+			local from = AtTS(t, P.course[k].at(t), 1)
+			local to, s = from, P.course[k].at(t)
+			for _ = 1, 60 do
+				s = s + k
+				to = AtTS(t, s, 1)
+				local x, y = XY(to)
+				if x <= 1 or y <= 1 or x >= W - 2 or y >= H - 2 then break end
+			end
+			if Distance(from, to) >= 5 then River(from, to, 0.35 + Rand(301) / 1000) end
 		end
 	end
 end
 
 -- True if ships can sail each waterway from one edge of the map to the other.
 local function WaterwaysOpen()
-	for _, half in ipairs({ -1, 1 }) do
-		local start, goal
-		for i = 0, N - 1 do
+	if not P.waterways then return true end
+	for _, k in ipairs({ -1, 1 }) do
+		local seen, queue, head, open = {}, {}, 1, false
+		local function Edge(i)
 			local x, y = XY(i)
-			if P.channel[i] and not P.stream[i] and (y - (H - 1) / 2) * half > 0 then
-				if x == 1 then start = i elseif x == W - 3 then goal = i end
-			end
+			return x <= 1 or y <= 1 or x >= W - 3 or y >= H - 2
 		end
-		if not start or not goal then return false end
-		local path = FindPath(start, function(u)
-			local out = {}
+		for i = 0, N - 1 do
+			if P.channel[i] == k and not P.land[i] and Edge(i) and ToTS(i) < 0 then seen[i] = true; queue[#queue + 1] = i end
+		end
+		while head <= #queue do
+			local u = queue[head]; head = head + 1
+			if Edge(u) and ToTS(u) > P.gap / 2 then open = true; break end
 			for d = 1, 6 do
 				local v = Neighbour(u, d)
-				if v and P.channel[v] and not P.stream[v] and not P.land[v] then out[#out + 1] = { v, 1 } end
+				if v and P.channel[v] == k and not P.land[v] and not seen[v] then seen[v] = true; queue[#queue + 1] = v end
 			end
-			return out
-		end, function(u) return u == goal end)
-		if not path then return false end
+		end
+		if not open then return false end
 	end
 	return true
 end
 
 ------------------------------------------------------------------------------
--- Plan step 2: land and sea
+-- Plan step 2: land and sea. Both humans get the same number of land plots,
+-- on the shared landmass and across the water.
 ------------------------------------------------------------------------------
 local function PlanLand()
 	local noise = NewFractal(9)
-	local share = 0.56
-	if P.layout == LAYOUT_INLAND_SEA or P.layout == LAYOUT_TWIN_SHORES then share = 0.50 end
-	local inner = {}
+	local pool = { {}, {}, {}, {} }
 	for i = 0, N - 1 do
 		local x, y = XY(i)
 		P.land[i] = false
-		if Mirror(i) and not P.channel[i] and x >= 2 and x <= W - 3 and y >= 2 and y <= H - 3 then inner[#inner + 1] = i end
-	end
-	local bridgeA, bridgeB = 0.50 + Jitter(0.08), -0.50 + Jitter(0.08)
-	if P.layout == LAYOUT_TWIN_SHORES then -- the far end of the channel stays open to the ocean
-		bridgeA, bridgeB = P.north * (0.56 + Jitter(0.05)), P.north * (-0.10 + Jitter(0.08))
+		if not P.channel[i] and x >= 2 and x <= W - 4 and y >= 2 and y <= H - 3 then
+			local g = pool[P.group[i]]; g[#g + 1] = i
+		end
 	end
 	local function Score(i)
-		local _, y = XY(i)
-		local u = math.abs(Side(i)) / (W - 1)
+		local x, y = XY(i)
+		local u = (2 * x + (y % 2)) / (W - 1) - 1
 		local v = 2 * y / (H - 1) - 1
 		local u4, v4 = u * u * u * u, v * v * v * v
 		local s = 1.0 - 0.95 * u4 - 0.95 * v4 + (noise(i) - 0.5) * 1.5
-		if P.layout == LAYOUT_INLAND_SEA then
-			local d = (u / 0.30) * (u / 0.30) + (v / 0.46) * (v / 0.46)
-			if d < 1.3 then s = s - 1.6 * (1.3 - d) end
-		elseif P.layout == LAYOUT_TWIN_SHORES and u < 0.16 then
-			local onBridge = math.abs(v - bridgeA) < 0.13 or math.abs(v - bridgeB) < 0.13
-			if onBridge then s = s + 0.5 else s = s - 9 * (0.16 - u) end
-		end
 		for _, m in ipairs(P.majors) do -- room to settle around every start
 			local d = Distance(i, m)
 			if d <= 5 then s = s + (6 - d) * 0.35 end
 		end
 		return s
 	end
-	for _, i in ipairs(TopPlots(inner, Score, math.floor(N * share))) do P.land[i] = true end
-	for _, m in ipairs(P.majors) do
-		for _, i in ipairs(Ring(m, 0, 2)) do if not P.channel[i] then P.land[i] = true end end
+	local shared = math.floor(math.min(#pool[1], #pool[2]) * (P.waterways and 0.93 or 0.80))
+	local rest = math.floor(math.min(math.min(#pool[3], #pool[4]) * 0.88, N * 0.28 - shared))
+	for k = 1, 4 do
+		local fixed, count = {}, (k <= 2) and shared or rest
+		for _, i in ipairs(pool[k]) do
+			local near = false
+			for _, m in ipairs(P.majors) do if Distance(i, m) <= 2 then near = true end end
+			if near or P.bank[i] then fixed[i] = true end
+		end
+		local function Placed(i) return fixed[i] and 99 or Score(i) end
+		for _, i in ipairs(TopPlots(pool[k], Placed, count)) do P.land[i] = true end
 	end
-	for i = 0, N - 1 do if P.bank[i] then P.land[i] = true; P.lane[i] = true end end
-	P.lanes = { bridgeA, bridgeB }
 end
 
 ------------------------------------------------------------------------------
--- Plan step 3: lanes. Every map has at least two open land routes between the
--- players and one to every computer player. Routes are three tiles wide.
+-- Plan step 3: lanes. Two open land routes between the humans and one from
+-- each of them to the computer player on their landmass.
 ------------------------------------------------------------------------------
-local function CarveLane(goal, weight)
-	local path = FindPath(P.human, function(u)
+local function CarveLane(from, goal, weight)
+	local path = FindPath(from, function(u)
 		local out = {}
 		for d = 1, 6 do
 			local v = Neighbour(u, d)
-			if v and Side(v) <= 0 and not P.channel[v] then
+			if v and not P.channel[v] then
 				local x, y = XY(v)
-				if x >= 2 and y >= 2 and y <= H - 3 then
+				if x >= 2 and x <= W - 4 and y >= 2 and y <= H - 3 then
 					local c = 3 + weight[v]
 					if not P.land[v] then c = c + 14 end
-					if P.lane[v] and Distance(v, P.human) > 4 then c = c + 9 end
+					if P.lane[v] and Distance(v, from) > 4 and Distance(v, goal) > 4 then c = c + 9 end
 					out[#out + 1] = { v, c }
 				end
 			end
@@ -498,32 +564,24 @@ local function CarveLane(goal, weight)
 		return out
 	end, function(u) return u == goal end)
 	if not path then return end
-	for _, i in ipairs(path) do
-		Both(i, function(j) P.land[j] = true; P.lane[j] = true end)
-	end
+	for _, i in ipairs(path) do P.land[i] = true; P.lane[i] = true end
 	for _, i in ipairs(path) do
 		for d = 1, 6 do
 			local v = Neighbour(i, d)
-			if v and P.land[v] then Both(v, function(j) P.lane[j] = true end) end
+			if v and P.land[v] then P.lane[v] = true end
 		end
 	end
 end
 
 local function PlanLanes()
 	local weight = {}
-	for i = 0, N - 1 do weight[i] = Rand(4) end
-	if P.waterways then -- two passes through the middle band, on whichever plots the rivers left dry
-		local dry = {}
-		for i = 0, N - 1 do
-			if Side(i) == 0 and P.quarter[i] < 0 and P.land[i] and not P.channel[i] then dry[#dry + 1] = i end
-		end
-		if #dry > 0 then CarveLane(dry[1 + math.floor(#dry * 0.2)], weight); CarveLane(dry[math.max(1, math.ceil(#dry * 0.8))], weight) end
-		return
+	for i = 0, N - 1 do weight[i] = Rand(4); if P.bank[i] and P.land[i] then P.lane[i] = true end end
+	CarveLane(P.humans[1], P.humans[2], weight)
+	CarveLane(P.humans[2], P.humans[1], weight)
+	if P.landAI then
+		CarveLane(P.humans[1], P.landAI, weight)
+		CarveLane(P.humans[2], P.landAI, weight)
 	end
-	CarveLane(PlotAt(0, P.lanes[1]), weight)
-	CarveLane(PlotAt(0, P.lanes[2]), weight)
-	for _, s in ipairs(P.aiPairs) do CarveLane(s, weight) end
-	if P.aiAxis then CarveLane(P.aiAxis, weight) end
 end
 
 ------------------------------------------------------------------------------
@@ -542,11 +600,17 @@ local function PlanRelief()
 	end
 	local function Ridge(i)
 		local s = 1 - math.abs(a(i) - 0.5) * 2 + (1 - math.abs(b(i) - 0.5) * 2) * 0.5
-		if math.abs(Side(i)) < W * 0.10 and not (P.waterways and P.quarter[i] > 0) then s = s + 0.35 end -- a broken range along the border
+		if P.zone[i] == 0 and math.abs(ToTS(i)) < W * 0.05 then s = s + 0.35 end -- broken ranges along the front
 		if NearMajor(i, 4) then s = s - 0.35 end
 		return s
 	end
-	for _, i in ipairs(TopPlots(open, Ridge, math.floor(#land * 0.13))) do P.relief[i] = 2 end
+	-- The same number of mountains for each side, whatever the lanes left free.
+	local landIn, openIn = { 0, 0, 0, 0 }, { {}, {}, {}, {} }
+	for _, i in ipairs(land) do landIn[P.group[i]] = landIn[P.group[i]] + 1 end
+	for _, i in ipairs(open) do local g = openIn[P.group[i]]; g[#g + 1] = i end
+	for k = 1, 4 do
+		for _, i in ipairs(TopPlots(openIn[k], Ridge, math.floor(landIn[k] * 0.125))) do P.relief[i] = 2 end
+	end
 	local solid = {}
 	for _, i in ipairs(open) do
 		if P.relief[i] == 2 then
@@ -560,17 +624,97 @@ local function PlanRelief()
 	end
 	for _, i in ipairs(solid) do P.relief[i] = 1 end
 	local rest = {}
-	for _, i in ipairs(land) do if P.relief[i] == 0 then rest[#rest + 1] = i end end
-	for _, i in ipairs(TopPlots(rest, function(i) return rough(i) + b(i) * 0.3 end, math.floor(#land * 0.30))) do
-		P.relief[i] = 1
+	for _, i in ipairs(land) do if P.relief[i] == 0 and not P.bank[i] then rest[#rest + 1] = i end end
+	for _, i in ipairs(TopShare(rest, function(i) return rough(i) + b(i) * 0.3 end, 0.34)) do P.relief[i] = 1 end
+end
+
+-- Land with no way out by foot becomes hills, so that no plot is wasted behind mountains.
+local function OpenPockets()
+	for i = 0, N - 1 do
+		if IsPassable(i) then
+			local free, wall = 0, nil
+			for d = 1, 6 do
+				local v = Neighbour(i, d)
+				if v and IsPassable(v) then free = free + 1 elseif v and P.land[v] then wall = wall or v end
+			end
+			if free == 0 and wall then P.relief[wall] = 1 end
+		end
 	end
 end
 
 ------------------------------------------------------------------------------
--- Plan step 5: rivers. They run along tile edges, so they are found on the
+-- Plan step 5: the other computer players, across the water. Each pair is
+-- balanced: as far from one human as its partner is from the other. A single
+-- one is equally far from both.
+------------------------------------------------------------------------------
+local function PlanSitesAcross(count)
+	P.across, P.short = {}, 0
+	if count <= 0 then return end
+	local home = Reachable(P.humans[1])
+	local size, candidates = {}, {}
+	for i = 0, N - 1 do
+		if IsPassable(i) and not home[i] and size[i] == nil then
+			local seen, n = Reachable(i)
+			for j = 0, N - 1 do if seen[j] then size[j] = n end end
+		end
+	end
+	for i = 0, N - 1 do
+		local _, y = XY(i)
+		if size[i] and size[i] >= N * 0.026 and P.near[i] >= 12 and math.abs(2 * y / (H - 1) - 1) < 0.80 and not P.bank[i] then
+			local room = 0
+			for _, j in ipairs(Ring(i, 1, 2)) do if IsPassable(j) then room = room + 1 end end
+			if room >= 13 then candidates[#candidates + 1] = i end
+		end
+	end
+	Shuffle(candidates)
+	local a, b = P.humans[1], P.humans[2]
+	local function Fits(i, apart)
+		if NearMajor(i, apart - 1) then return false end
+		for _, q in ipairs(P.bridges) do if Distance(i, q) < 5 then return false end end
+		return true
+	end
+	local function Take(i) P.across[#P.across + 1] = i; P.majors[#P.majors + 1] = i end
+	local function TakePair()
+		for _, rule in ipairs({ { 14, 1 }, { 12, 2 } }) do
+			for x = 1, math.min(#candidates, 60) do
+				local i = candidates[x]
+				if Fits(i, rule[1]) then
+					local ia, ib = Distance(i, a), Distance(i, b)
+					for _, j in ipairs(candidates) do
+						if Distance(i, j) >= rule[1] + 2 and math.abs(ia - Distance(j, b)) <= rule[2]
+							and math.abs(ib - Distance(j, a)) <= rule[2] and Fits(j, rule[1]) then
+							Take(i); Take(j)
+							return true
+						end
+					end
+				end
+			end
+		end
+		return false
+	end
+	local function TakeSingle()
+		for _, i in ipairs(candidates) do
+			if math.abs(Distance(i, a) - Distance(i, b)) <= 1 and Fits(i, 12) then Take(i); return true end
+		end
+		return false
+	end
+	local left = count
+	while left >= 2 do
+		if not TakePair() then break end
+		left = left - 2
+	end
+	if left == 1 and TakeSingle() then left = 0 end
+	P.short = left
+	for _, m in ipairs(P.across) do
+		for _, i in ipairs(Ring(m, 0, 1)) do if P.relief[i] == 2 then P.relief[i] = 1 end end
+	end
+end
+
+------------------------------------------------------------------------------
+-- Plan step 6: rivers. They run along tile edges, so they are found on the
 -- corners between tiles: corner 2*i is the top of plot i, 2*i+1 the bottom.
 -- Edges are stored the way the game does it, on the plot whose E, SE or SW edge
--- it is. Only the left half is planned; the right half is mirrored.
+-- it is.
 ------------------------------------------------------------------------------
 local function CornerPlots(c)
 	local i = math.floor(c / 2)
@@ -580,7 +724,7 @@ end
 
 local function CornerOK(c)
 	local p, q, r = CornerPlots(c)
-	return p and q and r and Side(p) <= 0 and Side(q) <= 0 and Side(r) <= 0
+	return p and q and r
 end
 
 local function CornerTouches(c, f)
@@ -619,18 +763,6 @@ local FLIP = {
 	NORTH = "SOUTH", SOUTH = "NORTH", NORTHEAST = "SOUTHWEST", SOUTHWEST = "NORTHEAST",
 	NORTHWEST = "SOUTHEAST", SOUTHEAST = "NORTHWEST",
 }
-local MIRROR_FLOW = {
-	NORTH = "NORTH", SOUTH = "SOUTH", NORTHEAST = "NORTHWEST", NORTHWEST = "NORTHEAST",
-	SOUTHEAST = "SOUTHWEST", SOUTHWEST = "SOUTHEAST",
-}
-
-local function MirrorEdge(plot, edge)
-	if edge == "SE" then return Mirror(plot), "SW" end
-	if edge == "SW" then return Mirror(plot), "SE" end
-	local e = Neighbour(plot, E)
-	return e and Mirror(e), "E"
-end
-
 local function EdgeOther(plot, edge)
 	if edge == "E" then return Neighbour(plot, E) elseif edge == "SE" then return Neighbour(plot, SE) end
 	return Neighbour(plot, SW)
@@ -660,8 +792,8 @@ local function PlanRivers()
 			if not seen[key] then
 				seen[key] = true
 				river[#river + 1] = e
-				Both(e[1], function(j) P.riverPlot[j] = true end)
-				Both(EdgeOther(e[1], e[2]), function(j) P.riverPlot[j] = true end)
+				P.riverPlot[e[1]] = true
+				P.riverPlot[EdgeOther(e[1], e[2])] = true
 			end
 		end
 		for _, c in ipairs(corners) do P.riverCorner[c] = true end
@@ -710,60 +842,74 @@ local function PlanRivers()
 			end
 		end
 	end
-	RiverPast(P.human)
-	for _, s in ipairs(P.aiPairs) do RiverPast(s) end
-	if P.aiAxis then RiverPast(P.aiAxis) end
+	for _, s in ipairs(P.majors) do RiverPast(s) end
 
-	-- More rivers from high ground, away from the ones already placed.
-	local sources, landCount = {}, 0
-	for i = 0, N - 1 do
-		if P.land[i] then
-			landCount = landCount + 1
-			if P.relief[i] > 0 and Side(i) <= 0 then sources[#sources + 1] = 2 * i; sources[#sources + 1] = 2 * i + 1 end
-		end
-	end
-	Shuffle(sources)
-	local wanted = #P.rivers + math.floor(landCount / 260)
-	for _, c in ipairs(sources) do
-		if #P.rivers >= wanted then break end
-		if CornerOK(c) and not ReachesSea(c) then
-			local clear = true
-			for _, i in ipairs(Ring(math.floor(c / 2), 0, 3)) do
-				if P.riverPlot[i] then clear = false; break end
+	-- More rivers from high ground, the same number for each group of land.
+	for k = 1, 4 do
+		local sources, landCount = {}, 0
+		for i = 0, N - 1 do
+			if P.land[i] and P.group[i] == k then
+				landCount = landCount + 1
+				if P.relief[i] > 0 then sources[#sources + 1] = 2 * i; sources[#sources + 1] = 2 * i + 1 end
 			end
-			if clear then
-				local path, edges = FindPath(c, Steps(nil), function(k) return P.riverCorner[k] or ReachesSea(k) end)
-				if path and #edges >= 5 then Save(path, edges) end
+		end
+		Shuffle(sources)
+		local wanted = #P.rivers + math.floor(landCount / 170 + 0.5)
+		for n = 1, math.min(#sources, 120) do
+			if #P.rivers >= wanted then break end
+			local c = sources[n]
+			if CornerOK(c) and not ReachesSea(c) then
+				local clear = true
+				for _, i in ipairs(Ring(math.floor(c / 2), 0, 3)) do
+					if P.riverPlot[i] then clear = false; break end
+				end
+				if clear then
+					local path, edges = FindPath(c, Steps(nil), function(q) return P.riverCorner[q] or ReachesSea(q) end)
+					if path and #edges >= 5 then Save(path, edges) end
+				end
 			end
 		end
 	end
 end
 
 ------------------------------------------------------------------------------
--- Plan step 6: climate and vegetation
+-- Plan step 7: climate and vegetation
 ------------------------------------------------------------------------------
 local function PlanTerrain()
 	local dry, plains, wood = NewFractal(8), NewFractal(6), NewFractal(5)
 	local edge = NewNoise(4)
 	local temperate, land = {}, {}
+	-- The coldest land gets snow and tundra, the same amount for both humans.
+	local cold, count = {}, { 0, 0, 0, 0 }
+	local snow = { 0, 0, 0, 0 }
 	for i = 0, N - 1 do
 		if P.land[i] then
 			land[#land + 1] = i
 			local _, y = XY(i)
-			local lat = math.abs(2 * y / (H - 1) - 1)
-			local cold = lat + (edge(i) - 0.5) * 0.12
-			if cold > 0.90 then P.base[i] = "SNOW"
-			elseif cold > 0.80 then P.base[i] = "TUNDRA"
-			else P.base[i] = "GRASS"; temperate[#temperate + 1] = i end
-			P.lat[i] = lat
+			P.lat[i] = math.abs(2 * y / (H - 1) - 1)
+			cold[i] = P.lat[i] + (edge(i) - 0.5) * 0.12
+			local g = P.group[i]
+			if cold[i] > 0.90 then snow[g] = snow[g] + 1 end
+			if cold[i] > 0.80 then count[g] = count[g] + 1 end
+			P.base[i] = "GRASS"
 		end
 	end
-	for _, i in ipairs(TopPlots(temperate, plains, math.floor(#temperate * 0.5))) do P.base[i] = "PLAINS" end
+	local groups = { {}, {}, {}, {} }
+	for _, i in ipairs(land) do local g = groups[P.group[i]]; g[#g + 1] = i end
+	for k = 1, 4 do
+		local twin = (k % 2 == 1) and k + 1 or k - 1
+		local white, total = math.floor((snow[k] + snow[twin]) / 2), math.floor((count[k] + count[twin]) / 2)
+		for n, i in ipairs(TopPlots(groups[k], function(q) return cold[q] end, total)) do
+			P.base[i] = (n <= white) and "SNOW" or "TUNDRA"
+		end
+	end
+	for _, i in ipairs(land) do if P.base[i] == "GRASS" then temperate[#temperate + 1] = i end end
+	for _, i in ipairs(TopShare(temperate, plains, 0.5)) do P.base[i] = "PLAINS" end
 	local warm = {}
 	for _, i in ipairs(temperate) do
-		if P.lat[i] < 0.6 and Distance(i, P.human) > 4 and Distance(i, Mirror(P.human)) > 4 then warm[#warm + 1] = i end
+		if P.lat[i] < 0.6 and P.near[i] > 4 then warm[#warm + 1] = i end
 	end
-	for _, i in ipairs(TopPlots(warm, dry, math.floor(#land * 0.09))) do P.base[i] = "DESERT" end
+	for _, i in ipairs(TopShare(warm, dry, 0.13)) do P.base[i] = "DESERT" end
 
 	local jungle, forest, grass = {}, {}, {}
 	for _, i in ipairs(land) do
@@ -774,162 +920,145 @@ local function PlanTerrain()
 	end
 	local bumpy = NewNoise(2)
 	local function Woody(i) return wood(i) + bumpy(i) * 0.35 end
-	for _, i in ipairs(TopPlots(forest, Woody, math.floor(#forest * 0.36))) do P.feature[i] = "FEATURE_FOREST" end
-	for k, i in ipairs(TopPlots(jungle, Woody, math.floor(#jungle * 0.42))) do
+	for _, i in ipairs(TopShare(forest, Woody, 0.36)) do P.feature[i] = "FEATURE_FOREST" end
+	for k, i in ipairs(TopShare(jungle, Woody, 0.42)) do
 		if P.base[i] == "PLAINS" or wood(i) > 0.55 then P.feature[i] = "FEATURE_JUNGLE" else P.feature[i] = "FEATURE_FOREST" end
 	end
 	local wet = NewNoise(3)
 	local damp = {}
 	for _, i in ipairs(grass) do if not P.feature[i] then damp[#damp + 1] = i end end
-	for _, i in ipairs(TopPlots(damp, wet, math.floor(#land * 0.025))) do P.feature[i] = "FEATURE_MARSH" end
+	for _, i in ipairs(TopShare(damp, wet, 0.09)) do P.feature[i] = "FEATURE_MARSH" end
 
 	-- Shallow water next to land, and a random part of the second ring.
 	for i = 0, N - 1 do
-		if not P.land[i] and Side(i) <= 0 then
+		if not P.land[i] then
 			local near = 9
 			for _, j in ipairs(Ring(i, 1, 2)) do
 				if P.land[j] then near = math.min(near, Distance(i, j)) end
 			end
-			local shallow = P.channel[i] or near == 1 or (near == 2 and Rand(2) == 0)
-			Both(i, function(j) P.shallow[j] = shallow end)
-		elseif not P.land[i] and Mirror(i) == nil then
-			P.shallow[i] = false
+			P.shallow[i] = P.channel[i] ~= nil or near == 1 or (near == 2 and Rand(2) == 0)
 		end
 	end
 end
 
 ------------------------------------------------------------------------------
--- Plan step 7: a solid, equal opening for both humans; a livable one for others
+-- Plan step 8: openings. The two rings around each human capital hold the same
+-- mix of hills, woods and grassland, arranged differently.
 ------------------------------------------------------------------------------
 local function PlanHomes()
-	local function Temperate(i)
-		if P.base[i] ~= "GRASS" and P.base[i] ~= "PLAINS" then
-			P.base[i] = (Rand(2) == 0) and "GRASS" or "PLAINS"
+	local mix = { hills = 6 + Rand(3), woods = 5 + Rand(3), grass = 9 + Rand(3) }
+	for _, site in ipairs(P.humans) do
+		-- The capital sits on plains hills beside a river: 2 food, 2 production.
+		P.base[site], P.relief[site], P.feature[site] = "PLAINS", 1, nil
+		local ring = Shuffle(Ring(site, 1, 2))
+		for k, i in ipairs(ring) do
+			P.relief[i] = (k <= mix.hills) and 1 or 0
 			P.feature[i] = nil
 		end
+		Shuffle(ring)
+		for k, i in ipairs(ring) do P.base[i] = (k <= mix.grass) and "GRASS" or "PLAINS" end
+		Shuffle(ring)
+		for k = 1, mix.woods do P.feature[ring[k]] = "FEATURE_FOREST" end
 	end
-	local function CopyToMirror(list)
-		for _, i in ipairs(list) do
-			local m = Mirror(i)
-			P.base[m], P.relief[m], P.feature[m], P.land[m] = P.base[i], P.relief[i], P.feature[i], P.land[i]
+	for k = 3, #P.majors do
+		local site = P.majors[k]
+		for _, i in ipairs(Ring(site, 0, 1)) do
+			if P.land[i] and P.relief[i] < 2 and P.base[i] ~= "GRASS" and P.base[i] ~= "PLAINS" then
+				P.base[i] = (Rand(2) == 0) and "GRASS" or "PLAINS"
+				P.feature[i] = nil
+			end
 		end
+		P.feature[site] = nil
 	end
-	local function Home(site, isHuman)
-		local near = {}
-		for _, i in ipairs(Ring(site, 1, isHuman and 3 or 1)) do
-			if P.land[i] and P.relief[i] < 2 and (Side(i) <= 0) then near[#near + 1] = i; Temperate(i) end
-		end
-		if isHuman then
-			-- The capital sits on plains hills beside a river: 2 food, 2 production.
-			P.base[site], P.relief[site], P.feature[site] = "PLAINS", 1, nil
-			local r12 = Shuffle(Ring(site, 1, 2))
-			local hills, woods, food = 0, 0, 0
-			for _, i in ipairs(r12) do
-				if P.relief[i] == 1 then hills = hills + 1 end
-				if P.feature[i] == "FEATURE_FOREST" or P.feature[i] == "FEATURE_JUNGLE" then woods = woods + 1 end
-				if P.relief[i] == 0 and P.base[i] == "GRASS" and not P.feature[i] then food = food + 1 end
-			end
-			for _, i in ipairs(r12) do
-				if hills < 6 and P.relief[i] == 0 and P.feature[i] ~= "FEATURE_MARSH" then P.relief[i] = 1; hills = hills + 1 end
-				if hills > 9 and P.relief[i] == 1 then P.relief[i] = 0; hills = hills - 1 end
-			end
-			for _, i in ipairs(r12) do
-				if woods < 5 and not P.feature[i] then P.feature[i] = "FEATURE_FOREST"; woods = woods + 1
-				elseif woods > 8 and (P.feature[i] == "FEATURE_FOREST" or P.feature[i] == "FEATURE_JUNGLE") then
-					P.feature[i] = nil; woods = woods - 1
-				end
-			end
-			for _, i in ipairs(r12) do
-				if food < 4 and P.relief[i] == 0 and not P.feature[i] and P.base[i] ~= "GRASS" then P.base[i] = "GRASS"; food = food + 1 end
-			end
-			CopyToMirror(Ring(site, 0, 3))
-		else
-			P.feature[site] = nil
-			if P.base[site] ~= "GRASS" then P.base[site] = "PLAINS" end
-			near[#near + 1] = site
-			CopyToMirror(near)
-		end
-	end
-	Home(P.human, true)
 	for i = 0, N - 1 do if P.bank[i] then P.relief[i] = 0 end end
-	for _, s in ipairs(P.aiPairs) do Home(s, false) end
-	if P.aiAxis then Home(P.aiAxis, false) end
 end
 
 ------------------------------------------------------------------------------
--- Plan step 8: city-states, in mirrored pairs, all reachable by land
+-- Plan step 9: city-states, in balanced pairs like the computer players
 ------------------------------------------------------------------------------
 local function PlanCityStates(count)
-	P.cities = {}
-	local reach = Reachable(P.human)
-	if P.waterways then -- any band will do, but not a small island
-		for i = 0, N - 1 do
-			if not reach[i] and IsPassable(i) and P.quarter[i] > 0 then
-				local more, size = Reachable(i)
-				if size >= 45 then for j = 0, N - 1 do if more[j] then reach[j] = true end end end
-			end
-		end
+	P.cities, P.crowding = {}, 0
+	local a, b = P.humans[1], P.humans[2]
+	local seen, land = {}, {} -- land[i]: which landmass, 1 is the humans'
+	local marks = 0
+	local function Mark(i)
+		if not IsPassable(i) or seen[i] then return end
+		local more, size = Reachable(i)
+		marks = marks + 1
+		for j = 0, N - 1 do if more[j] then seen[j] = true; if size >= 45 or marks == 1 then land[j] = marks end end end
 	end
-	local pool, axis = {}, {}
+	Mark(a)
+	for i = 0, N - 1 do Mark(i) end
+	local pool = {}
 	for i = 0, N - 1 do
-		if Side(i) <= 0 and reach[i] and P.base[i] ~= "SNOW" then
+		if land[i] and P.base[i] ~= "SNOW" and not P.bank[i] then
 			local water, room = P.riverPlot[i], 0
 			for _, j in ipairs(Ring(i, 1, 1)) do
 				if not P.land[j] then water = true elseif IsPassable(j) then room = room + 1 end
 			end
-			if room >= 3 then
-				if Side(i) == 0 then axis[#axis + 1] = { i, water } else pool[#pool + 1] = { i, water } end
-			end
+			if room >= 3 then pool[#pool + 1] = { i, water, Distance(i, a), Distance(i, b) } end
 		end
 	end
-	Shuffle(pool); Shuffle(axis)
+	Shuffle(pool)
 	local function Fits(i, dMajor, dMinor)
-		local m = Mirror(i)
-		for _, s in ipairs(P.bridges) do if Distance(i, s) < 5 then return false end end
-		if m ~= i and Distance(i, m) < dMinor then return false end
+		for _, s in ipairs(P.bridges) do if Distance(i, s) < 4 then return false end end
 		for _, s in ipairs(P.majors) do if Distance(i, s) < dMajor then return false end end
 		for _, s in ipairs(P.cities) do if Distance(i, s) < dMinor then return false end end
 		return true
 	end
-	local levels = { { 8, 7, true }, { 8, 6, false }, { 7, 5, false }, { 6, 5, false }, { 5, 4, false }, { 4, 4, false } }
-	local needAxis = count % 2 == 1
-	-- The computer attacks badly across water, so a lone computer player gets a city-state on its own land.
-	if P.waterways and P.aiAxis and count >= 2 then
-		local own = Reachable(P.aiAxis)
-		for _, d in ipairs({ 8, 7, 6 }) do
-			for _, c in ipairs(pool) do
-				if #P.cities == 0 and own[c[1]] and Fits(c[1], d, 6) then
-					P.cities[1] = c[1]; P.cities[2] = Mirror(c[1])
-				end
-			end
-		end
-	end
-	P.crowding = 0
-	for k, lv in ipairs(levels) do
-		if k > 3 and #P.cities < count then P.crowding = k end
-		if needAxis then
-			for _, c in ipairs(axis) do
-				if (c[2] or not lv[3]) and Fits(c[1], lv[1], lv[2]) then
-					P.axisCity = c[1]; P.cities[#P.cities + 1] = c[1]; needAxis = false
-					break
-				end
-			end
-		end
+	local function AddPair(level, wantLand)
 		for _, c in ipairs(pool) do
-			if #P.cities + (needAxis and 1 or 0) + 2 > count then break end
-			if (c[2] or not lv[3]) and Fits(c[1], lv[1], lv[2]) then
-				P.cities[#P.cities + 1] = c[1]
-				P.cities[#P.cities + 1] = Mirror(c[1])
+			if (c[2] or not level[3]) and (wantLand == nil or land[c[1]] == wantLand) and Fits(c[1], level[1], level[2]) then
+				for _, q in ipairs(pool) do
+					if (q[2] or not level[3]) and math.abs(c[3] - q[4]) <= level[4] and math.abs(c[4] - q[3]) <= level[4]
+						and (land[c[1]] == 1) == (land[q[1]] == 1)
+						and Distance(c[1], q[1]) >= level[2] and Fits(q[1], level[1], level[2]) then
+						P.cities[#P.cities + 1] = c[1]; P.cities[#P.cities + 1] = q[1]
+						return true
+					end
+				end
 			end
+		end
+		return false
+	end
+	local function AddSingle(level)
+		for _, c in ipairs(pool) do
+			if math.abs(c[3] - c[4]) <= 1 and (c[2] or not level[3]) and Fits(c[1], level[1], level[2]) then
+				P.cities[#P.cities + 1] = c[1]
+				P.singleCity = c[1]
+				return true
+			end
+		end
+		return false
+	end
+	-- {from majors, from each other, needs fresh water or coast, allowed difference in distance}
+	local levels = { { 8, 7, true, 1 }, { 8, 6, false, 1 }, { 7, 5, false, 1 }, { 6, 5, false, 2 }, { 5, 4, false, 2 }, { 4, 4, false, 3 } }
+	local singleLeft = count % 2 == 1
+	-- The computer attacks badly across water, so give those players a neighbour on their own land.
+	for _, m in ipairs(P.across) do
+		local alone = #P.cities + 2 <= count
+		for _, q in ipairs(P.across) do if q ~= m and land[q] == land[m] then alone = false end end
+		for _, q in ipairs(P.cities) do if land[q] == land[m] then alone = false end end
+		if alone and land[m] then local _ = AddPair(levels[1], land[m]) or AddPair(levels[3], land[m]) end
+	end
+	for k, level in ipairs(levels) do
+		if #P.cities >= count then break end
+		if k > 3 then P.crowding = k end
+		if singleLeft and AddSingle(level) then singleLeft = false end
+		while #P.cities + (singleLeft and 1 or 0) + 2 <= count do
+			if not AddPair(level) then break end
 		end
 	end
 	for _, i in ipairs(P.cities) do P.feature[i] = nil end
 	return #P.cities >= count
 end
 
--- Counts separate land routes between the humans, up to a limit.
+------------------------------------------------------------------------------
+-- Plan step 10: measure how even the map is. Every limit is the largest
+-- difference allowed between the two humans; each miss adds to the penalty.
+------------------------------------------------------------------------------
 local function LandRoutes(limit)
-	local used, a, b = {}, P.human, Mirror(P.human)
+	local used, a, b = {}, P.humans[1], P.humans[2]
 	for k = 1, limit do
 		local path = FindPath(a, function(u)
 			local out = {}
@@ -947,69 +1076,116 @@ local function LandRoutes(limit)
 	return limit
 end
 
+local LIMITS = {
+	{ "land within 6 tiles", 6 },          -- of 126
+	{ "land closer by foot", 5, true },    -- percent
+	{ "good land closer by foot", 6, true },
+	{ "city sites", 2 },
+	{ "walk to shared computer player", 1 },
+	{ "walk to front", 1 },
+	{ "hills closer by foot", 15, true },
+	{ "waterway", 1 },
+	{ "nearest water for ships", 2 },
+	{ "bridge spot", 3 },
+	{ "river plots at home", 8 },
+}
+
+-- early: before rivers and climate are planned, so only the land counts.
+local function MeasureFairness(early)
+	local walk = { WalkFrom(P.humans[1]), WalkFrom(P.humans[2]) }
+	local m = {}
+	for k = 1, 2 do
+		local me, my, his = P.humans[k], walk[k], walk[3 - k]
+		local near, mine, good, river, front, hills = 0, 0, 0, 0, 999, 0
+		for _, i in ipairs(Ring(me, 1, 6)) do if IsPassable(i) then near = near + 1 end end
+		local sites = {}
+		for i = 0, N - 1 do
+			if my[i] and his[i] then
+				if my[i] < his[i] then
+					mine = mine + 1
+					if P.relief[i] == 1 then hills = hills + 1 end
+					local b = P.base[i]
+					if early then good = 1
+					elseif b == "GRASS" or b == "PLAINS" then good = good + 2 elseif b ~= "SNOW" then good = good + 1 end
+					if not early and P.riverPlot[i] then river = river + 1 end
+					-- A quick count of cities that fit three tiles apart, filled in plot order.
+					local free = b ~= "SNOW" and Distance(i, me) >= 4
+					if free then for _, q in ipairs(sites) do if Distance(i, q) < 4 then free = false; break end end end
+					if free then sites[#sites + 1] = i end
+				elseif my[i] == his[i] then front = math.min(front, my[i]) end
+			end
+		end
+		local big, ships, bridge = 99, 99, 99
+		for i = 0, N - 1 do
+			if P.channel[i] then
+				local d = Distance(i, me)
+				ships = math.min(ships, d)
+				if not P.stream[i] then big = math.min(big, d) end
+			end
+		end
+		for _, q in ipairs(P.bridges) do bridge = math.min(bridge, Distance(q, me)) end
+		m[k] = { near, mine, good, #sites, P.landAI and my[P.landAI] or 0, front, hills, big, ships, bridge, river }
+	end
+	local penalty = 0
+	P.fairness = {}
+	for n, limit in ipairs(LIMITS) do
+		local x, y = m[1][n] or 999, m[2][n] or 999
+		local gap = math.abs(x - y)
+		if limit[3] then gap = gap * 200 / math.max(1, x + y) end
+		P.fairness[n] = { limit[1], x, y, gap, limit[2] }
+		if gap > limit[2] then penalty = penalty + 4 + (gap - limit[2]) end
+	end
+	return penalty
+end
+
 ------------------------------------------------------------------------------
 -- Build plans until one passes. Nothing here touches the game.
 ------------------------------------------------------------------------------
-local function BuildPlan(layoutSetting, numAI, numCities)
+local function BuildPlan(layout, numAI, numCities)
 	local best
 	for attempt = 1, MAX_ATTEMPTS do
 		P = { land = {}, relief = {}, base = {}, feature = {}, shallow = {}, lat = {}, lane = {}, attempt = attempt }
-		P.layout = layoutSetting
-		if P.layout == LAYOUT_RANDOM then P.layout = 1 + Rand(4) end
-		if P.layout == LAYOUT_WATERWAYS and W < 56 then P.layout = LAYOUT_FRONTIER end -- a Duel map has no room for three bands
-		P.waterways = P.layout == LAYOUT_WATERWAYS
-		PlanWaterways()
-		PlanSites(numAI)
+		PlanSkeleton(layout, numAI)
 		PlanNarrows()
 		PlanStreams()
 		PlanLand()
 		PlanLanes()
 		PlanRelief()
-		PlanRivers()
-		PlanTerrain()
-		PlanHomes()
-		local citiesOK = PlanCityStates(numCities)
-
+		OpenPockets()
 		local penalty = 0
-		local reach = Reachable(P.human)
-		for k, m in ipairs(P.majors) do
-			if k <= 2 or not P.waterways then
-				if not reach[m] then penalty = penalty + 100 end
-			else
-				local _, size = Reachable(m)
-				if size < N * 0.028 then penalty = penalty + 30 end
-			end
-			if P.channel[m] then penalty = penalty + 100 end
+		-- Cheap checks first, so that a hopeless map costs little time.
+		local reach = Reachable(P.humans[1])
+		if not reach[P.humans[2]] then penalty = penalty + 1000 end
+		if P.landAI then
+			if not reach[P.landAI] then penalty = penalty + 300 end
+			if math.abs(Distance(P.landAI, P.humans[1]) - Distance(P.landAI, P.humans[2])) > 1 then penalty = penalty + 20 end
 		end
-		if P.waterways then
-			if P.aiAxis and numCities >= 2 then
-				local own, target = Reachable(P.aiAxis), false
-				for _, c in ipairs(P.cities) do if own[c] then target = true end end
-				if not target then penalty = penalty + 8 end
-			end
-			if LandRoutes(2) < 2 then penalty = penalty + 40 end
-			if not WaterwaysOpen() then penalty = penalty + 100 end
-			for _, i in ipairs(Ring(P.human, 1, 4)) do if P.channel[i] then penalty = penalty + 3 end end
+		if not WaterwaysOpen() then penalty = penalty + 300 end
+		if LandRoutes(2) < 2 then penalty = penalty + 60 end
+		for _, m in ipairs(P.humans) do
+			for _, i in ipairs(Ring(m, 0, 3)) do if P.channel[i] then penalty = penalty + 5 end end
 		end
-		if not P.riverPlot[P.human] then penalty = penalty + 50 end
-		for _, s in ipairs(P.aiPairs) do if not P.riverPlot[s] then penalty = penalty + 5 end end
-		if P.aiAxis and not P.riverPlot[P.aiAxis] then penalty = penalty + 5 end
-		if not citiesOK then penalty = penalty + 40 end
-		penalty = penalty + P.crowding * 3
-		local room = 0
-		for _, i in ipairs(Ring(P.human, 1, 5)) do if IsPassable(i) then room = room + 1 end end
-		if room < 58 then penalty = penalty + (58 - room) end
-		for a = 1, #P.majors do
-			for b = a + 1, #P.majors do
-				local d = Distance(P.majors[a], P.majors[b])
-				if d < 12 then penalty = penalty + (12 - d) end
+		if P.waterways and #P.bridges < 4 then penalty = penalty + 20 end
+		if penalty == 0 or attempt > STRICT_ATTEMPTS then penalty = penalty + MeasureFairness(true) end
+		if (penalty == 0 or attempt > STRICT_ATTEMPTS) and (best == nil or penalty < best.penalty) then
+			PlanSitesAcross(numAI - 1)
+			penalty = penalty + P.short * 15
+			PlanRivers()
+			PlanTerrain()
+			PlanHomes()
+			if not PlanCityStates(numCities) then penalty = penalty + 40 end
+			penalty = penalty + P.crowding * 3
+			for k, m in ipairs(P.majors) do
+				if not P.riverPlot[m] then penalty = penalty + (k <= 2 and 60 or 5) end
 			end
+			penalty = penalty + MeasureFairness(false)
+			P.penalty = penalty
+			if best == nil or penalty < best.penalty then best = P end
+			if penalty == 0 then break end
 		end
-		P.penalty = penalty
-		if best == nil or penalty < best.penalty then best = P end
-		if penalty == 0 then break end
 	end
 	P = best
+	P.attempts = P.attempt
 end
 
 ------------------------------------------------------------------------------
@@ -1022,22 +1198,56 @@ local function FeatureIndex(name)
 	return row and row.Index
 end
 
-local function CanBothHave(i, feature)
-	local ok = true
-	Both(i, function(j) if not TerrainBuilder.CanHaveFeature(Plot(j), feature) then ok = false end end)
-	return ok
-end
-
-local function SetFeature(i, feature)
-	Both(i, function(j) TerrainBuilder.SetFeatureType(Plot(j), feature) end)
-end
-
-local function LeftPlots(filter)
+local function PlotsWhere(filter)
 	local out = {}
-	for i = 0, N - 1 do
-		if Side(i) <= 0 and filter(i) then out[#out + 1] = i end
-	end
+	for i = 0, N - 1 do if filter(i) then out[#out + 1] = i end end
 	return out
+end
+
+-- Splits plots by side, so that things can be dealt out in twos: one for each
+-- human, at the same distance from its owner (give or take a tile) and the same
+-- side of the water, but otherwise anywhere.
+local function Sides(list)
+	local first, second = {}, {}
+	for _, i in ipairs(list) do
+		local g = P.group[i]
+		if g % 2 == 1 then first[#first + 1] = i
+		else
+			local key = P.near[i] * 2 + (g > 2 and 1 or 0)
+			second[key] = second[key] or {}
+			table.insert(second[key], i)
+		end
+	end
+	return first, second
+end
+
+local function Twin(i, second, ok)
+	local far = P.group[i] > 2 and 1 or 0
+	for _, step in ipairs({ 0, -1, 1 }) do
+		local list = second[(P.near[i] + step) * 2 + far]
+		if list then
+			local start = Rand(#list)
+			for n = 1, #list do
+				local j = list[(start + n) % #list + 1]
+				if ok(j) then return j end
+			end
+		end
+	end
+	return nil
+end
+
+-- Deals out up to count twos. Can(i) says whether a plot will do, Put(i) uses it.
+local function DealPairs(list, count, Can, Put)
+	local first, second = Sides(list)
+	local done = 0
+	for _, i in ipairs(Shuffle(first)) do
+		if done >= count then break end
+		if Can(i) then
+			local j = Twin(i, second, function(q) return Can(q) and Distance(i, q) >= 4 end)
+			if j then Put(i); Put(j); done = done + 1 end
+		end
+	end
+	return done
 end
 
 local function StampTerrain()
@@ -1055,7 +1265,7 @@ local function StampTerrain()
 	TerrainBuilder.AnalyzeChokepoints()
 end
 
--- The game draws random continents. Reuse its ids, one per side, plus one for each end if it made enough.
+-- The game draws random continents. Reuse its ids: one for each human's half, the rest across the water.
 local function StampContinents()
 	TerrainBuilder.StampContinents()
 	local ids, seen = {}, {}
@@ -1068,13 +1278,8 @@ local function StampContinents()
 	Shuffle(ids)
 	for i = 0, N - 1 do
 		if P.land[i] then
-			local _, y = XY(i)
-			local v = 2 * y / (H - 1) - 1
-			local id = (Side(i) <= 0) and ids[1] or ids[2]
-			if P.waterways then
-				if #ids >= 3 and P.quarter[i] > 0 then id = (#ids >= 4 and v * P.north < 0) and ids[4] or ids[3] end
-			elseif #ids >= 3 and P.north * v > 0.38 then id = ids[3]
-			elseif #ids >= 4 and P.north * v < -0.60 then id = ids[4] end
+			local id = ids[(P.group[i] - 1) % 2 + 1]
+			if P.zone[i] ~= 0 and #ids >= 3 then id = (#ids >= 4 and P.zone[i] == P.lobe) and ids[4] or ids[3] end
 			TerrainBuilder.SetContinentType(Plot(i), id)
 		end
 	end
@@ -1087,53 +1292,48 @@ local function StampRivers()
 		SW = function(p, f, id) TerrainBuilder.SetNEOfRiver(p, true, f, id) end,
 	}
 	for k, river in ipairs(P.rivers) do
-		for _, e in ipairs(river) do
-			set[e[2]](Plot(e[1]), FlowDirectionTypes["FLOWDIRECTION_" .. e[3]], 2 * k - 2)
-		end
-		for _, e in ipairs(river) do
-			local m, edge = MirrorEdge(e[1], e[2])
-			-- An edge on the centre line is its own mirror and is already set.
-			if m and not (m == e[1] and edge == e[2]) then
-				set[edge](Plot(m), FlowDirectionTypes["FLOWDIRECTION_" .. MIRROR_FLOW[e[3]]], 2 * k - 1)
-			end
-		end
+		for _, e in ipairs(river) do set[e[2]](Plot(e[1]), FlowDirectionTypes["FLOWDIRECTION_" .. e[3]], k - 1) end
 	end
 end
 
--- The game picks floodplains at random. Keep only those both sides have.
+-- The game picks floodplains at random. Trim them so that both humans keep the same number.
 local function StampFloodplains()
 	TerrainBuilder.GenerateFloodplains(false, 4, 8)
-	local none = -1
+	local groups = { {}, {}, {}, {} }
 	for i = 0, N - 1 do
-		local m = Mirror(i)
-		if m and P.land[i] then
-			local a, b = Plot(i):GetFeatureType(), Plot(m):GetFeatureType()
-			if a ~= b or NearMajor(i, 1) then
-				if a ~= none then TerrainBuilder.SetFeatureType(Plot(i), none) end
-				if b ~= none then TerrainBuilder.SetFeatureType(Plot(m), none) end
-			end
+		if P.land[i] and Plot(i):GetFeatureType() ~= -1 then
+			if NearMajor(i, 2) or P.bank[i] then TerrainBuilder.SetFeatureType(Plot(i), -1)
+			else local g = groups[P.group[i]]; g[#g + 1] = i end
+		end
+	end
+	for k = 1, 3, 2 do
+		local keep = math.min(#groups[k], #groups[k + 1])
+		for g = k, k + 1 do
+			Shuffle(groups[g])
+			for n = keep + 1, #groups[g] do TerrainBuilder.SetFeatureType(Plot(groups[g][n]), -1) end
 		end
 	end
 end
 
 local function StampFeatures()
-	local none = -1
-	local function Empty(i) return Plot(i):GetFeatureType() == none end
+	local function Empty(i) return Plot(i):GetFeatureType() == -1 end
+	local function Can(i, f) return Empty(i) and TerrainBuilder.CanHaveFeature(Plot(i), f) end
+	local function Even(i) return math.abs(Distance(i, P.humans[1]) - Distance(i, P.humans[2])) <= 3 end
 
 	local volcano = FeatureIndex("FEATURE_VOLCANO")
 	if volcano then
-		local spots = Shuffle(LeftPlots(function(i)
-			if not P.land[i] or P.relief[i] ~= 2 or P.base[i] == "SNOW" or NearMajor(i, 5) then return false end
+		local spots = Shuffle(PlotsWhere(function(i)
+			if not P.land[i] or P.relief[i] ~= 2 or P.base[i] == "SNOW" or NearMajor(i, 5) or not Even(i) then return false end
 			for d = 1, 6 do local v = Neighbour(i, d); if not v or not P.land[v] then return false end end
 			return true
 		end))
-		for k = 1, math.min(1, #spots) do SetFeature(spots[k], volcano) end
+		if spots[1] then TerrainBuilder.SetFeatureType(Plot(spots[1]), volcano) end
 	end
 
 	for i = 0, N - 1 do
-		if Side(i) <= 0 and P.feature[i] and Empty(i) then
+		if P.feature[i] then
 			local f = FeatureIndex(P.feature[i])
-			if f and CanBothHave(i, f) then SetFeature(i, f) end
+			if f and Can(i, f) then TerrainBuilder.SetFeatureType(Plot(i), f) end
 		end
 	end
 
@@ -1141,14 +1341,12 @@ local function StampFeatures()
 		local f = FeatureIndex(name)
 		if not f then return end
 		local placed = {}
-		for _, i in ipairs(Shuffle(LeftPlots(function(j) return filter(j) and Empty(j) end))) do
-			if #placed >= count then break end
-			local ok = true
-			for _, q in ipairs(placed) do if Distance(i, q) < spacing then ok = false end end
-			if ok and CanBothHave(i, f) then SetFeature(i, f); placed[#placed + 1] = i end
-		end
+		DealPairs(PlotsWhere(filter), count, function(i)
+			for _, q in ipairs(placed) do if Distance(i, q) < spacing then return false end end
+			return Can(i, f)
+		end, function(i) TerrainBuilder.SetFeatureType(Plot(i), f); placed[#placed + 1] = i end)
 	end
-	local function OpenLand(i) return P.land[i] and P.relief[i] < 2 and not NearMajor(i, 2) end
+	local function OpenLand(i) return P.land[i] and P.relief[i] < 2 and not NearMajor(i, 2) and not P.bank[i] end
 	Scatter("FEATURE_OASIS", 3, 4, function(i) return OpenLand(i) and P.base[i] == "DESERT" end)
 	Scatter("FEATURE_GEOTHERMAL_FISSURE", math.floor(N / 1100), 6, OpenLand)
 	Scatter("FEATURE_REEF", math.floor(N / 160), 1, function(i)
@@ -1185,12 +1383,13 @@ local function StampCliffs()
 		for d = 1, 6 do local v = Neighbour(i, d); if v and P.channel[v] then return true end end
 		return false
 	end
-	for _, i in ipairs(LeftPlots(function(j) return P.land[j] and P.relief[j] == 1 and not P.riverPlot[j] and not NearMajor(j, 3) and not NearChannel(j) end)) do
-		if Rand(2) == 0 then Both(i, Cliff) end
-	end
+	local spots = PlotsWhere(function(j)
+		return P.land[j] and P.relief[j] == 1 and not P.riverPlot[j] and not NearMajor(j, 3) and not NearChannel(j) and Plot(j):IsCoastalLand()
+	end)
+	DealPairs(spots, math.floor(#spots / 4), function() return true end, Cliff)
 end
 
--- Natural wonders exist once each, so they go on the centre line, equally far from both players.
+-- Natural wonders exist once each, so they go where both players are equally far away.
 local function StampWonders()
 	local excluded = {}
 	local config = GameConfiguration.GetValue("EXCLUDE_NATURAL_WONDERS")
@@ -1204,8 +1403,8 @@ local function StampWonders()
 	Shuffle(wonders)
 	local near = {}
 	for _, i in ipairs(P.cities) do for _, j in ipairs(Ring(i, 0, 2)) do near[j] = true end end
-	local spots = Shuffle(LeftPlots(function(i)
-		return Side(i) == 0 and P.land[i] and not P.lane[i] and not P.riverPlot[i] and not near[i] and not NearMajor(i, 4)
+	local spots = Shuffle(PlotsWhere(function(i)
+		return math.abs(Distance(i, P.humans[1]) - Distance(i, P.humans[2])) <= 1 and P.land[i] and not P.lane[i] and not P.riverPlot[i] and not near[i] and not NearMajor(i, 4) and not P.bank[i]
 	end))
 	P.wonders = {}
 	for _, w in ipairs(wonders) do
@@ -1214,6 +1413,13 @@ local function StampWonders()
 			local ok = Plot(i):GetFeatureType() == -1
 			for _, q in ipairs(P.wonders) do if Distance(i, q) < 6 then ok = false end end
 			if ok and TerrainBuilder.CanHaveFeature(Plot(i), w, false) then
+				-- Most wonders cannot be crossed. Keep the passes between the players open.
+				local before = P.relief[i]
+				P.relief[i] = 2
+				ok = P.zone[i] ~= 0 or (LandRoutes(2) == 2 and (P.landAI == nil or Reachable(P.humans[1])[P.landAI] == true))
+				if not ok then P.relief[i] = before end
+			else ok = false end
+			if ok then
 				TerrainBuilder.SetFeatureType(Plot(i), w)
 				-- The game expects wonders to stand on flat terrain.
 				TerrainBuilder.SetTerrainType(Plot(i), GameInfo.Terrains["TERRAIN_" .. P.base[i]].Index)
@@ -1225,7 +1431,8 @@ local function StampWonders()
 end
 
 ------------------------------------------------------------------------------
--- Resources
+-- Resources. Everything the humans can reach is dealt out in twos of the same
+-- type, so totals match exactly while positions do not.
 ------------------------------------------------------------------------------
 local function StampResources()
 	local amount = 1
@@ -1246,163 +1453,150 @@ local function StampResources()
 	end
 	Shuffle(lux); Shuffle(seaLux)
 
-	local taken, wonder = {}, {}
+	local taken = {}
 	for _, i in ipairs(P.majors) do taken[i] = true end
 	for _, i in ipairs(P.cities) do taken[i] = true end
+	for _, i in ipairs(P.wonders) do taken[i] = true end
 	for i = 0, N - 1 do if P.bank[i] then taken[i] = true end end
 	for _, i in ipairs(P.bridges) do taken[i] = true end
-	for _, i in ipairs(P.wonders) do for _, j in ipairs(Ring(i, 0, 0)) do wonder[j] = true end end
-	P.placed = {}
+	P.placed, P.missing = {}, {}
 
-	local function Free(i)
-		return not taken[i] and not wonder[i] and Mirror(i) ~= nil and not taken[Mirror(i)]
-	end
 	local function Crowded(i)
 		for d = 1, 6 do local v = Neighbour(i, d); if v and P.placed[v] then return true end end
 		return false
 	end
-	local function Place(i, r)
-		if not Free(i) then return false end
-		local ok = true
-		Both(i, function(j) if not ResourceBuilder.CanHaveResource(Plot(j), r.id) then ok = false end end)
-		if not ok then return false end
-		Both(i, function(j)
-			ResourceBuilder.SetResourceType(Plot(j), r.id, 1)
-			taken[j] = true; P.placed[j] = r.name
-		end)
+	local function Put(i, r)
+		ResourceBuilder.SetResourceType(Plot(i), r.id, 1)
+		taken[i] = true; P.placed[i] = r.name
+	end
+	local function Can(i, r, spacing)
+		if taken[i] or not ResourceBuilder.CanHaveResource(Plot(i), r.id) then return false end
+		if spacing then
+			if Crowded(i) then return false end
+			if spacing > 1 then
+				for _, j in ipairs(Ring(i, 1, spacing)) do if P.placed[j] == r.name then return false end end
+			end
+		end
 		return true
 	end
-	-- Try a ring around a site, nearest band first. Stays on the left half.
-	local function PlaceNear(site, r, bands)
-		for pass = 1, 2 do
-			for _, band in ipairs(bands) do
-				for _, i in ipairs(Shuffle(Ring(site, band[1], band[2]))) do
-					if Side(i) <= 0 and (pass == 2 or not Crowded(i)) and Place(i, r) then return true end
-				end
-			end
-		end
-		return false
-	end
-	local function PlaceIn(list, r, spacing)
-		for _, i in ipairs(list) do
-			if Free(i) and not Crowded(i) then
-				local ok = true
-				if spacing then
-					for _, j in ipairs(Ring(i, 1, spacing)) do if P.placed[j] == r.name then ok = false; break end end
-				end
-				if ok and Place(i, r) then return true end
-			end
-		end
-		return false
+	local function Deal(list, r, count, spacing)
+		return DealPairs(list, count, function(i) return Can(i, r, spacing) end, function(i) Put(i, r) end)
 	end
 
+	-- The same resource for both humans, the same number of tiles from each capital.
+	local function DealNear(r, bands)
+		for pass = 1, 2 do
+			for _, band in ipairs(bands) do
+				local steps = {}
+				for d = band[1], band[2] do steps[#steps + 1] = d end
+				for _, d in ipairs(Shuffle(steps)) do
+					local spot = {}
+					for k = 1, 2 do
+						for _, i in ipairs(Shuffle(Ring(P.humans[k], d, d))) do
+							if P.zone[i] == 0 and P.near[i] == d and Can(i, r, pass == 1 and 1 or nil) then spot[k] = i; break end
+						end
+					end
+					if spot[1] and spot[2] and spot[1] ~= spot[2] then Put(spot[1], r); Put(spot[2], r); return true end
+				end
+			end
+		end
+		return false
+	end
+	-- One resource near a computer player.
+	local function PutNear(site, r, bands)
+		if not r then return false end
+		for _, band in ipairs(bands) do
+			for _, i in ipairs(Shuffle(Ring(site, band[1], band[2]))) do
+				if Can(i, r, 1) then Put(i, r); return true end
+			end
+		end
+		return false
+	end
+	local function Need(ok, what) if not ok then P.missing[#P.missing + 1] = what end end
+
 	local usedLux = {}
-	local function NextLux(site, bands, copies, copyBands)
+	local function NextLux(bands, copies)
 		for k, r in ipairs(lux) do
-			if not usedLux[k] and PlaceNear(site, r, bands) then
+			if not usedLux[k] and DealNear(r, bands) then
 				usedLux[k] = true
-				for _ = 2, copies do PlaceNear(site, r, copyBands) end
+				if copies then DealNear(r, copies) end
 				return true
 			end
 		end
 		return false
 	end
-
-	-- Both humans: the same four luxuries and every strategic resource within reach.
-	P.missing = {}
-	local function Need(ok, what) if not ok then P.missing[#P.missing + 1] = what end end
-	Need(NextLux(P.human, { { 2, 2 }, { 1, 3 } }, 2, { { 4, 7 } }), "first luxury")
-	Need(NextLux(P.human, { { 2, 3 }, { 2, 4 } }, 2, { { 5, 8 } }), "second luxury")
-	Need(NextLux(P.human, { { 5, 7 }, { 4, 9 } }, 1, {}), "third luxury")
-	Need(NextLux(P.human, { { 5, 8 }, { 4, 10 } }, 1, {}), "fourth luxury")
-	local WAR_PRIZES = { RESOURCE_OIL = true, RESOURCE_ALUMINUM = true, RESOURCE_URANIUM = true }
-	local reachPlan = {
+	Need(NextLux({ { 2, 2 }, { 1, 3 } }, { { 4, 7 } }), "first luxury")
+	Need(NextLux({ { 2, 3 }, { 2, 4 } }, { { 5, 8 } }), "second luxury")
+	Need(NextLux({ { 5, 7 }, { 4, 9 } }), "third luxury")
+	Need(NextLux({ { 5, 8 }, { 4, 10 } }), "fourth luxury")
+	for _, s in ipairs({
 		{ "RESOURCE_HORSES", { { 2, 3 }, { 1, 5 } } },
 		{ "RESOURCE_IRON", { { 2, 4 }, { 1, 5 } } },
 		{ "RESOURCE_NITER", { { 4, 7 }, { 3, 10 } } },
 		{ "RESOURCE_COAL", { { 4, 8 }, { 3, 11 } } },
-		{ "RESOURCE_OIL", { { 4, 9 }, { 3, 12 }, { 3, 16 } } },
-		{ "RESOURCE_ALUMINUM", { { 4, 9 }, { 3, 12 } } },
-		{ "RESOURCE_URANIUM", { { 5, 11 }, { 3, 14 } } },
-	}
-	for _, s in ipairs(reachPlan) do
-		if strategic[s[1]] and not (P.waterways and WAR_PRIZES[s[1]]) then Need(PlaceNear(P.human, strategic[s[1]], s[2]), s[1]) end
+	}) do
+		if strategic[s[1]] then Need(DealNear(strategic[s[1]], s[2]), s[1]) end
 	end
-	Shuffle(bonus)
 	for _ = 1, 3 do
-		for _, r in ipairs(bonus) do
-			if PlaceNear(P.human, r, { { 1, 3 } }) then break end
-		end
 		Shuffle(bonus)
+		for _, r in ipairs(bonus) do if DealNear(r, { { 1, 3 } }) then break end end
 	end
 
-	-- Computer players: one luxury plus horses and iron.
-	local ai = {}
-	for _, s in ipairs(P.aiPairs) do ai[#ai + 1] = s end
-	if P.aiAxis then ai[#ai + 1] = P.aiAxis end
-	for _, s in ipairs(ai) do
-		NextLux(s, { { 2, 4 }, { 1, 5 } }, 2, { { 3, 7 } })
-		PlaceNear(s, strategic.RESOURCE_HORSES, { { 2, 5 } })
-		PlaceNear(s, strategic.RESOURCE_IRON, { { 2, 5 } })
-	end
-
-	-- The border: luxuries neither player has at home, and a second helping of late strategics.
-	local belt = LeftPlots(function(i)
-		return P.land[i] and P.relief[i] < 2 and math.abs(Side(i)) <= W * 0.2 and Distance(i, P.human) >= 7
-	end)
-	local outer = LeftPlots(function(i) return P.waterways and P.land[i] and P.relief[i] < 2 and P.quarter[i] > 0 end)
-	local placedTypes = 0
-	for k, r in ipairs(lux) do
-		if placedTypes >= 3 then break end
-		if not usedLux[k] then
-			Shuffle(belt)
-			if PlaceIn(belt, r) then
-				PlaceIn(belt, r)
-				usedLux[k] = true; placedTypes = placedTypes + 1
+	-- Computer players: the same luxury for each pair, two copies, plus horses and iron.
+	for k = 3, #P.majors do
+		for n, r in ipairs(lux) do
+			if not usedLux[n] and PutNear(P.majors[k], r, { { 2, 4 }, { 1, 5 } }) then
+				usedLux[n] = true
+				PutNear(P.majors[k], r, { { 3, 7 } })
+				break
 			end
 		end
+		PutNear(P.majors[k], strategic.RESOURCE_HORSES, { { 2, 5 } })
+		PutNear(P.majors[k], strategic.RESOURCE_IRON, { { 2, 5 } })
 	end
-	for _, name in ipairs({ "RESOURCE_NITER", "RESOURCE_OIL", "RESOURCE_ALUMINUM", "RESOURCE_URANIUM" }) do
+
+	-- The front: luxuries neither player has at home.
+	local function Land(i) return P.land[i] and P.relief[i] < 2 end
+	local belt = PlotsWhere(function(i)
+		return Land(i) and P.zone[i] == 0 and P.near[i] >= 7 and math.abs(Distance(i, P.humans[1]) - Distance(i, P.humans[2])) <= 14
+	end)
+	local across = PlotsWhere(function(i) return Land(i) and P.zone[i] ~= 0 end)
+	local types = 0
+	for k, r in ipairs(lux) do
+		if types >= 3 then break end
+		if not usedLux[k] and Deal(belt, r, 1, 1) > 0 then
+			Deal(across, r, 1, 1)
+			usedLux[k] = true; types = types + 1
+		end
+	end
+	-- War prizes: at the front and across the water, never safe at home.
+	Deal(belt, strategic.RESOURCE_NITER, 1, 3)
+	for _, name in ipairs({ "RESOURCE_OIL", "RESOURCE_ALUMINUM", "RESOURCE_URANIUM" }) do
 		if strategic[name] then
-			Shuffle(belt)
-			if P.waterways then
-				-- One each at the front, beside the capital's reach, and one across the water.
-				local front, across = {}, {}
-				for _, i in ipairs(belt) do if P.quarter[i] < 0 then front[#front + 1] = i end end
-				for _, i in ipairs(outer) do across[#across + 1] = i end
-				Shuffle(across)
-				Need(PlaceIn(front, strategic[name], 1) or PlaceNear(P.human, strategic[name], { { 7, 13 }, { 4, 16 } }), name)
-				PlaceIn(across, strategic[name], 4)
-			else
-				PlaceIn(belt, strategic[name], 4)
-			end
+			local n = Deal(belt, strategic[name], 1, 1)
+			if n == 0 then n = DealNear(strategic[name], { { 8, 13 }, { 6, 16 }, { 4, 16 } }) and 1 or 0 end
+			Need(n > 0, name)
+			Deal(across, strategic[name], 1, 3)
 		end
 	end
 
 	-- The rest of the land.
-	local open = LeftPlots(function(i) return P.land[i] and P.relief[i] < 2 end)
-	for _ = 1, math.floor(#open / 260 * amount + 0.5) do
-		for _, name in ipairs({ "RESOURCE_HORSES", "RESOURCE_IRON", "RESOURCE_NITER", "RESOURCE_COAL", "RESOURCE_OIL", "RESOURCE_ALUMINUM", "RESOURCE_URANIUM" }) do
-			if strategic[name] and not (P.waterways and WAR_PRIZES[name]) then Shuffle(open); PlaceIn(open, strategic[name], 6) end
-		end
+	local open = PlotsWhere(Land)
+	local rounds = math.floor(#open / 520 * amount + 0.5)
+	for _, name in ipairs({ "RESOURCE_HORSES", "RESOURCE_IRON", "RESOURCE_NITER", "RESOURCE_COAL" }) do
+		if strategic[name] then Deal(open, strategic[name], rounds, 5) end
 	end
-	local bag = {}
-	for _, r in ipairs(bonus) do for _ = 1, r.freq do bag[#bag + 1] = r end end
-	for _ = 1, math.floor(#open / 15 * amount) do
-		Shuffle(open)
-		PlaceIn(open, bag[Rand(#bag) + 1], 2)
-	end
+	local bag, quota = {}, {}
+	for k, r in ipairs(bonus) do quota[k] = 0; for _ = 1, r.freq do bag[#bag + 1] = k end end
+	for _ = 1, math.floor(#open / 28 * amount) do local k = bag[Rand(#bag) + 1]; quota[k] = quota[k] + 1 end
+	for k, r in ipairs(bonus) do if quota[k] > 0 then Deal(open, r, quota[k], 2) end end
 
 	-- The sea.
-	local sea = LeftPlots(function(i) return P.shallow[i] end)
-	for k = 1, math.min(2, #seaLux) do
-		for _ = 1, 2 do Shuffle(sea); PlaceIn(sea, seaLux[k]) end
-	end
-	local seaBag = {}
-	for _, r in ipairs(seaBonus) do for _ = 1, r.sea do seaBag[#seaBag + 1] = r end end
-	for _ = 1, math.floor(#sea / 15 * amount) do
-		if #seaBag > 0 then Shuffle(sea); PlaceIn(sea, seaBag[Rand(#seaBag) + 1], 1) end
-	end
+	local sea = PlotsWhere(function(i) return P.shallow[i] end)
+	for k = 1, math.min(2, #seaLux) do Deal(sea, seaLux[k], 2, 1) end
+	local fish = 0
+	for _, r in ipairs(seaBonus) do fish = fish + r.sea end
+	for _, r in ipairs(seaBonus) do Deal(sea, r, math.floor(#sea / 30 * amount * r.sea / fish + 0.5), 1) end
 end
 
 ------------------------------------------------------------------------------
@@ -1410,14 +1604,13 @@ end
 ------------------------------------------------------------------------------
 local function StampLowlands()
 	if TerrainBuilder.AddCoastalLowland == nil then return end
-	local list = Shuffle(LeftPlots(function(i)
-		return P.land[i] and P.relief[i] == 0 and Plot(i):IsCoastalLand() and Mirror(i) ~= nil and not Plot(i):IsNaturalWonder()
-			and Distance(i, P.human) > 1
-	end))
-	local count = math.floor(#list * 0.35)
-	for k = 1, count do
-		local level = math.floor((k - 1) * 3 / count) -- 0 floods first, 2 last
-		Both(list[k], function(j) TerrainBuilder.AddCoastalLowland(j, level) end)
+	local list = PlotsWhere(function(i)
+		return P.land[i] and P.relief[i] == 0 and Plot(i):IsCoastalLand() and not Plot(i):IsNaturalWonder() and P.near[i] > 1
+	end)
+	local wanted, used, chosen = math.floor(#list * 0.175), {}, {}
+	DealPairs(list, wanted, function(i) return not used[i] end, function(i) used[i] = true; chosen[#chosen + 1] = i end)
+	for k, i in ipairs(chosen) do
+		TerrainBuilder.AddCoastalLowland(i, math.floor((math.floor((k - 1) / 2) * 2) * 3 / math.max(1, #chosen))) -- 0 floods first, 2 last
 	end
 end
 
@@ -1425,27 +1618,18 @@ local function StampVillages()
 	if GameConfiguration.GetValue("GAME_NO_GOODY_HUTS") == true then return end
 	for row in GameInfo.Improvements() do
 		if row.Goody and row.TilesPerGoody ~= nil then
-			local placed = {}
-			local spots = Shuffle(LeftPlots(function(i)
-				if not P.land[i] or P.relief[i] == 2 or P.placed[i] or NearMajor(i, 4) then return false end
+			local spots = PlotsWhere(function(i)
+				if not P.land[i] or P.relief[i] == 2 or P.placed[i] or P.bank[i] or NearMajor(i, 4) then return false end
 				for _, c in ipairs(P.cities) do if Distance(i, c) < 3 then return false end end
 				return true
-			end))
-			local wanted = math.floor(#spots * 2 / row.TilesPerGoody + 1)
-			for _, i in ipairs(spots) do
-				if #placed * 2 >= wanted then break end
-				local ok = true
-				Both(i, function(j)
-					if not ImprovementBuilder.CanHaveImprovement(Plot(j), row.Index, -1) then ok = false end
-				end)
-				for _, q in ipairs(placed) do if Distance(i, q) < 5 then ok = false end end
-				local m = Mirror(i)
-				if m ~= i and Distance(i, m) < 4 then ok = false end
-				if ok then
-					Both(i, function(j) ImprovementBuilder.SetImprovementType(Plot(j), row.Index, -1) end)
-					placed[#placed + 1] = i
-				end
-			end
+			end)
+			local placed = {}
+			DealPairs(spots, math.floor(#spots / row.TilesPerGoody / 2 + 0.5), function(i)
+				for _, q in ipairs(placed) do if Distance(i, q) < 5 then return false end end
+				return ImprovementBuilder.CanHaveImprovement(Plot(i), row.Index, -1)
+			end, function(i)
+				ImprovementBuilder.SetImprovementType(Plot(i), row.Index, -1); placed[#placed + 1] = i
+			end)
 		end
 	end
 end
@@ -1466,7 +1650,7 @@ local function ReadPlayers()
 	while #humans < 2 and #others > 0 do humans[#humans + 1] = table.remove(others, 1) end
 	while #humans > 2 do table.insert(others, 1, table.remove(humans)) end
 
-	-- Sort city-states by kind, so that a mirrored pair is the same kind where possible.
+	-- Sort city-states by kind, so that a balanced pair is the same kind where possible.
 	local minors = {}
 	for _, id in ipairs(PlayerManager.GetAliveMinorIDs()) do
 		local leader = GameInfo.Leaders[PlayerConfigurations[id]:GetLeaderTypeName()]
@@ -1492,7 +1676,7 @@ end
 
 local function StampPlayers(humans, others, spectators, minors)
 	local function Start(id, i) Players[id]:SetStartingPlot(Plot(i)) end
-	local sites = { P.human, Mirror(P.human) }
+	local sites = { P.humans[1], P.humans[2] }
 	Shuffle(sites) -- which human gets which side
 	for k, id in ipairs(humans) do Start(id, sites[k]) end
 
@@ -1506,7 +1690,7 @@ local function StampPlayers(humans, others, spectators, minors)
 	local used = {}
 	for _, s in ipairs(P.majors) do used[#used + 1] = s end
 	for _, s in ipairs(P.cities) do used[#used + 1] = s end
-	local reach = Reachable(P.human)
+	local reach = Reachable(P.humans[1])
 	local function Furthest()
 		local bestPlot, bestD = nil, -1
 		for i = 0, N - 1 do
@@ -1521,32 +1705,23 @@ local function StampPlayers(humans, others, spectators, minors)
 	end
 	for k = #free + 1, #others do Start(others[k], Furthest()) end
 
-	-- P.cities holds mirrored pairs, plus one on the centre line for an odd count.
-	local spots = {}
-	for _, s in ipairs(P.cities) do if s ~= P.axisCity then spots[#spots + 1] = s end end
-	if P.axisCity then spots[#spots + 1] = P.axisCity end
+	-- P.cities holds balanced pairs next to each other, and at most one single for an odd count.
+	local spots, single = {}, nil
+	if #P.cities % 2 == 1 then single = P.singleCity end
+	for _, q in ipairs(P.cities) do if q ~= single then spots[#spots + 1] = q end end
+	if single then spots[#spots + 1] = single end
 	for k, id in ipairs(minors) do Start(id, spots[k] or Furthest()) end
 	for k, id in ipairs(spectators) do Start(id, k) end
 end
 
 ------------------------------------------------------------------------------
--- Final check, written to the log
+-- Final report, written to the log. Both computers should print the same lines.
 ------------------------------------------------------------------------------
 local function Audit()
-	local bad = 0
-	for i = 0, N - 1 do
-		local m = Mirror(i)
-		if m and m > i then
-			local a, b = Plot(i), Plot(m)
-			if a:GetTerrainType() ~= b:GetTerrainType() or a:GetFeatureType() ~= b:GetFeatureType()
-				or a:GetResourceType() ~= b:GetResourceType() then
-				bad = bad + 1
-				if bad <= 10 then print("RIVALS mirror mismatch at plots", i, m) end
-			end
-		end
+	print("RIVALS audit: direction", P.layout, "attempt", P.attempt, "penalty", P.penalty, "missing resources", table.concat(P.missing, ", "))
+	for _, f in ipairs(P.fairness) do
+		print("RIVALS fairness:", f[1], f[2], "against", f[3], (f[4] <= f[5]) and "ok" or "OVER THE LIMIT")
 	end
-	print("RIVALS audit: layout", P.layout, "attempt", P.attempt, "penalty", P.penalty,
-		"mirror mismatches", bad, "missing resources", table.concat(P.missing, ", "))
 end
 
 ------------------------------------------------------------------------------
@@ -1565,7 +1740,7 @@ function GenerateMap()
 	W, H = Map.GetGridSize()
 	N = W * H
 	local humans, others, spectators, minors = ReadPlayers()
-	BuildPlan(MapConfiguration.GetValue("RivalsLayout") or LAYOUT_WATERWAYS, #others, #minors)
+	BuildPlan(MapConfiguration.GetValue("RivalsLayout") or LAYOUT_RANDOM, #others, #minors)
 
 	StampTerrain()
 	StampContinents()
