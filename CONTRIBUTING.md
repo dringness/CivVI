@@ -26,7 +26,8 @@ A useful first prompt:
 4. Make one change per branch.
 5. Test it as described in [docs/testing.md](docs/testing.md).
 6. Open a pull request that says what changes in the game and what you tested. Say so plainly if it has not been tested online.
-7. The other person looks it over before it is merged. The installer downloads `main`, so anything merged reaches players the next time they run it.
+7. Wait for the two automatic checks on the pull request, `Installer tests` and `Mod checks`. If one fails, open its details to see why, and fix it before merging.
+8. The other person looks it over before it is merged. The installer downloads `main`, so anything merged reaches players the next time they run it.
 
 If a change settles an open question or adds a new one, update `docs/status.md` in the same pull request.
 
