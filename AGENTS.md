@@ -40,6 +40,7 @@ Everything you need is in this repository and the public pages it links to. If s
 | `VERSION` | The package version |
 | `tests/run.sh` | Installer tests, which use throwaway folders only |
 | `tests/check_mods.py` | Checks our own mods without the game |
+| `.github/workflows/checks.yml` | Runs both of those on a Mac for every pull request |
 | `CONTRIBUTING.md` | Setup and workflow for the two contributors |
 | `docs/status.md` | Decisions, what is built and open questions |
 | `docs/next-steps.md` | The ordered to-do list |

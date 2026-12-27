@@ -6,12 +6,12 @@ Last updated: 2026-12-27. Work from the top. When you finish a step, remove it h
 
 ## Steps that don't need the game
 
-An agent can do steps 2 to 4 with this repository, Python 3, Lua and an internet connection.
+An agent can do steps 2 and 4 with this repository, Python 3, Lua and an internet connection.
 
 | Order | Step | Done when |
 | --- | --- | --- |
 | 2 | **Check the pinned mods for updates.** See whether Better Balanced Game has released the barbarian fix ([pull request 690](https://github.com/CivilizationVIBetterBalancedGame/BetterBalancedGame/pull/690)). If so, propose the new version. README.md, "For maintainers", explains how to change a pin. | `docs/mods.md` says what you found |
-| 3 | **Set up automatic checks on GitHub.** Run `tests/run.sh` and `tests/check_mods.py` on a macOS runner for every pull request. | A pull request shows both results |
+| 3 | **Repository owner: require the automatic checks.** They run on every pull request, but GitHub still allows a merge when they fail. Under Settings > Rules > Rulesets, add a rule for `main` that requires a pull request and the checks `Installer tests` and `Mod checks`. | GitHub blocks merging a pull request whose checks fail |
 | 4 | **Rebuild the map test.** Write a stand-in for the game's map functions, so that a changed Rivals script can be checked without the game. The two sides are no longer mirrored, so measure the finished maps against the plan's [fairness limits](plans/map-1v1.md#fairness). Use made-up terrain and resource rules, not the game's files. The [map plan](plans/map-1v1.md#tests-so-far) lists what to check. | A test in `tests/` generates maps from many seeds, finds no broken map, gets the same map from the same seed, and reports any that miss a fairness limit |
 | 5 | **Players: answer the open questions** in [status.md](status.md#open-questions). | Each answer is under "Decided" |
 
