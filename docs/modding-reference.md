@@ -123,11 +123,11 @@ A desync is when the two players' computers disagree about the state of the game
 - Both players need the same files, with the same contents, in every enabled mod.
 - Don't mix a Workshop copy and a local copy of the same mod. The Workshop copy can update by itself on one computer.
 - Prefer database changes to Lua when either would do.
-- In gameplay Lua, don't use `math.random`, the clock, the local player's identity or interface state to decide anything. Use the game's own synchronized random numbers.
+- In gameplay Lua, don't use `math.random`, the clock, the local player's identity or interface state to decide anything. Use `Game.GetRandNum`. Don't use `TerrainBuilder.GetRandomNumber` during play: the desync in Better Balanced Game 7.5.1 is attributed to it, because it is not synchronized after a save is loaded or a player rejoins.
 - Don't rely on the order in which `pairs()` returns entries when that order affects gameplay. Sort first.
 - Interface Lua should not change game state directly. It should send a normal game request, as the built-in interface does.
 
-The Lua rules are general practice for multiplayer games of this kind. We have not tested them in Civ VI.
+Apart from the `TerrainBuilder` finding, which comes from reading that mod's code, the Lua rules are general practice for multiplayer games of this kind. We have not tested any of them in Civ VI.
 
 ## Playing across platforms
 
