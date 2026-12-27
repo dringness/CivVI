@@ -15,6 +15,7 @@ Read `docs/status.md` before you start. It separates what is decided from what i
 ## Requirements
 
 - **Target Gathering Storm.** Both players own Rise and Fall and Gathering Storm. Ownership of any other DLC is unconfirmed, so flag anything that needs it.
+- **Put Steam on macOS first.** Both players use it. Windows support is useful but secondary.
 - **Keep both players identical.** Both must have the same mod files and versions. Never design a gameplay change that only one player installs.
 - **Never put random or machine-dependent values into gameplay.** See "Avoiding desyncs" in `docs/modding-reference.md`.
 - **Keep installation simple.** Don't add a step for the player, or a dependency they must install, without raising it first.

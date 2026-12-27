@@ -6,6 +6,7 @@ Last updated: 2026-12-27
 
 - The package is for online games between two human players.
 - It targets the Gathering Storm rules. Both players own Rise and Fall and Gathering Storm.
+- Both players use the Steam version on a Mac, so that is the setup to build and test for first.
 - It is distributed from this GitHub repository, and installing it should take one step.
 - We start from the best existing mods, then tune them, then add our own.
 
@@ -21,8 +22,7 @@ Before you start on one of these, check with the other contributor. The current 
 
 ## Open questions
 
-- **Which macOS `Mods` folder does the game read?** Installer 0.1.0 uses the outer one, but evidence from one Mac points to the inner one. See [Where files live](modding-reference.md#where-files-live). Settle this before anyone relies on the installer on a Mac.
-- Which operating system and store (Steam, Epic or another) will each player use? One player is on a Mac. This affects whether you can play together at all. See [Playing across platforms](modding-reference.md#playing-across-platforms).
+- **Which macOS `Mods` folder does the game read?** Installer 0.1.0 uses the outer one, but evidence from one Mac points to the inner one. See [Where files live](modding-reference.md#where-files-live). Both players are on Macs, so settle this first. It needs a Mac with the game installed.
 - Does either player own DLC beyond the two expansions?
 - Which existing mods may we redistribute, and which must each player get from the Steam Workshop?
 - What license should our own work have? None has been chosen.

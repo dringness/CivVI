@@ -131,7 +131,7 @@ The Lua rules are general practice for multiplayer games of this kind. We have n
 
 ## Playing across platforms
 
-Settle this before an online test, because no mod can fix it.
+Both players use Steam on a Mac, so none of the limits below should apply. They matter if either player changes computer or store.
 
 - Aspyr publishes the Mac version. According to search excerpts of its [Civ VI FAQ](https://support.aspyr.com/hc/en-us/articles/213487546-Civilization-VI-FAQ), Steam players can play together when their versions match, and Mac Steam cannot play with the Epic version. We have not read the full page, so check it before relying on this.
 - [Apple's listing](https://apps.apple.com/app/1123795278) describes the Mac App Store version as having local multiplayer only, also according to a search excerpt.
