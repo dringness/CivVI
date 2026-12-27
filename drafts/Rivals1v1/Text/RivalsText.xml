@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+  <LocalizedText>
+    <Replace Tag="LOC_MAP_RIVALS_NAME" Language="en_US"><Text>Rivals (1v1)</Text></Replace>
+    <Replace Tag="LOC_MAP_RIVALS_DESCRIPTION" Language="en_US"><Text>A new mirrored world every game, for two human opponents. Both players get the same land, rivers, resources and neighbours. Add up to 5 computer players; 3 on a Small map is the intended setup.</Text></Replace>
+    <Replace Tag="LOC_MAP_RIVALS_LAYOUT_NAME" Language="en_US"><Text>Rivals Layout</Text></Replace>
+    <Replace Tag="LOC_MAP_RIVALS_LAYOUT_DESCRIPTION" Language="en_US"><Text>The shape of the land between the two players.</Text></Replace>
+    <Replace Tag="LOC_MAP_RIVALS_LAYOUT_RANDOM_NAME" Language="en_US"><Text>Random</Text></Replace>
+    <Replace Tag="LOC_MAP_RIVALS_LAYOUT_RANDOM_DESCRIPTION" Language="en_US"><Text>One of the three layouts, chosen when the game starts.</Text></Replace>
+    <Replace Tag="LOC_MAP_RIVALS_LAYOUT_FRONTIER_NAME" Language="en_US"><Text>Frontier</Text></Replace>
+    <Replace Tag="LOC_MAP_RIVALS_LAYOUT_FRONTIER_DESCRIPTION" Language="en_US"><Text>One continent. A broken mountain range marks the border. Favours armies.</Text></Replace>
+    <Replace Tag="LOC_MAP_RIVALS_LAYOUT_INLAND_SEA_NAME" Language="en_US"><Text>Inland Sea</Text></Replace>
+    <Replace Tag="LOC_MAP_RIVALS_LAYOUT_INLAND_SEA_DESCRIPTION" Language="en_US"><Text>The players face each other across a sea, with land routes to the north and south. Favours mixed forces.</Text></Replace>
+    <Replace Tag="LOC_MAP_RIVALS_LAYOUT_TWIN_SHORES_NAME" Language="en_US"><Text>Twin Shores</Text></Replace>
+    <Replace Tag="LOC_MAP_RIVALS_LAYOUT_TWIN_SHORES_DESCRIPTION" Language="en_US"><Text>Two landmasses joined by two land bridges, with a channel between them that opens to the ocean. Favours navies and aircraft.</Text></Replace>
+  </LocalizedText>
+</GameData>

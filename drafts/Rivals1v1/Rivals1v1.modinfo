@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Mod id="5b1c7a52-9d0e-4f43-8a56-3f2a7f0c61d4" version="1">
+  <Properties>
+    <Name>Rivals 1v1 Map</Name>
+    <Teaser>A mirrored, procedural map for two human opponents.</Teaser>
+    <Description>Adds the Rivals map type. Both players get identical land, rivers, resources and neighbours. Works with 0 to 5 computer players.</Description>
+    <Authors>CivVI two player package</Authors>
+    <CompatibleVersions>2.0</CompatibleVersions>
+  </Properties>
+  <Dependencies>
+    <Mod id="4873eb62-8ccc-4574-b784-dda455e74e68" title="Expansion: Gathering Storm" />
+  </Dependencies>
+  <FrontEndActions>
+    <UpdateDatabase id="RivalsConfig">
+      <File>Config/RivalsConfig.xml</File>
+    </UpdateDatabase>
+    <UpdateText id="RivalsFrontEndText">
+      <File>Text/RivalsText.xml</File>
+    </UpdateText>
+  </FrontEndActions>
+  <InGameActions>
+    <ImportFiles id="RivalsMapScript">
+      <File>Maps/Rivals_1v1.lua</File>
+    </ImportFiles>
+    <UpdateText id="RivalsInGameText">
+      <File>Text/RivalsText.xml</File>
+    </UpdateText>
+  </InGameActions>
+  <Files>
+    <File>Config/RivalsConfig.xml</File>
+    <File>Maps/Rivals_1v1.lua</File>
+    <File>Text/RivalsText.xml</File>
+  </Files>
+</Mod>
