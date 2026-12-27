@@ -40,6 +40,17 @@ These come from research, not from our own play.
 
 Before you start on one of these, check with the other contributor. The current work may not be pushed yet.
 
+## Future additions to test
+
+None of these is part of the package. Test them one at a time, after the chosen mods work online.
+
+| Mod | What it adds | Before adding it |
+| --- | --- | --- |
+| City Lights | Urban and rural sets of districts | Test it with Better Balanced Game and online, because we found no confirmation that either works. It was last updated in January 2023. It runs on the two expansions both players own. |
+| BBG Expanded | Not described here yet | Suggested in our research, not chosen. It only makes sense if both players own New Frontier Pass and the older civilization packs, which we don't know. |
+
+Check the license of each before including its files.
+
 ## Open questions
 
 - **Which macOS `Mods` folder does the game read?** Installer 0.1.0 uses the outer one, but evidence from one Mac points to the inner one. See [Where files live](modding-reference.md#where-files-live). Both players are on Macs, so settle this first. It needs a Mac with the game installed.
