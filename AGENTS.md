@@ -23,13 +23,15 @@ Read `docs/status.md` before you start. It separates what is decided from what i
 
 ## Files
 
+The installer is written but not in the repository yet. If `install.sh` is missing, the rows marked with * describe files that are still to come.
+
 | Path | Contents |
 | --- | --- |
-| `README.md` | Install, update and uninstall steps for players |
-| `install.sh`, `install.ps1` | The installer for Mac and Linux, and for Windows |
-| `mods/` | The package. Each folder in it is one mod, and the installer copies every one of them |
-| `VERSION` | The package version |
-| `tests/run.sh` | Installer tests, which use throwaway folders only |
+| `README.md` | Introduction, and install steps once the installer is added |
+| `install.sh`, `install.ps1` * | The installer for Mac and Linux, and for Windows |
+| `mods/` * | The package. Each folder in it is one mod, and the installer copies every one of them |
+| `VERSION` * | The package version |
+| `tests/run.sh` * | Installer tests, which use throwaway folders only |
 | `CONTRIBUTING.md` | Setup and workflow for the two contributors |
 | `docs/status.md` | Decisions, work in progress and open questions |
 | `docs/modding-reference.md` | How Civ VI mods work, where files live, how to avoid desyncs |

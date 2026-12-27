@@ -14,7 +14,7 @@ Last updated: 2026-12-27
 
 | Work | State |
 | --- | --- |
-| One-step installer | Version 0.1.0 is written and installs one placeholder mod that changes no gameplay. It has been tested in simulated folders on Linux, but not on a real Mac or Windows PC, or with the game. |
+| One-step installer | Version 0.1.0 is written but held back from the repository until the documentation is in place. It installs one placeholder mod that changes no gameplay. It has been tested in simulated folders on Linux, but not on a real Mac or Windows PC, or with the game. |
 | Choosing which existing mods to include | Research under way. No list is settled. |
 | Custom tweaks and new mods | Design under way. Nothing is settled or built. |
 

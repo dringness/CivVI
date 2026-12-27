@@ -1,6 +1,6 @@
 # Testing
 
-`tests/run.sh` tests the installer. Nothing tests the mods automatically yet, so work through these levels in order and say in the pull request which ones you completed.
+The installer has its own tests, in `tests/run.sh`, which arrive with it. Nothing tests the mods automatically yet, so work through these levels in order and say in the pull request which ones you completed.
 
 ## 1. Check the files
 
