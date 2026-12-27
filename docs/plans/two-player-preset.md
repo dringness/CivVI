@@ -10,10 +10,9 @@ The list sits on top of the chosen mods: Better Balanced Game 7.5.1 (BBG), Bette
 
 | Rank | Change | Problem it fixes | How it is made | Desync risk |
 | --- | --- | --- | --- | --- |
-| 1 | Two Player Preset | About a dozen settings to get right each game, one linked to a desync | Small database mod for the lobby | Low |
-| 2 | Dynamic turns | Wars go to whoever clicks first | Lobby setting | None added |
-| 3 | Faster finish | A decided game drags on | BBG lobby settings, later part of the preset | None added |
-| 4 | Remove the World Congress | Computer votes can swing results between the players | Database only | Low |
+| 1 | Two Player Preset | About a dozen settings to get right each game. One is linked to a desync, another lets wars go to whoever clicks first | Small database mod for the lobby | Low |
+| 2 | Faster finish | A decided game drags on | BBG lobby settings, later part of the preset | None added |
+| 3 | Remove the World Congress | Computer votes can swing results between the players | Database only | Low |
 
 Desync ratings are a judgement. Database changes are safe as long as both players have identical files.
 
@@ -50,9 +49,12 @@ The mod changes lobby defaults only. The host can still change any setting befor
 | Map size | Small | Small | Built for 6 civs, so 5 have room. Tiny is built for 4 |
 | Players on Small | 6 | 5 | Two humans plus three |
 | City-states on Small | 9 | 9 | Left alone; five civs compete for them |
-| Game speed | Standard (assumed) | Online | Half costs, 250 turns |
+| Game speed | Online | Online | Already the multiplayer default |
+| Turn mode | Simultaneous | Dynamic | Meant to alternate turns between warring players |
 
 **Barbarians.** BBG's default places camps with a random number generator that can differ between players after a save is loaded, according to a [proposed fix](https://github.com/CivilizationVIBetterBalancedGame/BetterBalancedGame/pull/690). The code is in 7.5.1; the desync itself has not been reproduced here. The cost of Standard is losing BBG's balanced camp placement.
+
+**Dynamic turns.** Simultaneous turns reward the fastest click in a war. If Dynamic turns drag, use the game's own turn timer or switch back in the lobby.
 
 **Already done elsewhere?** Multiplayer Helper has duel presets, but it is not in the chosen set and they restrict trades and alliances.
 
@@ -71,10 +73,11 @@ UPDATE Parameters SET DefaultValue = '0' WHERE ParameterId = 'VictoryScoreSettin
 UPDATE Parameters SET DefaultValue = '0' WHERE ParameterId = 'BarbariansSetting';        -- Standard
 UPDATE Parameters SET DefaultValue = 'MAPSIZE_SMALL' WHERE ParameterId = 'MapSize';
 UPDATE Parameters SET DefaultValue = 'GAMESPEED_ONLINE' WHERE ConfigurationId = 'GAME_SPEED_TYPE';
-UPDATE MapSizes SET DefaultPlayers = 5 WHERE MapSizeType = 'MAPSIZE_SMALL';
+UPDATE Parameters SET DefaultValue = 'TURNPHASE_DYNAMIC' WHERE ParameterId = 'TurnPhaseType';
+UPDATE MapSizes SET DefaultPlayers = 5 WHERE MapSizeType = 'MAPSIZE_SMALL' AND Domain IN ('StandardMapSizes', 'ExtraStandardMapSizes');
 ```
 
-This was run in a test database holding the real lobby rows from BBG 7.5.1 and BBM. Every BBG value it sets is one BBG allows, and the map size and player count rows match. Game speed comes from the base game, so that line still needs the real game.
+This was run in a test database holding the real lobby rows from BBG 7.5.1 and BBM. Every BBG value it sets is one BBG allows, and the map size and player count rows match. It also ran cleanly against a copy of the base game's own lobby database, version 1.0.12.54, where the map size, speed, turn mode and player count lines all took effect. Whether the lobby shows the new values still needs the real game.
 
 ### File 2: TwoPlayerPreset.modinfo
 
@@ -111,26 +114,21 @@ This was run in a test database holding the real lobby rows from BBG 7.5.1 and B
 3. **Turn limit holds.** BBG's Custom option also switches the turn limit to a custom value. Confirm the lobby still shows 250 turns. If not, set the limit in the preset too.
 4. **Reaches the game.** Set the three spare slots to computer players if the lobby leaves them open, then start. World Rankings shows Religious victory and no Diplomatic victory, with five civs in the game.
 5. **Both sides agree.** The second player joins and sees the same settings.
-6. **Stays in sync.** Play 50 turns online between two Macs, save, reload and continue with no resync. Then swap hosts.
+6. **Dynamic turns work.** Declare war between the two humans and confirm turns alternate, then return to simultaneous at peace.
+7. **Stays in sync.** Play 50 turns online between two Macs, save, reload and continue with no resync. Then swap hosts.
 
 **Known limit.** The lobby may remember earlier settings in place of the defaults, which is why test 2 uses Restore Defaults.
 
 ## The other changes
 
-### 2. Dynamic turns
-
-- **Change:** set turn mode to Dynamic, which is meant to switch warring players to alternating turns. Use the game's own turn timer if turns drag.
-- **Existing mod:** none needed. The setting's internal name is not known yet, so for now the host picks it by hand.
-- **Test:** declare war in a two-Mac game and confirm turns alternate, then return to simultaneous at peace.
-
-### 3. Faster finish
+### 2. Faster finish
 
 - **Change:** set Science victory to Early, which makes late projects cheaper, and Score to 175 turns.
 - **Existing mod:** BBG has both settings. They would become two changed lines in the preset.
 - **Test:** play one full game and note the turn when both players knew who would win, and the turn it ended.
 - **If that is not enough:** a scripted victory for taking the human rival's capital would end the game on the spot. That carries more desync risk, so it is only an idea for now.
 
-### 4. Remove the World Congress
+### 3. Remove the World Congress
 
 - **Change:** one database value, `WORLD_CONGRESS_INITIAL_ERA` set to 12, an era no game reaches. One modder [reports this worked](https://forums.civfanatics.com/threads/thoughts-on-world-congress-mods-and-balance.657483).
 - **Existing mod:** BBG edits the resolutions and keeps the Congress.
@@ -143,9 +141,9 @@ This was run in a test database holding the real lobby rows from BBG 7.5.1 and B
 
 ## Check on a real install
 
-- Whether the lobby picks up Online speed and five players, and fills the spare slots with computer players.
+- Whether the lobby picks up Online speed, Dynamic turns and five players, and fills the spare slots with computer players.
 - How Dynamic turns behave between two humans at war.
-- The name and default of `WORLD_CONGRESS_INITIAL_ERA`.
+- The name and default of `WORLD_CONGRESS_INITIAL_ERA`. A cached game database did not contain it, but that cache may not come from a Gathering Storm game.
 
 ## Sources
 

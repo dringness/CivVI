@@ -38,6 +38,7 @@ Read `docs/status.md` before you start. It separates what is decided from what i
 | `docs/mods.md` | The chosen mods: versions, licenses, game settings, known problems and future additions |
 | `licenses/` | Copies of the license and notice files of the mods the installer downloads |
 | `docs/modding-reference.md` | How Civ VI mods work, where files live, how to avoid desyncs |
+| `drafts/` | Our own mods that aren't ready for players. The installer ignores them |
 | `docs/plans/` | Designs for our own mods. A plan is a proposal until `docs/status.md` says otherwise |
 | `docs/testing.md` | How to test a mod, alone and online |
 

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Mod id="806263c1-c99c-4c14-8f31-2208d7b4d3b0" version="1">
+  <Properties>
+    <Name>Sharper AI</Name>
+    <Teaser>Computer players value production, settle faster and bring real siege units.</Teaser>
+    <Description>Changes only how computer players weigh their choices. No bonuses, no rule changes, no scripts. Every player in an online game needs the same version. Do not combine with another AI mod.</Description>
+    <Authors>CivVI contributors</Authors>
+    <CompatibleVersions>2.0</CompatibleVersions>
+    <AffectsSavedGames>1</AffectsSavedGames>
+  </Properties>
+  <Dependencies>
+    <Mod id="4873eb62-8ccc-4574-b784-dda455e74e68" title="Expansion: Gathering Storm" />
+  </Dependencies>
+  <ActionCriteria>
+    <Criteria id="GatheringStorm">
+      <RuleSetInUse>RULESET_EXPANSION_2</RuleSetInUse>
+    </Criteria>
+  </ActionCriteria>
+  <InGameActions>
+    <UpdateDatabase id="SharperAIData" criteria="GatheringStorm">
+      <Properties>
+        <LoadOrder>300000100</LoadOrder>
+      </Properties>
+      <File>Data/SharperAI.sql</File>
+    </UpdateDatabase>
+  </InGameActions>
+  <Files>
+    <File>Data/SharperAI.sql</File>
+  </Files>
+</Mod>
