@@ -1,6 +1,6 @@
 # Testing
 
-The installer has its own tests, in `tests/run.sh`, which arrive with it. Nothing tests the mods automatically yet, so work through these levels in order and say in the pull request which ones you completed.
+`tests/run.sh` tests the installer. Nothing tests the mods automatically yet, so work through these levels in order and say in the pull request which ones you completed.
 
 ## 1. Check the files
 
@@ -28,7 +28,7 @@ An agent can do this without the game running.
 
 Gameplay changes need this before we call them ready.
 
-1. Compare the installer's match codes. The code doesn't cover Workshop mods, which mods are switched on, or the game version, so compare those and the enabled DLC too.
+1. Compare the installer's match codes. The code covers all four mods. It doesn't cover which mods are switched on, the enabled DLC or the game version, so compare those too.
 2. Apply the [settings for every game](mods.md#settings-for-every-game).
 3. Start a new game with only the chosen mods and the mod you are testing enabled. Don't test on an old save.
 4. Play at least 20 turns, and use the feature you changed. The turn count is a starting point, not a proven threshold.

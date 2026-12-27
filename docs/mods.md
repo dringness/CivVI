@@ -6,7 +6,7 @@ The chosen mods are Better Balanced Game, Better Balanced Maps and Extended Poli
 
 ## Installed by our package
 
-These are unmodified copies of the authors' files.
+The installer downloads these from the authors' own GitHub repositories, unmodified and pinned to the commits below. Their files are not stored in this repository. `mods.list` holds the pins.
 
 | | Better Balanced Game | Better Balanced Maps |
 | --- | --- | --- |
@@ -17,7 +17,7 @@ These are unmodified copies of the authors' files.
 | Git tree | `74f7b588a324bb0406f495ac0e486c06bfecf985` | `35b4ebaf8129da55a228cc9a762a1a2c4842d506` |
 | Mod id | `cb84075d-5007-4207-b662-c35a5f7be260` | `c88cba8b-8311-4d35-90c3-51a4a5d66542` |
 | Files | 231 | 284 |
-| Size | 10 MB (about 2 MB compressed) | 424 MB (about 83 MB compressed) |
+| Size | 10 MB (about 2 MB compressed) | 424 MB (about 173 MB to download) |
 | Needs | Rise and Fall, Gathering Storm | Gathering Storm |
 | License | MIT | Apache 2.0 |
 | Files to keep | `LICENSE` | `license.txt`, `notice.txt`, `Platforms/MacOS` |

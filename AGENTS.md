@@ -15,7 +15,8 @@ Read `docs/status.md` before you start. It separates what is decided from what i
 ## Requirements
 
 - **Target Gathering Storm.** Both players own Rise and Fall and Gathering Storm. Ownership of any other DLC is unconfirmed, so flag anything that needs it.
-- **Put Steam on macOS first.** Both players use it. Windows support is useful but secondary.
+- **Build for Steam on macOS.** Both players use it.
+- **Don't favor the player who is behind.** The players usually compete, and catch-up bonuses were rejected.
 - **Keep both players identical.** Both must have the same mod files and versions. Never design a gameplay change that only one player installs.
 - **Never put random or machine-dependent values into gameplay.** See "Avoiding desyncs" in `docs/modding-reference.md`.
 - **Keep installation simple.** Don't add a step for the player, or a dependency they must install, without raising it first.
@@ -23,23 +24,23 @@ Read `docs/status.md` before you start. It separates what is decided from what i
 
 ## Files
 
-The installer is written but not in the repository yet. If `install.sh` is missing, the rows marked with * describe files that are still to come.
-
 | Path | Contents |
 | --- | --- |
-| `README.md` | Introduction, and install steps once the installer is added |
-| `install.sh`, `install.ps1` * | The installer for Mac and Linux, and for Windows |
-| `mods/` * | The package. Each folder in it is one mod, and the installer copies every one of them |
-| `VERSION` * | The package version |
-| `tests/run.sh` * | Installer tests, which use throwaway folders only |
+| `README.md` | Install, update and uninstall steps for players, and notes for maintainers |
+| `install.sh` | The installer, for Steam on Mac only. It must work with the bash 3.2 that macOS includes |
+| `mods.list` | Mods downloaded from their authors, each pinned to a commit and a fingerprint |
+| `workshop.list` | Mods that players subscribe to on Steam |
+| `mods/` | Our own mods, one folder each. It does not exist until we have one |
+| `VERSION` | The package version |
+| `tests/run.sh` | Installer tests, which use throwaway folders only |
 | `CONTRIBUTING.md` | Setup and workflow for the two contributors |
 | `docs/status.md` | Decisions, work in progress and open questions |
 | `docs/mods.md` | The chosen mods: versions, licenses, game settings, known problems and future additions |
-| `licenses/` | License and notice files of the mods we include |
+| `licenses/` | Copies of the license and notice files of the mods the installer downloads |
 | `docs/modding-reference.md` | How Civ VI mods work, where files live, how to avoid desyncs |
 | `docs/testing.md` | How to test a mod, alone and online |
 
-After an install, players compare a short match code computed from the installed mod files. `install.sh` and `install.ps1` must compute the same code, so change them together. Line endings affect the code, so leave `.gitattributes` as it is.
+After an install, players compare a short match code computed from all four mods, including the Steam ones. Line endings affect the code, so leave `.gitattributes` as it is. Use plain ASCII file names in our own mods, because macOS `tar` can store accented names differently and change the code.
 
 ## Working rules
 
@@ -48,6 +49,6 @@ After an install, players compare a short match code computed from the installed
 - The repository is public. Don't commit secrets, personal data, saves, logs, or files from the game or its DLC.
 - Don't add third-party mod files without a license or permission that allows redistribution. Record the source, author, version and permission.
 - Keep a mod's `id` the same forever once it is released. Raise the mod's `version`, and the package's `VERSION`, whenever mod files change.
-- Run `tests/run.sh` after changing the installer. The Windows script is only covered when PowerShell (`pwsh`) is available.
+- Run `tests/run.sh` after changing the installer, on a Mac if you can. It uses temporary folders only and needs a working `python3`. Before publishing, run `tests/run.sh --real`, which also downloads the real mods.
 - Report what you actually tested. Checking the XML and SQL is not the same as loading the game, and loading the game alone is not the same as a two-player online test.
 - Update `docs/status.md` when your change settles or opens a question.
