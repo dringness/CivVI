@@ -22,7 +22,7 @@ None of these mods has been tested in the game by us yet.
 | Work | State |
 | --- | --- |
 | One-step installer | Version 0.2.1 installs the two Better Balanced mods and points players to the two Steam mods. Its tests pass on a real Mac, using temporary folders and the real mod downloads. It has not been tested with the game. |
-| Custom tweaks and new mods | Design under way. Nothing is settled or built. |
+| Custom tweaks and new mods | Design only. Nothing is built. The first plan is [a lobby preset for two rivals](plans/two-player-preset.md). |
 
 Before you start on one of these, check with the other contributor. The current work may not be pushed yet.
 
