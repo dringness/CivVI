@@ -1,17 +1,18 @@
 -- 5. Commerce raiding: foreign routes earn 3 more gold, raiders plunder 50% more.
-INSERT INTO Modifiers (ModifierId, ModifierType) VALUES
+-- OR IGNORE: WarCaravans.sql adds the same raider ability.
+INSERT OR IGNORE INTO Modifiers (ModifierId, ModifierType) VALUES
 ('CIVVI_FOREIGN_ROUTE_GOLD', 'MODIFIER_PLAYER_ADJUST_TRADE_ROUTE_YIELD_FOR_INTERNATIONAL'),
 ('CIVVI_RAIDER_PLUNDER', 'MODIFIER_PLAYER_UNIT_ADJUST_PLUNDER_YIELDS');
-INSERT INTO ModifierArguments (ModifierId, Name, Value) VALUES
+INSERT OR IGNORE INTO ModifierArguments (ModifierId, Name, Value) VALUES
 ('CIVVI_FOREIGN_ROUTE_GOLD', 'YieldType', 'YIELD_GOLD'),
 ('CIVVI_FOREIGN_ROUTE_GOLD', 'Amount', '3'),
 ('CIVVI_RAIDER_PLUNDER', 'Amount', '50');
-INSERT INTO TraitModifiers (TraitType, ModifierId) VALUES
+INSERT OR IGNORE INTO TraitModifiers (TraitType, ModifierId) VALUES
 ('TRAIT_LEADER_MAJOR_CIV', 'CIVVI_FOREIGN_ROUTE_GOLD');
-INSERT INTO Types (Type, Kind) VALUES ('ABILITY_CIVVI_RAIDER', 'KIND_ABILITY');
-INSERT INTO TypeTags (Type, Tag) VALUES
+INSERT OR IGNORE INTO Types (Type, Kind) VALUES ('ABILITY_CIVVI_RAIDER', 'KIND_ABILITY');
+INSERT OR IGNORE INTO TypeTags (Type, Tag) VALUES
 ('ABILITY_CIVVI_RAIDER', 'CLASS_NAVAL_RAIDER'), ('ABILITY_CIVVI_RAIDER', 'CLASS_LIGHT_CAVALRY');
-INSERT INTO UnitAbilities (UnitAbilityType, Name, Description) VALUES
+INSERT OR IGNORE INTO UnitAbilities (UnitAbilityType, Name, Description) VALUES
 ('ABILITY_CIVVI_RAIDER', 'LOC_ABILITY_CIVVI_RAIDER_NAME', 'LOC_ABILITY_CIVVI_RAIDER_DESCRIPTION');
-INSERT INTO UnitAbilityModifiers (UnitAbilityType, ModifierId) VALUES
+INSERT OR IGNORE INTO UnitAbilityModifiers (UnitAbilityType, ModifierId) VALUES
 ('ABILITY_CIVVI_RAIDER', 'CIVVI_RAIDER_PLUNDER');

@@ -25,6 +25,7 @@ Everything you need is in this repository and the public pages it links to. If s
 - **Don't favor the player who is behind.** The players usually compete, and catch-up bonuses were rejected.
 - **Keep both players identical.** Both must have the same mod files and versions. Never design a gameplay change that only one player installs.
 - **Never put random or machine-dependent values into gameplay.** See "Avoiding desyncs" in `docs/modding-reference.md`.
+- **Add no scripts for now.** The players want mechanics that work through the game's data alone. Ask them before writing any Lua that changes gameplay.
 - **Keep installation simple.** Everything should come through the installer, without the Steam Workshop. Don't add a step for the player, or a dependency they must install, without raising it first.
 - **Don't damage a player's setup.** Tools must not delete or overwrite mods, saves or settings that this package did not create.
 
@@ -40,7 +41,7 @@ Everything you need is in this repository and the public pages it links to. If s
 | `VERSION` | The package version |
 | `tests/run.sh` | Installer tests, which use throwaway folders only |
 | `tests/check_mods.py` | Checks our own mods without the game |
-| `.github/workflows/checks.yml` | Runs both of those on a Mac for every pull request |
+| `.github/workflows/checks.yml` | Runs both of those for every pull request, the installer tests on a Mac |
 | `CONTRIBUTING.md` | Setup and workflow for the two contributors |
 | `docs/status.md` | Decisions, what is built and open questions |
 | `docs/next-steps.md` | The ordered to-do list |

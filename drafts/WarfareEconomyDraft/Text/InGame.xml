@@ -5,7 +5,16 @@
     <Row Tag="LOC_ABILITY_CIVVI_RADAR_DESCRIPTION" Language="en_US"><Text>+2 sight once you have Radio.</Text></Row>
     <Row Tag="LOC_ABILITY_CIVVI_RAIDER_NAME" Language="en_US"><Text>Commerce Raider</Text></Row>
     <Row Tag="LOC_ABILITY_CIVVI_RAIDER_DESCRIPTION" Language="en_US"><Text>+50% yields from plundering.</Text></Row>
+    <Row Tag="LOC_ABILITY_CIVVI_CARAVAN_NAME" Language="en_US"><Text>Royal Caravan</Text></Row>
+    <Row Tag="LOC_ABILITY_CIVVI_CARAVAN_DESCRIPTION" Language="en_US"><Text>Built in the capital. Distant cities within 3 tiles send 6 of each improved strategic resource to your stockpile every turn.</Text></Row>
     <Row Tag="LOC_IMPROVEMENT_CIVVI_PONTOON_BRIDGE_NAME" Language="en_US"><Text>Pontoon Bridge</Text></Row>
     <Row Tag="LOC_IMPROVEMENT_CIVVI_PONTOON_BRIDGE_DESCRIPTION" Language="en_US"><Text>Built on coast and lake tiles by Military Engineers, also outside your borders. Land units on or next to it pay no extra movement to embark or disembark, and ignore cliffs. Every player can use it.</Text></Row>
+    <Row Tag="LOC_ABILITY_CIVVI_MOUNTED_NAME" Language="en_US"><Text>Raider, Not Besieger</Text></Row>
+    <Row Tag="LOC_ABILITY_CIVVI_MOUNTED_DESCRIPTION" Language="en_US"><Text>-5 [ICON_STRENGTH] Combat Strength when attacking cities, encampments and units in forts.</Text></Row>
+    <Row Tag="LOC_CIVVI_MOUNTED_VS_CITY_PREVIEW" Language="en_US"><Text>-5 [ICON_STRENGTH] Combat Strength: mounted unit attacking a city or encampment.</Text></Row>
+    <Row Tag="LOC_CIVVI_FORT_VS_MOUNTED_PREVIEW" Language="en_US"><Text>+5 [ICON_STRENGTH] Combat Strength: in a fort against a mounted unit.</Text></Row>
+    <Row Tag="LOC_ABILITY_CIVVI_FORT_BREAKER_NAME" Language="en_US"><Text>Fort Breaker</Text></Row>
+    <Row Tag="LOC_ABILITY_CIVVI_FORT_BREAKER_DESCRIPTION" Language="en_US"><Text>Hits units in forts at full strength. The usual -17 [ICON_STRENGTH] Combat Strength against units does not count there.</Text></Row>
+    <Row Tag="LOC_CIVVI_FORT_VS_SIEGE_PREVIEW" Language="en_US"><Text>-17 [ICON_STRENGTH] Combat Strength: in a fort under siege fire.</Text></Row>
   </LocalizedText>
 </GameData>

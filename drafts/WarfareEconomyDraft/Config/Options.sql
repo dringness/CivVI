@@ -11,5 +11,13 @@ INSERT INTO Parameters (ParameterId, Name, Description, Domain, DefaultValue, Co
 ('CIVVI_WE_BRIDGES', 'LOC_CIVVI_WE_BRIDGES_NAME', 'LOC_CIVVI_WE_BRIDGES_DESC', 'CivviWarfareSwitch', '1', 'Game', 'CIVVI_WE_BRIDGES', 'GameOptions', 905),
 ('CIVVI_WE_MEDICS', 'LOC_CIVVI_WE_MEDICS_NAME', 'LOC_CIVVI_WE_MEDICS_DESC', 'CivviWarfareSwitch', '1', 'Game', 'CIVVI_WE_MEDICS', 'GameOptions', 906),
 ('CIVVI_WE_PILLAGE', 'LOC_CIVVI_WE_PILLAGE_NAME', 'LOC_CIVVI_WE_PILLAGE_DESC', 'CivviWarfareSwitch', '1', 'Game', 'CIVVI_WE_PILLAGE', 'GameOptions', 907),
+('CIVVI_WE_CARAVANS', 'LOC_CIVVI_WE_CARAVANS_NAME', 'LOC_CIVVI_WE_CARAVANS_DESC', 'CivviWarfareSwitch', '1', 'Game', 'CIVVI_WE_CARAVANS', 'GameOptions', 908),
+('CIVVI_WE_ORE', 'LOC_CIVVI_WE_ORE_NAME', 'LOC_CIVVI_WE_ORE_DESC', 'CivviWarfareSwitch', '1', 'Game', 'CIVVI_WE_ORE', 'GameOptions', 909),
+('CIVVI_WE_FORTS', 'LOC_CIVVI_WE_FORTS_NAME', 'LOC_CIVVI_WE_FORTS_DESC', 'CivviWarfareSwitch', '1', 'Game', 'CIVVI_WE_FORTS', 'GameOptions', 910),
+('CIVVI_WE_FLANKING', 'LOC_CIVVI_WE_FLANKING_NAME', 'LOC_CIVVI_WE_FLANKING_DESC', 'CivviWarfareSwitch', '1', 'Game', 'CIVVI_WE_FLANKING', 'GameOptions', 911),
+('CIVVI_WE_SCOUTS', 'LOC_CIVVI_WE_SCOUTS_NAME', 'LOC_CIVVI_WE_SCOUTS_DESC', 'CivviWarfareSwitch', '1', 'Game', 'CIVVI_WE_SCOUTS', 'GameOptions', 912),
+('CIVVI_WE_SPEARMEN', 'LOC_CIVVI_WE_SPEARMEN_NAME', 'LOC_CIVVI_WE_SPEARMEN_DESC', 'CivviWarfareSwitch', '1', 'Game', 'CIVVI_WE_SPEARMEN', 'GameOptions', 913),
+('CIVVI_WE_CAVALRY', 'LOC_CIVVI_WE_CAVALRY_NAME', 'LOC_CIVVI_WE_CAVALRY_DESC', 'CivviWarfareSwitch', '1', 'Game', 'CIVVI_WE_CAVALRY', 'GameOptions', 914),
+('CIVVI_WE_SIEGE', 'LOC_CIVVI_WE_SIEGE_NAME', 'LOC_CIVVI_WE_SIEGE_DESC', 'CivviWarfareSwitch', '1', 'Game', 'CIVVI_WE_SIEGE', 'GameOptions', 915),
 -- Off by default: the only option that runs a script.
-('CIVVI_WE_MEDIC_DAMAGE', 'LOC_CIVVI_WE_MEDIC_DAMAGE_NAME', 'LOC_CIVVI_WE_MEDIC_DAMAGE_DESC', 'CivviWarfareSwitch', '0', 'Game', 'CIVVI_WE_MEDIC_DAMAGE', 'GameOptions', 908);
+('CIVVI_WE_MEDIC_DAMAGE', 'LOC_CIVVI_WE_MEDIC_DAMAGE_NAME', 'LOC_CIVVI_WE_MEDIC_DAMAGE_DESC', 'CivviWarfareSwitch', '0', 'Game', 'CIVVI_WE_MEDIC_DAMAGE', 'GameOptions', 916);
