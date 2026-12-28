@@ -57,7 +57,7 @@ local KEY = {
 	["F"] = { "PLAINS_HILLS", "FOREST" },
 	["A"] = { "PLAINS_HILLS" }, -- the capital
 	["D"] = { "PLAINS_HILLS" }, -- the far city site, 10 tiles from the capital
-	["K"] = { "PLAINS" }, -- open ground behind the capital. Never place a barbarian camp from here: the game crashes, see AGENTS.md
+	["K"] = { "PLAINS" }, -- open ground behind the capital. No barbarian camp here: placing one crashed the game, see AGENTS.md
 	["T"] = { "PLAINS", nil, nil, "FORT" }, -- outside the starting borders, out of reach of the lake
 	["1"] = { "GRASS", nil, nil, "FARM" },
 	["2"] = { "PLAINS", nil, "WHEAT", "FARM" },
@@ -100,18 +100,6 @@ local function StampResources()
 	end)
 end
 
--- Forts, farms, mines and pastures that nobody owns yet, so the rules about them can be tested as soon as a
--- border covers them. The host can switch them off, in case the game does not accept them.
-local function StampImprovements()
-	if MapConfiguration.GetValue("CivviReadyTiles") == 0 then return end
-	Each(function(plot, tile)
-		local name = tile[4]
-		if name then
-			ImprovementBuilder.SetImprovementType(plot, GameInfo.Improvements["IMPROVEMENT_" .. name].Index, -1)
-		end
-	end)
-end
-
 -- No other map script we found asks a player's setup entry whether it is human, so a game that lacks the question
 -- there must not stop the map. The player itself is asked too. The answer is the same on every computer.
 local function IsHuman(id)
@@ -150,6 +138,21 @@ local function StampPlayers()
 		end
 	end
 	for k, id in ipairs(others) do Players[id]:SetStartingPlot(spare[(k - 1) % #spare + 1]) end
+	return humans[1], humans[2] -- west, east
+end
+
+-- Forts, farms, mines and pastures before anyone owns the land, so the rules about them can be tested as soon as a
+-- border covers them. Each belongs to the player on its side of the map, like a fort raised outside borders. Without
+-- an owner the game crashed, probably as its first units looked at one. The host can switch them off.
+local function StampImprovements(west, east)
+	if MapConfiguration.GetValue("CivviReadyTiles") == 0 or not (west and east) then return end
+	Each(function(plot, tile)
+		local name = tile[4]
+		if name then
+			local owner = plot:GetX() < W / 2 and west or east
+			ImprovementBuilder.SetImprovementType(plot, GameInfo.Improvements["IMPROVEMENT_" .. name].Index, owner)
+		end
+	end)
 end
 
 ------------------------------------------------------------------------------
@@ -163,8 +166,7 @@ function GenerateMap()
 	print("BORDER WAR: generating map")
 	StampLand()
 	StampResources()
-	StampImprovements()
-	StampPlayers()
+	StampImprovements(StampPlayers())
 	AreaBuilder.Recalculate()
 	TerrainBuilder.AnalyzeChokepoints()
 	print("BORDER WAR: done")
