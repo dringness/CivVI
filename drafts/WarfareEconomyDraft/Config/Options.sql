@@ -19,5 +19,8 @@ INSERT INTO Parameters (ParameterId, Name, Description, Domain, DefaultValue, Co
 ('CIVVI_WE_SPEARMEN', 'LOC_CIVVI_WE_SPEARMEN_NAME', 'LOC_CIVVI_WE_SPEARMEN_DESC', 'CivviWarfareSwitch', '1', 'Game', 'CIVVI_WE_SPEARMEN', 'GameOptions', 913),
 ('CIVVI_WE_CAVALRY', 'LOC_CIVVI_WE_CAVALRY_NAME', 'LOC_CIVVI_WE_CAVALRY_DESC', 'CivviWarfareSwitch', '1', 'Game', 'CIVVI_WE_CAVALRY', 'GameOptions', 914),
 ('CIVVI_WE_SIEGE', 'LOC_CIVVI_WE_SIEGE_NAME', 'LOC_CIVVI_WE_SIEGE_DESC', 'CivviWarfareSwitch', '1', 'Game', 'CIVVI_WE_SIEGE', 'GameOptions', 915),
+('CIVVI_WE_COMMANDER', 'LOC_CIVVI_WE_COMMANDER_NAME', 'LOC_CIVVI_WE_COMMANDER_DESC', 'CivviWarfareSwitch', '1', 'Game', 'CIVVI_WE_COMMANDER', 'GameOptions', 916),
+-- Off by default: an experiment.
+('CIVVI_WE_SIEGEWORKS', 'LOC_CIVVI_WE_SIEGEWORKS_NAME', 'LOC_CIVVI_WE_SIEGEWORKS_DESC', 'CivviWarfareSwitch', '0', 'Game', 'CIVVI_WE_SIEGEWORKS', 'GameOptions', 917),
 -- Off by default: the only option that runs a script.
-('CIVVI_WE_MEDIC_DAMAGE', 'LOC_CIVVI_WE_MEDIC_DAMAGE_NAME', 'LOC_CIVVI_WE_MEDIC_DAMAGE_DESC', 'CivviWarfareSwitch', '0', 'Game', 'CIVVI_WE_MEDIC_DAMAGE', 'GameOptions', 916);
+('CIVVI_WE_MEDIC_DAMAGE', 'LOC_CIVVI_WE_MEDIC_DAMAGE_NAME', 'LOC_CIVVI_WE_MEDIC_DAMAGE_DESC', 'CivviWarfareSwitch', '0', 'Game', 'CIVVI_WE_MEDIC_DAMAGE', 'GameOptions', 918);

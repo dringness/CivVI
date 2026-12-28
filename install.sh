@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # CivVI two player package installer for Civilization VI from Steam on Mac.
-# Usage: install.sh [install|check|uninstall] [--mods-dir PATH] [--source PATH]
-# "install" also updates. Works with the bash 3.2 that ships with macOS.
+# Usage: install.sh [install|playtest|check|uninstall] [--mods-dir PATH] [--source PATH]
+# "install" also updates. "playtest" does the same and adds our untested mods from drafts/;
+# a plain "install" afterwards takes them out again. Works with the bash 3.2 that ships with macOS.
 set -euo pipefail
 
 PACKAGE_URL="${CIVVI_PACKAGE_URL:-https://codeload.github.com/dringness/CivVI/tar.gz/refs/heads/main}"
@@ -105,20 +106,28 @@ fetch() {
 }
 
 do_install() {
-  local pkg="$SOURCE" d n repo commit size want version all=""
+  local pkg="$SOURCE" d n repo commit size want version all="" own=mods from
   if [ -z "$pkg" ]; then
     say "Downloading the mod list..."
     pkg="$WORK/package"; fetch "$PACKAGE_URL" "$pkg"
   fi
   [ -f "$pkg/VERSION" ] || die "The package is incomplete. Your installed mods were not changed."
   version=$(tr -d '[:space:]' < "$pkg/VERSION")
+  if [ "$PLAYTEST" = 1 ]; then
+    [ -d "$pkg/drafts" ] || die "The package has no play test mods. Your installed mods were not changed."
+    version="$version play test"; own="mods drafts"
+  fi
 
   # Get and verify everything beside the Mods folder first, so any failure changes nothing.
   mkdir "$WORK/new" "$WORK/want"
-  for d in "$pkg/mods"/*/; do # our own mods, stored in the package
-    [ -d "$d" ] || continue
-    n=$(basename "$d"); fingerprint "$pkg/mods" "$n" > "$WORK/want/$n"
-    cp -R "$pkg/mods/$n" "$WORK/new/$n"
+  for from in $own; do # our own mods, stored in the package
+    for d in "$pkg/$from"/*/; do
+      [ -d "$d" ] || continue
+      n=$(basename "$d")
+      [ ! -e "$WORK/new/$n" ] || die "The package has $n twice. Your installed mods were not changed."
+      fingerprint "$pkg/$from" "$n" > "$WORK/want/$n"
+      cp -R "$pkg/$from/$n" "$WORK/new/$n"
+    done
   done
   while read -r n repo commit size want; do # other authors' mods, from their own GitHub
     say "$want" > "$WORK/want/$n"
@@ -136,7 +145,7 @@ do_install() {
 
   mkdir -p "$MODS" "$DATA/installed" "$DATA/backups/original"
   while IFS= read -r n; do # mods dropped from the package since last time
-    if [ ! -f "$WORK/want/$n" ]; then remove_owned "$n"; restore_original "$n"; say "  Removed $n (no longer in the package)"; fi
+    if [ ! -f "$WORK/want/$n" ]; then remove_owned "$n"; restore_original "$n"; say "  Removed $n (not part of this install)"; fi
   done < <(installed_names)
 
   while IFS= read -r n; do
@@ -161,6 +170,7 @@ EOF
   entries "$pkg/workshop.list" > "$DATA/workshop"
   say ""
   say "Done. Version $version is installed in: $MODS"
+  if [ "$PLAYTEST" = 1 ]; then say "This includes our untested mods. The install line without \"playtest\" takes them out again."; fi
   if [ "$FOUND" = 1 ] && ! steam_has_game; then
     say "Note: Civilization VI does not seem to be installed through Steam on this Mac. The mods are in place for when it is."
   fi
@@ -237,14 +247,15 @@ do_uninstall() {
 
 main() {
   local action=install
-  MODS="" SOURCE="" FOUND=0
+  MODS="" SOURCE="" FOUND=0 PLAYTEST=0
   while [ $# -gt 0 ]; do
     case "$1" in
       install|update) action=install ;;
+      playtest) action=install; PLAYTEST=1 ;;
       check|uninstall) action=$1 ;;
       --mods-dir) [ $# -ge 2 ] || die "--mods-dir needs a path"; MODS=${2%/}; shift ;;
       --source) [ $# -ge 2 ] || die "--source needs a path"; SOURCE=${2%/}; shift ;;
-      *) die "Unknown option: $1. Use install, check or uninstall." ;;
+      *) die "Unknown option: $1. Use install, playtest, check or uninstall." ;;
     esac
     shift
   done

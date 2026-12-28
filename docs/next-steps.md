@@ -16,14 +16,16 @@ An agent can do steps 1 and 2 with this repository, Python 3, Lua and an interne
 
 ## Steps that need a Mac with the game
 
-Do these in order. [Testing](testing.md) has the instructions.
+Do these in order. The [play test guide](play-test.md) is written for the players, and [testing](testing.md) has the technical details.
 
 | Order | Step | Players | Done when |
 | --- | --- | --- | --- |
 | 4 | **[First game session](testing.md#first-game-session).** Install the package and confirm that the game loads it. | 1 | We know which `Mods` folder the game reads, and one game with the three chosen mods has been saved and reloaded |
-| 5 | **First online game** with the three chosen mods and no drafts, following [Play it online](testing.md#3-play-it-online-with-two-people). | 2 | 20 turns, a save, a reload and a rejoin with no desync |
-| 6 | **Try each draft alone, solo.** Suggested order: TwoPlayerPreset, PolicyCardValues, SharperAI, Rivals1v1, WarfareEconomyDraft. In the last one, test Caravans Haul Ore before War Caravans, and turn on Medics Share Damage last, because it is the only gameplay script. The test lists are in the plans, and in the drafts' READMEs for PolicyCardValues and [WarfareEconomyDraft](../drafts/WarfareEconomyDraft/README.md#check-in-the-game). | 1 | The result is recorded in `drafts/README.md` |
-| 7 | **Try each draft that passed, online,** one at a time. | 2 | It passes level 3 in testing.md |
+| 5 | **Solo check of the drafts.** Follow the [play test guide](play-test.md#1-solo-check). | 1 | The Game 1 mods load together, their options appear, and a save loads |
+| 6 | **[Game 1](play-test.md#4-game-1-the-core), online.** The map, food and wagons, medics, forts and unit changes. | 2 | 20 turns, a save, a reload and a rejoin with no desync, and the notes are in `drafts/README.md` |
+| 7 | **[Game 2](play-test.md#5-game-2-caravans-and-the-commander), online.** War Caravans, the Commander and Sharper AI. Then try the [later options](play-test.md#6-later) one or two at a time. | 2 | The same, for each addition |
 | 8 | **Release it.** Move the draft to `mods/`, raise `VERSION`, run `tests/run.sh --real`, and both run the install line again. | 2 | Both Macs show the same match code |
 
-If step 4 or 5 fails, fix that before anything else. After step 8, look at the [future additions](mods.md#future-additions-to-test) and pack 2 of the [warfare plan](plans/warfare-economy.md). Pack 2 needs scripts, so ask the players first.
+**Where this is heading:** one package that acts as a single switch. Once the options are proven in real games, merge the drafts into one mod and drop the separate options, so that players turn on one thing. Don't merge any yet, because the options are how we find out which rule caused a problem.
+
+If step 4, 5 or 6 fails, fix that before anything else. After step 8, look at the [future additions](mods.md#future-additions-to-test) and pack 2 of the [warfare plan](plans/warfare-economy.md). Pack 2 needs scripts, so ask the players first.

@@ -25,6 +25,7 @@ Everything you need is in this repository and the public pages it links to. If s
 - **Don't favor the player who is behind.** The players usually compete, and catch-up bonuses were rejected.
 - **Keep both players identical.** Both must have the same mod files and versions. Never design a gameplay change that only one player installs.
 - **Never put random or machine-dependent values into gameplay.** See "Avoiding desyncs" in `docs/modding-reference.md`.
+- **Build toward ONE package.** The end goal is a single package that acts as one switch: on or off. The separate mods and options exist for play testing. Merge them only once they are proven in the game, and not before the players ask.
 - **Add no scripts for now.** The players want mechanics that work through the game's data alone. Ask them before writing any Lua that changes gameplay.
 - **Keep installation simple.** Everything should come through the installer, without the Steam Workshop. Don't add a step for the player, or a dependency they must install, without raising it first.
 - **Don't damage a player's setup.** Tools must not delete or overwrite mods, saves or settings that this package did not create.
@@ -48,9 +49,11 @@ Everything you need is in this repository and the public pages it links to. If s
 | `docs/mods.md` | The chosen mods: versions, licenses, game settings, known problems and future additions |
 | `licenses/` | Copies of the license and notice files of the mods the installer downloads |
 | `docs/modding-reference.md` | How Civ VI mods work, where files live, how to avoid desyncs |
-| `drafts/` | Our own mods that aren't ready for players. The installer ignores them |
+| `drafts/` | Our own mods that aren't ready for players. Only the installer's `playtest` mode installs them |
 | `docs/plans/` | Designs for our own mods. A plan is a proposal until `docs/status.md` says otherwise |
 | `docs/testing.md` | How to test a mod, alone and online |
+| `docs/play-test.md` | For the players: how to add the drafts, and which options to use in the first games |
+| `docs/cheat-sheet.md` | For the players: the new rules on one page. Update it whenever a rule or number changes |
 
 After an install, players compare a short match code computed from all the mods in the package, plus any in `workshop.list`. Line endings affect the code, so leave `.gitattributes` as it is. Use plain ASCII file names in our own mods, because macOS `tar` can store accented names differently and change the code.
 

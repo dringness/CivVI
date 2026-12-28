@@ -1,0 +1,203 @@
+# Play test guide
+
+How to play the new rules for the first time: what to install, which options to turn on, and what to watch for. Print or send the [cheat sheet](cheat-sheet.md) for the rules themselves.
+
+**Nothing here has been run in the game yet, so expect problems.** The long list of options is only for testing. The goal is one package with a single switch.
+
+Start small. If everything is on and something breaks, you won't know what caused it.
+
+| Session | Who | What is on |
+| --- | --- | --- |
+| [Solo check](#1-solo-check) | One player | The three installed mods, then the Game 1 set |
+| [Game 1](#4-game-1-the-core) | Both | The map, food and wagons, medics, forts, unit changes |
+| [Game 2](#5-game-2-caravans-and-the-commander) | Both | Game 1, plus War Caravans, the Commander and smarter computer players |
+| [Later](#6-later) | Both | Everything else, one or two at a time |
+
+To try one feature by itself, go to [Check every feature](#7-check-every-feature).
+
+## 1. Solo check
+
+One player does this first, so the other doesn't wait around. Allow about an hour.
+
+1. Follow [First game session](testing.md#first-game-session). It checks that the game loads the three installed mods.
+2. Run the play test line in the next section.
+3. Set up a single-player game with the [Game 1](#4-game-1-the-core) mods and options. Play 10 turns, save, quit to the desktop and load the save.
+4. Train a **Supply Wagon** (needs The Wheel). It should look like a Trader. If it shows as Warriors or as nothing, note it. The unit may still work.
+
+If the game doesn't start or an option is missing, stop there and [report it](#what-to-write-down).
+
+## 2. Install the play test
+
+Our own mods are untested drafts, so the normal install line leaves them out. This line installs everything, the three outside mods and our five drafts. **Both players** run it, on the same day.
+
+1. Quit the game. Press Command and Space, type `Terminal`, press Return.
+2. Paste this and press Return:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/dringness/CivVI/main/install.sh | bash -s -- playtest
+```
+
+3. Compare the match code it prints. It must be the same on both Macs, and it covers the drafts too. If it differs, both run the line again.
+
+Run the same line to update. To take the drafts out and keep the rest, run the [normal install line](../README.md#install-or-update). The [uninstall line](../README.md#uninstall) removes everything.
+
+If the solo check showed that the game reads the other `Mods` folder, add ` --mods-dir` and that folder, as in [First game session](testing.md#first-game-session).
+
+## 3. Find the options
+
+**Turn on the mods.** In the main menu, open **Additional Content**, then **Mods**. Enable the mods listed for your game and disable the rest, the same on both Macs.
+
+**Set the options.** Each new rule has its own line in the game's setup screen, with a menu that says **On** or **Off**. Only the host sets them.
+
+1. The host opens **Multiplayer**, picks internet play and creates a game. The setup screen opens. It is where you also pick the map and game speed.
+2. Set the ruleset to **Gathering Storm**.
+3. Scroll the main list of game options to the end, below entries like game speed and city-states. Our lines have the names in the tables below, such as **Food Supply** or **Field Medics**. Hover over a name to read what it does.
+4. Set them as listed for your game, then confirm the settings and invite your friend.
+5. In the lobby, both players read through **Game Summary** and check that the options match. The host can go back with **Game Setup**.
+
+If the lines are missing, the mod isn't enabled or didn't load. In single-player the same lines are under **Create Game**, then **Advanced Setup**.
+
+These steps come from reading a published copy of the lobby's code. If a button has another name in your game, please correct it here.
+
+## 4. Game 1: the core
+
+**Mods to enable:** Better Balanced Game, Better Balanced Maps, Better Report Screen, Two Player Preset, Rivals 1v1 Map, Warfare and Economy (draft).
+
+**Setup:** map **Rivals (1v1)**, size **Small**, two humans and three computer players, **Online** speed, Barbarian Tribes **Standard**, all game modes off. The preset should fill in most of this except the map.
+
+| Leave on | Turn off |
+| --- | --- |
+| Food Supply | War Caravans |
+| Field Medics | Caravans Haul Ore |
+| Pillage for Health or Gold | Commander |
+| Early Forts and Engineers | Commerce Raiding |
+| Stronger Flanking | Pontoon Bridges |
+| Sharp-eyed Scouts | Early Corps and Armies |
+| Cheap Spearmen | Radar |
+| Cavalry Raids | Airlift with Advanced Flight |
+| Siege Breaks Forts | |
+
+Leave Field Siege Works and Medics Share Damage off. They start that way.
+
+**Around turn 20, stop and test the connection.** Save, both leave, load the save and play on. Then one player disconnects and rejoins. If the game reports that you are out of sync, follow [If the game desyncs](testing.md#if-the-game-desyncs), then start again with only the three installed mods.
+
+**Watch for:**
+
+- Does the map feel fair, and do the three passes give you real choices?
+- From the Classical Era, does a unit deep in enemy territory show **Hungry** and -5 in the combat preview? Does that go away next to a farm or a wagon?
+- Does a farm still feed units after it is pillaged? We expect so, but can't tell from the files.
+- Can invasions still succeed, or does hunger make defending too easy? Is a wagon worth 1 population?
+- Try to capture a wagon. Does it feed your units afterwards?
+- Are Medics worth 110 production, and do they arrive in time to matter?
+- Does anyone build forts? Does the combat preview show the cavalry and siege effects when you hover over a unit in one?
+- Are cheap Spearmen too good in the first 30 turns?
+
+## 5. Game 2: caravans and the Commander
+
+Play this once Game 1 has passed its save and rejoin test.
+
+**Add the mod** Sharper AI, and leave its options as they are. **Turn on** War Caravans, Caravans Haul Ore and Commander. Keep the rest as in Game 1.
+
+**Test the ore rule first, solo.** It is the least certain part. Improve a strategic resource in a city 10 or more tiles from your capital. It should send nothing. Then send a Trader built in the capital there. It should send 6 a turn while the Trader is within 3 tiles. If nothing changes, turn **Caravans Haul Ore** off and keep War Caravans.
+
+**Watch for:**
+
+- Is it worth settling far away and protecting the route?
+- Does cutting your rival's caravan hurt enough to be worth it?
+- Does the 15% production loss feel unfair before your routes are running?
+- Does the Commander look like Horsemen, and does its strength rise as you learn new technologies? Is +3 noticeable without being decisive?
+- Does reaching a barbarian camp give exactly one infantry unit per era, also after loading a save?
+- Do computer players trade sensibly, and attack when you are weak?
+- Repeat the save and rejoin test. These rules treat humans and computers differently, so a dropped player is the likeliest cause of a desync.
+
+## 6. Later
+
+Add one or two at a time, in any order:
+
+- Commerce Raiding, Pontoon Bridges, Early Corps and Armies, Radar, Airlift with Advanced Flight. **You haven't decided whether to keep these five**, so note whether each is worth having.
+- Field Siege Works, an experiment. Move a Military Engineer into woods outside your territory and choose its promotion to build a Battering Ram or a Siege Tower. Each costs one build charge.
+- The mod Policy Card Values, which shows what a policy is worth when you hover over its card.
+- Medics Share Damage, last. It is the only one that runs a script during play, so it has the highest desync risk.
+
+## 7. Check every feature
+
+The fastest check for each thing we built, for one player alone unless it says otherwise. **For late rules, start late:** in a solo game's Advanced Setup, set the start era to the one named here.
+
+### Mods
+
+Turn each on under **Additional Content**, then **Mods**.
+
+| Mod | What to look for |
+| --- | --- |
+| Two Player Preset | Create an online game and press **Restore Defaults**. It shows five players, Small, Dynamic turns, Barbarian Tribes on Standard, no Diplomatic victory and a 250 turn limit |
+| Rivals 1v1 Map | Pick **Rivals (1v1)** as the map. It loads, and you find mountains with three passes between you and your rival. **Front Direction** picks which way you face each other |
+| Policy Card Values | Needs Better Report Screen. Hover over a policy card: the tooltip adds a line such as "Worth now: +12 Gold" |
+| Sharper AI | Adds the six options in the next table |
+
+### Sharper AI options
+
+All are on by default. These are tendencies, so judge them over a whole game.
+
+| Option | What to look for |
+| --- | --- |
+| Stronger Basics | Computer players settle faster, and bring siege units against walls |
+| Air Power | From the Modern Era, they build aircraft and anti-air units |
+| Active Scouting | You meet more of their scouts and spies |
+| Fair Diplomacy | On first contact, no "first impression" bonus or penalty. They offer and accept reasonable trades |
+| Opportunistic Attacks | They go for a border city you left empty, and avoid a garrisoned one |
+| Nuclear Weapons | On **Build Only**, they build nuclear weapons and never launch. **Retaliation** is unproven |
+
+### Warfare and Economy options
+
+| Option | Start era | What to look for |
+| --- | --- | --- |
+| Food Supply | Classical | A unit deep in enemy land shows Hungry and -5. Next to a farm or Supply Wagon it doesn't |
+| Field Medics | Classical | Medics unlock at Military Training. A resting unit heals 5 more next to one, 10 more on its tile |
+| Pillage for Health or Gold | Any | A pasture gives health, a quarry gives gold |
+| Early Forts and Engineers | Classical | With Engineering: Armory, then Military Engineer, then a fort outside your borders |
+| Stronger Flanking | Classical | After Military Tradition, the combat preview shows 3 for each friendly unit next to the target |
+| Sharp-eyed Scouts | Ancient | A Scout sees 3 tiles |
+| Cheap Spearmen | Ancient | Spearmen cost 50 at Standard speed. Online speed halves production costs |
+| Cavalry Raids | Classical | Hover a Horseman over a city: -5 |
+| Siege Breaks Forts | Classical | Hover a Catapult over a unit in a fort: the preview shows -17 for the defender |
+| Commander | Classical | Train one at an Armory. Units within 2 tiles show +3. Reaching a barbarian camp gives an infantry unit at your nearest city |
+| Caravans Haul Ore | Any | A mine in a distant city sends 0. With a Trader from your capital within 3 tiles, it sends 6 a turn |
+| War Caravans | Any | A route to a distant city shows production at both ends. Traders cost half |
+| Commerce Raiding | Any | Foreign routes earn 3 more gold. Light cavalry plunders 50% more |
+| Pontoon Bridges | Medieval | After Military Engineering, an engineer builds a bridge on a coast or lake tile. Land units next to it embark without extra movement. It has no model of its own yet |
+| Early Corps and Armies | Renaissance | Corps form after Exploration, armies after Scorched Earth |
+| Radar | Modern | After Radio, warships, carriers and anti-air units see 2 tiles further |
+| Airlift with Advanced Flight | Modern | After Advanced Flight, with an Airport in two cities, a unit can airlift before you have Rapid Deployment |
+| Field Siege Works (off) | Classical | In woods outside your territory, an engineer's promotion button builds a ram or a tower |
+| Medics Share Damage (off) | Classical | When a unit is hit, the Medic on its tile loses the same health |
+
+## 8. Discussed, but not in this test
+
+| Idea | Why it is out |
+| --- | --- |
+| Two combat units on one tile | Needs scripts and changes the interface, with a high risk of desyncs. Early Corps and Armies is the safe version |
+| Radar markers for hidden ships and aircraft | Needs a script. Radar's longer sight is in |
+| Naval blockade | Needs a script |
+| Computer players that launch nukes only after being nuked | An exact rule needs a script. Build Only is the default |
+| Pillaging the same tile twice, or choosing health or gold each time | Needs a script. The tile decides instead |
+| Medics with a limited number of heals | Needs a script. Cost and short range limit them instead |
+| Faster caravans | The game fixes their pace. They are cheaper instead, with shorter minimum routes |
+| Health from plundering a caravan | The game's data has no such reward. Pillaging a farm gives health |
+| Converting the barbarians at a camp | The game ties that to religious units. The Commander gets a recruit at your nearest city instead |
+| Siege works that use up the woods | Needs a script. The woods stay |
+| Bridges that units walk across | The game ties that to one wonder. Units still embark |
+| Winning by taking the rival's capital | You decided it isn't needed yet |
+| Extended Policy Cards | Steam only, without a license. Policy Card Values replaces it |
+| City Lights | Planned for after a full game works |
+| One switch for everything | The goal, once the separate rules are proven |
+
+## What to write down
+
+Tell whoever maintains this package, or open an [issue](https://github.com/dringness/CivVI/issues):
+
+- Which game it was, the turn, and which options were on
+- What you expected and what happened
+- For a rule that felt wrong: too strong, too weak or confusing
+- One thing to change before the next game
+
+The repository is public, so describe log lines instead of attaching log files. Contributors record results in [`drafts/README.md`](../drafts/README.md). The full checklists are in the [warfare draft's README](../drafts/WarfareEconomyDraft/README.md#check-in-the-game) and the [plans](plans).

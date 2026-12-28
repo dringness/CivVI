@@ -1,17 +1,17 @@
 # New warfare and economy mechanics
 
-Design proposal, 2026-12-27. A draft mod exists and has never been loaded in the game. The players asked for supply lines, field medics, simpler pillaging, War Caravans, early forts and the unit roles. Pack 1's other four mechanics and the bridges are still open. Scripts are on hold: the players want only mechanics that need none for now, so pack 2 and two-unit tiles wait. The one script already in the draft, medic shared damage, stays off by default.
+Design proposal, 2026-12-27. A draft mod exists and has never been loaded in the game. The players asked for food supply (first drafted as supply lines), field medics, simpler pillaging, War Caravans, early forts, the unit roles, the Commander and the siege works experiment. Pack 1's other four mechanics and the bridges are still open. Scripts are on hold: the players want only mechanics that need none for now, so pack 2 and two-unit tiles wait. The one script already in the draft, medic shared damage, stays off by default.
 
 ## Recommendation
 
-Build pack 1 first: five data-only changes covering airlift, radar, earlier merged units, supply lines and commerce raiding. They add no scripts, so they carry the lowest desync risk. True multi-unit tiles should stay a separate experiment until the tests below pass.
+Build pack 1 first: five data-only changes covering airlift, radar, earlier merged units, food supply and commerce raiding. They add no scripts, so they carry the lowest desync risk. True multi-unit tiles should stay a separate experiment until the tests below pass.
 
 | Order | Mechanic | How it is made | Risk |
 | --- | --- | --- | --- |
 | Pack 1 | Airlift with Advanced Flight | Data | Low; one engine unknown |
 | Pack 1 | Radar sight and submarine detection | Data | Low |
 | Pack 1 | Corps and armies earlier | Data | Low |
-| Pack 1 | Supply lines | Data | Low |
+| Pack 1 | Food supply: hungry armies and Supply Wagons | Data, borrowed art | Medium; new unit, human-only rule |
 | Pack 1 | Commerce raiding | Data | Low |
 | Medics | Field medics from the Classical Era | Data | Medium; changes early war balance |
 | Medics | Medics share the damage of their unit (off by default) | Gameplay script | Low to medium |
@@ -20,6 +20,8 @@ Build pack 1 first: five data-only changes covering airlift, radar, earlier merg
 | War Caravans | Distant ore needs a caravan from the capital | Data | Medium; new use of a known effect |
 | Forts | Armory, engineers and forts in the Classical Era | Data | Low to medium |
 | Unit roles | Flanking, scouts, spearmen, cavalry and siege | Data | Low; the fort rules need a test |
+| Commander | A trained leader with +3 strength nearby, who recruits at barbarian camps | Data, borrowed art | Medium; new unit |
+| Siege works | Engineers build a ram and a siege tower from Woods (off by default) | Data | Medium; new use of known effects |
 | Bridges | Pontoon bridges by Military Engineers | Data, plus art | Medium; several engine unknowns |
 | Pack 2 | Radar blips on the map | Interface script | Medium |
 | Pack 2 | Naval blockade | Gameplay script | Medium |
@@ -70,9 +72,27 @@ Two things need checking in the game: whether longer sight shows aircraft based 
 
 Counterplay is to sink the picket ship, use submarines, or strike from outside radar range.
 
-## Supply lines
+## Food supply
 
-**Human players' land units stop healing for free in enemy territory** (5 health a turn becomes 0). Computer players are exempt, so their invasions do not weaken. An invasion then needs Medics, captured ground, promotions or rotation home. Better Balanced Game's Battlefield Medicine card, which adds 10 healing there, becomes a real choice.
+**From the Classical Era, your land units go hungry in enemy territory unless food is near.** This replaces the earlier supply lines rule. Data only, with its own switch. Computer players are exempt, so their invasions do not weaken.
+
+| Where the unit stands | Effect |
+| --- | --- |
+| Your own, neutral or unowned land | None |
+| Enemy land, on or next to a Farm | Fed |
+| Enemy land, on or next to a Supply Wagon's tile | Fed |
+| Any other enemy land | Hungry: no free healing and -5 strength |
+
+**The Supply Wagon** unlocks with The Wheel, before hunger starts. It costs 80 production and 1 population, moves 2 tiles and cannot fight. It is a civilian unit like the Builder, so it can share a tile with a combat unit and a Medic, and link with the combat unit. An enemy who reaches it captures it and can use it.
+
+- **Reach:** one wagon feeds its own tile and the 6 around it, so at most 7 combat units. Several wagons do not add up.
+- **What -5 means:** in an even fight, a fed unit does about 37 damage and takes 25. Before healing and terrain, 5 fed units roughly match 6 hungry ones. Hunger punishes a big army without making it useless.
+- **Deep raids:** Horsemen outrun a wagon. They can stay fed by moving from farm to farm, and pillaging a farm still gives 50 health.
+- **Captured cities:** their land becomes yours, so units there are fed. Forts do not feed anyone.
+- **Medics** still heal hungry units. The Battlefield Medicine card still works too.
+- **The Commander** cuts the penalty to -2, because its own +3 counts against the -5.
+- **Burned farms:** data has no test for a pillaged tile, so a burned farm probably still feeds units. Only the game can confirm it.
+- **Look:** the wagon uses the Trader's model, with the later one from the Modern Era, and the Sumerian War Cart's icon.
 
 ## Field medics
 
@@ -80,11 +100,11 @@ Counterplay is to sink the picket ship, use submarines, or strike from outside r
 
 | Health a turn for a resting unit | No medic | Next to a medic | On the medic's tile |
 | --- | --- | --- | --- |
-| Enemy territory, supply lines on | 0 | 5 | 10 |
+| Enemy territory, hungry | 0 | 5 | 10 |
 | Enemy territory, from Military Science | 0 | 15 | 20 |
 | Friendly territory, before Military Science | 15 | 20 | 25 |
 
-- **Against supply lines:** 10 health a turn means a badly hurt unit still needs several turns of rest, close to an enemy who can attack it. The medic slows the drain and does not remove it.
+- **Against hunger:** 10 health a turn means a badly hurt unit still needs several turns of rest, close to an enemy who can attack it. The medic slows the drain and does not remove it.
 - **Linking:** Medics are support units, so they can already share a tile with a combat unit and link with it. The extra 5 health on the shared tile rewards that.
 - **Range:** one tile. Two medics near the same unit do not add up.
 - **Cost:** 110 production, 15 more for each one built, and 2 gold a turn. Better Balanced Game's Medic costs 300.
@@ -113,7 +133,7 @@ Rams and siege towers now upgrade into Supply Convoys instead of Medics, so an e
 
 Pastures, camps, plantations and quarries used to give faith. Districts keep science, culture, faith and gold, so raiding a Campus still differs from raiding a farm. Amounts match Better Balanced Game's lower pillage values. Forts and airstrips still give nothing.
 
-Pillaging becomes the invader's main source of health under supply lines, so defenders have a reason to guard the tiles near the front.
+Pillaging becomes the invader's main source of health while it is hungry, so defenders have a reason to guard the tiles near the front.
 
 - **Pillaging twice:** a pillaged tile has to be repaired first, and we found no data setting that changes this. It needs a script. More healing tiles near most cities is the simple substitute.
 - **Choosing each time:** also a script, plus a new button on Better Balanced Game's unit panel. It would replace the game's own pillage action, so the risk of desyncs is medium.
@@ -198,7 +218,7 @@ Plundering ends the route payments and the ore at once. The raider takes the gol
 3. Whether traders bought with gold in the capital count as built there.
 4. Whether hiding the move button also affects other units, such as Great Admirals.
 5. Whether a distant city is paid for routes that arrive from your own cities.
-6. The human-only parts carry the same desync risk as supply lines when a computer takes over a seat.
+6. The human-only parts carry the same desync risk as food supply when a computer takes over a seat.
 
 ## Early forts and engineers
 
@@ -237,6 +257,53 @@ Plundering ends the route payments and the ore at once. The raider takes the gol
 - **Tanks and helicopters are exempt** from the cavalry rule, so they can still break a city.
 - **Flanking still starts with Military Tradition.** The support bonus stays at 2, so surrounding a unit beats standing in a line.
 - **How forts are detected:** the game has no direct test for an enemy standing in a fort. The bonus sits on the defender instead, and counts only while it defends on a fort, Roman Fort, Great Wall, Pa or Alcázar. The result should be the same, but only the game can confirm it.
+
+## The Commander
+
+**A leader you train in a city with an Armory. It fights like the light cavalry of its era and gives nearby land units +3 strength.** Data only, with its own switch.
+
+| | Commander | Great General |
+| --- | --- | --- |
+| How you get it | Trained, about 250 production in the Classical Era and rising as the game goes on | Great person points |
+| Bonus within 2 tiles | +3 strength, in every era | +5 strength and +1 movement, for units of two eras |
+| Fights | Yes, and can be killed | No |
+| Tile | Takes the combat unit's place | Stands with a combat unit |
+
+- **Strength and moves by era:** it copies Horseman, Courser, Cavalry, Tank and Modern Armor as you learn their technologies. It never needs an upgrade or horses.
+- **No adding up:** two Commanders count once, and a unit with a Great General's bonus gets nothing extra from a Commander.
+- **Recruiting:** the first time it stands next to a barbarian camp, the era's basic infantry joins you at your nearest city. It can do this once per era, with no button and no religion. It is the effect tribal villages use to hand out a Builder.
+- **Why not convert the barbarian itself:** the game's button for that belongs to Apostles and their religious charges. The other route, a Great General's effect, would keep converting every barbarian the Commander meets.
+- **Hunger:** with Food supply on, its +3 cuts the -5 to -2.
+- **Weak spots:** it counts as light cavalry, so Spearmen beat it. With Cavalry Raids on, it also gets -5 against cities.
+- **Look:** Horseman's model with the Great General's icon and portrait. The Great General's model probably has no attack animation. The model stays on horseback in later eras.
+
+Four things need the game to confirm them:
+
+1. Both new units show their borrowed models. New units can appear as Warriors, or not at all, when the art links fail.
+2. Strength and moves rise with each technology.
+3. The recruit arrives once per era, and saving and reloading does not bring another.
+4. A unit near both a Commander and a Great General gets +5, not +8.
+
+## Field siege works (experiment)
+
+**A Military Engineer standing in Woods outside your borders can build a Battering Ram and a Siege Tower on the spot.** Data only, off by default. It works in unowned and enemy land, because nothing is placed on the map.
+
+1. Move the engineer into Woods in unowned or enemy land.
+2. Click its promotion button and choose **Build a Battering Ram** or **Build a Siege Tower**.
+3. The unit appears and the engineer spends one build charge.
+
+- **One of each per engineer.** With 3 charges, that leaves one for a fort or a road. Unlimited copies are unsafe: without a script, nothing would stop an engineer from repeating the trick for free.
+- **Price:** no extra cost, because the engineer already costs production.
+- **Technology:** the ram needs Masonry and the tower Construction. Both end with Military Science, when Better Balanced Game retires them.
+- **Woods stay standing.** Only a script could clear them outside your borders.
+- **Why a promotion:** it is the one button that data can add to a unit. Apostles already choose a promotion as soon as they are trained, and Great Generals already create units on their own tile.
+
+Four things need the game to confirm them:
+
+1. The ram appears, although it and the engineer are both support units and normally cannot share a tile.
+2. The charge is spent and stays spent.
+3. An engineer can pick both promotions. Apostles start with one, and no unit we found starts with two.
+4. Saving and reloading does not create a second ram.
 
 ## Naval blockade (pack 2)
 
@@ -291,13 +358,15 @@ Check these in the game before relying on bridges:
 | Airlift | Assume they do not use it |
 | Radar sight | Applies automatically |
 | Radar blips | No benefit, because blips are drawn only for humans |
-| Supply lines | None, because the rule applies only to human players |
+| Food supply | Exempt from hunger. They may capture wagons, but should rarely build them |
 | Field medics | Can use them, but two medics may take the slots of a ram or siege tower in an attack |
 | Pillaging | The same rewards apply |
 | Commerce raiding | The same rules apply, but they may not seek routes out |
 | War Caravans | The ore rule and the production loss skip them. They get the route bonus, cheaper traders and extra routes |
 | Early forts and engineers | May build Armories and engineers earlier. Whether they place forts well is unknown |
 | Unit roles | The same rules apply. They will not know to keep cavalry away from forts |
+| Commander | They can train and use it as cavalry. They will not know to keep it near other units |
+| Field siege works | They may choose the promotions at random moments, which is harmless |
 | Pontoon bridges | May build stray ones, and may not plan routes over them. Give each a likely target on its own landmass |
 | Two units per tile | Assume they cannot use it well |
 
@@ -306,13 +375,15 @@ Check these in the game before relying on bridges:
 1. Load pack 1 with Better Balanced Game in a solo Gathering Storm game and check the logs for errors.
 2. Start in the Atomic Era and check airlift, radar sight, submarine detection, healing and plunder. Check the merge timing in an earlier start.
 3. Play 50 turns online with one save, one reload and one rejoin.
-4. Repeat the rejoin with the computer holding the empty seat. The supply line rule and the War Caravans penalties depend on who is human, so they are the likeliest desyncs.
+4. Repeat the rejoin with the computer holding the empty seat. The food supply rule and the War Caravans penalties depend on who is human, so they are the likeliest desyncs.
 5. Check medics: healing in enemy territory matches the table, two medics do not add up, and the medic links with a combat unit. Watch a computer attack on a walled city and count medics against rams.
 6. Turn on shared medic damage only after that passes. Check attacks and defences by melee and ranged units, a medic's death, and a unit that advances after a kill. Then repeat the save, reload and rejoin test.
 7. Pillage one tile of each kind and note the reward and whether health scales.
 8. Check War Caravans in this order. A distant mine sends nothing home. It sends 6 a turn while a trader built in the capital is within 3 tiles, and stops when that trader is plundered. A trader built elsewhere changes nothing. Then check the production paid at both ends of a route.
 9. Check the unit roles with the combat preview: a siege unit and a mounted unit against a unit in a fort, a mounted unit against a city, and an attack with two flanking units.
-10. Start pack 2 only after pack 1 passes.
+10. Check that the Commander and the Supply Wagon show their models. Then check hunger next to a farm, next to a wagon and away from both, and run the Commander's four checks.
+11. Turn on field siege works only after that passes, and run its four checks.
+12. Start pack 2 only after pack 1 passes.
 
 ## Draft data
 
@@ -354,23 +425,66 @@ INSERT OR IGNORE INTO TypeTags (Type, Tag) VALUES
 UPDATE UnitCommands SET PrereqCivic='CIVIC_EXPLORATION' WHERE CommandType='UNITCOMMAND_FORM_CORPS';
 UPDATE UnitCommands SET PrereqCivic='CIVIC_SCORCHED_EARTH' WHERE CommandType='UNITCOMMAND_FORM_ARMY';
 
--- 4. Supply lines: land units of human players heal 5 less a turn in enemy territory,
--- which cancels the free healing. Computer players keep it, so their invasions do not weaken.
-INSERT INTO Requirements (RequirementId, RequirementType) VALUES
-('CIVVI_REQUIRES_HUMAN', 'REQUIREMENT_PLAYER_IS_HUMAN'),
-('CIVVI_REQUIRES_LAND_UNIT', 'REQUIREMENT_UNIT_DOMAIN_MATCHES');
+-- 4. Food supply: from the Classical Era, land units of human players go hungry in enemy territory.
+-- Hungry units lose the free healing there and fight at -5. Next to a farm or a Supply Wagon they are fed.
+-- Friendly, neutral and unowned land is always fine. Computer players are exempt, so their invasions do not weaken.
+INSERT INTO Types (Type, Kind) VALUES
+('UNIT_CIVVI_SUPPLY_WAGON', 'KIND_UNIT'), ('ABILITY_CIVVI_HUNGRY', 'KIND_ABILITY');
+
+-- The Supply Wagon: a civilian like the Builder. It shares a tile with a combat unit, links with it, and can be captured
+-- and used by the enemy. It costs 1 population, as a Settler does, and needs the same city size.
+INSERT INTO Units (UnitType, Name, Description, BaseSightRange, BaseMoves, Domain, FormationClass, Cost, PopulationCost, PrereqPopulation,
+  CanCapture, PurchaseYield, Maintenance, PrereqTech, AdvisorType)
+SELECT 'UNIT_CIVVI_SUPPLY_WAGON', 'LOC_UNIT_CIVVI_SUPPLY_WAGON_NAME', 'LOC_UNIT_CIVVI_SUPPLY_WAGON_DESCRIPTION',
+  2, 2, 'DOMAIN_LAND', 'FORMATION_CLASS_CIVILIAN', 80, 1, PrereqPopulation, 0, 'YIELD_GOLD', 1, 'TECH_THE_WHEEL', 'ADVISOR_CONQUEST'
+FROM Units WHERE UnitType = 'UNIT_SETTLER';
+INSERT INTO UnitCaptures (CapturedUnitType, BecomesUnitType) VALUES ('UNIT_CIVVI_SUPPLY_WAGON', 'UNIT_CIVVI_SUPPLY_WAGON');
+INSERT INTO TypeTags (Type, Tag) VALUES
+('UNIT_CIVVI_SUPPLY_WAGON', 'CLASS_LANDCIVILIAN'), ('ABILITY_CIVVI_HUNGRY', 'CLASS_ALL_COMBAT_UNITS');
+
+-- Who and when: human players, once the game reaches the Classical Era.
+INSERT INTO Requirements (RequirementId, RequirementType, Inverse) VALUES
+('CIVVI_FOOD_HUMAN', 'REQUIREMENT_PLAYER_IS_HUMAN', 0),
+('CIVVI_FOOD_CLASSICAL', 'REQUIREMENT_GAME_ERA_ATLEAST_EXPANSION', 0),
+-- Where: land units in enemy territory, away from farms and wagons.
+('CIVVI_FOOD_LAND_UNIT', 'REQUIREMENT_UNIT_DOMAIN_MATCHES', 0),
+('CIVVI_FOOD_ENEMY_LAND', 'REQUIREMENT_UNIT_IN_ENEMY_TERRITORY', 0),
+('CIVVI_FOOD_NOT_ON_FARM', 'REQUIREMENT_PLOT_IMPROVEMENT_TYPE_MATCHES', 1),
+('CIVVI_FOOD_NO_FARM_NEAR', 'REQUIREMENT_PLOT_ADJACENT_IMPROVEMENT_TYPE_MATCHES', 1),
+('CIVVI_FOOD_NO_WAGON_NEAR', 'REQUIREMENT_PLOT_ADJACENT_FRIENDLY_UNIT_TYPE_MATCHES', 1);
 INSERT INTO RequirementArguments (RequirementId, Name, Value) VALUES
-('CIVVI_REQUIRES_LAND_UNIT', 'UnitDomain', 'DOMAIN_LAND');
+('CIVVI_FOOD_CLASSICAL', 'EraType', 'ERA_CLASSICAL'),
+('CIVVI_FOOD_LAND_UNIT', 'UnitDomain', 'DOMAIN_LAND'),
+('CIVVI_FOOD_NOT_ON_FARM', 'ImprovementType', 'IMPROVEMENT_FARM'),
+('CIVVI_FOOD_NO_FARM_NEAR', 'ImprovementType', 'IMPROVEMENT_FARM'),
+('CIVVI_FOOD_NO_WAGON_NEAR', 'UnitType', 'UNIT_CIVVI_SUPPLY_WAGON'), ('CIVVI_FOOD_NO_WAGON_NEAR', 'IncludeCenter', '1');
 INSERT INTO RequirementSets (RequirementSetId, RequirementSetType) VALUES
-('CIVVI_IS_HUMAN', 'REQUIREMENTSET_TEST_ALL'), ('CIVVI_IS_LAND_UNIT', 'REQUIREMENTSET_TEST_ALL');
+('CIVVI_FOOD_RULE_ACTIVE', 'REQUIREMENTSET_TEST_ALL'), ('CIVVI_FOOD_UNIT_HUNGRY', 'REQUIREMENTSET_TEST_ALL');
+-- To make unowned land hungry too, swap CIVVI_FOOD_ENEMY_LAND below for REQUIRES_UNIT_NOT_IN_OWNER_TERRITORY.
 INSERT INTO RequirementSetRequirements (RequirementSetId, RequirementId) VALUES
-('CIVVI_IS_HUMAN', 'CIVVI_REQUIRES_HUMAN'), ('CIVVI_IS_LAND_UNIT', 'CIVVI_REQUIRES_LAND_UNIT');
+('CIVVI_FOOD_RULE_ACTIVE', 'CIVVI_FOOD_HUMAN'), ('CIVVI_FOOD_RULE_ACTIVE', 'CIVVI_FOOD_CLASSICAL'),
+('CIVVI_FOOD_UNIT_HUNGRY', 'CIVVI_FOOD_LAND_UNIT'), ('CIVVI_FOOD_UNIT_HUNGRY', 'CIVVI_FOOD_ENEMY_LAND'),
+('CIVVI_FOOD_UNIT_HUNGRY', 'CIVVI_FOOD_NOT_ON_FARM'), ('CIVVI_FOOD_UNIT_HUNGRY', 'CIVVI_FOOD_NO_FARM_NEAR'),
+('CIVVI_FOOD_UNIT_HUNGRY', 'CIVVI_FOOD_NO_WAGON_NEAR');
+
+-- What: an ability named Hungry, so the player sees it on the unit. It comes and goes as the unit moves, like a Great
+-- General's bonus. Several wagons cannot add up, because being fed only takes Hungry away. Medics heal hungry units as usual.
+INSERT INTO UnitAbilities (UnitAbilityType, Name, Description, Inactive, Permanent) VALUES
+('ABILITY_CIVVI_HUNGRY', 'LOC_ABILITY_CIVVI_HUNGRY_NAME', 'LOC_ABILITY_CIVVI_HUNGRY_DESCRIPTION', 1, 0);
 INSERT INTO Modifiers (ModifierId, ModifierType, OwnerRequirementSetId, SubjectRequirementSetId) VALUES
-('CIVVI_NO_ENEMY_LAND_HEAL', 'MODIFIER_PLAYER_UNITS_ADJUST_HEAL_PER_TURN', 'CIVVI_IS_HUMAN', 'CIVVI_IS_LAND_UNIT');
+('CIVVI_FOOD_GRANT_HUNGRY', 'MODIFIER_PLAYER_UNITS_GRANT_ABILITY', 'CIVVI_FOOD_RULE_ACTIVE', 'CIVVI_FOOD_UNIT_HUNGRY'),
+('CIVVI_FOOD_HUNGRY_STRENGTH', 'MODIFIER_UNIT_ADJUST_COMBAT_STRENGTH', NULL, NULL),
+('CIVVI_FOOD_HUNGRY_HEALING', 'MODIFIER_PLAYER_UNIT_ADJUST_HEAL_PER_TURN', NULL, NULL);
 INSERT INTO ModifierArguments (ModifierId, Name, Value) VALUES
-('CIVVI_NO_ENEMY_LAND_HEAL', 'Type', 'ENEMY'), ('CIVVI_NO_ENEMY_LAND_HEAL', 'Amount', '-5');
-INSERT INTO TraitModifiers (TraitType, ModifierId) VALUES
-('TRAIT_LEADER_MAJOR_CIV', 'CIVVI_NO_ENEMY_LAND_HEAL');
+('CIVVI_FOOD_GRANT_HUNGRY', 'AbilityType', 'ABILITY_CIVVI_HUNGRY'),
+('CIVVI_FOOD_HUNGRY_STRENGTH', 'Amount', '-5'), ('CIVVI_FOOD_HUNGRY_HEALING', 'Type', 'ENEMY');
+INSERT INTO ModifierArguments (ModifierId, Name, Value)
+SELECT 'CIVVI_FOOD_HUNGRY_HEALING', 'Amount', '-' || Value FROM GlobalParameters WHERE Name = 'COMBAT_HEAL_LAND_ENEMY';
+INSERT INTO ModifierStrings (ModifierId, Context, Text) VALUES
+('CIVVI_FOOD_HUNGRY_STRENGTH', 'Preview', 'LOC_CIVVI_FOOD_HUNGRY_PREVIEW');
+INSERT INTO UnitAbilityModifiers (UnitAbilityType, ModifierId) VALUES
+('ABILITY_CIVVI_HUNGRY', 'CIVVI_FOOD_HUNGRY_STRENGTH'), ('ABILITY_CIVVI_HUNGRY', 'CIVVI_FOOD_HUNGRY_HEALING');
+INSERT INTO TraitModifiers (TraitType, ModifierId) VALUES ('TRAIT_LEADER_MAJOR_CIV', 'CIVVI_FOOD_GRANT_HUNGRY');
 
 -- 5. Commerce raiding: foreign routes earn 3 more gold, raiders plunder 50% more.
 -- OR IGNORE: WarCaravans.sql adds the same raider ability.
@@ -793,4 +907,180 @@ INSERT INTO RequirementSetRequirements (RequirementSetId, RequirementId) VALUES
 ('CIVVI_FORT_VS_SIEGE', 'PLAYER_IS_DEFENDER_REQUIREMENTS'),
 ('CIVVI_FORT_VS_SIEGE', 'CIVVI_REQUIRES_IN_FORT'),
 ('CIVVI_FORT_VS_SIEGE', 'OPPONENT_SIEGE_REQUIREMENT');
+
+-- 17. Field siege works (experiment, off by default): a Military Engineer builds a Battering Ram and a Siege Tower
+-- from woods outside its own territory, one build charge each. Works in unowned and enemy land, because
+-- nothing is placed on the map. The woods stay: data cannot remove them.
+-- The button is a promotion. Like Apostles, engineers start with promotions to choose: one of each kind.
+INSERT INTO Types (Type, Kind) VALUES
+('PROMOTION_CLASS_CIVVI_ENGINEER', 'KIND_PROMOTION_CLASS'),
+('PROMOTION_CIVVI_BUILD_RAM', 'KIND_PROMOTION'), ('PROMOTION_CIVVI_BUILD_TOWER', 'KIND_PROMOTION');
+INSERT INTO UnitPromotionClasses (PromotionClassType, Name) VALUES
+('PROMOTION_CLASS_CIVVI_ENGINEER', 'LOC_PROMOTION_CLASS_CIVVI_ENGINEER_NAME');
+INSERT INTO UnitPromotions (UnitPromotionType, Name, Description, Level, PromotionClass) VALUES
+('PROMOTION_CIVVI_BUILD_RAM', 'LOC_PROMOTION_CIVVI_BUILD_RAM_NAME', 'LOC_PROMOTION_CIVVI_BUILD_RAM_DESCRIPTION', 1, 'PROMOTION_CLASS_CIVVI_ENGINEER'),
+('PROMOTION_CIVVI_BUILD_TOWER', 'LOC_PROMOTION_CIVVI_BUILD_TOWER_NAME', 'LOC_PROMOTION_CIVVI_BUILD_TOWER_DESCRIPTION', 1, 'PROMOTION_CLASS_CIVVI_ENGINEER');
+UPDATE Units SET PromotionClass = 'PROMOTION_CLASS_CIVVI_ENGINEER', InitialLevel = 3, NumRandomChoices = 2
+WHERE UnitType = 'UNIT_MILITARY_ENGINEER';
+
+-- Where and when: in woods, outside the owner's territory, with the unit's own technology, before Military Science.
+INSERT INTO Requirements (RequirementId, RequirementType, Inverse) VALUES
+('CIVVI_REQUIRES_RAM_TECH', 'REQUIREMENT_PLAYER_HAS_TECHNOLOGY', 0),
+('CIVVI_REQUIRES_TOWER_TECH', 'REQUIREMENT_PLAYER_HAS_TECHNOLOGY', 0),
+('CIVVI_REQUIRES_NO_MILITARY_SCIENCE', 'REQUIREMENT_PLAYER_HAS_TECHNOLOGY', 1);
+INSERT INTO RequirementArguments (RequirementId, Name, Value) VALUES
+('CIVVI_REQUIRES_NO_MILITARY_SCIENCE', 'TechnologyType', 'TECH_MILITARY_SCIENCE');
+INSERT INTO RequirementArguments (RequirementId, Name, Value)
+SELECT 'CIVVI_REQUIRES_RAM_TECH', 'TechnologyType', PrereqTech FROM Units WHERE UnitType = 'UNIT_BATTERING_RAM'
+UNION ALL SELECT 'CIVVI_REQUIRES_TOWER_TECH', 'TechnologyType', PrereqTech FROM Units WHERE UnitType = 'UNIT_SIEGE_TOWER';
+INSERT INTO RequirementSets (RequirementSetId, RequirementSetType) VALUES
+('CIVVI_CAN_BUILD_RAM', 'REQUIREMENTSET_TEST_ALL'), ('CIVVI_CAN_BUILD_TOWER', 'REQUIREMENTSET_TEST_ALL');
+INSERT INTO RequirementSetRequirements (RequirementSetId, RequirementId) VALUES
+('CIVVI_CAN_BUILD_RAM', 'PLOT_IS_FOREST_REQUIREMENT'),
+('CIVVI_CAN_BUILD_RAM', 'REQUIRES_UNIT_NOT_IN_OWNER_TERRITORY'),
+('CIVVI_CAN_BUILD_RAM', 'CIVVI_REQUIRES_NO_MILITARY_SCIENCE'),
+('CIVVI_CAN_BUILD_RAM', 'CIVVI_REQUIRES_RAM_TECH'),
+('CIVVI_CAN_BUILD_TOWER', 'PLOT_IS_FOREST_REQUIREMENT'),
+('CIVVI_CAN_BUILD_TOWER', 'REQUIRES_UNIT_NOT_IN_OWNER_TERRITORY'),
+('CIVVI_CAN_BUILD_TOWER', 'CIVVI_REQUIRES_NO_MILITARY_SCIENCE'),
+('CIVVI_CAN_BUILD_TOWER', 'CIVVI_REQUIRES_TOWER_TECH');
+
+-- The unit comes from the same effect Great Generals use to raise one. RunOnce and Permanent as they have it,
+-- so each promotion pays out once and the spent charge does not come back when the engineer moves on.
+INSERT INTO Modifiers (ModifierId, ModifierType, RunOnce, Permanent, SubjectRequirementSetId) VALUES
+('CIVVI_BUILD_RAM', 'MODIFIER_PLAYER_UNIT_GRANT_UNIT_WITH_EXPERIENCE', 1, 1, 'CIVVI_CAN_BUILD_RAM'),
+('CIVVI_BUILD_RAM_CHARGE', 'MODIFIER_UNIT_ADJUST_BUILDER_CHARGES', 1, 1, 'CIVVI_CAN_BUILD_RAM'),
+('CIVVI_BUILD_TOWER', 'MODIFIER_PLAYER_UNIT_GRANT_UNIT_WITH_EXPERIENCE', 1, 1, 'CIVVI_CAN_BUILD_TOWER'),
+('CIVVI_BUILD_TOWER_CHARGE', 'MODIFIER_UNIT_ADJUST_BUILDER_CHARGES', 1, 1, 'CIVVI_CAN_BUILD_TOWER');
+INSERT INTO ModifierArguments (ModifierId, Name, Value) VALUES
+('CIVVI_BUILD_RAM', 'UnitType', 'UNIT_BATTERING_RAM'), ('CIVVI_BUILD_RAM', 'Experience', '0'),
+('CIVVI_BUILD_RAM', 'UniqueOverride', '1'),
+('CIVVI_BUILD_TOWER', 'UnitType', 'UNIT_SIEGE_TOWER'), ('CIVVI_BUILD_TOWER', 'Experience', '0'),
+('CIVVI_BUILD_TOWER', 'UniqueOverride', '1'),
+('CIVVI_BUILD_RAM_CHARGE', 'Amount', '-1'), ('CIVVI_BUILD_TOWER_CHARGE', 'Amount', '-1');
+INSERT INTO UnitPromotionModifiers (UnitPromotionType, ModifierId) VALUES
+('PROMOTION_CIVVI_BUILD_RAM', 'CIVVI_BUILD_RAM'), ('PROMOTION_CIVVI_BUILD_RAM', 'CIVVI_BUILD_RAM_CHARGE'),
+('PROMOTION_CIVVI_BUILD_TOWER', 'CIVVI_BUILD_TOWER'), ('PROMOTION_CIVVI_BUILD_TOWER', 'CIVVI_BUILD_TOWER_CHARGE');
+
+-- 18. The Commander: one trained leader who fights like the cavalry of the era, gives nearby land units +3
+-- (a Great General gives +5) and recruits at barbarian camps. Needs an Armory.
+INSERT INTO Types (Type, Kind) VALUES
+('UNIT_CIVVI_COMMANDER', 'KIND_UNIT'),
+('ABILITY_CIVVI_COMMANDER', 'KIND_ABILITY'), ('ABILITY_CIVVI_COMMANDER_STRENGTH', 'KIND_ABILITY');
+INSERT INTO Tags (Tag, Vocabulary) VALUES ('CLASS_CIVVI_COMMANDER', 'ABILITY_CLASS');
+
+-- Starts as a Horseman without the horses, and arrives with the Armory's technology.
+-- The price rises with the game: about 250 in the Classical Era, 400 in the Industrial Era and 600 at the end.
+INSERT INTO Units (UnitType, Name, Description, BaseSightRange, BaseMoves, Combat, Domain, FormationClass, PromotionClass,
+  ZoneOfControl, Cost, CostProgressionModel, CostProgressionParam1, PurchaseYield, Maintenance, PrereqTech, AdvisorType)
+SELECT 'UNIT_CIVVI_COMMANDER', 'LOC_UNIT_CIVVI_COMMANDER_NAME', 'LOC_UNIT_CIVVI_COMMANDER_DESCRIPTION',
+  h.BaseSightRange, h.BaseMoves, h.Combat, h.Domain, h.FormationClass, h.PromotionClass,
+  1, 180, 'COST_PROGRESSION_GAME_PROGRESS', 250, 'YIELD_GOLD', 4,
+  (SELECT PrereqTech FROM Buildings WHERE BuildingType = 'BUILDING_ARMORY'), 'ADVISOR_CONQUEST'
+FROM Units h WHERE h.UnitType = 'UNIT_HORSEMAN';
+INSERT INTO Unit_BuildingPrereqs (Unit, PrereqBuilding) VALUES ('UNIT_CIVVI_COMMANDER', 'BUILDING_ARMORY');
+INSERT INTO UnitAiInfos (UnitType, AiType) VALUES
+('UNIT_CIVVI_COMMANDER', 'UNITAI_COMBAT'), ('UNIT_CIVVI_COMMANDER', 'UNITTYPE_LAND_COMBAT'),
+('UNIT_CIVVI_COMMANDER', 'UNITTYPE_MELEE'), ('UNIT_CIVVI_COMMANDER', 'UNITTYPE_CAVALRY');
+-- Light cavalry in every way: promotions, training bonuses and anti-cavalry weaknesses. If Cavalry Raids is on, that rule too.
+INSERT INTO TypeTags (Type, Tag) VALUES
+('UNIT_CIVVI_COMMANDER', 'CLASS_LIGHT_CAVALRY'), ('UNIT_CIVVI_COMMANDER', 'CLASS_CIVVI_COMMANDER'),
+('ABILITY_CIVVI_COMMANDER', 'CLASS_CIVVI_COMMANDER');
+INSERT OR IGNORE INTO TypeTags (Type, Tag)
+SELECT 'UNIT_CIVVI_COMMANDER', Tag FROM Tags WHERE Tag = 'CLASS_CIVVI_MOUNTED';
+INSERT INTO UnitAbilities (UnitAbilityType, Name, Description, Inactive, Permanent) VALUES
+('ABILITY_CIVVI_COMMANDER', 'LOC_ABILITY_CIVVI_COMMANDER_NAME', 'LOC_ABILITY_CIVVI_COMMANDER_DESCRIPTION', 0, 1),
+('ABILITY_CIVVI_COMMANDER_STRENGTH', 'LOC_UNIT_CIVVI_COMMANDER_NAME', 'LOC_ABILITY_CIVVI_COMMANDER_STRENGTH_DESCRIPTION', 1, 0);
+
+-- Technologies used below, as "has it" and "does not have it yet". Read from the units, so other mods' changes carry over.
+INSERT INTO Requirements (RequirementId, RequirementType, Inverse)
+SELECT DISTINCT 'CIVVI_COMMANDER_HAS_' || PrereqTech, 'REQUIREMENT_PLAYER_HAS_TECHNOLOGY', 0 FROM Units WHERE PrereqTech IS NOT NULL AND UnitType IN
+('UNIT_COURSER', 'UNIT_CAVALRY', 'UNIT_TANK', 'UNIT_MODERN_ARMOR', 'UNIT_SWORDSMAN', 'UNIT_MAN_AT_ARMS', 'UNIT_MUSKETMAN', 'UNIT_LINE_INFANTRY', 'UNIT_INFANTRY', 'UNIT_MECHANIZED_INFANTRY')
+UNION SELECT DISTINCT 'CIVVI_COMMANDER_LACKS_' || PrereqTech, 'REQUIREMENT_PLAYER_HAS_TECHNOLOGY', 1 FROM Units WHERE PrereqTech IS NOT NULL AND UnitType IN
+('UNIT_SWORDSMAN', 'UNIT_MAN_AT_ARMS', 'UNIT_MUSKETMAN', 'UNIT_LINE_INFANTRY', 'UNIT_INFANTRY', 'UNIT_MECHANIZED_INFANTRY');
+INSERT INTO RequirementArguments (RequirementId, Name, Value)
+SELECT RequirementId, 'TechnologyType', REPLACE(REPLACE(RequirementId, 'CIVVI_COMMANDER_HAS_', ''), 'CIVVI_COMMANDER_LACKS_', '')
+FROM Requirements WHERE RequirementId LIKE 'CIVVI_COMMANDER_HAS_%' OR RequirementId LIKE 'CIVVI_COMMANDER_LACKS_%';
+
+-- Strength and moves follow Horseman, Courser, Cavalry, Tank and Modern Armor. Each step adds the difference to the
+-- one before, as soon as the player knows the technology. No upgrade to pay for.
+INSERT INTO RequirementSets (RequirementSetId, RequirementSetType)
+SELECT 'CIVVI_COMMANDER_AGE_' || UnitType, 'REQUIREMENTSET_TEST_ALL' FROM Units
+WHERE UnitType IN ('UNIT_COURSER', 'UNIT_CAVALRY', 'UNIT_TANK', 'UNIT_MODERN_ARMOR');
+INSERT INTO RequirementSetRequirements (RequirementSetId, RequirementId)
+SELECT 'CIVVI_COMMANDER_AGE_' || UnitType, 'CIVVI_COMMANDER_HAS_' || PrereqTech FROM Units
+WHERE UnitType IN ('UNIT_COURSER', 'UNIT_CAVALRY', 'UNIT_TANK', 'UNIT_MODERN_ARMOR');
+INSERT INTO Modifiers (ModifierId, ModifierType, SubjectRequirementSetId)
+SELECT 'CIVVI_COMMANDER_COMBAT_' || UnitType, 'MODIFIER_UNIT_ADJUST_BASE_COMBAT_STRENGTH', 'CIVVI_COMMANDER_AGE_' || UnitType FROM Units
+WHERE UnitType IN ('UNIT_COURSER', 'UNIT_CAVALRY', 'UNIT_TANK', 'UNIT_MODERN_ARMOR');
+INSERT INTO ModifierArguments (ModifierId, Name, Value)
+SELECT 'CIVVI_COMMANDER_COMBAT_' || u.UnitType, 'Amount', u.Combat - (SELECT MAX(p.Combat) FROM Units p WHERE p.Combat < u.Combat
+  AND p.UnitType IN ('UNIT_HORSEMAN', 'UNIT_COURSER', 'UNIT_CAVALRY', 'UNIT_TANK', 'UNIT_MODERN_ARMOR'))
+FROM Units u WHERE u.UnitType IN ('UNIT_COURSER', 'UNIT_CAVALRY', 'UNIT_TANK', 'UNIT_MODERN_ARMOR');
+INSERT INTO Modifiers (ModifierId, ModifierType, SubjectRequirementSetId)
+SELECT 'CIVVI_COMMANDER_MOVES_' || u.UnitType, 'MODIFIER_PLAYER_UNIT_ADJUST_MOVEMENT', 'CIVVI_COMMANDER_AGE_' || u.UnitType
+FROM Units u WHERE u.UnitType IN ('UNIT_COURSER', 'UNIT_CAVALRY', 'UNIT_TANK', 'UNIT_MODERN_ARMOR')
+AND u.BaseMoves > (SELECT MAX(p.BaseMoves) FROM Units p WHERE p.Combat < u.Combat
+  AND p.UnitType IN ('UNIT_HORSEMAN', 'UNIT_COURSER', 'UNIT_CAVALRY', 'UNIT_TANK', 'UNIT_MODERN_ARMOR'));
+INSERT INTO ModifierArguments (ModifierId, Name, Value)
+SELECT 'CIVVI_COMMANDER_MOVES_' || u.UnitType, 'Amount', u.BaseMoves - (SELECT MAX(p.BaseMoves) FROM Units p WHERE p.Combat < u.Combat
+  AND p.UnitType IN ('UNIT_HORSEMAN', 'UNIT_COURSER', 'UNIT_CAVALRY', 'UNIT_TANK', 'UNIT_MODERN_ARMOR'))
+FROM Units u WHERE 'CIVVI_COMMANDER_MOVES_' || u.UnitType IN (SELECT ModifierId FROM Modifiers);
+
+-- The aura: +3 to land units within 2 tiles, in every era, without a movement bonus. Two Commanders do not add up,
+-- a Commander does not boost another one or itself, and a unit that already has a Great General's +5 gets nothing extra.
+INSERT INTO TypeTags (Type, Tag)
+SELECT 'ABILITY_CIVVI_COMMANDER_STRENGTH', Tag FROM TypeTags WHERE Type = 'ABILITY_GREAT_GENERAL_STRENGTH';
+INSERT INTO Requirements (RequirementId, RequirementType, Inverse) VALUES
+('CIVVI_COMMANDER_NEAR', 'REQUIREMENT_PLOT_ADJACENT_TO_OWNER', 0),
+('CIVVI_COMMANDER_LAND', 'REQUIREMENT_UNIT_DOMAIN_MATCHES', 0),
+('CIVVI_COMMANDER_NOT_ITSELF', 'REQUIREMENT_UNIT_TAG_MATCHES', 1),
+('CIVVI_COMMANDER_NO_GENERAL', 'REQUIREMENT_UNIT_HAS_ABILITY', 1);
+INSERT INTO RequirementArguments (RequirementId, Name, Value) VALUES
+('CIVVI_COMMANDER_NEAR', 'MinDistance', '0'), ('CIVVI_COMMANDER_NEAR', 'MaxDistance', '2'),
+('CIVVI_COMMANDER_LAND', 'UnitDomain', 'DOMAIN_LAND'),
+('CIVVI_COMMANDER_NOT_ITSELF', 'Tag', 'CLASS_CIVVI_COMMANDER'),
+('CIVVI_COMMANDER_NO_GENERAL', 'UnitAbilityType', 'ABILITY_GREAT_GENERAL_STRENGTH');
+INSERT INTO RequirementSets (RequirementSetId, RequirementSetType) VALUES
+('CIVVI_COMMANDER_AURA', 'REQUIREMENTSET_TEST_ALL'), ('CIVVI_COMMANDER_AURA_ALONE', 'REQUIREMENTSET_TEST_ALL');
+INSERT INTO RequirementSetRequirements (RequirementSetId, RequirementId) VALUES
+('CIVVI_COMMANDER_AURA', 'CIVVI_COMMANDER_NEAR'), ('CIVVI_COMMANDER_AURA', 'CIVVI_COMMANDER_LAND'),
+('CIVVI_COMMANDER_AURA', 'CIVVI_COMMANDER_NOT_ITSELF'),
+('CIVVI_COMMANDER_AURA_ALONE', 'CIVVI_COMMANDER_NO_GENERAL');
+INSERT INTO Modifiers (ModifierId, ModifierType, SubjectRequirementSetId, SubjectStackLimit) VALUES
+('CIVVI_COMMANDER_AURA', 'MODIFIER_PLAYER_UNITS_GRANT_ABILITY', 'CIVVI_COMMANDER_AURA', 1),
+('CIVVI_COMMANDER_STRENGTH', 'MODIFIER_UNIT_ADJUST_COMBAT_STRENGTH', 'CIVVI_COMMANDER_AURA_ALONE', NULL);
+INSERT INTO ModifierArguments (ModifierId, Name, Value) VALUES
+('CIVVI_COMMANDER_AURA', 'AbilityType', 'ABILITY_CIVVI_COMMANDER_STRENGTH'), ('CIVVI_COMMANDER_STRENGTH', 'Amount', '3');
+INSERT INTO ModifierStrings (ModifierId, Context, Text) VALUES
+('CIVVI_COMMANDER_STRENGTH', 'Preview', 'LOC_CIVVI_COMMANDER_STRENGTH_PREVIEW');
+
+-- Recruiting: the first time in each era that a Commander stands next to a barbarian camp, the era's basic infantry
+-- joins at the player's nearest city. This is the effect tribal villages use to hand out a builder. RunOnce keeps it to
+-- one unit for each step from Warrior to Mechanized Infantry.
+INSERT INTO Requirements (RequirementId, RequirementType) VALUES
+('CIVVI_COMMANDER_AT_CAMP', 'REQUIREMENT_PLOT_ADJACENT_IMPROVEMENT_TYPE_MATCHES');
+INSERT INTO RequirementArguments (RequirementId, Name, Value) VALUES
+('CIVVI_COMMANDER_AT_CAMP', 'ImprovementType', 'IMPROVEMENT_BARBARIAN_CAMP');
+INSERT INTO RequirementSets (RequirementSetId, RequirementSetType)
+SELECT 'CIVVI_COMMANDER_RECRUIT_' || UnitType, 'REQUIREMENTSET_TEST_ALL' FROM Units WHERE UnitType IN
+('UNIT_WARRIOR', 'UNIT_SWORDSMAN', 'UNIT_MAN_AT_ARMS', 'UNIT_MUSKETMAN', 'UNIT_LINE_INFANTRY', 'UNIT_INFANTRY', 'UNIT_MECHANIZED_INFANTRY');
+INSERT INTO RequirementSetRequirements (RequirementSetId, RequirementId)
+SELECT RequirementSetId, 'CIVVI_COMMANDER_AT_CAMP' FROM RequirementSets WHERE RequirementSetId LIKE 'CIVVI_COMMANDER_RECRUIT_%'
+UNION SELECT 'CIVVI_COMMANDER_RECRUIT_' || UnitType, 'CIVVI_COMMANDER_HAS_' || PrereqTech FROM Units WHERE PrereqTech IS NOT NULL
+AND 'CIVVI_COMMANDER_RECRUIT_' || UnitType IN (SELECT RequirementSetId FROM RequirementSets)
+UNION SELECT 'CIVVI_COMMANDER_RECRUIT_' || u.UnitType, 'CIVVI_COMMANDER_LACKS_' || better.PrereqTech FROM Units u JOIN Units better ON better.Combat > u.Combat
+WHERE 'CIVVI_COMMANDER_RECRUIT_' || u.UnitType IN (SELECT RequirementSetId FROM RequirementSets)
+AND 'CIVVI_COMMANDER_RECRUIT_' || better.UnitType IN (SELECT RequirementSetId FROM RequirementSets);
+INSERT INTO Modifiers (ModifierId, ModifierType, RunOnce, Permanent, OwnerRequirementSetId)
+SELECT RequirementSetId, 'MODIFIER_SINGLE_CITY_GRANT_UNIT_IN_NEAREST_CITY', 1, 1, RequirementSetId
+FROM RequirementSets WHERE RequirementSetId LIKE 'CIVVI_COMMANDER_RECRUIT_%';
+INSERT INTO ModifierArguments (ModifierId, Name, Value)
+SELECT ModifierId, 'UnitType', REPLACE(ModifierId, 'CIVVI_COMMANDER_RECRUIT_', '') FROM Modifiers WHERE ModifierId LIKE 'CIVVI_COMMANDER_RECRUIT_%'
+UNION SELECT ModifierId, 'Amount', '1' FROM Modifiers WHERE ModifierId LIKE 'CIVVI_COMMANDER_RECRUIT_%';
+
+-- Everything the Commander does hangs on its one visible ability.
+INSERT INTO UnitAbilityModifiers (UnitAbilityType, ModifierId)
+SELECT CASE ModifierId WHEN 'CIVVI_COMMANDER_STRENGTH' THEN 'ABILITY_CIVVI_COMMANDER_STRENGTH' ELSE 'ABILITY_CIVVI_COMMANDER' END, ModifierId
+FROM Modifiers WHERE ModifierId LIKE 'CIVVI_COMMANDER_%';
 ```

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameInfo>
+  <IconAliases>
+    <Row Name="ICON_PROMOTION_CIVVI_BUILD_RAM" OtherName="ICON_UNIT_BATTERING_RAM"/>
+    <Row Name="ICON_PROMOTION_CIVVI_BUILD_TOWER" OtherName="ICON_UNIT_SIEGE_TOWER"/>
+  </IconAliases>
+</GameInfo>

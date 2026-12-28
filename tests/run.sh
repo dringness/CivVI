@@ -22,15 +22,16 @@ pkg() { # NAME VERSION COMMIT
   mkdir -p "$T/$1/mods"; cp -R "$REPO/tests/fixture/$F" "$T/$1/mods/"; echo "$2" > "$T/$1/VERSION"
   printf '# c\n\nRemote me/mod %s 1 %s\n' "$3" "$(fp "$T/r/$3" Remote)" > "$T/$1/mods.list"; printf '# c\n111 Needed Mod\n' > "$T/$1/workshop.list"
 }
-pkg v1 1.0 c1; mkdir "$T/v1/mods/dropped mod"; echo x > "$T/v1/mods/dropped mod/a.sql"
-pkg v2 2.0 c2; echo '<!-- v2 -->' >> "$T/v2/mods/$F/text.xml"
+drafts() { mkdir -p "$T/$1/drafts/Draft"; echo notes > "$T/$1/drafts/README.md"; echo "$2" > "$T/$1/drafts/Draft/a.sql"; }
+pkg v1 1.0 c1; drafts v1 d1; mkdir "$T/v1/mods/dropped mod"; echo x > "$T/v1/mods/dropped mod/a.sql"
+pkg v2 2.0 c2; drafts v2 d2; echo '<!-- v2 -->' >> "$T/v2/mods/$F/text.xml"
 pkg bad 3.0 c1; sed -i.bak 's/ 1 .*/ 1 0000/' "$T/bad/mods.list"
 cp -R "$T/v2" "$T/www/CivVI-main"; (cd "$T/www" && tar -czf p.tgz CivVI-main)
 PORT=$((20000 + RANDOM % 20000)); python3 -m http.server "$PORT" --bind 127.0.0.1 --directory "$T/www" >"$T/web" 2>&1 & SRV=$!; sleep 1
 export CIVVI_MODS_URL="http://127.0.0.1:$PORT"
 
 suite() { # NAME USER_FOLDER
-  echo "== $1"; local h="$T/$1" c1 c2 c3; local civ="$h/$2"; local M="$civ/Mods" D="$civ/CivVI-2P-installer"
+  echo "== $1"; local h="$T/$1" c1 c2 c3 c4; local civ="$h/$2"; local M="$civ/Mods" D="$civ/CivVI-2P-installer"
   local lib="$h/second library"; local W="$lib/steamapps/workshop/content/289070"
   run() { HOME="$h" bash "$REPO/install.sh" "$@" > "$T/out" 2>&1; }
   mkdir -p "$h"
@@ -51,7 +52,13 @@ suite() { # NAME USER_FOLDER
   ok "warns about a second Workshop copy" 'run check && grep -A9 "Workshop copy" "$T/out" | grep -q "^  Remote"'; rm -r "$W/222"
   touch "$M/Remote/.DS_Store"; ok "system files do not change the code" 'run check && [ "$(code)" = "$c2" ]'
   : > "$T/web"; ok "reinstall skips downloads that are current" 'run install --source "$T/v1" && [ "$(code)" = "$c2" ] && ! grep -q mod/tar.gz "$T/web"'
-  cp -R "$M" "$T/before"
+  ok "a normal install leaves the drafts out" '[ ! -e "$M/Draft" ] && ! grep -qi "play test" "$T/out"'
+  rm "$M/Remote/.DS_Store"; cp -R "$M" "$T/before"
+  ok "play test adds the drafts and keeps the rest" 'run playtest --source "$T/v1" && diff -r "$T/v1/drafts/Draft" "$M/Draft" && [ ! -e "$M/README.md" ] && [ -f "$M/Remote/a.sql" ] && grep -q "Version 1.0 play test" "$T/out"'; c4=$(code)
+  ok "play test has its own code, and check agrees" '[ -n "$c4" ] && [ "$c4" != "$c2" ] && run check && [ "$(code)" = "$c4" ] && grep -q "play test" "$T/out"'
+  ok "play test updates the drafts" 'run playtest --source "$T/v2" && grep -q d2 "$M/Draft/a.sql" && [ "$(code)" != "$c4" ] && run playtest --source "$T/v1" && [ "$(code)" = "$c4" ]'
+  ok "a normal install takes the drafts out again" 'run install --source "$T/v1" && [ "$(code)" = "$c2" ] && diff -r "$T/before" "$M"'
+  ok "play test without drafts changes nothing" '! run playtest --source "$T/bad" && grep -q "no play test mods" "$T/out" && diff -r "$T/before" "$M"'
   ok "wrong download changes nothing" '! run install --source "$T/bad" && grep -q "not the exact version" "$T/out" && diff -r "$T/before" "$M"'
   ok "failed download changes nothing" '! CIVVI_MODS_URL="http://127.0.0.1:1" run install --source "$T/v2" && grep -q "Download failed" "$T/out" && diff -r "$T/before" "$M"'
   ok "broken package changes nothing" '! run install --source "$T/www" && diff -r "$T/before" "$M"'; rm -rf "$T/before"
@@ -64,7 +71,7 @@ suite() { # NAME USER_FOLDER
   ok "second uninstall is harmless" 'run uninstall && grep -q "not installed" "$T/out"'
   rm -rf "$civ"; mkdir -p "$civ"
   ok "clean Mac gives the same code" 'run install --source "$T/v2" && [ "$(code)" = "$c3" ]'
-  ok "uninstall leaves no trace on a clean Mac" 'run uninstall && [ -z "$(ls -A "$M")" ] && [ ! -e "$D" ]'
+  ok "uninstall leaves no trace on a clean Mac, also after a play test" 'run playtest --source "$T/v2" && [ -d "$M/Draft" ] && run uninstall && [ -z "$(ls -A "$M")" ] && [ ! -e "$D" ]'
 }
 suite "outer folder" "$S/$G"
 suite "inner folder" "$S/$G/$G"
@@ -76,6 +83,7 @@ if [ "${1:-}" = --real ]; then
   ok "licenses are included" '[ -f "$M/BetterBalancedGame/LICENSE" ] && [ -f "$M/BetterBalancedMaps/license.txt" ] && [ -f "$M/BetterBalancedMaps/notice.txt" ]'
   sed -n '/Done/,$p' "$T/out" | sed 's/^/      /'
   ok "check" 'run check'
+  ok "play test installs all of our drafts" 'run playtest --source "$REPO" && for d in "$REPO"/drafts/*/; do diff -r "$d" "$M/$(basename "$d")" || return 1; done && run check'
   ok "update repairs only the damaged mod" 'echo x >> "$M/BetterBalancedGame/LICENSE"; run install --source "$REPO" && grep -q "BetterBalancedMaps is already" "$T/out" && run check'
   ok "uninstall" 'run uninstall && [ -z "$(ls -A "$M")" ]'
 fi

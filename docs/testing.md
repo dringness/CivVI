@@ -2,7 +2,7 @@
 
 `tests/run.sh` tests the installer, and `tests/check_mods.py` checks our own mods without the game. Neither shows that a mod works. For that, work through the three levels below in order, and say in the pull request which ones you completed.
 
-If nothing has been tested in the game yet, start with the first game session.
+If nothing has been tested in the game yet, start with the first game session. To play the new rules with a friend, follow the [play test guide](play-test.md). It says which drafts and options to use in which order. This page has the technical steps behind it.
 
 ## First game session
 
@@ -22,7 +22,7 @@ One person can do this, on a Mac with Civilization VI, Rise and Fall and Gatheri
 7. Look for errors in `Modding.log` and `Database.log`. See [Logs and caches](modding-reference.md#logs-and-caches).
 8. Record the results in [status.md](status.md) and [modding-reference.md](modding-reference.md). If the installer picked the wrong folder, fix `find_mods_dir` in `install.sh`.
 
-After that, try the drafts one at a time from level 2.
+After that, continue with the [play test guide](play-test.md#2-install-the-play-test).
 
 ## 1. Check the files
 
@@ -42,21 +42,21 @@ Never commit these files, because they are the publisher's data. The checks repo
 
 ## 2. Load it alone
 
-1. Copy the mod's folder from `drafts/` into the game's `Mods` folder, which the installer prints, and restart the game.
+1. Install the drafts with the [play test line](play-test.md#2-install-the-play-test), and restart the game. To test a change that isn't on `main` yet, run `./install.sh playtest --source .` in your copy of the repository.
 2. Enable it under Additional Content in the main menu.
 3. Start a new game with Gathering Storm rules.
 4. Check that the change is visible in the game.
 5. Look for errors in `Modding.log` and `Database.log`.
 6. Save, quit to the desktop, and load the save.
-7. When you finish, remove the draft from the `Mods` folder, or turn it off before an online game.
+7. When you finish, turn the draft off, or run the normal install line to take all drafts out.
 
 ## 3. Play it online with two people
 
 Gameplay changes need this before we call them ready.
 
-1. Compare the installer's match codes. The code covers all three mods. It doesn't cover which mods are switched on, the enabled DLC or the game version, so compare those too.
+1. Compare the installer's match codes. The code covers every mod the installer put in place. It doesn't cover which mods are switched on, the enabled DLC or the game version, so compare those too.
 2. Apply the [settings for every game](mods.md#settings-for-every-game).
-3. Start a new game with only the chosen mods and the mod you are testing enabled. Don't test on an old save.
+3. Start a new game with only the chosen mods and what you are testing enabled. The [play test guide](play-test.md) puts several drafts into one game on purpose, so if one misbehaves, split them up here. Don't test on an old save.
 4. Play at least 20 turns, and use the feature you changed. The turn count is a starting point, not a proven threshold.
 5. Save, have both players leave, then load the save and continue.
 6. Have one player disconnect and rejoin.

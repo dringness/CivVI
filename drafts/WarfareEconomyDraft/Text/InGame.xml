@@ -16,5 +16,21 @@
     <Row Tag="LOC_ABILITY_CIVVI_FORT_BREAKER_NAME" Language="en_US"><Text>Fort Breaker</Text></Row>
     <Row Tag="LOC_ABILITY_CIVVI_FORT_BREAKER_DESCRIPTION" Language="en_US"><Text>Hits units in forts at full strength. The usual -17 [ICON_STRENGTH] Combat Strength against units does not count there.</Text></Row>
     <Row Tag="LOC_CIVVI_FORT_VS_SIEGE_PREVIEW" Language="en_US"><Text>-17 [ICON_STRENGTH] Combat Strength: in a fort under siege fire.</Text></Row>
+    <Row Tag="LOC_PROMOTION_CLASS_CIVVI_ENGINEER_NAME" Language="en_US"><Text>Military Engineer</Text></Row>
+    <Row Tag="LOC_PROMOTION_CIVVI_BUILD_RAM_NAME" Language="en_US"><Text>Build a Battering Ram</Text></Row>
+    <Row Tag="LOC_PROMOTION_CIVVI_BUILD_RAM_DESCRIPTION" Language="en_US"><Text>Choose this in Woods outside your territory. Uses 1 build charge and creates a Battering Ram. Needs Masonry, and ends with Military Science.</Text></Row>
+    <Row Tag="LOC_PROMOTION_CIVVI_BUILD_TOWER_NAME" Language="en_US"><Text>Build a Siege Tower</Text></Row>
+    <Row Tag="LOC_PROMOTION_CIVVI_BUILD_TOWER_DESCRIPTION" Language="en_US"><Text>Choose this in Woods outside your territory. Uses 1 build charge and creates a Siege Tower. Needs Construction, and ends with Military Science.</Text></Row>
+    <Row Tag="LOC_UNIT_CIVVI_COMMANDER_NAME" Language="en_US"><Text>Commander</Text></Row>
+    <Row Tag="LOC_UNIT_CIVVI_COMMANDER_DESCRIPTION" Language="en_US"><Text>A leader you can train. Fights and moves like the light cavalry of your era, and grows stronger with your technology instead of upgrading. Land units within 2 tiles get +3 [ICON_STRENGTH] Combat Strength, unless a Great General already helps them. The first time in each era that it stands next to a Barbarian Outpost, infantry joins you at your nearest city.</Text></Row>
+    <Row Tag="LOC_ABILITY_CIVVI_COMMANDER_NAME" Language="en_US"><Text>Field Command</Text></Row>
+    <Row Tag="LOC_ABILITY_CIVVI_COMMANDER_DESCRIPTION" Language="en_US"><Text>+3 [ICON_STRENGTH] Combat Strength to land units within 2 tiles. Recruits infantry the first time it reaches a Barbarian Outpost in each era.</Text></Row>
+    <Row Tag="LOC_ABILITY_CIVVI_COMMANDER_STRENGTH_DESCRIPTION" Language="en_US"><Text>+3 [ICON_STRENGTH] Combat Strength from a nearby Commander.</Text></Row>
+    <Row Tag="LOC_CIVVI_COMMANDER_STRENGTH_PREVIEW" Language="en_US"><Text>+3 [ICON_STRENGTH] Combat Strength: near a Commander.</Text></Row>
+    <Row Tag="LOC_UNIT_CIVVI_SUPPLY_WAGON_NAME" Language="en_US"><Text>Supply Wagon</Text></Row>
+    <Row Tag="LOC_UNIT_CIVVI_SUPPLY_WAGON_DESCRIPTION" Language="en_US"><Text>Feeds your land units on its own tile and all adjacent tiles, so they do not go hungry in enemy territory. Costs 1 [ICON_CITIZEN] Population. A civilian unit: it cannot fight, and enemies can capture and use it.</Text></Row>
+    <Row Tag="LOC_ABILITY_CIVVI_HUNGRY_NAME" Language="en_US"><Text>Hungry</Text></Row>
+    <Row Tag="LOC_ABILITY_CIVVI_HUNGRY_DESCRIPTION" Language="en_US"><Text>No food nearby in enemy territory: no free healing and -5 [ICON_STRENGTH] Combat Strength. Move next to a Farm or a Supply Wagon.</Text></Row>
+    <Row Tag="LOC_CIVVI_FOOD_HUNGRY_PREVIEW" Language="en_US"><Text>-5 [ICON_STRENGTH] Combat Strength: hungry in enemy territory.</Text></Row>
   </LocalizedText>
 </GameData>
