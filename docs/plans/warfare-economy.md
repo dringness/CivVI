@@ -74,21 +74,25 @@ Counterplay is to sink the picket ship, use submarines, or strike from outside r
 
 ## Food supply
 
-**From the Classical Era, your land units go hungry in enemy territory unless food is near.** This replaces the earlier supply lines rule. Data only, with its own switch. Computer players are exempt, so their invasions do not weaken.
+**From the Classical Era, your land units go hungry in enemy and neutral land unless food is near.** This replaces the earlier supply lines rule. Data only, with its own switch. Computer players are exempt, so their invasions do not weaken.
 
 | Where the unit stands | Effect |
 | --- | --- |
-| Your own, neutral or unowned land | None |
-| Enemy land, on or next to a Farm | Fed |
-| Enemy land, on or next to a Supply Wagon's tile | Fed |
-| Any other enemy land | Hungry: no free healing and -5 strength |
+| Your own land | None |
+| Land of an ally, or of a city-state you are suzerain of | None, if the game's check covers it |
+| Enemy or neutral land, on or next to a Farm | Fed |
+| Enemy or neutral land, on or next to a Supply Wagon's tile | Fed |
+| Any other enemy or neutral land | Hungry: no free healing and -5 strength |
 
 **The Supply Wagon** unlocks with The Wheel, before hunger starts. It costs 80 production and 1 population, moves 2 tiles and cannot fight. It is a civilian unit like the Builder, so it can share a tile with a combat unit and a Medic, and link with the combat unit. An enemy who reaches it captures it and can use it.
 
+- **Neutral land** means unowned land and the land of anyone you are at peace with. Unowned land has almost no farms, so a wagon is the only food there.
+- **Never hungry:** scouts and other recon units, units at sea, ships and aircraft.
+- **Computer players and barbarians** are exempt. In neutral land, your hungry units fight them at -5 too, so bring a wagon to clear camps.
 - **Reach:** one wagon feeds its own tile and the 6 around it, so at most 7 combat units. Several wagons do not add up.
 - **What -5 means:** in an even fight, a fed unit does about 37 damage and takes 25. Before healing and terrain, 5 fed units roughly match 6 hungry ones. Hunger punishes a big army without making it useless.
 - **Deep raids:** Horsemen outrun a wagon. They can stay fed by moving from farm to farm, and pillaging a farm still gives 50 health.
-- **Captured cities:** their land becomes yours, so units there are fed. Forts do not feed anyone.
+- **Captured cities:** their land becomes yours, so units there are fed. Forts do not feed anyone, so a fort outside your borders needs a wagon. Without one, hunger outweighs the fort's +4 defense.
 - **Medics** still heal hungry units. The Battlefield Medicine card still works too.
 - **The Commander** cuts the penalty to -2, because its own +3 counts against the -5.
 - **Burned farms:** data has no test for a pillaged tile, so a burned farm probably still feeds units. Only the game can confirm it.
@@ -100,7 +104,7 @@ Counterplay is to sink the picket ship, use submarines, or strike from outside r
 
 | Health a turn for a resting unit | No medic | Next to a medic | On the medic's tile |
 | --- | --- | --- | --- |
-| Enemy territory, hungry | 0 | 5 | 10 |
+| Enemy or neutral territory, hungry | 0 | 5 | 10 |
 | Enemy territory, from Military Science | 0 | 15 | 20 |
 | Friendly territory, before Military Science | 15 | 20 | 25 |
 
@@ -273,7 +277,7 @@ Plundering ends the route payments and the ore at once. The raider takes the gol
 - **No adding up:** two Commanders count once, and a unit with a Great General's bonus gets nothing extra from a Commander.
 - **Recruiting:** the first time it stands next to a barbarian camp, the era's basic infantry joins you at your nearest city. It can do this once per era, with no button and no religion. It is the effect tribal villages use to hand out a Builder.
 - **Why not convert the barbarian itself:** the game's button for that belongs to Apostles and their religious charges. The other route, a Great General's effect, would keep converting every barbarian the Commander meets.
-- **Hunger:** with Food supply on, its +3 cuts the -5 to -2.
+- **Hunger:** with Food supply on, its +3 cuts the -5 to -2 for the units around it. The Commander gets no +3 itself, so it needs food too.
 - **Weak spots:** it counts as light cavalry, so Spearmen beat it. With Cavalry Raids on, it also gets -5 against cities.
 - **Look:** Horseman's model with the Great General's icon and portrait. The Great General's model probably has no attack animation. The model stays on horseback in later eras.
 
@@ -381,7 +385,7 @@ Check these in the game before relying on bridges:
 7. Pillage one tile of each kind and note the reward and whether health scales.
 8. Check War Caravans in this order. A distant mine sends nothing home. It sends 6 a turn while a trader built in the capital is within 3 tiles, and stops when that trader is plundered. A trader built elsewhere changes nothing. Then check the production paid at both ends of a route.
 9. Check the unit roles with the combat preview: a siege unit and a mounted unit against a unit in a fort, a mounted unit against a city, and an attack with two flanking units.
-10. Check that the Commander and the Supply Wagon show their models. Then check hunger next to a farm, next to a wagon and away from both, and run the Commander's four checks.
+10. Check that the Commander and the Supply Wagon show their models. Then check hunger next to a farm, next to a wagon and away from both, in enemy land, unowned land and an ally's land, and run the Commander's four checks.
 11. Turn on field siege works only after that passes, and run its four checks.
 12. Start pack 2 only after pack 1 passes.
 
@@ -425,9 +429,11 @@ INSERT OR IGNORE INTO TypeTags (Type, Tag) VALUES
 UPDATE UnitCommands SET PrereqCivic='CIVIC_EXPLORATION' WHERE CommandType='UNITCOMMAND_FORM_CORPS';
 UPDATE UnitCommands SET PrereqCivic='CIVIC_SCORCHED_EARTH' WHERE CommandType='UNITCOMMAND_FORM_ARMY';
 
--- 4. Food supply: from the Classical Era, land units of human players go hungry in enemy territory.
--- Hungry units lose the free healing there and fight at -5. Next to a farm or a Supply Wagon they are fed.
--- Friendly, neutral and unowned land is always fine. Computer players are exempt, so their invasions do not weaken.
+-- 4. Food supply: from the Classical Era, land units of human players go hungry outside friendly territory,
+-- in enemy land and in neutral land alike. Hungry units lose their free healing and fight at -5. On or next to a farm or a
+-- Supply Wagon they are fed. Friendly land is your own and, if the game's check covers it, that of allies and city-states
+-- you are suzerain of. Scouts and other recon units, and units at sea, are never hungry.
+-- Computer players are exempt, so their invasions do not weaken.
 INSERT INTO Types (Type, Kind) VALUES
 ('UNIT_CIVVI_SUPPLY_WAGON', 'KIND_UNIT'), ('ABILITY_CIVVI_HUNGRY', 'KIND_ABILITY');
 
@@ -446,24 +452,31 @@ INSERT INTO TypeTags (Type, Tag) VALUES
 INSERT INTO Requirements (RequirementId, RequirementType, Inverse) VALUES
 ('CIVVI_FOOD_HUMAN', 'REQUIREMENT_PLAYER_IS_HUMAN', 0),
 ('CIVVI_FOOD_CLASSICAL', 'REQUIREMENT_GAME_ERA_ATLEAST_EXPANSION', 0),
--- Where: land units in enemy territory, away from farms and wagons.
+-- Which units: land units that are not recon units and not embarked.
 ('CIVVI_FOOD_LAND_UNIT', 'REQUIREMENT_UNIT_DOMAIN_MATCHES', 0),
-('CIVVI_FOOD_ENEMY_LAND', 'REQUIREMENT_UNIT_IN_ENEMY_TERRITORY', 0),
+('CIVVI_FOOD_NOT_RECON', 'REQUIREMENT_UNIT_PROMOTION_CLASS_MATCHES', 1),
+('CIVVI_FOOD_NOT_EMBARKED', 'REQUIREMENT_UNIT_EMBARKED', 1),
+-- Where: outside your own land and friendly land, away from farms and wagons.
+('CIVVI_FOOD_NOT_OWN_LAND', 'REQUIREMENT_UNIT_IN_OWNER_TERRITORY', 1),
+('CIVVI_FOOD_NOT_FRIENDLY_LAND', 'REQUIREMENT_PLOT_ADJACENT_FRIENDLY_TERRITORY', 1),
 ('CIVVI_FOOD_NOT_ON_FARM', 'REQUIREMENT_PLOT_IMPROVEMENT_TYPE_MATCHES', 1),
 ('CIVVI_FOOD_NO_FARM_NEAR', 'REQUIREMENT_PLOT_ADJACENT_IMPROVEMENT_TYPE_MATCHES', 1),
 ('CIVVI_FOOD_NO_WAGON_NEAR', 'REQUIREMENT_PLOT_ADJACENT_FRIENDLY_UNIT_TYPE_MATCHES', 1);
 INSERT INTO RequirementArguments (RequirementId, Name, Value) VALUES
 ('CIVVI_FOOD_CLASSICAL', 'EraType', 'ERA_CLASSICAL'),
 ('CIVVI_FOOD_LAND_UNIT', 'UnitDomain', 'DOMAIN_LAND'),
+('CIVVI_FOOD_NOT_RECON', 'UnitPromotionClass', 'PROMOTION_CLASS_RECON'),
+('CIVVI_FOOD_NOT_FRIENDLY_LAND', 'MinRange', '0'), ('CIVVI_FOOD_NOT_FRIENDLY_LAND', 'MaxRange', '0'),
 ('CIVVI_FOOD_NOT_ON_FARM', 'ImprovementType', 'IMPROVEMENT_FARM'),
 ('CIVVI_FOOD_NO_FARM_NEAR', 'ImprovementType', 'IMPROVEMENT_FARM'),
 ('CIVVI_FOOD_NO_WAGON_NEAR', 'UnitType', 'UNIT_CIVVI_SUPPLY_WAGON'), ('CIVVI_FOOD_NO_WAGON_NEAR', 'IncludeCenter', '1');
 INSERT INTO RequirementSets (RequirementSetId, RequirementSetType) VALUES
 ('CIVVI_FOOD_RULE_ACTIVE', 'REQUIREMENTSET_TEST_ALL'), ('CIVVI_FOOD_UNIT_HUNGRY', 'REQUIREMENTSET_TEST_ALL');
--- To make unowned land hungry too, swap CIVVI_FOOD_ENEMY_LAND below for REQUIRES_UNIT_NOT_IN_OWNER_TERRITORY.
 INSERT INTO RequirementSetRequirements (RequirementSetId, RequirementId) VALUES
 ('CIVVI_FOOD_RULE_ACTIVE', 'CIVVI_FOOD_HUMAN'), ('CIVVI_FOOD_RULE_ACTIVE', 'CIVVI_FOOD_CLASSICAL'),
-('CIVVI_FOOD_UNIT_HUNGRY', 'CIVVI_FOOD_LAND_UNIT'), ('CIVVI_FOOD_UNIT_HUNGRY', 'CIVVI_FOOD_ENEMY_LAND'),
+('CIVVI_FOOD_UNIT_HUNGRY', 'CIVVI_FOOD_LAND_UNIT'), ('CIVVI_FOOD_UNIT_HUNGRY', 'CIVVI_FOOD_NOT_RECON'),
+('CIVVI_FOOD_UNIT_HUNGRY', 'CIVVI_FOOD_NOT_EMBARKED'),
+('CIVVI_FOOD_UNIT_HUNGRY', 'CIVVI_FOOD_NOT_OWN_LAND'), ('CIVVI_FOOD_UNIT_HUNGRY', 'CIVVI_FOOD_NOT_FRIENDLY_LAND'),
 ('CIVVI_FOOD_UNIT_HUNGRY', 'CIVVI_FOOD_NOT_ON_FARM'), ('CIVVI_FOOD_UNIT_HUNGRY', 'CIVVI_FOOD_NO_FARM_NEAR'),
 ('CIVVI_FOOD_UNIT_HUNGRY', 'CIVVI_FOOD_NO_WAGON_NEAR');
 
@@ -474,16 +487,22 @@ INSERT INTO UnitAbilities (UnitAbilityType, Name, Description, Inactive, Permane
 INSERT INTO Modifiers (ModifierId, ModifierType, OwnerRequirementSetId, SubjectRequirementSetId) VALUES
 ('CIVVI_FOOD_GRANT_HUNGRY', 'MODIFIER_PLAYER_UNITS_GRANT_ABILITY', 'CIVVI_FOOD_RULE_ACTIVE', 'CIVVI_FOOD_UNIT_HUNGRY'),
 ('CIVVI_FOOD_HUNGRY_STRENGTH', 'MODIFIER_UNIT_ADJUST_COMBAT_STRENGTH', NULL, NULL),
-('CIVVI_FOOD_HUNGRY_HEALING', 'MODIFIER_PLAYER_UNIT_ADJUST_HEAL_PER_TURN', NULL, NULL);
+('CIVVI_FOOD_HUNGRY_HEALING_ENEMY', 'MODIFIER_PLAYER_UNIT_ADJUST_HEAL_PER_TURN', NULL, NULL),
+('CIVVI_FOOD_HUNGRY_HEALING_NEUTRAL', 'MODIFIER_PLAYER_UNIT_ADJUST_HEAL_PER_TURN', NULL, NULL);
 INSERT INTO ModifierArguments (ModifierId, Name, Value) VALUES
 ('CIVVI_FOOD_GRANT_HUNGRY', 'AbilityType', 'ABILITY_CIVVI_HUNGRY'),
-('CIVVI_FOOD_HUNGRY_STRENGTH', 'Amount', '-5'), ('CIVVI_FOOD_HUNGRY_HEALING', 'Type', 'ENEMY');
+('CIVVI_FOOD_HUNGRY_STRENGTH', 'Amount', '-5'),
+('CIVVI_FOOD_HUNGRY_HEALING_ENEMY', 'Type', 'ENEMY'), ('CIVVI_FOOD_HUNGRY_HEALING_NEUTRAL', 'Type', 'NEUTRAL');
+-- Take away exactly what the land gives for free: 5 a turn in enemy land, 10 in neutral land.
 INSERT INTO ModifierArguments (ModifierId, Name, Value)
-SELECT 'CIVVI_FOOD_HUNGRY_HEALING', 'Amount', '-' || Value FROM GlobalParameters WHERE Name = 'COMBAT_HEAL_LAND_ENEMY';
+SELECT 'CIVVI_FOOD_HUNGRY_HEALING_ENEMY', 'Amount', '-' || Value FROM GlobalParameters WHERE Name = 'COMBAT_HEAL_LAND_ENEMY'
+UNION ALL
+SELECT 'CIVVI_FOOD_HUNGRY_HEALING_NEUTRAL', 'Amount', '-' || Value FROM GlobalParameters WHERE Name = 'COMBAT_HEAL_LAND_NEUTRAL';
 INSERT INTO ModifierStrings (ModifierId, Context, Text) VALUES
 ('CIVVI_FOOD_HUNGRY_STRENGTH', 'Preview', 'LOC_CIVVI_FOOD_HUNGRY_PREVIEW');
 INSERT INTO UnitAbilityModifiers (UnitAbilityType, ModifierId) VALUES
-('ABILITY_CIVVI_HUNGRY', 'CIVVI_FOOD_HUNGRY_STRENGTH'), ('ABILITY_CIVVI_HUNGRY', 'CIVVI_FOOD_HUNGRY_HEALING');
+('ABILITY_CIVVI_HUNGRY', 'CIVVI_FOOD_HUNGRY_STRENGTH'),
+('ABILITY_CIVVI_HUNGRY', 'CIVVI_FOOD_HUNGRY_HEALING_ENEMY'), ('ABILITY_CIVVI_HUNGRY', 'CIVVI_FOOD_HUNGRY_HEALING_NEUTRAL');
 INSERT INTO TraitModifiers (TraitType, ModifierId) VALUES ('TRAIT_LEADER_MAJOR_CIV', 'CIVVI_FOOD_GRANT_HUNGRY');
 
 -- 5. Commerce raiding: foreign routes earn 3 more gold, raiders plunder 50% more.

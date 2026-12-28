@@ -9,20 +9,20 @@ If nothing has been tested in the game yet, start with the first game session. T
 One person can do this, on a Mac with Civilization VI, Rise and Fall and Gathering Storm installed. It answers the most important open question, so write down what you see at each step.
 
 1. Follow [Install or update](../README.md#install-or-update). Note the `Mods` folder and the match code that the installer prints.
-2. Start the game and open **Additional Content**, then **Mods**. Look for the three mods in the README's table.
+2. Start the game and open **Additional Content**, then **Mods**. Look for the three outside mods (Better Balanced Game, Better Balanced Maps, Better Report Screen) and our six: Rivals 1v1 Map, Warfare and Economy, Sharper AI, Two Player Preset, Policy Card Values and Border War.
 3. If they are missing, the game reads another folder. Quit the game, and run the installer's uninstall line. Then install again with `--mods-dir` and the other folder from [Where files live](modding-reference.md#where-files-live), and look again:
 
    ```bash
    curl -fsSL https://raw.githubusercontent.com/dringness/CivVI/main/install.sh | bash -s -- --mods-dir "$HOME/Library/Application Support/Sid Meier's Civilization VI/Mods"
    ```
 
-4. Enable the three mods and nothing else. Create a single-player game with Gathering Storm rules, and apply the [settings for every game](mods.md#settings-for-every-game).
+4. Enable the three mods by other authors, turn ours off, and use nothing else. Create a single-player game with Gathering Storm rules, and apply the [settings for every game](mods.md#settings-for-every-game).
 5. Play 10 turns. Open the reports and check that the Policies tab shows what each policy is worth.
 6. Save, quit to the desktop, start the game again and load the save.
 7. Look for errors in `Modding.log` and `Database.log`. See [Logs and caches](modding-reference.md#logs-and-caches).
 8. Record the results in [status.md](status.md) and [modding-reference.md](modding-reference.md). If the installer picked the wrong folder, fix `find_mods_dir` in `install.sh`.
 
-After that, continue with the [play test guide](play-test.md#2-install-the-play-test).
+After that, continue with the [play test guide](play-test.md#1-solo-check).
 
 ## 1. Check the files
 
@@ -42,13 +42,13 @@ Never commit these files, because they are the publisher's data. The checks repo
 
 ## 2. Load it alone
 
-1. Install the drafts with the [play test line](play-test.md#2-install-the-play-test), and restart the game. To test a change that isn't on `main` yet, run `./install.sh playtest --source .` in your copy of the repository.
+1. Run the [install line](../README.md#install-or-update), and restart the game. To test a change that isn't on `main` yet, run `./install.sh --source .` in your copy of the repository.
 2. Enable it under Additional Content in the main menu.
 3. Start a new game with Gathering Storm rules.
 4. Check that the change is visible in the game.
 5. Look for errors in `Modding.log` and `Database.log`.
 6. Save, quit to the desktop, and load the save.
-7. When you finish, turn the draft off, or run the normal install line to take all drafts out.
+7. When you finish, turn the mod off if you don't want it in your next game.
 
 ## 3. Play it online with two people
 

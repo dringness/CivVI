@@ -10,7 +10,7 @@
     <Row Tag="LOC_CIVVI_WE_MERGING_NAME" Language="en_US"><Text>Early Corps and Armies</Text></Row>
     <Row Tag="LOC_CIVVI_WE_MERGING_DESC" Language="en_US"><Text>Corps and fleets unlock at Exploration, armies and armadas at Scorched Earth.</Text></Row>
     <Row Tag="LOC_CIVVI_WE_SUPPLY_NAME" Language="en_US"><Text>Food Supply</Text></Row>
-    <Row Tag="LOC_CIVVI_WE_SUPPLY_DESC" Language="en_US"><Text>From the Classical Era, land units of human players go hungry in enemy territory: no free healing and -5 Combat Strength. Units next to a Farm or a Supply Wagon are fed. Adds the Supply Wagon, which costs 1 Population and can be captured. Computer players are exempt.</Text></Row>
+    <Row Tag="LOC_CIVVI_WE_SUPPLY_DESC" Language="en_US"><Text>From the Classical Era, land units of human players go hungry in enemy and neutral territory: no free healing and -5 Combat Strength. Units next to a Farm or a Supply Wagon are fed, and recon units never go hungry. Adds the Supply Wagon, which costs 1 Population and can be captured. Computer players are exempt.</Text></Row>
     <Row Tag="LOC_CIVVI_WE_RAIDING_NAME" Language="en_US"><Text>Commerce Raiding</Text></Row>
     <Row Tag="LOC_CIVVI_WE_RAIDING_DESC" Language="en_US"><Text>Foreign trade routes earn 3 more Gold. Naval raiders and light cavalry plunder 50% more.</Text></Row>
     <Row Tag="LOC_CIVVI_WE_BRIDGES_NAME" Language="en_US"><Text>Pontoon Bridges</Text></Row>

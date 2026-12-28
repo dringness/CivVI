@@ -8,7 +8,7 @@ Start small. If everything is on and something breaks, you won't know what cause
 
 | Session | Who | What is on |
 | --- | --- | --- |
-| [Solo check](#1-solo-check) | One player | The three installed mods, then Border War, then the Game 1 set |
+| [Solo check](#1-solo-check) | One player | The three mods by other authors, then Border War, then the Game 1 set |
 | [Game 1](#4-game-1-the-core) | Both | The map, food and wagons, medics, forts, unit changes |
 | [Game 2](#5-game-2-caravans-and-the-commander) | Both | Game 1, plus War Caravans, the Commander and smarter computer players |
 | [Later](#6-later) | Both | Everything else, one or two at a time |
@@ -19,29 +19,29 @@ Start small. If everything is on and something breaks, you won't know what cause
 
 One player does this first, so the other doesn't wait around. Allow about an hour.
 
-1. Follow [First game session](testing.md#first-game-session). It checks that the game loads the three installed mods.
-2. Run the play test line in the next section.
+1. Run the install line in the next section.
+2. Follow [First game session](testing.md#first-game-session). It checks that the game loads the three mods by other authors, with ours turned off.
 3. Play the first turns of [Border War](#test-the-rules-quickly-border-war) alone. Check that the Commander looks like Horsemen and the Supply Wagon like a Trader. If either shows as Warriors or as nothing, note it. The unit may still work.
 4. Set up a single-player game with the [Game 1](#4-game-1-the-core) mods and options. Play 10 turns, save, quit to the desktop and load the save.
 
 If the game doesn't start or an option is missing, stop there and [report it](#what-to-write-down).
 
-## 2. Install the play test
+## 2. Install
 
-Our own mods are untested drafts, so the normal install line leaves them out. This line installs everything, the three outside mods and our six drafts. **Both players** run it, on the same day.
+Both players run the same line on the same day. It installs everything: the three mods by other authors and our own six.
 
 1. Quit the game. Press Command and Space, type `Terminal`, press Return.
 2. Paste this and press Return:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/dringness/CivVI/main/install.sh | bash -s -- playtest
+curl -fsSL https://raw.githubusercontent.com/dringness/CivVI/main/install.sh | bash
 ```
 
-3. Compare the match code it prints. It must be the same on both Macs, and it covers the drafts too. If it differs, both run the line again.
+3. Compare the match code it prints. It must be the same on both Macs, and it covers every mod. If it differs, both run the line again.
 
-Run the same line to update. To take the drafts out and keep the rest, run the [normal install line](../README.md#install-or-update). The [uninstall line](../README.md#uninstall) removes everything.
+Run the same line to update. If one of our mods breaks a game, the [base line](../README.md#play-with-our-new-rules) takes ours out and keeps the other three. The [uninstall line](../README.md#uninstall) removes everything.
 
-If the solo check showed that the game reads the other `Mods` folder, add ` --mods-dir` and that folder, as in [First game session](testing.md#first-game-session).
+If the game reads the other `Mods` folder, see [First game session](testing.md#first-game-session).
 
 ## 3. Find the options
 
@@ -94,14 +94,15 @@ It doesn't cover Sharper AI, the Rivals map or the lobby preset, and it isn't a 
 
 Leave Field Siege Works and Medics Share Damage off. They start that way.
 
-**Around turn 20, stop and test the connection.** Save, both leave, load the save and play on. Then one player disconnects and rejoins. If the game reports that you are out of sync, follow [If the game desyncs](testing.md#if-the-game-desyncs), then start again with only the three installed mods.
+**Around turn 20, stop and test the connection.** Save, both leave, load the save and play on. Then one player disconnects and rejoins. If the game reports that you are out of sync, follow [If the game desyncs](testing.md#if-the-game-desyncs), then start again with our own mods turned off.
 
 **Watch for:**
 
 - Does the map feel fair, and do the three passes give you real choices?
-- From the Classical Era, does a unit deep in enemy territory show **Hungry** and -5 in the combat preview? Does that go away next to a farm or a wagon?
+- From the Classical Era, does a unit in unowned land, and one deep in enemy territory, show **Hungry** and -5 in the combat preview? Does that go away next to a farm or a wagon, and in your own land?
+- Do your units stay fed in the land of an ally, and of a city-state you are suzerain of? They should, but we can't tell from the files.
 - Does a farm still feed units after it is pillaged? We expect so, but can't tell from the files.
-- Can invasions still succeed, or does hunger make defending too easy? Is a wagon worth 1 population?
+- Can invasions still succeed, or does hunger make defending too easy? Is exploring and clearing barbarian camps still fun? Is a wagon worth 1 population?
 - Try to capture a wagon. Does it feed your units afterwards?
 - Are Medics worth 110 production, and do they arrive in time to matter?
 - Does anyone build forts? Does the combat preview show the cavalry and siege effects when you hover over a unit in one?
@@ -167,7 +168,7 @@ All are on by default. These are tendencies, so judge them over a whole game.
 
 | Option | Start era | What to look for |
 | --- | --- | --- |
-| Food Supply | Classical | A unit deep in enemy land shows Hungry and -5. Next to a farm or Supply Wagon it doesn't |
+| Food Supply | Classical | A unit in unowned or enemy land shows Hungry and -5. Next to a farm or Supply Wagon it doesn't. A Scout never does |
 | Field Medics | Classical | Medics unlock at Military Training. A resting unit heals 5 more next to one, 10 more on its tile |
 | Pillage for Health or Gold | Any | A pasture gives health, a quarry gives gold |
 | Early Forts and Engineers | Classical | With Engineering: Armory, then Military Engineer, then a fort outside your borders |

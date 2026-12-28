@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # CivVI two player package installer for Civilization VI from Steam on Mac.
-# Usage: install.sh [install|playtest|check|uninstall] [--mods-dir PATH] [--source PATH]
-# "install" also updates. "playtest" does the same and adds our untested mods from drafts/;
-# a plain "install" afterwards takes them out again. Works with the bash 3.2 that ships with macOS.
+# Usage: install.sh [install|base|check|uninstall] [--mods-dir PATH] [--source PATH]
+# "install" also updates. "base" installs only the other authors' mods and takes ours out, for
+# when one of ours breaks a game. "playtest" is an older name for "install". Works with the bash 3.2 that ships with macOS.
 set -euo pipefail
 
 PACKAGE_URL="${CIVVI_PACKAGE_URL:-https://codeload.github.com/dringness/CivVI/tar.gz/refs/heads/main}"
@@ -106,21 +106,18 @@ fetch() {
 }
 
 do_install() {
-  local pkg="$SOURCE" d n repo commit size want version all="" own=mods from
+  local pkg="$SOURCE" d n repo commit size want version all="" own="mods drafts" from
   if [ -z "$pkg" ]; then
     say "Downloading the mod list..."
     pkg="$WORK/package"; fetch "$PACKAGE_URL" "$pkg"
   fi
   [ -f "$pkg/VERSION" ] || die "The package is incomplete. Your installed mods were not changed."
   version=$(tr -d '[:space:]' < "$pkg/VERSION")
-  if [ "$PLAYTEST" = 1 ]; then
-    [ -d "$pkg/drafts" ] || die "The package has no play test mods. Your installed mods were not changed."
-    version="$version play test"; own="mods drafts"
-  fi
+  if [ "$BASE" = 1 ]; then version="$version base"; own=""; fi
 
   # Get and verify everything beside the Mods folder first, so any failure changes nothing.
   mkdir "$WORK/new" "$WORK/want"
-  for from in $own; do # our own mods, stored in the package
+  for from in $own; do # our own mods, stored in the package: tested ones in mods, the rest in drafts
     for d in "$pkg/$from"/*/; do
       [ -d "$d" ] || continue
       n=$(basename "$d")
@@ -170,7 +167,7 @@ EOF
   entries "$pkg/workshop.list" > "$DATA/workshop"
   say ""
   say "Done. Version $version is installed in: $MODS"
-  if [ "$PLAYTEST" = 1 ]; then say "This includes our untested mods. The install line without \"playtest\" takes them out again."; fi
+  if [ "$BASE" = 1 ]; then say "This is the base set, without our own mods. The normal install line puts them back."; fi
   if [ "$FOUND" = 1 ] && ! steam_has_game; then
     say "Note: Civilization VI does not seem to be installed through Steam on this Mac. The mods are in place for when it is."
   fi
@@ -247,15 +244,15 @@ do_uninstall() {
 
 main() {
   local action=install
-  MODS="" SOURCE="" FOUND=0 PLAYTEST=0
+  MODS="" SOURCE="" FOUND=0 BASE=0
   while [ $# -gt 0 ]; do
     case "$1" in
-      install|update) action=install ;;
-      playtest) action=install; PLAYTEST=1 ;;
+      install|update|playtest) action=install ;;
+      base) action=install; BASE=1 ;;
       check|uninstall) action=$1 ;;
       --mods-dir) [ $# -ge 2 ] || die "--mods-dir needs a path"; MODS=${2%/}; shift ;;
       --source) [ $# -ge 2 ] || die "--source needs a path"; SOURCE=${2%/}; shift ;;
-      *) die "Unknown option: $1. Use install, playtest, check or uninstall." ;;
+      *) die "Unknown option: $1. Use install, base, check or uninstall." ;;
     esac
     shift
   done

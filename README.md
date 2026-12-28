@@ -1,20 +1,58 @@
 # CivVI for two players
 
-A mod package for two people playing Civilization VI together online, on Steam for Mac. One pasted line installs everything, and the same line updates it. You don't need the Steam Workshop.
+**A Civilization VI overhaul for two rivals playing online.** You share one continent with a mountain range between you and three ways through it. Armies need food, caravans carry the iron home, and the computer player between you can side with either of you. New map, new units, new rules of war, one line to install.
 
-**Not tested in the real game yet.** See [docs/status.md](docs/status.md).
+![The Rivals map in one picture: two capitals, three passes, two waterways and a buffer state between them](docs/the-front.png)
 
-## What you get
+**See it first:** the [interactive guide](#see-the-rules) lets you try every new rule on small boards, and the [cheat sheet](docs/cheat-sheet.md) has them on one page.
 
-| Mod | What it does | How it arrives |
-| --- | --- | --- |
-| Better Balanced Game 7.5.1 | Rebalances civs, units, wonders and policies | Installed for you |
-| Better Balanced Maps 1.40.1 | Fair starting positions and more map types | Installed for you |
-| Better Report Screen 7.0 | Clearer reports, with a Policies tab that shows what each policy card is worth | Installed for you |
+> **New and untested in the game.** Our mods have passed checks outside Civilization VI, and nobody has loaded them in the game yet. The [play test guide](docs/play-test.md) says how to start.
 
-You both need Rise and Fall and Gathering Storm.
+## What we built
+
+### A new world every game
+
+**Rivals** is our own map type for a war between two people. Your sides look different, and the script measures both and rolls again if one is ahead. An open pass suits cavalry, a one-tile pass suits defenders, and a shore pass suits fleets. Two waterways let ships sail past the whole front. The richest resources lie far from home, and the center is richest of all.
+
+### New rules of war
+
+- **Food and Supply Wagons:** from the Classical Era, your army goes hungry outside friendly land, in enemy and neutral land alike. It fights worse and stops healing, unless a farm or a Supply Wagon is close. Wagons can be stolen.
+- **War Caravans:** trade with your distant cities makes both ends stronger. Their iron and oil reach you only while a caravan from your capital is near them, so guard yours and hunt your rival's.
+- **The Commander:** a new unit you train. It fights like cavalry, strengthens the troops around it, and wins you a free infantry unit the first time it reaches a barbarian camp in each era.
+- **Early forts and engineers:** build forts from the Classical Era, even outside your borders, and hold a pass with them.
+- **Field Medics:** they arrive in the Classical Era, travel with your units and heal them in the field.
+- **Pillaging with a purpose:** farms and pastures give health, mines and quarries give gold.
+- **A job for every unit:** forts stop cavalry, siege breaks forts, and cavalry runs down siege in the open. Flanking pays more, Scouts see further and Spearmen are cheap.
+- **On trial:** pontoon bridges, commerce raiding, earlier corps and armies, radar and earlier airlifts. Engineers who build rams and siege towers from the woods are included too, switched off until you want them.
+
+Each rule has its own on and off option in game setup, so you can test them one by one. In the end this becomes one switch.
+
+### Computer players worth courting
+
+**Sharper AI** makes computer players expand faster, scout more, and build aircraft and air defense. They start neutral toward both of you, trade more often, and strike when you leave a city open. They build nuclear weapons, and by default they plan no launches.
+
+### Made for the two of you
+
+- **Border War:** a small test map where both sides start with the new units, so you can try most of the war rules in about ten turns.
+- **Two Player Preset:** fills in the game settings for two rivals.
+- **Policy Card Values:** hover over a policy card to see what it is worth right now.
+- **One installer:** it gives both Macs identical files and a short code to prove it.
+
+## What it builds on
+
+The package also installs three excellent mods by other people, unmodified. They are the foundation, and our own mods load on top.
+
+| Mod | What it does |
+| --- | --- |
+| Better Balanced Game 7.5.1 | Rebalances civs, units, wonders and policies |
+| Better Balanced Maps 1.40.1 | Fair starting positions and more map types |
+| Better Report Screen 7.0 | Clearer reports, and the numbers behind Policy Card Values |
+
+See [Credits](#credits) for their authors and licenses.
 
 ## Install or update
+
+You both need Civilization VI on Steam for Mac, with Rise and Fall and Gathering Storm. You don't need the Steam Workshop. The same line updates everything later.
 
 1. Start Civilization VI once so it creates its folders, then quit it.
 2. Press Command and Space, type `Terminal`, press Return.
@@ -35,15 +73,15 @@ It ends with a match code such as `1A2B-3C4D`.
 
 The match code does not cover which mods are switched on, or the version of the game itself.
 
-## Try our new rules
+## Play with our new rules
 
-Our own map and warfare rules are drafts, so the install line leaves them out. To install them too, both players run:
+Start with the [play test guide](docs/play-test.md). It says which mods and options to turn on in your first games, and what to look for.
+
+If one of our mods breaks a game, this line takes all of ours out and keeps the other three. Both players run it. The normal install line puts ours back.
 
 ```
-curl -fsSL https://raw.githubusercontent.com/dringness/CivVI/main/install.sh | bash -s -- playtest
+curl -fsSL https://raw.githubusercontent.com/dringness/CivVI/main/install.sh | bash -s -- base
 ```
-
-The normal install line takes them out again. The [play test guide](docs/play-test.md) shows which options to turn on and what to look for. The [cheat sheet](docs/cheat-sheet.md) explains the rules on one page.
 
 ### See the rules
 
@@ -87,8 +125,8 @@ Start with [CONTRIBUTING.md](CONTRIBUTING.md). Coding agents should read [AGENTS
 
 - `mods.list` names the mods downloaded from their authors, each fixed to one commit and one fingerprint. The installer refuses anything that does not match.
 - `workshop.list` names Steam Workshop mods that players must subscribe to. It is empty, because everything now comes from the authors' GitHub repositories.
-- `mods/` is for our own mods, one folder each. It does not exist until we have one.
-- `drafts/` holds our untested mods. Only the installer's `playtest` mode installs them.
+- `mods/` is for our own mods that have passed testing, one folder each. It does not exist until we have one.
+- `drafts/` holds our own mods that haven't passed testing in the game. The installer installs them too, unless it is run with `base`.
 - Raise `VERSION` with every change. Run `tests/run.sh --real` before publishing.
 - To move a mod to a new version, change its commit in `mods.list` and run the install. It stops because the fingerprint is out of date. Compute the new one from a folder holding only the unpacked mod, named as in `mods.list`. Do this on a Mac, because Linux can give a different fingerprint for a mod with accented file names, and the installer would then refuse that mod:
 

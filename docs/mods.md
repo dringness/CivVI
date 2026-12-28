@@ -1,8 +1,8 @@
-# Mods in this package
+# The outside mods in this package
 
 Last updated: 2026-12-27. Nothing here has been tested in the real game yet.
 
-The package has three mods: Better Balanced Game, Better Balanced Maps and Better Report Screen. Better Report Screen shows what each policy card is worth, in its Policies tab.
+This page covers the three mods by other authors that the package builds on. Our own mods, the bigger part of the package, are in the [README](../README.md#what-we-built) and [`drafts/`](../drafts/README.md). The three are Better Balanced Game, Better Balanced Maps and Better Report Screen. Better Report Screen shows what each policy card is worth, in its Policies tab.
 
 ## Installed by our package
 
@@ -33,7 +33,7 @@ Do not change load order by hand. Each mod sets its own in its `.modinfo` file.
 This was one of the first chosen mods. It shows a policy card's worth when you hover over the card, using Better Report Screen's calculation. Its author, Aristos, publishes it only on the [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=2266952591), without a license. GitHub has copies uploaded by other people, which we don't use because none shows the author's permission.
 
 - **Now:** the Policies tab in Better Report Screen shows the same numbers.
-- **Next:** our own `drafts/PolicyCardValues` is written to put them back on the cards. It joins the package after it passes the tests.
+- **Next:** our own `drafts/PolicyCardValues` is written to put them back on the cards. The installer includes it, and it still needs a test in the game.
 - **If you want the original anyway:** both players can subscribe on Steam. Then leave Policy Card Values off, because both change the same screen.
 
 Better Report Screen and Extended Policy Cards each have one report of trouble on a Mac. If the game misbehaves, turn Better Report Screen off first.

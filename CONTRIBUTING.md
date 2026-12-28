@@ -1,5 +1,7 @@
 # Contributing
 
+We are building our own Civilization VI overhaul for two rivals: a new map, new rules of war and sharper computer players, on top of the best existing mods. The [README](README.md#what-we-built) shows what is in it.
+
 Two people work on this project, each with their own coding agent. These steps keep that from getting messy.
 
 ## First-time setup
