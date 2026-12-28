@@ -94,8 +94,8 @@ INSERT INTO Modifiers (ModifierId, ModifierType, OwnerRequirementSetId, SubjectR
 ('CIVVI_MILITIA_GUARD', 'MODIFIER_PLAYER_UNITS_GRANT_ABILITY', 'CIVVI_MILITIA_AT_HOME', 'CIVVI_MILITIA_GUARDS'),
 ('CIVVI_CARAVAN_GUARDED_LAND', 'MODIFIER_PLAYER_UNIT_ADJUST_TRADE_ROUTE_PLUNDER_IMMUNITY', NULL, NULL),
 ('CIVVI_CARAVAN_GUARDED_SEA', 'MODIFIER_PLAYER_UNIT_ADJUST_TRADE_ROUTE_PLUNDER_IMMUNITY', NULL, NULL),
--- 3. +5 in its owner's land and -5 everywhere else, an ally's land included, against every enemy. So it is 10 below the era's
--- infantry at home and 20 below it abroad. A fight depends on the difference in strength, so 5 is worth the same in every era.
+-- 3. +5 in its owner's land and -10 everywhere else, an ally's land included, against every enemy. So it is 10 below the era's
+-- infantry at home and 25 below it abroad. A fight depends on the difference in strength, so 5 is worth the same in every era.
 -- Vietnam's own bonus uses the same two tests. Abroad this adds to the -10 for being cut off.
 ('CIVVI_MILITIA_HOME_STRENGTH', 'MODIFIER_UNIT_ADJUST_COMBAT_STRENGTH', NULL, 'CIVVI_MILITIA_AT_HOME'),
 ('CIVVI_MILITIA_AWAY_STRENGTH', 'MODIFIER_UNIT_ADJUST_COMBAT_STRENGTH', NULL, 'CIVVI_MILITIA_AWAY'),
@@ -108,7 +108,7 @@ INSERT INTO ModifierArguments (ModifierId, Name, Value) VALUES
 ('CIVVI_RAID_BLOCKED_COAST', 'OperationType', 'UNITOPERATION_COASTAL_RAID'), ('CIVVI_RAID_BLOCKED_COAST', 'Available', '0'),
 ('CIVVI_MILITIA_GUARD', 'AbilityType', 'ABILITY_CIVVI_CARAVAN_GUARDED'),
 ('CIVVI_CARAVAN_GUARDED_LAND', 'DomainType', 'DOMAIN_LAND'), ('CIVVI_CARAVAN_GUARDED_SEA', 'DomainType', 'DOMAIN_SEA'),
-('CIVVI_MILITIA_HOME_STRENGTH', 'Amount', '5'), ('CIVVI_MILITIA_AWAY_STRENGTH', 'Amount', '-5'),
+('CIVVI_MILITIA_HOME_STRENGTH', 'Amount', '5'), ('CIVVI_MILITIA_AWAY_STRENGTH', 'Amount', '-10'),
 ('CIVVI_MILITIA_BOUNTY', 'YieldType', 'YIELD_GOLD'), ('CIVVI_MILITIA_BOUNTY', 'PercentDefeatedStrength', '200');
 INSERT INTO ModifierStrings (ModifierId, Context, Text) VALUES
 ('CIVVI_MILITIA_HOME_STRENGTH', 'Preview', 'LOC_CIVVI_MILITIA_HOME_PREVIEW'),

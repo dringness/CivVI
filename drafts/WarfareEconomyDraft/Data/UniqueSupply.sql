@@ -4,6 +4,8 @@
 -- 1. Horse archers live off the land: the Keshig and the Saka Horse Archer need supply in enemy land only, like light cavalry.
 INSERT OR IGNORE INTO TypeTags (Type, Tag)
 SELECT UnitType, 'CLASS_CIVVI_HORSES' FROM Units WHERE UnitType IN ('UNIT_MONGOLIAN_KESHIG', 'UNIT_SCYTHIAN_HORSE_ARCHER');
+-- A unit has one of the two classes, never both, or it would pay twice.
+DELETE FROM TypeTags WHERE Tag = 'CLASS_CIVVI_NEEDS_SUPPLY' AND Type IN ('UNIT_MONGOLIAN_KESHIG', 'UNIT_SCYTHIAN_HORSE_ARCHER');
 
 -- 2. Elephants carry the baggage: the Varu and the Domrey give the units next to them half supply, as a Tank does.
 -- They need supply themselves, and several do not add up.
@@ -26,9 +28,12 @@ INSERT INTO RequirementSets (RequirementSetId, RequirementSetType) VALUES ('CIVV
 INSERT INTO RequirementSetRequirements (RequirementSetId, RequirementId) VALUES ('CIVVI_SUPPLY_NEAR_LONGSHIP', 'CIVVI_SUPPLY_LONGSHIP_REACH');
 INSERT INTO Modifiers (ModifierId, ModifierType, OwnerRequirementSetId, SubjectRequirementSetId) VALUES
 ('CIVVI_SUPPLY_GRANT_LONGSHIP', 'MODIFIER_PLAYER_UNITS_GRANT_ABILITY', 'CIVVI_SUPPLY_RULE_ACTIVE', NULL),
-('CIVVI_SUPPLY_FROM_LONGSHIP', 'MODIFIER_PLAYER_UNITS_GRANT_ABILITY', NULL, 'CIVVI_SUPPLY_NEAR_LONGSHIP');
+('CIVVI_SUPPLY_FROM_LONGSHIP', 'MODIFIER_PLAYER_UNITS_GRANT_ABILITY', NULL, 'CIVVI_SUPPLY_NEAR_LONGSHIP'),
+('CIVVI_SUPPLY_FROM_LONGSHIP_RIDERS', 'MODIFIER_PLAYER_UNITS_GRANT_ABILITY', NULL, 'CIVVI_SUPPLY_NEAR_LONGSHIP');
 INSERT INTO ModifierArguments (ModifierId, Name, Value) VALUES
 ('CIVVI_SUPPLY_GRANT_LONGSHIP', 'AbilityType', 'ABILITY_CIVVI_SUPPLY_LONGSHIP'),
-('CIVVI_SUPPLY_FROM_LONGSHIP', 'AbilityType', 'ABILITY_CIVVI_SUPPLIED');
-INSERT INTO UnitAbilityModifiers (UnitAbilityType, ModifierId) VALUES ('ABILITY_CIVVI_SUPPLY_LONGSHIP', 'CIVVI_SUPPLY_FROM_LONGSHIP');
+('CIVVI_SUPPLY_FROM_LONGSHIP', 'AbilityType', 'ABILITY_CIVVI_SUPPLIED'),
+('CIVVI_SUPPLY_FROM_LONGSHIP_RIDERS', 'AbilityType', 'ABILITY_CIVVI_SUPPLIED_RIDERS');
+INSERT INTO UnitAbilityModifiers (UnitAbilityType, ModifierId) VALUES
+('ABILITY_CIVVI_SUPPLY_LONGSHIP', 'CIVVI_SUPPLY_FROM_LONGSHIP'), ('ABILITY_CIVVI_SUPPLY_LONGSHIP', 'CIVVI_SUPPLY_FROM_LONGSHIP_RIDERS');
 INSERT INTO TraitModifiers (TraitType, ModifierId) VALUES ('TRAIT_LEADER_MAJOR_CIV', 'CIVVI_SUPPLY_GRANT_LONGSHIP');
