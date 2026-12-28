@@ -19,5 +19,7 @@
     <Row Tag="LOC_CIVVI_WE_MEDICS_DESC" Language="en_US"><Text>Medics unlock at Military Training. Resting units heal 5 more a turn next to one and 10 more on its tile, and 10 on top of that with Military Science.</Text></Row>
     <Row Tag="LOC_CIVVI_WE_PILLAGE_NAME" Language="en_US"><Text>Pillage for Health or Gold</Text></Row>
     <Row Tag="LOC_CIVVI_WE_PILLAGE_DESC" Language="en_US"><Text>Pillaged tiles give health (farms, pastures, camps, plantations, fishing boats) or gold (everything else). Districts are unchanged.</Text></Row>
+    <Row Tag="LOC_CIVVI_WE_MEDIC_DAMAGE_NAME" Language="en_US"><Text>Medics Share Damage</Text></Row>
+    <Row Tag="LOC_CIVVI_WE_MEDIC_DAMAGE_DESC" Language="en_US"><Text>A Medic loses as much health in combat as the unit it shares a tile with, and can die from it. Uses a script, so test it before an important game.</Text></Row>
   </LocalizedText>
 </GameData>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+  <LocalizedText>
+    <Replace Tag="LOC_CIVVI_POLICY_VALUE" Language="en_US"><Text>Worth now: {1_Impact}</Text></Replace>
+  </LocalizedText>
+</GameData>

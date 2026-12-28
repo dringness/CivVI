@@ -25,7 +25,7 @@ Everything you need is in this repository and the public pages it links to. If s
 - **Don't favor the player who is behind.** The players usually compete, and catch-up bonuses were rejected.
 - **Keep both players identical.** Both must have the same mod files and versions. Never design a gameplay change that only one player installs.
 - **Never put random or machine-dependent values into gameplay.** See "Avoiding desyncs" in `docs/modding-reference.md`.
-- **Keep installation simple.** Don't add a step for the player, or a dependency they must install, without raising it first.
+- **Keep installation simple.** Everything should come through the installer, without the Steam Workshop. Don't add a step for the player, or a dependency they must install, without raising it first.
 - **Don't damage a player's setup.** Tools must not delete or overwrite mods, saves or settings that this package did not create.
 
 ## Files
@@ -35,7 +35,7 @@ Everything you need is in this repository and the public pages it links to. If s
 | `README.md` | Install, update and uninstall steps for players, and notes for maintainers |
 | `install.sh` | The installer, for Steam on Mac only. It must work with the bash 3.2 that macOS includes |
 | `mods.list` | Mods downloaded from their authors, each pinned to a commit and a fingerprint |
-| `workshop.list` | Mods that players subscribe to on Steam |
+| `workshop.list` | Mods that players must subscribe to on Steam. Empty, and it should stay that way if possible |
 | `mods/` | Our own mods, one folder each. It does not exist until we have one |
 | `VERSION` | The package version |
 | `tests/run.sh` | Installer tests, which use throwaway folders only |
@@ -51,14 +51,14 @@ Everything you need is in this repository and the public pages it links to. If s
 | `docs/plans/` | Designs for our own mods. A plan is a proposal until `docs/status.md` says otherwise |
 | `docs/testing.md` | How to test a mod, alone and online |
 
-After an install, players compare a short match code computed from all four mods, including the Steam ones. Line endings affect the code, so leave `.gitattributes` as it is. Use plain ASCII file names in our own mods, because macOS `tar` can store accented names differently and change the code.
+After an install, players compare a short match code computed from all the mods in the package, plus any in `workshop.list`. Line endings affect the code, so leave `.gitattributes` as it is. Use plain ASCII file names in our own mods, because macOS `tar` can store accented names differently and change the code.
 
 ## Working rules
 
 - Work on a branch and open a pull request. Don't push to `main` directly or force-push shared branches. The installer downloads `main`, so it must always work.
 - Keep each change to one purpose. Another person and their agent are working in this repository too.
 - The repository is public. Don't commit secrets, personal data, saves, logs, or files from the game or its DLC.
-- Don't add third-party mod files without a license or permission that allows redistribution. Record the source, author, version and permission.
+- Don't add third-party mod files without a license or permission that allows redistribution. A mod without one may only be downloaded from its author's own repository through `mods.list`, never from someone else's copy. Record the source, author, version and permission.
 - Keep a mod's `id` the same forever once it is released. Raise the mod's `version`, and the package's `VERSION`, whenever mod files change.
 - Run `python3 tests/check_mods.py` after changing a mod.
 - Run `tests/run.sh` after changing the installer, on a Mac if you can. It uses temporary folders only and needs a working `python3`. Before publishing, run `tests/run.sh --real`, which also downloads the real mods.

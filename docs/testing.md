@@ -9,15 +9,15 @@ If nothing has been tested in the game yet, start with the first game session.
 One person can do this, on a Mac with Civilization VI, Rise and Fall and Gathering Storm installed. It answers the most important open question, so write down what you see at each step.
 
 1. Follow [Install or update](../README.md#install-or-update). Note the `Mods` folder and the match code that the installer prints.
-2. Start the game and open **Additional Content**, then **Mods**. Look for the four mods in the README's table.
-3. If the two Better Balanced mods are missing, the game reads another folder. Quit the game, and run the installer's uninstall line. Then install again with `--mods-dir` and the other folder from [Where files live](modding-reference.md#where-files-live), and look again:
+2. Start the game and open **Additional Content**, then **Mods**. Look for the three mods in the README's table.
+3. If they are missing, the game reads another folder. Quit the game, and run the installer's uninstall line. Then install again with `--mods-dir` and the other folder from [Where files live](modding-reference.md#where-files-live), and look again:
 
    ```bash
    curl -fsSL https://raw.githubusercontent.com/dringness/CivVI/main/install.sh | bash -s -- --mods-dir "$HOME/Library/Application Support/Sid Meier's Civilization VI/Mods"
    ```
 
-4. Enable the four mods and nothing else. Create a single-player game with Gathering Storm rules, and apply the [settings for every game](mods.md#settings-for-every-game).
-5. Play 10 turns. Check that hovering over a policy card shows what it is worth.
+4. Enable the three mods and nothing else. Create a single-player game with Gathering Storm rules, and apply the [settings for every game](mods.md#settings-for-every-game).
+5. Play 10 turns. Open the reports and check that the Policies tab shows what each policy is worth.
 6. Save, quit to the desktop, start the game again and load the save.
 7. Look for errors in `Modding.log` and `Database.log`. See [Logs and caches](modding-reference.md#logs-and-caches).
 8. Record the results in [status.md](status.md) and [modding-reference.md](modding-reference.md). If the installer picked the wrong folder, fix `find_mods_dir` in `install.sh`.
@@ -54,7 +54,7 @@ Never commit these files, because they are the publisher's data. The checks repo
 
 Gameplay changes need this before we call them ready.
 
-1. Compare the installer's match codes. The code covers all four mods. It doesn't cover which mods are switched on, the enabled DLC or the game version, so compare those too.
+1. Compare the installer's match codes. The code covers all three mods. It doesn't cover which mods are switched on, the enabled DLC or the game version, so compare those too.
 2. Apply the [settings for every game](mods.md#settings-for-every-game).
 3. Start a new game with only the chosen mods and the mod you are testing enabled. Don't test on an old save.
 4. Play at least 20 turns, and use the feature you changed. The turn count is a starting point, not a proven threshold.

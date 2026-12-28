@@ -6,7 +6,7 @@ Status on 2026-12-27: the Two Player Preset is written, in `drafts/TwoPlayerPres
 
 The lobby preset comes first. It fills in the right settings for two rivals, so neither player has to remember them before each game.
 
-The list sits on top of the chosen mods: Better Balanced Game 7.5.1 (BBG), Better Balanced Maps (BBM), Extended Policy Cards and Better Report Screen. It assumes the two players are opponents with about three computer civs in the game, and that a lead should stay decisive, so nothing here helps the trailing player.
+The list sits on top of the chosen mods: Better Balanced Game 7.5.1 (BBG), Better Balanced Maps (BBM), and Better Report Screen. It assumes the two players are opponents with about three computer civs in the game, and that a lead should stay decisive, so nothing here helps the trailing player.
 
 | Rank | Change | Problem it fixes | How it is made | Desync risk |
 | --- | --- | --- | --- | --- |
@@ -84,7 +84,7 @@ This does not show that the game loads the mod, or what it does with the three s
 
 ### Tests
 
-1. **Loads.** Enable the four chosen mods and this one, then restart the game. `Database.log` shows no new errors.
+1. **Loads.** Enable the three chosen mods and this one, then restart the game. `Database.log` shows no new errors.
 2. **Fills the lobby.** Create an online game and press Restore Defaults. Every row matches the Preset column above.
 3. **Turn limit holds.** BBG's Custom option also switches the turn limit to a custom value. Confirm the lobby shows a limit of 250 turns.
 4. **Reaches the game.** Set the three spare slots to computer players if the lobby leaves them open, then start. World Rankings shows Religious victory and no Diplomatic victory, with five civs in the game.

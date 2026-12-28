@@ -2,7 +2,7 @@
 <Mod id="19838545-50bd-4edd-9ae8-a2e865b6784b" version="1">
   <Properties>
     <Name>Warfare and Economy (draft)</Name>
-    <Teaser>Eight switchable warfare and economy mechanics</Teaser>
+    <Teaser>Nine switchable warfare and economy mechanics</Teaser>
     <Description>Airlift, radar, early corps and armies, supply lines, commerce raiding, pontoon bridges, field medics and pillaging. Each has its own option in game setup. Untested draft.</Description>
     <Authors>CivVI contributors</Authors>
     <CompatibleVersions>2.0</CompatibleVersions>
@@ -76,6 +76,14 @@
         <Value>1</Value>
       </ConfigurationValueMatches>
     </Criteria>
+    <Criteria id="WE_MedicDamage">
+      <RuleSetInUse>RULESET_EXPANSION_2</RuleSetInUse>
+      <ConfigurationValueMatches>
+        <Group>Game</Group>
+        <ConfigurationId>CIVVI_WE_MEDIC_DAMAGE</ConfigurationId>
+        <Value>1</Value>
+      </ConfigurationValueMatches>
+    </Criteria>
   </ActionCriteria>
   <FrontEndActions>
     <UpdateText id="WE_OptionsText"><File>Text/Options.xml</File></UpdateText>
@@ -128,6 +136,10 @@
       <Criteria>WE_Pillage</Criteria>
       <File>Data/Pillage.sql</File>
     </UpdateDatabase>
+    <AddGameplayScripts id="WE_MedicDamage_Script">
+      <Criteria>WE_MedicDamage</Criteria>
+      <File>Scripts/MedicDamage.lua</File>
+    </AddGameplayScripts>
   </InGameActions>
   <Files>
     <File>Config/Options.sql</File>
@@ -142,5 +154,6 @@
     <File>Data/Medics.sql</File>
     <File>Text/Medics.xml</File>
     <File>Data/Pillage.sql</File>
+    <File>Scripts/MedicDamage.lua</File>
   </Files>
 </Mod>

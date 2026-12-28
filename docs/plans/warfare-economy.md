@@ -14,6 +14,7 @@ Build pack 1 first: five data-only changes covering airlift, radar, earlier merg
 | Pack 1 | Supply lines | Data | Low |
 | Pack 1 | Commerce raiding | Data | Low |
 | Medics | Field medics from the Classical Era | Data | Medium; changes early war balance |
+| Medics | Medics share the damage of their unit (off by default) | Gameplay script | Low to medium |
 | Pillaging | Tiles give health or gold | Data | Low |
 | Bridges | Pontoon bridges by Military Engineers | Data, plus art | Medium; several engine unknowns |
 | Pack 2 | Radar blips on the map | Interface script | Medium |
@@ -88,6 +89,14 @@ Counterplay is to sink the picket ship, use submarines, or strike from outside r
 - **Watch the Battlefield Medicine card:** it adds another 10 health a turn in enemy territory and unlocks with the same civic. With a linked medic that makes 20. If early invasions feel too comfortable, cut the card first.
 
 Rams and siege towers now upgrade into Supply Convoys instead of Medics, so an early Medic does not make them obsolete. The Medic keeps its modern model, which will look out of place on a Classical battlefield.
+
+**Optional: medics share the damage of their unit.** When the unit on a medic's tile loses health in combat, the medic loses the same amount and can die from it. Without this, players [report](https://steamcommunity.com/app/289070/discussions/0/6918175214323786911) that support units take no damage from their stack's fights.
+
+- **Why a script:** the game's data offers no way to copy damage from one unit to another, so this is the draft's only gameplay script. It has its own switch and is off by default.
+- **Desync risk:** low to medium. It uses no randomness and stores its memory on the units, and Better Balanced Game's multiplayer script relies on the same combat, turn and pillage events. It still changes shared game state, unlike the data-only parts.
+- **Accuracy:** the combat event does not say how much damage was dealt, so the script compares health with its last note. Healing between notes, such as a promotion, can make the medic lose less than it should.
+- **If the unit dies:** the game's own rules decide what happens to the medic.
+- **Balance:** a front-line medic can now be worn down, so use this with the cheap early medic. It also applies to computer players.
 
 ## Pillaging for health or gold
 
@@ -177,8 +186,9 @@ Check these in the game before relying on bridges:
 3. Play 50 turns online with one save, one reload and one rejoin.
 4. Repeat the rejoin with the computer holding the empty seat. The supply line rule depends on who is human, so it is the likeliest pack 1 desync.
 5. Check medics: healing in enemy territory matches the table, two medics do not add up, and the medic links with a combat unit. Watch a computer attack on a walled city and count medics against rams.
-6. Pillage one tile of each kind and note the reward and whether health scales.
-7. Start pack 2 only after pack 1 passes.
+6. Turn on shared medic damage only after that passes. Check attacks and defences by melee and ranged units, a medic's death, and a unit that advances after a kill. Then repeat the save, reload and rejoin test.
+7. Pillage one tile of each kind and note the reward and whether health scales.
+8. Start pack 2 only after pack 1 passes.
 
 ## Draft data
 
