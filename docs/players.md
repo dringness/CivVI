@@ -181,6 +181,7 @@ Forts are your forward bases. They come with **Masonry**, and **a Builder can ra
 | Cavalry | Light cavalry needs supply only in enemy land. All cavalry is 5 weaker when attacking cities, encampments and units in forts |
 | Spearmen, pikes and other anti-cavalry | +14 against cavalry, up from +10. Three Horsemen still beat one Spearman, at a price. A quarter of your army in spears stops an army of horses |
 | Siege units | Ignore a fort's protection, and hit the unit inside at full strength |
+| Unique units | Follow every rule of the unit they replace: a Legion sees, hides and needs supply like a Swordsman, a Cossack roams like Cavalry. One that replaces nothing follows its type, so a Keshig or Saka Horse Archer counts as an archer and a Varu as heavy cavalry |
 | Melee attackers | Flanking gives 3 strength for each other friendly unit next to the target, up from 2. Needs Military Tradition |
 
 ### Sight and hiding
