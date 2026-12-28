@@ -57,7 +57,7 @@ local KEY = {
 	["F"] = { "PLAINS_HILLS", "FOREST" },
 	["A"] = { "PLAINS_HILLS" }, -- the capital
 	["D"] = { "PLAINS_HILLS" }, -- the far city site, 10 tiles from the capital
-	["K"] = { "PLAINS", nil, nil, "BARBARIAN_CAMP" },
+	["K"] = { "PLAINS" }, -- open ground behind the capital. Never place a barbarian camp from here: the game crashes, see AGENTS.md
 	["T"] = { "PLAINS", nil, nil, "FORT" }, -- outside the starting borders, out of reach of the lake
 	["1"] = { "GRASS", nil, nil, "FARM" },
 	["2"] = { "PLAINS", nil, "WHEAT", "FARM" },
@@ -104,10 +104,9 @@ end
 -- border covers them. The host can switch them off, in case the game does not accept them.
 local function StampImprovements()
 	if MapConfiguration.GetValue("CivviReadyTiles") == 0 then return end
-	local noCamps = GameConfiguration.GetValue("GAME_NO_BARBARIANS") == true
 	Each(function(plot, tile)
 		local name = tile[4]
-		if name and not (name == "BARBARIAN_CAMP" and noCamps) then
+		if name then
 			ImprovementBuilder.SetImprovementType(plot, GameInfo.Improvements["IMPROVEMENT_" .. name].Index, -1)
 		end
 	end)

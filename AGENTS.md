@@ -2,7 +2,7 @@
 
 Everything needed to work on this project, with no earlier context. Players read [README.md](README.md) and [docs/players.md](docs/players.md).
 
-Last updated: 2026-12-28. **Our mods load in the game's setup screen, and the owner reports that a game can be created with Warfare and Economy on. None of our rules has been checked in play yet.** Say so plainly wherever it matters, and never call a rule tested because its files parse.
+Last updated: 2026-12-28. **Our mods load in the game's setup screen, and setup accepts the options with Warfare and Economy on. The first game, on Border War, crashed while loading. The likely cause is removed, but no game has loaded yet. None of our rules has been checked in play yet.** Say so plainly wherever it matters, and never call a rule tested because its files parse.
 
 ## Design intent
 
@@ -167,7 +167,7 @@ Numbers for players are in `docs/players.md`. This is what the files don't tell 
 
 ### Two Player Preset
 
-- **Open bug:** on 2026-12-28 the owner could not create a game with this mod on. The setup screen said that an option was invalid. The cause is not known: its numbers are unquoted, and a copy of the lobby script outside the game shows no fault. First test: turn the preset off and set **Requirements** to **Custom** by hand. If that fails too, the fault is in Better Balanced Game's Custom setting.
+- **Watch for:** on 2026-12-28 the owner reported that this mod too made the setup screen call an option invalid. Its numbers were already unquoted. Once the other two mods were fixed, setup accepted the options with this mod on, so those two were probably the cause.
 - It sets a 250 turn limit, because Better Balanced Game's Custom victory setting would make it 500. Diplomatic victory is off and must stay off: without the World Congress nobody can reach it.
 
 ## How Civ VI mods work
@@ -178,7 +178,8 @@ We know of no complete official reference. These facts come from the data of gam
 - **Logs and caches:** in `~/Library/Application Support/Sid Meier's Civilization VI/Firaxis Games/Sid Meier's Civilization VI/`. `Logs/Modding.log` and `Logs/Database.log` show load and SQL errors, `Logs/Lua.log` script output. `Cache/DebugGameplay.sqlite` and `Cache/DebugConfiguration.sqlite` hold the last game's rules and the lobby.
 - **`.modinfo`:** `FrontEndActions` run for the menus and setup, `InGameActions` when a game loads. List every file under `Files`, with the same upper and lower case. `version` is a whole number. Lower `LoadOrder` loads earlier. Start from one of ours.
 - **Criteria:** `RuleSetInUse` with `RULESET_EXPANSION_2` means Gathering Storm rules. `ConfigurationValueMatches` reads a lobby option. The Gathering Storm mod id is `4873eb62-8ccc-4574-b784-dda455e74e68`.
-- **Numbers in lobby options must be unquoted** in SQL: `1`, never `'1'`. The columns have no type, so a quoted number stays text. On 2026-12-28 no game could be created while Sharper AI or Warfare and Economy was on, and both quoted theirs. Removing the quotes fixed Warfare and Economy in the game, by the owner's report. Sharper AI got the same change and is untested. Our reading is that the game stores the value as a number and then finds no matching choice. The check catches this.
+- **Numbers in lobby options must be unquoted** in SQL: `1`, never `'1'`. The columns have no type, so a quoted number stays text. On 2026-12-28 no game could be created while Sharper AI or Warfare and Economy was on, and both quoted theirs. With the quotes gone, setup accepted Warfare and Economy, by the owner's report. Sharper AI got the same change and is untested. Our reading is that the game stores the value as a number and then finds no matching choice. The check catches this.
+- **Never place a barbarian camp from a map script.** On 2026-12-28 Border War crashed the game while loading, inside `GameCore_XP2`, called from Lua. The logs end while the new game is being created, after all of our SQL had loaded without an error and with two players set up. The crashing thread still held the number 364, the tile of the first camp our script placed, and the four mines, pastures and farms before it had gone through. We read that as the camp needing barbarians that don't exist yet. The camps are gone from the map, and the game places its own.
 - **New units** need art links, or they show as Warriors, and `UnitAiInfos` tags, or the computer players ignore them.
 - Two mods that replace the same screen conflict.
 
@@ -245,7 +246,7 @@ We know of no complete official reference. These facts come from the data of gam
 | Gain Sources | Says 1 level. Afterwards a new spy shows about 74% for Siphon Funds | |
 | Airlift | Works before Rapid Deployment | The rule is in the game's code. Drop it |
 | Rivals | Loads in a bearable time, and `Lua.log` shows `RIVALS fairness` lines ending in `ok`, the same on both Macs | |
-| Border War | About 18 starting units fit. Tiles placed before anyone owns them work, the fort too. The capital can buy a ship on its lake. The camp counts for the Commander | Lower the numbers in `Data/Start.sql`, or set Ready-made Tiles to Off |
+| Border War | It loads. About 18 starting units fit. Tiles placed before anyone owns them work, the fort too. The capital can buy a ship on its lake. The game places barbarian camps on so small a map, and one counts for the Commander | If it still crashes while loading, set Ready-made Tiles to Off. Lower the numbers in `Data/Start.sql` if units are missing |
 | Preset | Restore Defaults shows five players, Dynamic turns and 250 turns | |
 | Policy Card Values | The value matches the Policies tab. It assumes the game builds cards with `RealizePolicyCard` | It does nothing and writes a line to `Lua.log` |
 | Sharper AI | No first impression in the relationship panel. No launches on Build Only | |
