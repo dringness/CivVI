@@ -1,3 +1,5 @@
+<p align="center"><img src="images/crest.png" width="220" alt="Our cast gold crest: a shield with two mountain peaks over crossed swords, with the words OPTIMIZED and 2026 and the initials DR and SR"></p>
+
 # CivVI for two players
 
 **A Civilization VI overhaul for two rivals playing online.** You share one continent with a mountain range between you and three ways through it. New map, new units, new rules of war, one line to install.
@@ -17,10 +19,49 @@
 - **The Militia.** Turn a citizen into a guard. It is cheap and weak, but no enemy can pillage next to it, so a quiet frontier costs you people instead of soldiers.
 - **New ways to fight.** Merge units into corps and armies early, lead with a Commander, bring Field Medics, and keep a garrison supplied in every city you capture.
 - **A job for every unit.** Light cavalry needs no supply, so it hunts Supply Columns and caravans. Forts stop cavalry, siege breaks forts, and Scouts see further and can take on barbarians.
+- **Spies and hired armies.** Spies arrive in the Medieval Era, and a skilled one is far more likely to succeed, though a capital is a hard target. The suzerain of a city-state hires its army for about half the gold. The World Congress is gone, so no votes interrupt the war.
 - **Computer players worth courting.** They expand, scout and trade more, start neutral toward both of you, and strike when you leave a city open.
 - **Tools for the two of you.** Lobby settings filled in for two rivals, the worth of each policy card when you hover over it, and a small test map to try the war rules in about ten turns.
 
-It all stands on three excellent mods by other people, installed unmodified: Better Balanced Game, Better Balanced Maps and Better Report Screen. See the [credits](docs/players.md#credits).
+## What the other mods do
+
+Our work stands on three excellent mods by other people. The install line fetches them from their authors, unmodified. Where ours and theirs change the same thing, such as Medics or forts, ours is meant to win.
+
+### Better Balanced Game: the fair rulebook
+
+Made for competitive multiplayer, it changes numbers and abilities across the whole game so that more choices are worth making. What you will notice first:
+
+- **Civs and leaders:** most have reworked abilities, units or buildings, so read yours again before you pick.
+- **No luck in combat:** units of the same strengths always do the same damage. The normal game adds a random amount.
+- **Clearer counters:** swordsmen and other melee units get +10 against spearmen and pikes, up from +5. Heavy cavalry gets +3 against melee units. Siege units get +5 against cities.
+- **Safer starts:** Warriors, Archers and most other early units attack cities at -5 until you reach the Classical Era. Tribal villages hold back their biggest gifts, a free technology or governor title, until later.
+- **Digging in is instant:** a fortified unit gets its full bonus at once, +4 instead of +3 growing to +6.
+- **Economy:** policies, governors, governments, religions, wonders and city-states are rebalanced. Districts, Workshops and Factories have new prices.
+- **Late game:** aircraft are 5 weaker, nuclear weapons cost at least half as much again, and mobile anti-air is stronger.
+
+It also adds the **Barbarian Tribes** and victory settings you see when you create a game.
+
+### Better Balanced Maps: the fair start
+
+- **Starting positions:** it checks that each player has good land, enough room for more cities and terrain that suits their civ.
+- **Maps:** it applies this to the game's usual map types and adds new ones: Pangaea Ultima, Rich Highlands and Rich Riverlands.
+- **Options:** you can set the distance between players, mountains, strategic resources and more.
+- **Natural wonders:** it adds about 20 new ones.
+
+**On Rivals, only the natural wonders apply.** Our map places both players and their resources itself. The rest is for when you want a different map.
+
+### Better Report Screen: the numbers
+
+It replaces the game's Reports screen and changes no rules. You can see:
+
+- where each city's yields come from, with its housing, amenities and power
+- every unit in one list, which you can upgrade from there
+- what each policy card and city-state is worth to you right now
+- your trade deals and resources
+
+Our policy card hover uses its math.
+
+Versions, licenses and links are in the [credits](docs/players.md#credits).
 
 ## Install or update
 

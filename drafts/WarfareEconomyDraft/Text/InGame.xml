@@ -51,5 +51,6 @@
     <Row Tag="LOC_ABILITY_CIVVI_CARAVAN_GUARDED_NAME" Language="en_US"><Text>Guarded</Text></Row>
     <Row Tag="LOC_ABILITY_CIVVI_CARAVAN_GUARDED_DESCRIPTION" Language="en_US"><Text>Next to a Militia in your own land: cannot be plundered.</Text></Row>
     <Row Tag="LOC_CIVVI_MILITIA_STANDS_PREVIEW" Language="en_US"><Text>+15 [ICON_STRENGTH] Combat Strength: Militia against light cavalry in its own land.</Text></Row>
+    <Row Tag="LOC_CIVVI_CIVIL_SERVICE_DESCRIPTION" Language="en_US"><Text>Grants the ability to construct a Spy.</Text></Row>
   </LocalizedText>
 </GameData>

@@ -20,6 +20,6 @@
     <Row Tag="LOC_CIV2P_AI_NUKES_BUILD" Language="en_US"><Text>Build Only</Text></Row>
     <Row Tag="LOC_CIV2P_AI_NUKES_BUILD_DESC" Language="en_US"><Text>Computer players build nuclear weapons but plan no launches, not even in retaliation.</Text></Row>
     <Row Tag="LOC_CIV2P_AI_NUKES_RETALIATE" Language="en_US"><Text>Retaliation (Experimental)</Text></Row>
-    <Row Tag="LOC_CIV2P_AI_NUKES_RETALIATE_DESC" Language="en_US"><Text>Meant to allow launches only during a Nuclear Emergency, after somebody has used a nuke. Unproven: first strikes may still happen.</Text></Row>
+    <Row Tag="LOC_CIV2P_AI_NUKES_RETALIATE_DESC" Language="en_US"><Text>Meant to allow launches only during a Nuclear Emergency, after somebody has used a nuke. Unproven: first strikes may still happen. Does nothing while the World Congress is off.</Text></Row>
   </LocalizedText>
 </GameData>
