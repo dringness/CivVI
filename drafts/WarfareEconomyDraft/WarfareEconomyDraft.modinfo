@@ -2,8 +2,8 @@
 <Mod id="19838545-50bd-4edd-9ae8-a2e865b6784b" version="1">
   <Properties>
     <Name>Warfare and Economy (draft)</Name>
-    <Teaser>Nine switchable warfare and economy mechanics</Teaser>
-    <Description>Airlift, radar, early corps and armies, supply lines, commerce raiding, pontoon bridges, field medics and pillaging. Each has its own option in game setup. Untested draft.</Description>
+    <Teaser>Seventeen switchable warfare and economy mechanics</Teaser>
+    <Description>Airlift, radar, early corps and armies, supply lines, commerce raiding, war caravans, pontoon bridges, field medics, early forts, pillaging and clearer unit roles. Each has its own option in game setup. Untested draft.</Description>
     <Authors>CivVI contributors</Authors>
     <CompatibleVersions>2.0</CompatibleVersions>
     <AffectsSavedGames>1</AffectsSavedGames>
@@ -76,6 +76,70 @@
         <Value>1</Value>
       </ConfigurationValueMatches>
     </Criteria>
+    <Criteria id="WE_WarCaravans">
+      <RuleSetInUse>RULESET_EXPANSION_2</RuleSetInUse>
+      <ConfigurationValueMatches>
+        <Group>Game</Group>
+        <ConfigurationId>CIVVI_WE_CARAVANS</ConfigurationId>
+        <Value>1</Value>
+      </ConfigurationValueMatches>
+    </Criteria>
+    <Criteria id="WE_Forts">
+      <RuleSetInUse>RULESET_EXPANSION_2</RuleSetInUse>
+      <ConfigurationValueMatches>
+        <Group>Game</Group>
+        <ConfigurationId>CIVVI_WE_FORTS</ConfigurationId>
+        <Value>1</Value>
+      </ConfigurationValueMatches>
+    </Criteria>
+    <Criteria id="WE_Flanking">
+      <RuleSetInUse>RULESET_EXPANSION_2</RuleSetInUse>
+      <ConfigurationValueMatches>
+        <Group>Game</Group>
+        <ConfigurationId>CIVVI_WE_FLANKING</ConfigurationId>
+        <Value>1</Value>
+      </ConfigurationValueMatches>
+    </Criteria>
+    <Criteria id="WE_Scouts">
+      <RuleSetInUse>RULESET_EXPANSION_2</RuleSetInUse>
+      <ConfigurationValueMatches>
+        <Group>Game</Group>
+        <ConfigurationId>CIVVI_WE_SCOUTS</ConfigurationId>
+        <Value>1</Value>
+      </ConfigurationValueMatches>
+    </Criteria>
+    <Criteria id="WE_Spearmen">
+      <RuleSetInUse>RULESET_EXPANSION_2</RuleSetInUse>
+      <ConfigurationValueMatches>
+        <Group>Game</Group>
+        <ConfigurationId>CIVVI_WE_SPEARMEN</ConfigurationId>
+        <Value>1</Value>
+      </ConfigurationValueMatches>
+    </Criteria>
+    <Criteria id="WE_Cavalry">
+      <RuleSetInUse>RULESET_EXPANSION_2</RuleSetInUse>
+      <ConfigurationValueMatches>
+        <Group>Game</Group>
+        <ConfigurationId>CIVVI_WE_CAVALRY</ConfigurationId>
+        <Value>1</Value>
+      </ConfigurationValueMatches>
+    </Criteria>
+    <Criteria id="WE_SiegeForts">
+      <RuleSetInUse>RULESET_EXPANSION_2</RuleSetInUse>
+      <ConfigurationValueMatches>
+        <Group>Game</Group>
+        <ConfigurationId>CIVVI_WE_SIEGE</ConfigurationId>
+        <Value>1</Value>
+      </ConfigurationValueMatches>
+    </Criteria>
+    <Criteria id="WE_CaravanOre">
+      <RuleSetInUse>RULESET_EXPANSION_2</RuleSetInUse>
+      <ConfigurationValueMatches>
+        <Group>Game</Group>
+        <ConfigurationId>CIVVI_WE_ORE</ConfigurationId>
+        <Value>1</Value>
+      </ConfigurationValueMatches>
+    </Criteria>
     <Criteria id="WE_MedicDamage">
       <RuleSetInUse>RULESET_EXPANSION_2</RuleSetInUse>
       <ConfigurationValueMatches>
@@ -136,6 +200,51 @@
       <Criteria>WE_Pillage</Criteria>
       <File>Data/Pillage.sql</File>
     </UpdateDatabase>
+    <UpdateDatabase id="WE_WarCaravans_Data">
+      <Properties><LoadOrder>300000000</LoadOrder></Properties>
+      <Criteria>WE_WarCaravans</Criteria>
+      <File>Data/WarCaravans.sql</File>
+    </UpdateDatabase>
+    <UpdateDatabase id="WE_Forts_Data">
+      <Properties><LoadOrder>300000000</LoadOrder></Properties>
+      <Criteria>WE_Forts</Criteria>
+      <File>Data/Forts.sql</File>
+    </UpdateDatabase>
+    <UpdateDatabase id="WE_Flanking_Data">
+      <Properties><LoadOrder>300000000</LoadOrder></Properties>
+      <Criteria>WE_Flanking</Criteria>
+      <File>Data/Flanking.sql</File>
+    </UpdateDatabase>
+    <UpdateDatabase id="WE_Scouts_Data">
+      <Properties><LoadOrder>300000000</LoadOrder></Properties>
+      <Criteria>WE_Scouts</Criteria>
+      <File>Data/Scouts.sql</File>
+    </UpdateDatabase>
+    <UpdateDatabase id="WE_Spearmen_Data">
+      <Properties><LoadOrder>300000000</LoadOrder></Properties>
+      <Criteria>WE_Spearmen</Criteria>
+      <File>Data/Spearmen.sql</File>
+    </UpdateDatabase>
+    <UpdateDatabase id="WE_Cavalry_Data">
+      <Properties><LoadOrder>300000000</LoadOrder></Properties>
+      <Criteria>WE_Cavalry</Criteria>
+      <File>Data/Cavalry.sql</File>
+    </UpdateDatabase>
+    <UpdateDatabase id="WE_SiegeForts_Data">
+      <Properties><LoadOrder>300000000</LoadOrder></Properties>
+      <Criteria>WE_SiegeForts</Criteria>
+      <File>Data/SiegeForts.sql</File>
+    </UpdateDatabase>
+    <UpdateDatabase id="WE_CaravanOre_Data">
+      <Properties><LoadOrder>300000000</LoadOrder></Properties>
+      <Criteria>WE_CaravanOre</Criteria>
+      <File>Data/CaravanOre.sql</File>
+    </UpdateDatabase>
+    <UpdateDatabase id="WE_CaravanOreRates_Data">
+      <Properties><LoadOrder>300000000</LoadOrder></Properties>
+      <Criteria>WE_CaravanOre</Criteria>
+      <File>Data/CaravanOreRates.sql</File>
+    </UpdateDatabase>
     <AddGameplayScripts id="WE_MedicDamage_Script">
       <Criteria>WE_MedicDamage</Criteria>
       <File>Scripts/MedicDamage.lua</File>
@@ -154,6 +263,15 @@
     <File>Data/Medics.sql</File>
     <File>Text/Medics.xml</File>
     <File>Data/Pillage.sql</File>
+    <File>Data/WarCaravans.sql</File>
+    <File>Data/CaravanOre.sql</File>
+    <File>Data/CaravanOreRates.sql</File>
+    <File>Data/Forts.sql</File>
+    <File>Data/Flanking.sql</File>
+    <File>Data/Scouts.sql</File>
+    <File>Data/Spearmen.sql</File>
+    <File>Data/Cavalry.sql</File>
+    <File>Data/SiegeForts.sql</File>
     <File>Scripts/MedicDamage.lua</File>
   </Files>
 </Mod>

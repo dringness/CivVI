@@ -19,6 +19,22 @@
     <Row Tag="LOC_CIVVI_WE_MEDICS_DESC" Language="en_US"><Text>Medics unlock at Military Training. Resting units heal 5 more a turn next to one and 10 more on its tile, and 10 on top of that with Military Science.</Text></Row>
     <Row Tag="LOC_CIVVI_WE_PILLAGE_NAME" Language="en_US"><Text>Pillage for Health or Gold</Text></Row>
     <Row Tag="LOC_CIVVI_WE_PILLAGE_DESC" Language="en_US"><Text>Pillaged tiles give health (farms, pastures, camps, plantations, fishing boats) or gold (everything else). Districts are unchanged.</Text></Row>
+    <Row Tag="LOC_CIVVI_WE_CARAVANS_NAME" Language="en_US"><Text>War Caravans</Text></Row>
+    <Row Tag="LOC_CIVVI_WE_CARAVANS_DESC" Language="en_US"><Text>Your trade routes into a distant city (10 or more tiles from your capital) pay Production to both ends. The sender gets 2 for each of Horses and Iron improved there, 3 for Niter, 4 for Coal, 5 for each of Oil and Aluminum, 6 for Uranium. The distant city gets 3, or 5 from the Industrial Era. Cities other than the capital lose 15% Production from the Classical Era once they reach 5 population (human players only). 3 extra trade routes and Traders at half cost. Units plunder 50% more, naval raiders and light cavalry 100% more.</Text></Row>
+    <Row Tag="LOC_CIVVI_WE_FORTS_NAME" Language="en_US"><Text>Early Forts and Engineers</Text></Row>
+    <Row Tag="LOC_CIVVI_WE_FORTS_DESC" Language="en_US"><Text>The Armory, Military Engineers and Forts are available with Engineering. The Armory costs 110 Production and the Military Engineer 120. Military Engineers need an Armory. Forts can stand outside your borders, and so can Airstrips with Flight.</Text></Row>
+    <Row Tag="LOC_CIVVI_WE_ORE_NAME" Language="en_US"><Text>Caravans Haul Ore</Text></Row>
+    <Row Tag="LOC_CIVVI_WE_ORE_DESC" Language="en_US"><Text>Strategic resources in distant cities (10 or more tiles from your capital) send nothing to your stockpile by themselves. They send 6 a turn while a Trader built in your capital is within 3 tiles of the city. Traders can no longer move to another city. Computer players are exempt.</Text></Row>
+    <Row Tag="LOC_CIVVI_WE_FLANKING_NAME" Language="en_US"><Text>Stronger Flanking</Text></Row>
+    <Row Tag="LOC_CIVVI_WE_FLANKING_DESC" Language="en_US"><Text>Each friendly unit next to the target adds 3 Combat Strength to an attack, up from 2. The support bonus for defenders stays at 2.</Text></Row>
+    <Row Tag="LOC_CIVVI_WE_SCOUTS_NAME" Language="en_US"><Text>Sharp-eyed Scouts</Text></Row>
+    <Row Tag="LOC_CIVVI_WE_SCOUTS_DESC" Language="en_US"><Text>Scouts see 3 tiles, up from 2.</Text></Row>
+    <Row Tag="LOC_CIVVI_WE_SPEARMEN_NAME" Language="en_US"><Text>Cheap Spearmen</Text></Row>
+    <Row Tag="LOC_CIVVI_WE_SPEARMEN_DESC" Language="en_US"><Text>Spearmen and Hoplites cost 50 Production, down from 65. With Better Balanced Game they also get -5 Combat Strength against cities before the Classical Era, like the other early units.</Text></Row>
+    <Row Tag="LOC_CIVVI_WE_CAVALRY_NAME" Language="en_US"><Text>Cavalry Raids</Text></Row>
+    <Row Tag="LOC_CIVVI_WE_CAVALRY_DESC" Language="en_US"><Text>Mounted units get -5 Combat Strength when they attack cities, encampments and units in forts. Tanks and helicopters are exempt.</Text></Row>
+    <Row Tag="LOC_CIVVI_WE_SIEGE_NAME" Language="en_US"><Text>Siege Breaks Forts</Text></Row>
+    <Row Tag="LOC_CIVVI_WE_SIEGE_DESC" Language="en_US"><Text>Siege units hit units in forts at full strength. Their usual -17 Combat Strength against units does not count there.</Text></Row>
     <Row Tag="LOC_CIVVI_WE_MEDIC_DAMAGE_NAME" Language="en_US"><Text>Medics Share Damage</Text></Row>
     <Row Tag="LOC_CIVVI_WE_MEDIC_DAMAGE_DESC" Language="en_US"><Text>A Medic loses as much health in combat as the unit it shares a tile with, and can die from it. Uses a script, so test it before an important game.</Text></Row>
   </LocalizedText>

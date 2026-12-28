@@ -1,6 +1,6 @@
 # New warfare and economy mechanics
 
-Design proposal, 2026-12-27. A draft mod exists and has never been loaded in the game. Supply lines are approved, with field medics and simpler pillaging added around them. The other mechanics are still open.
+Design proposal, 2026-12-27. A draft mod exists and has never been loaded in the game. The players asked for supply lines, field medics, simpler pillaging, War Caravans, early forts and the unit roles. Pack 1's other four mechanics and the bridges are still open. Scripts are on hold: the players want only mechanics that need none for now, so pack 2 and two-unit tiles wait. The one script already in the draft, medic shared damage, stays off by default.
 
 ## Recommendation
 
@@ -16,6 +16,10 @@ Build pack 1 first: five data-only changes covering airlift, radar, earlier merg
 | Medics | Field medics from the Classical Era | Data | Medium; changes early war balance |
 | Medics | Medics share the damage of their unit (off by default) | Gameplay script | Low to medium |
 | Pillaging | Tiles give health or gold | Data | Low |
+| War Caravans | Connected cities gain production, isolated cities lose it | Data | Medium; changes production balance |
+| War Caravans | Distant ore needs a caravan from the capital | Data | Medium; new use of a known effect |
+| Forts | Armory, engineers and forts in the Classical Era | Data | Low to medium |
+| Unit roles | Flanking, scouts, spearmen, cavalry and siege | Data | Low; the fort rules need a test |
 | Bridges | Pontoon bridges by Military Engineers | Data, plus art | Medium; several engine unknowns |
 | Pack 2 | Radar blips on the map | Interface script | Medium |
 | Pack 2 | Naval blockade | Gameplay script | Medium |
@@ -119,6 +123,121 @@ Pillaging becomes the invader's main source of health under supply lines, so def
 
 **Foreign trade routes earn 3 more gold, and raiders steal 50% more.** The bonus applies to Privateers, submarines and light cavalry. Rich routes become worth escorting, and a navy can hurt an economy without taking a city. The bonus may also apply to pillaging tiles, which Better Balanced Game deliberately weakened, so 50% is a starting value to tune.
 
+## War Caravans
+
+**Connected cities get stronger, isolated cities get weaker, and distant ore reaches you only on a caravan from your capital.** "Distant" means a city 10 or more tiles from your capital. Everything here is data only, in two switches.
+
+### War Caravans switch: production
+
+| | Effect |
+| --- | --- |
+| City that sends a route to a distant city | Per kind of strategic resource improved there: +2 production for horses or iron, +3 niter, +4 coal, +5 oil or aluminum, +6 uranium |
+| Distant city that receives it | +3 production per route, +5 from the Industrial Era |
+| Every city except the capital | 15% less production from the Classical Era, once it reaches 5 population |
+| Traders | Half cost (20), and the cost rises half as much over the game |
+| Trade routes | One extra each at Foreign Trade, Medieval Faires and Colonialism, and a shorter minimum length |
+| Plundering | 50% more, or 100% for raiding ships and light cavalry |
+
+Data cannot see whether a city has a route, so connected cities show the 15% loss too. The route pays back more than it takes. The loss is 15% because at 20%, a late city trading for a single resource would lose out even while connected.
+
+### Caravans Haul Ore switch: the stockpile
+
+- **On its own, a distant mine sends nothing home.**
+- **While a trader built in your capital is within 3 tiles of the city, each mine there sends 6 a turn.**
+- **Traders can no longer move to another city.** The button is hidden.
+
+This closes the frontier loophole. A trader can only start a route from the city it stands in, and [the route ends only when it is back there](https://forums.civfanatics.com/threads/trade-route-length-formula.648856/). A trader built in the capital that cannot be moved is therefore always running between the capital and somewhere else. A trader built on the frontier carries no ore.
+
+| Capital to mine | Ore a turn, per mine, one caravan | Two caravans |
+| --- | --- | --- |
+| 10 tiles | 2.1 | 3.5 |
+| 12 tiles | 1.7 | 3.0 |
+| 14 tiles | 1.5 | 2.6 |
+| No caravan | 0 | 0 |
+
+A normal mine sends 2, or 3 for coal and later. This option sets every mine to 2 for all players, so that a cut-off mine sends exactly 0.
+
+### Worked example
+
+A Medieval core city makes 16 production. It trades with a town 12 tiles away that makes 12 and has one horse and one iron deposit.
+
+| | Connected | Cut off |
+| --- | --- | --- |
+| Core city | 17.6, plus the normal route yields | 13.6 |
+| Distant town | 13.2 | 10.2 |
+| Horses and iron, if the caravan is from the capital | About 1.7 of each a turn | 0 |
+
+Plundering ends the route payments and the ore at once. The raider takes the gold. A new trader needs about 9 turns on the road before a mine 12 tiles away ships again. Units that lack their resource [fight worse and cannot heal](https://www.gamepressure.com/sidmeierscivilization6/strategic-resources-gs/zfbf52).
+
+### Ways to cheat it
+
+| Attempt | Result |
+| --- | --- |
+| Route between two distant cities | Closed. No ore, though both cities still gain production |
+| Move a capital trader to the frontier | Closed, once the hidden button is confirmed in the game |
+| Short route from a town just inside the 10-tile line | Closed. Only the capital's traders carry ore |
+| Capital trader on a safe route inside the core | Closed in practice. It strayed into range of a distant city in 1 of 1,000 random layouts |
+| Many caravans to one mine | Capped at 6 a turn |
+| Capital trader passing one distant city on the way to another, or abroad | Works while it is within 3 tiles. It still runs from the capital and can be raided |
+| Lose the capital | The core moves with the Palace. Old traders stop carrying ore |
+| Settle 9 tiles out | Works. That city counts as core |
+| God of Craftsmen pantheon | Leaks 1 a turn per mine |
+| Ore from Barracks, policies or deals | Works. It never came from a distant mine |
+
+### What data cannot do
+
+- **Faster traders.** Their pace is [fixed at one tile a turn](https://forums.civfanatics.com/threads/i-cant-for-the-life-of-me-find-a-way-to-make-traders-be-quicker-ive-asked-in-a-bunch-of-places-but-no-answers-is-it-literally-impossible.685237/) and ignores movement points. Half cost and a shorter minimum route are the available levers.
+- **Health from plundering a caravan.** Only tiles and districts have a health reward. The nearest thing is the pillaging option: a farm beside the road gives 50 health.
+- **Stop other riches.** Luxuries, gold and science still serve the whole empire.
+- **Computer players** skip the 15% loss and the ore rule, so neither can cripple them.
+
+### What only the game can settle
+
+1. Whether a trader's area effect reaches cities. If not, distant mines stay cut off even with a caravan, so turn the ore switch off. The production switch does not depend on it.
+2. Whether the game accepts "2 less a turn". If not, distant mines leak their normal 2.
+3. Whether traders bought with gold in the capital count as built there.
+4. Whether hiding the move button also affects other units, such as Great Admirals.
+5. Whether a distant city is paid for routes that arrive from your own cities.
+6. The human-only parts carry the same desync risk as supply lines when a computer takes over a seat.
+
+## Early forts and engineers
+
+**The Armory, Military Engineers and forts all arrive with Engineering, in the Classical Era.** Data only, with its own switch.
+
+| | Better Balanced Game today | With this option |
+| --- | --- | --- |
+| Armory | Military Engineering, 195 production | Engineering, 110 |
+| Military Engineer | Engineering, needs a Barracks or Stable, 170 | Engineering, needs an Armory, 120 |
+| Fort | Military Engineering | Engineering |
+| Airstrip | Flight | Flight |
+
+- **Outside borders:** forts and airstrips can already be built there, and Better Balanced Game keeps that. Builders still cannot build forts.
+- **Price of the first fort:** Encampment, Barracks, Armory and engineer come to about 374 production at Standard speed. Each engineer has 3 charges, so later forts cost 40 each.
+- **Terrain:** unchanged. Forts go on flat land and hills, never on woods, rainforest or other features. A hill fort adds both defense bonuses. Enemies can use a fort they capture.
+- **What else an early Armory brings:** 25% more experience for units trained there, 2 production, great general points, and an earlier Gunpowder boost.
+- **Rome keeps its edge:** Legions still build a fort without an Armory or an engineer.
+- **Pontoon bridges** stay at Military Engineering.
+
+## Unit roles
+
+**Five small changes give each unit type a clearer job.** Data only, each with its own switch.
+
+| Switch | Better Balanced Game today | With this option |
+| --- | --- | --- |
+| Stronger Flanking | 2 strength per friendly unit next to the target | 3 |
+| Sharp-eyed Scouts | Scout sees 2 tiles; later recon units already see further | Scout sees 3 |
+| Cheap Spearmen | 65 production | 50, also for the Greek Hoplite |
+| Cavalry Raids | Chariots get -5 against cities until the Classical Era | All mounted units get -5 against cities, encampments and units in forts, in every era |
+| Siege Breaks Forts | Siege units lose 17 strength against any unit | No loss against units in forts |
+
+- **How they fit together:** forts stop cavalry, siege breaks forts, and cavalry runs down siege in the open.
+- **Siege in numbers:** a Catapult does about 19 damage to a Swordsman in a fort, up from 10. An Archer does about 13.
+- **A fort is a fixed target:** once siege arrives, the garrison does better by coming out to attack it.
+- **Spearmen are escorts, so they get the early city penalty.** Better Balanced Game gives -5 against cities to other early units until the Classical Era, but not to Spearmen. At 50 production they would be the best early rush.
+- **Tanks and helicopters are exempt** from the cavalry rule, so they can still break a city.
+- **Flanking still starts with Military Tradition.** The support bonus stays at 2, so surrounding a unit beats standing in a line.
+- **How forts are detected:** the game has no direct test for an enemy standing in a fort. The bonus sits on the defender instead, and counts only while it defends on a fort, Roman Fort, Great Wall, Pa or Alcázar. The result should be the same, but only the game can confirm it.
+
 ## Naval blockade (pack 2)
 
 **Two enemy warships next to a Harbor cut that city's gold and trade income by half until driven off.** It needs a gameplay script that checks once at the start of each turn. Better Balanced Game already uses the same kind of script. The Harbor owner can break it with ships, aircraft or ranged land units.
@@ -176,6 +295,9 @@ Check these in the game before relying on bridges:
 | Field medics | Can use them, but two medics may take the slots of a ram or siege tower in an attack |
 | Pillaging | The same rewards apply |
 | Commerce raiding | The same rules apply, but they may not seek routes out |
+| War Caravans | The ore rule and the production loss skip them. They get the route bonus, cheaper traders and extra routes |
+| Early forts and engineers | May build Armories and engineers earlier. Whether they place forts well is unknown |
+| Unit roles | The same rules apply. They will not know to keep cavalry away from forts |
 | Pontoon bridges | May build stray ones, and may not plan routes over them. Give each a likely target on its own landmass |
 | Two units per tile | Assume they cannot use it well |
 
@@ -184,11 +306,13 @@ Check these in the game before relying on bridges:
 1. Load pack 1 with Better Balanced Game in a solo Gathering Storm game and check the logs for errors.
 2. Start in the Atomic Era and check airlift, radar sight, submarine detection, healing and plunder. Check the merge timing in an earlier start.
 3. Play 50 turns online with one save, one reload and one rejoin.
-4. Repeat the rejoin with the computer holding the empty seat. The supply line rule depends on who is human, so it is the likeliest pack 1 desync.
+4. Repeat the rejoin with the computer holding the empty seat. The supply line rule and the War Caravans penalties depend on who is human, so they are the likeliest desyncs.
 5. Check medics: healing in enemy territory matches the table, two medics do not add up, and the medic links with a combat unit. Watch a computer attack on a walled city and count medics against rams.
 6. Turn on shared medic damage only after that passes. Check attacks and defences by melee and ranged units, a medic's death, and a unit that advances after a kill. Then repeat the save, reload and rejoin test.
 7. Pillage one tile of each kind and note the reward and whether health scales.
-8. Start pack 2 only after pack 1 passes.
+8. Check War Caravans in this order. A distant mine sends nothing home. It sends 6 a turn while a trader built in the capital is within 3 tiles, and stops when that trader is plundered. A trader built elsewhere changes nothing. Then check the production paid at both ends of a route.
+9. Check the unit roles with the combat preview: a siege unit and a mounted unit against a unit in a fort, a mounted unit against a city, and an attack with two flanking units.
+10. Start pack 2 only after pack 1 passes.
 
 ## Draft data
 
@@ -249,21 +373,22 @@ INSERT INTO TraitModifiers (TraitType, ModifierId) VALUES
 ('TRAIT_LEADER_MAJOR_CIV', 'CIVVI_NO_ENEMY_LAND_HEAL');
 
 -- 5. Commerce raiding: foreign routes earn 3 more gold, raiders plunder 50% more.
-INSERT INTO Modifiers (ModifierId, ModifierType) VALUES
+-- OR IGNORE: WarCaravans.sql adds the same raider ability.
+INSERT OR IGNORE INTO Modifiers (ModifierId, ModifierType) VALUES
 ('CIVVI_FOREIGN_ROUTE_GOLD', 'MODIFIER_PLAYER_ADJUST_TRADE_ROUTE_YIELD_FOR_INTERNATIONAL'),
 ('CIVVI_RAIDER_PLUNDER', 'MODIFIER_PLAYER_UNIT_ADJUST_PLUNDER_YIELDS');
-INSERT INTO ModifierArguments (ModifierId, Name, Value) VALUES
+INSERT OR IGNORE INTO ModifierArguments (ModifierId, Name, Value) VALUES
 ('CIVVI_FOREIGN_ROUTE_GOLD', 'YieldType', 'YIELD_GOLD'),
 ('CIVVI_FOREIGN_ROUTE_GOLD', 'Amount', '3'),
 ('CIVVI_RAIDER_PLUNDER', 'Amount', '50');
-INSERT INTO TraitModifiers (TraitType, ModifierId) VALUES
+INSERT OR IGNORE INTO TraitModifiers (TraitType, ModifierId) VALUES
 ('TRAIT_LEADER_MAJOR_CIV', 'CIVVI_FOREIGN_ROUTE_GOLD');
-INSERT INTO Types (Type, Kind) VALUES ('ABILITY_CIVVI_RAIDER', 'KIND_ABILITY');
-INSERT INTO TypeTags (Type, Tag) VALUES
+INSERT OR IGNORE INTO Types (Type, Kind) VALUES ('ABILITY_CIVVI_RAIDER', 'KIND_ABILITY');
+INSERT OR IGNORE INTO TypeTags (Type, Tag) VALUES
 ('ABILITY_CIVVI_RAIDER', 'CLASS_NAVAL_RAIDER'), ('ABILITY_CIVVI_RAIDER', 'CLASS_LIGHT_CAVALRY');
-INSERT INTO UnitAbilities (UnitAbilityType, Name, Description) VALUES
+INSERT OR IGNORE INTO UnitAbilities (UnitAbilityType, Name, Description) VALUES
 ('ABILITY_CIVVI_RAIDER', 'LOC_ABILITY_CIVVI_RAIDER_NAME', 'LOC_ABILITY_CIVVI_RAIDER_DESCRIPTION');
-INSERT INTO UnitAbilityModifiers (UnitAbilityType, ModifierId) VALUES
+INSERT OR IGNORE INTO UnitAbilityModifiers (UnitAbilityType, ModifierId) VALUES
 ('ABILITY_CIVVI_RAIDER', 'CIVVI_RAIDER_PLUNDER');
 
 -- 6. Pontoon bridges: a water improvement built by Military Engineers, one charge per tile, also outside borders.
@@ -346,4 +471,326 @@ WHERE ImprovementType IN ('IMPROVEMENT_PASTURE', 'IMPROVEMENT_CAMP', 'IMPROVEMEN
 UPDATE Improvements SET PlunderType='PLUNDER_GOLD',
   PlunderAmount=(SELECT PlunderAmount FROM Improvements WHERE ImprovementType='IMPROVEMENT_MINE')
 WHERE PlunderType IN ('PLUNDER_FAITH', 'PLUNDER_SCIENCE', 'PLUNDER_CULTURE');
+
+-- 9. War Caravans: connected cities gain Production, isolated cities lose it.
+-- "Distant" means 10 or more tiles from your capital.
+-- Any of your trade routes into a distant city pays the city that sent it Production for each kind
+-- of strategic resource improved there. Later resources are worth more, so the value moves from
+-- iron towns to oil towns. The payment is part of the route, so it ends when the route is plundered.
+INSERT OR IGNORE INTO Requirements (RequirementId, RequirementType) VALUES
+('CIVVI_WC_REQUIRES_DISTANT', 'REQUIREMENT_PLOT_NEAR_CAPITAL');
+INSERT OR IGNORE INTO RequirementArguments (RequirementId, Name, Value) VALUES
+('CIVVI_WC_REQUIRES_DISTANT', 'MinDistance', '10'),
+('CIVVI_WC_REQUIRES_DISTANT', 'MaxDistance', '999');
+
+CREATE TABLE CivviCaravanGoods (ResourceType TEXT PRIMARY KEY, Production INTEGER NOT NULL);
+INSERT INTO CivviCaravanGoods (ResourceType, Production) VALUES
+('RESOURCE_HORSES', 2), ('RESOURCE_IRON', 2), ('RESOURCE_NITER', 3), ('RESOURCE_COAL', 4),
+('RESOURCE_OIL', 5), ('RESOURCE_ALUMINUM', 5), ('RESOURCE_URANIUM', 6);
+
+INSERT INTO Requirements (RequirementId, RequirementType)
+SELECT 'CIVVI_WC_REQUIRES_' || ResourceType, 'REQUIREMENT_CITY_HAS_RESOURCE_TYPE_IMPROVED' FROM CivviCaravanGoods;
+INSERT INTO RequirementArguments (RequirementId, Name, Value)
+SELECT 'CIVVI_WC_REQUIRES_' || ResourceType, 'ResourceType', ResourceType FROM CivviCaravanGoods;
+INSERT INTO RequirementSets (RequirementSetId, RequirementSetType)
+SELECT 'CIVVI_WC_DISTANT_' || ResourceType, 'REQUIREMENTSET_TEST_ALL' FROM CivviCaravanGoods;
+INSERT INTO RequirementSetRequirements (RequirementSetId, RequirementId)
+SELECT 'CIVVI_WC_DISTANT_' || ResourceType, 'CIVVI_WC_REQUIRES_DISTANT' FROM CivviCaravanGoods
+UNION ALL
+SELECT 'CIVVI_WC_DISTANT_' || ResourceType, 'CIVVI_WC_REQUIRES_' || ResourceType FROM CivviCaravanGoods;
+
+-- The same effect gives Magnus his bonus for domestic routes ending in his city.
+INSERT INTO Modifiers (ModifierId, ModifierType, SubjectRequirementSetId)
+SELECT 'CIVVI_WC_GOODS_' || ResourceType, 'MODIFIER_PLAYER_CITIES_ADJUST_TRADE_ROUTE_YIELD_TO_OTHERS', 'CIVVI_WC_DISTANT_' || ResourceType
+FROM CivviCaravanGoods;
+INSERT INTO ModifierArguments (ModifierId, Name, Value)
+SELECT 'CIVVI_WC_GOODS_' || ResourceType, 'YieldType', 'YIELD_PRODUCTION' FROM CivviCaravanGoods
+UNION ALL
+SELECT 'CIVVI_WC_GOODS_' || ResourceType, 'Amount', Production FROM CivviCaravanGoods
+UNION ALL
+SELECT 'CIVVI_WC_GOODS_' || ResourceType, 'Domestic', '1' FROM CivviCaravanGoods;
+INSERT INTO TraitModifiers (TraitType, ModifierId)
+SELECT 'TRAIT_LEADER_MAJOR_CIV', 'CIVVI_WC_GOODS_' || ResourceType FROM CivviCaravanGoods;
+DROP TABLE CivviCaravanGoods;
+
+-- The distant city gains too: 3 Production for each of your routes that arrives, 5 from the Industrial Era.
+INSERT INTO Requirements (RequirementId, RequirementType, Inverse) VALUES
+('CIVVI_WC_REQUIRES_HUMAN', 'REQUIREMENT_PLAYER_IS_HUMAN', 0),
+('CIVVI_WC_REQUIRES_CLASSICAL', 'REQUIREMENT_GAME_ERA_ATLEAST_EXPANSION', 0),
+('CIVVI_WC_REQUIRES_INDUSTRIAL', 'REQUIREMENT_GAME_ERA_ATLEAST_EXPANSION', 0),
+('CIVVI_WC_REQUIRES_5_POP', 'REQUIREMENT_CITY_HAS_X_POPULATION', 0),
+('CIVVI_WC_REQUIRES_NO_PALACE', 'REQUIREMENT_CITY_HAS_BUILDING', 1);
+INSERT INTO RequirementArguments (RequirementId, Name, Value) VALUES
+('CIVVI_WC_REQUIRES_CLASSICAL', 'EraType', 'ERA_CLASSICAL'),
+('CIVVI_WC_REQUIRES_INDUSTRIAL', 'EraType', 'ERA_INDUSTRIAL'),
+('CIVVI_WC_REQUIRES_5_POP', 'Amount', '5'),
+('CIVVI_WC_REQUIRES_NO_PALACE', 'BuildingType', 'BUILDING_PALACE'),
+('CIVVI_WC_REQUIRES_NO_PALACE', 'MustBeFunctioning', '0');
+INSERT INTO RequirementSets (RequirementSetId, RequirementSetType) VALUES
+('CIVVI_WC_DISTANT_CITY', 'REQUIREMENTSET_TEST_ALL'),
+('CIVVI_WC_FROM_INDUSTRIAL', 'REQUIREMENTSET_TEST_ALL'),
+('CIVVI_WC_HUMAN_FROM_CLASSICAL', 'REQUIREMENTSET_TEST_ALL'),
+('CIVVI_WC_GROWN_CITY', 'REQUIREMENTSET_TEST_ALL');
+INSERT INTO RequirementSetRequirements (RequirementSetId, RequirementId) VALUES
+('CIVVI_WC_DISTANT_CITY', 'CIVVI_WC_REQUIRES_DISTANT'),
+('CIVVI_WC_FROM_INDUSTRIAL', 'CIVVI_WC_REQUIRES_INDUSTRIAL'),
+('CIVVI_WC_HUMAN_FROM_CLASSICAL', 'CIVVI_WC_REQUIRES_HUMAN'),
+('CIVVI_WC_HUMAN_FROM_CLASSICAL', 'CIVVI_WC_REQUIRES_CLASSICAL'),
+('CIVVI_WC_GROWN_CITY', 'CIVVI_WC_REQUIRES_5_POP'),
+('CIVVI_WC_GROWN_CITY', 'CIVVI_WC_REQUIRES_NO_PALACE');
+INSERT INTO Modifiers (ModifierId, ModifierType, OwnerRequirementSetId, SubjectRequirementSetId) VALUES
+('CIVVI_WC_ARRIVAL', 'MODIFIER_PLAYER_CITIES_ADJUST_TRADE_ROUTE_YIELD_FROM_OTHERS', NULL, 'CIVVI_WC_DISTANT_CITY'),
+('CIVVI_WC_ARRIVAL_LATE', 'MODIFIER_PLAYER_CITIES_ADJUST_TRADE_ROUTE_YIELD_FROM_OTHERS', 'CIVVI_WC_FROM_INDUSTRIAL', 'CIVVI_WC_DISTANT_CITY'),
+('CIVVI_WC_ISOLATED', 'MODIFIER_PLAYER_CITIES_ADJUST_CITY_YIELD_MODIFIER', 'CIVVI_WC_HUMAN_FROM_CLASSICAL', 'CIVVI_WC_GROWN_CITY');
+INSERT INTO ModifierArguments (ModifierId, Name, Value) VALUES
+('CIVVI_WC_ARRIVAL', 'YieldType', 'YIELD_PRODUCTION'), ('CIVVI_WC_ARRIVAL', 'Amount', '3'),
+('CIVVI_WC_ARRIVAL', 'Domestic', '1'),
+('CIVVI_WC_ARRIVAL_LATE', 'YieldType', 'YIELD_PRODUCTION'), ('CIVVI_WC_ARRIVAL_LATE', 'Amount', '2'),
+('CIVVI_WC_ARRIVAL_LATE', 'Domestic', '1'),
+-- Isolation: every city except the capital loses 15% Production, from the Classical Era of the game and
+-- from 5 population. Data cannot see routes, so connected cities show it too. The routes above pay back
+-- more than it takes. Human players only.
+('CIVVI_WC_ISOLATED', 'YieldType', 'YIELD_PRODUCTION'), ('CIVVI_WC_ISOLATED', 'Amount', '-15');
+INSERT INTO TraitModifiers (TraitType, ModifierId) VALUES
+('TRAIT_LEADER_MAJOR_CIV', 'CIVVI_WC_ARRIVAL'),
+('TRAIT_LEADER_MAJOR_CIV', 'CIVVI_WC_ARRIVAL_LATE'),
+('TRAIT_LEADER_MAJOR_CIV', 'CIVVI_WC_ISOLATED');
+
+-- One extra trade route each at Foreign Trade, Medieval Faires and Colonialism.
+INSERT INTO Modifiers (ModifierId, ModifierType) VALUES
+('CIVVI_WC_CAPACITY_1', 'MODIFIER_PLAYER_ADJUST_TRADE_ROUTE_CAPACITY'),
+('CIVVI_WC_CAPACITY_2', 'MODIFIER_PLAYER_ADJUST_TRADE_ROUTE_CAPACITY'),
+('CIVVI_WC_CAPACITY_3', 'MODIFIER_PLAYER_ADJUST_TRADE_ROUTE_CAPACITY'),
+('CIVVI_WC_PLUNDER', 'MODIFIER_PLAYER_UNITS_ADJUST_PLUNDER_YIELDS');
+INSERT INTO ModifierArguments (ModifierId, Name, Value) VALUES
+('CIVVI_WC_CAPACITY_1', 'Amount', '1'),
+('CIVVI_WC_CAPACITY_2', 'Amount', '1'),
+('CIVVI_WC_CAPACITY_3', 'Amount', '1'),
+('CIVVI_WC_PLUNDER', 'Amount', '50');
+INSERT INTO CivicModifiers (CivicType, ModifierId) VALUES
+('CIVIC_FOREIGN_TRADE', 'CIVVI_WC_CAPACITY_1'),
+('CIVIC_MEDIEVAL_FAIRES', 'CIVVI_WC_CAPACITY_2'),
+('CIVIC_COLONIALISM', 'CIVVI_WC_CAPACITY_3');
+INSERT INTO TraitModifiers (TraitType, ModifierId) VALUES
+('TRAIT_LEADER_MAJOR_CIV', 'CIVVI_WC_PLUNDER');
+
+-- Traders start at half cost and their cost rises half as much over the game. The minimum length of a
+-- route drops by 10 turns before game speed is applied. Trader pace is fixed by the game: one tile a turn
+-- on a route, whatever its Movement.
+UPDATE Units SET Cost = 20, CostProgressionParam1 = 200 WHERE UnitType = 'UNIT_TRADER';
+UPDATE GlobalParameters SET Value = '10' WHERE Name = 'TRADE_ROUTE_TURN_DURATION_BASE';
+
+-- Raiders plunder 100% more in total: 50% above and 50% here. This is the same ability as in
+-- CommerceRaiding.sql, so having both options on does not add it twice.
+INSERT OR IGNORE INTO Types (Type, Kind) VALUES ('ABILITY_CIVVI_RAIDER', 'KIND_ABILITY');
+INSERT OR IGNORE INTO TypeTags (Type, Tag) VALUES
+('ABILITY_CIVVI_RAIDER', 'CLASS_NAVAL_RAIDER'), ('ABILITY_CIVVI_RAIDER', 'CLASS_LIGHT_CAVALRY');
+INSERT OR IGNORE INTO UnitAbilities (UnitAbilityType, Name, Description) VALUES
+('ABILITY_CIVVI_RAIDER', 'LOC_ABILITY_CIVVI_RAIDER_NAME', 'LOC_ABILITY_CIVVI_RAIDER_DESCRIPTION');
+INSERT OR IGNORE INTO Modifiers (ModifierId, ModifierType) VALUES
+('CIVVI_RAIDER_PLUNDER', 'MODIFIER_PLAYER_UNIT_ADJUST_PLUNDER_YIELDS');
+INSERT OR IGNORE INTO ModifierArguments (ModifierId, Name, Value) VALUES
+('CIVVI_RAIDER_PLUNDER', 'Amount', '50');
+INSERT OR IGNORE INTO UnitAbilityModifiers (UnitAbilityType, ModifierId) VALUES
+('ABILITY_CIVVI_RAIDER', 'CIVVI_RAIDER_PLUNDER');
+
+-- 10. Caravans Haul Ore: a distant mine fills the stockpile only while a caravan from the capital visits.
+-- "Distant" means 10 or more tiles from your capital. Human players only; computer players keep the
+-- normal rule. CaravanOreRates.sql belongs to this option too.
+-- The game's data cannot ask where a trade route starts or ends. A Trader can only start a route from the
+-- city it stands in, and it always finishes back there. So a Trader built in the capital, which cannot be
+-- moved to another city, is always on a route that starts and ends at the capital.
+INSERT OR IGNORE INTO Requirements (RequirementId, RequirementType) VALUES
+('CIVVI_WC_REQUIRES_DISTANT', 'REQUIREMENT_PLOT_NEAR_CAPITAL');
+INSERT OR IGNORE INTO RequirementArguments (RequirementId, Name, Value) VALUES
+('CIVVI_WC_REQUIRES_DISTANT', 'MinDistance', '10'),
+('CIVVI_WC_REQUIRES_DISTANT', 'MaxDistance', '999');
+INSERT INTO Requirements (RequirementId, RequirementType) VALUES
+('CIVVI_ORE_REQUIRES_HUMAN', 'REQUIREMENT_PLAYER_IS_HUMAN'),
+('CIVVI_ORE_REQUIRES_TRADER', 'REQUIREMENT_UNIT_TYPE_MATCHES'),
+('CIVVI_ORE_REQUIRES_CARAVAN_NEAR', 'REQUIREMENT_PLOT_ADJACENT_TO_OWNER');
+INSERT INTO RequirementArguments (RequirementId, Name, Value) VALUES
+('CIVVI_ORE_REQUIRES_TRADER', 'UnitType', 'UNIT_TRADER'),
+('CIVVI_ORE_REQUIRES_CARAVAN_NEAR', 'MinDistance', '0'),
+('CIVVI_ORE_REQUIRES_CARAVAN_NEAR', 'MaxDistance', '3');
+INSERT INTO RequirementSets (RequirementSetId, RequirementSetType) VALUES
+('CIVVI_ORE_HUMAN', 'REQUIREMENTSET_TEST_ALL'),
+('CIVVI_ORE_TRADER', 'REQUIREMENTSET_TEST_ALL'),
+('CIVVI_ORE_DISTANT_CITY', 'REQUIREMENTSET_TEST_ALL'),
+('CIVVI_ORE_VISITED_CITY', 'REQUIREMENTSET_TEST_ALL');
+INSERT INTO RequirementSetRequirements (RequirementSetId, RequirementId) VALUES
+('CIVVI_ORE_HUMAN', 'CIVVI_ORE_REQUIRES_HUMAN'),
+('CIVVI_ORE_TRADER', 'CIVVI_ORE_REQUIRES_TRADER'),
+('CIVVI_ORE_DISTANT_CITY', 'CIVVI_WC_REQUIRES_DISTANT'),
+('CIVVI_ORE_VISITED_CITY', 'CIVVI_WC_REQUIRES_DISTANT'),
+('CIVVI_ORE_VISITED_CITY', 'CIVVI_ORE_REQUIRES_CARAVAN_NEAR');
+
+INSERT INTO Types (Type, Kind) VALUES ('ABILITY_CIVVI_CARAVAN', 'KIND_ABILITY');
+INSERT INTO TypeTags (Type, Tag) VALUES ('ABILITY_CIVVI_CARAVAN', 'CLASS_TRADER');
+INSERT INTO UnitAbilities (UnitAbilityType, Name, Description, Inactive) VALUES
+('ABILITY_CIVVI_CARAVAN', 'LOC_ABILITY_CIVVI_CARAVAN_NAME', 'LOC_ABILITY_CIVVI_CARAVAN_DESCRIPTION', 1);
+
+-- IDLE: every improved strategic resource of a distant city sends 2 less a turn, which leaves 0.
+-- GRANT: the Palace marks Traders built in its city as royal caravans.
+-- VISIT: a royal caravan within 3 tiles makes the city send 6 a turn. Two caravans do not add up.
+INSERT INTO Modifiers (ModifierId, ModifierType, OwnerRequirementSetId, SubjectRequirementSetId, SubjectStackLimit) VALUES
+('CIVVI_ORE_IDLE', 'MODIFIER_PLAYER_CITIES_ATTACH_MODIFIER', 'CIVVI_ORE_HUMAN', 'CIVVI_ORE_DISTANT_CITY', NULL),
+('CIVVI_ORE_IDLE_AMOUNT', 'MODIFIER_SINGLE_CITY_ADJUST_EXTRA_ACCUMULATION', NULL, NULL, NULL),
+('CIVVI_ORE_GRANT', 'MODIFIER_SINGLE_CITY_GRANT_ABILITY_FOR_TRAINED_UNITS', 'CIVVI_ORE_HUMAN', 'CIVVI_ORE_TRADER', NULL),
+('CIVVI_ORE_VISIT', 'MODIFIER_PLAYER_CITIES_ATTACH_MODIFIER', NULL, 'CIVVI_ORE_VISITED_CITY', 1),
+('CIVVI_ORE_VISIT_AMOUNT', 'MODIFIER_SINGLE_CITY_ADJUST_EXTRA_ACCUMULATION', NULL, NULL, NULL);
+INSERT INTO ModifierArguments (ModifierId, Name, Value) VALUES
+('CIVVI_ORE_IDLE', 'ModifierId', 'CIVVI_ORE_IDLE_AMOUNT'),
+('CIVVI_ORE_IDLE_AMOUNT', 'Amount', '-2'),
+('CIVVI_ORE_GRANT', 'AbilityType', 'ABILITY_CIVVI_CARAVAN'),
+('CIVVI_ORE_VISIT', 'ModifierId', 'CIVVI_ORE_VISIT_AMOUNT'),
+('CIVVI_ORE_VISIT_AMOUNT', 'Amount', '6');
+INSERT INTO UnitAbilityModifiers (UnitAbilityType, ModifierId) VALUES
+('ABILITY_CIVVI_CARAVAN', 'CIVVI_ORE_VISIT');
+INSERT INTO TraitModifiers (TraitType, ModifierId) VALUES
+('TRAIT_LEADER_MAJOR_CIV', 'CIVVI_ORE_IDLE');
+INSERT INTO BuildingModifiers (BuildingType, ModifierId) VALUES
+('BUILDING_PALACE', 'CIVVI_ORE_GRANT');
+
+-- Hide the button that moves a Trader to another city, so a royal caravan cannot be based on the frontier.
+UPDATE UnitOperations SET VisibleInUI = 0 WHERE OperationType = 'UNITOPERATION_TELEPORT_TO_CITY';
+
+-- Part of Caravans Haul Ore. Every improved strategic resource gives 2 a turn for every player, so taking
+-- away 2 leaves exactly 0. Without this, Coal, Oil, Aluminum and Uranium would still leak 1 a turn.
+-- Gathering Storm only: other rules have no such table. Kept apart so an error here stops nothing else.
+UPDATE Resource_Consumption SET ImprovedExtractionRate = 2 WHERE ImprovedExtractionRate > 2;
+
+-- 11. Early Forts and Engineers: field works from the Classical Era.
+-- Better Balanced Game already moves Military Engineers to Engineering and gives them 3 charges, but asks
+-- only for a Barracks or Stable. Here they need an Armory again, and the Armory comes with the same tech.
+UPDATE Buildings SET PrereqTech = 'TECH_ENGINEERING', PrereqCivic = NULL, Cost = 110 WHERE BuildingType = 'BUILDING_ARMORY';
+UPDATE Units SET PrereqTech = 'TECH_ENGINEERING', PrereqCivic = NULL, Cost = 120 WHERE UnitType = 'UNIT_MILITARY_ENGINEER';
+DELETE FROM Unit_BuildingPrereqs WHERE Unit = 'UNIT_MILITARY_ENGINEER';
+INSERT INTO Unit_BuildingPrereqs (Unit, PrereqBuilding) VALUES ('UNIT_MILITARY_ENGINEER', 'BUILDING_ARMORY');
+
+-- Forts come with Engineering. Forts and airstrips can already stand outside borders in the base game;
+-- the last line only makes sure of it. Airstrips stay at Flight, and forts keep their terrain rules.
+UPDATE Improvements SET PrereqTech = 'TECH_ENGINEERING', PrereqCivic = NULL WHERE ImprovementType = 'IMPROVEMENT_FORT';
+UPDATE Improvements SET CanBuildOutsideTerritory = 1 WHERE ImprovementType IN ('IMPROVEMENT_FORT', 'IMPROVEMENT_AIRSTRIP');
+
+-- 12. Stronger flanking: 3 strength for each friendly unit next to the target, up from 2.
+-- Better Balanced Game leaves this value alone. The support bonus stays at 2, so surrounding beats lining up.
+-- Both bonuses still start with Military Tradition.
+UPDATE GlobalParameters SET Value = '3' WHERE Name = 'COMBAT_FLANKING_BONUS_MODIFIER';
+
+-- 13. Sharp-eyed Scouts: the Scout and its unique versions see 3 tiles, up from 2.
+-- Better Balanced Game already gives every later recon unit more sight and leaves only the Scout at 2.
+UPDATE Units SET BaseSightRange = 3 WHERE PromotionClass = 'PROMOTION_CLASS_RECON' AND BaseSightRange < 3;
+
+-- 14. Cheap Spearmen: 50 production, down from 65. The Hoplite keeps the same price as the Spearman.
+UPDATE Units SET Cost = 50 WHERE Cost > 50 AND (UnitType = 'UNIT_SPEARMAN'
+OR UnitType IN (SELECT CivUniqueUnitType FROM UnitReplaces WHERE ReplacesUnitType = 'UNIT_SPEARMAN'));
+
+-- Better Balanced Game gives the other early units -5 against cities until their player reaches the Classical
+-- Era, but not Spearmen. At 50 production they would be the best early rush, so they get the same -5.
+-- Without Better Balanced Game the tag does not exist and nothing is added.
+INSERT OR IGNORE INTO TypeTags (Type, Tag)
+SELECT u.UnitType, t.Tag FROM Units u JOIN Tags t ON t.Tag = 'CLASS_MALUS_CITY_CENTER'
+WHERE u.UnitType = 'UNIT_SPEARMAN'
+OR u.UnitType IN (SELECT CivUniqueUnitType FROM UnitReplaces WHERE ReplacesUnitType = 'UNIT_SPEARMAN');
+
+-- 15. Cavalry raids: mounted units get -5 when they attack cities, encampments and units in forts.
+-- Mounted means light and heavy cavalry from before the Modern Era. Tanks and helicopters are exempt.
+INSERT INTO Tags (Tag, Vocabulary) VALUES ('CLASS_CIVVI_MOUNTED', 'ABILITY_CLASS');
+INSERT INTO TypeTags (Type, Tag)
+SELECT UnitType, 'CLASS_CIVVI_MOUNTED' FROM Units
+WHERE PromotionClass IN ('PROMOTION_CLASS_LIGHT_CAVALRY', 'PROMOTION_CLASS_HEAVY_CAVALRY')
+AND COALESCE(PrereqTech, '') NOT IN (SELECT TechnologyType FROM Technologies
+WHERE EraType NOT IN ('ERA_ANCIENT', 'ERA_CLASSICAL', 'ERA_MEDIEVAL', 'ERA_RENAISSANCE', 'ERA_INDUSTRIAL'));
+-- Better Balanced Game gives chariots -5 against cities until the Classical Era. Ours replaces it, so they never add up.
+DELETE FROM TypeTags WHERE Tag = 'CLASS_MALUS_CITY_CENTER'
+AND Type IN (SELECT Type FROM TypeTags WHERE Tag = 'CLASS_CIVVI_MOUNTED');
+
+-- Cities and encampments: on the mounted unit itself.
+INSERT INTO Types (Type, Kind) VALUES
+('ABILITY_CIVVI_MOUNTED', 'KIND_ABILITY'), ('ABILITY_CIVVI_FORT_VS_MOUNTED', 'KIND_ABILITY');
+INSERT INTO TypeTags (Type, Tag) VALUES
+('ABILITY_CIVVI_MOUNTED', 'CLASS_CIVVI_MOUNTED'), ('ABILITY_CIVVI_FORT_VS_MOUNTED', 'CLASS_ALL_COMBAT_UNITS');
+INSERT INTO UnitAbilities (UnitAbilityType, Name, Description) VALUES
+('ABILITY_CIVVI_MOUNTED', 'LOC_ABILITY_CIVVI_MOUNTED_NAME', 'LOC_ABILITY_CIVVI_MOUNTED_DESCRIPTION'),
+('ABILITY_CIVVI_FORT_VS_MOUNTED', NULL, NULL);
+INSERT INTO RequirementSets (RequirementSetId, RequirementSetType) VALUES
+('CIVVI_ATTACKING_CITY', 'REQUIREMENTSET_TEST_ALL'), ('CIVVI_FORT_VS_MOUNTED', 'REQUIREMENTSET_TEST_ALL');
+INSERT INTO RequirementSetRequirements (RequirementSetId, RequirementId) VALUES
+('CIVVI_ATTACKING_CITY', 'PLAYER_IS_ATTACKER_REQUIREMENTS'),
+('CIVVI_ATTACKING_CITY', 'OPPONENT_IS_DISTRICT');
+INSERT INTO Modifiers (ModifierId, ModifierType, SubjectRequirementSetId) VALUES
+('CIVVI_MOUNTED_VS_CITY', 'MODIFIER_UNIT_ADJUST_COMBAT_STRENGTH', 'CIVVI_ATTACKING_CITY'),
+('CIVVI_FORT_VS_MOUNTED', 'MODIFIER_UNIT_ADJUST_COMBAT_STRENGTH', 'CIVVI_FORT_VS_MOUNTED');
+INSERT INTO ModifierArguments (ModifierId, Name, Value) VALUES
+('CIVVI_MOUNTED_VS_CITY', 'Amount', '-5'), ('CIVVI_FORT_VS_MOUNTED', 'Amount', '5');
+INSERT INTO ModifierStrings (ModifierId, Context, Text) VALUES
+('CIVVI_MOUNTED_VS_CITY', 'Preview', 'LOC_CIVVI_MOUNTED_VS_CITY_PREVIEW'),
+('CIVVI_FORT_VS_MOUNTED', 'Preview', 'LOC_CIVVI_FORT_VS_MOUNTED_PREVIEW');
+INSERT INTO UnitAbilityModifiers (UnitAbilityType, ModifierId) VALUES
+('ABILITY_CIVVI_MOUNTED', 'CIVVI_MOUNTED_VS_CITY'), ('ABILITY_CIVVI_FORT_VS_MOUNTED', 'CIVVI_FORT_VS_MOUNTED');
+
+-- The game has no test for "the enemy stands in a fort", so the bonus sits on the defender: every combat unit
+-- carries a hidden ability that only counts while it defends on a tile with a defensive improvement.
+-- That covers Forts, Roman Forts, the Great Wall, the Pa and the Alcazar. OR IGNORE: SiegeForts.sql adds the same rows.
+INSERT OR IGNORE INTO Requirements (RequirementId, RequirementType)
+SELECT 'CIVVI_REQUIRES_IN_' || ImprovementType, 'REQUIREMENT_PLOT_IMPROVEMENT_TYPE_MATCHES' FROM Improvements WHERE DefenseModifier > 0;
+INSERT OR IGNORE INTO RequirementArguments (RequirementId, Name, Value)
+SELECT 'CIVVI_REQUIRES_IN_' || ImprovementType, 'ImprovementType', ImprovementType FROM Improvements WHERE DefenseModifier > 0;
+INSERT OR IGNORE INTO RequirementSets (RequirementSetId, RequirementSetType) VALUES
+('CIVVI_IN_FORT', 'REQUIREMENTSET_TEST_ANY');
+INSERT OR IGNORE INTO RequirementSetRequirements (RequirementSetId, RequirementId)
+SELECT 'CIVVI_IN_FORT', 'CIVVI_REQUIRES_IN_' || ImprovementType FROM Improvements WHERE DefenseModifier > 0;
+INSERT OR IGNORE INTO Requirements (RequirementId, RequirementType) VALUES
+('CIVVI_REQUIRES_IN_FORT', 'REQUIREMENT_REQUIREMENTSET_IS_MET');
+INSERT OR IGNORE INTO RequirementArguments (RequirementId, Name, Value) VALUES
+('CIVVI_REQUIRES_IN_FORT', 'RequirementSetId', 'CIVVI_IN_FORT');
+INSERT INTO Requirements (RequirementId, RequirementType) VALUES
+('CIVVI_REQUIRES_OPPONENT_MOUNTED', 'REQUIREMENT_OPPONENT_UNIT_TAG_MATCHES');
+INSERT INTO RequirementArguments (RequirementId, Name, Value) VALUES
+('CIVVI_REQUIRES_OPPONENT_MOUNTED', 'Tag', 'CLASS_CIVVI_MOUNTED');
+INSERT INTO RequirementSetRequirements (RequirementSetId, RequirementId) VALUES
+('CIVVI_FORT_VS_MOUNTED', 'PLAYER_IS_DEFENDER_REQUIREMENTS'),
+('CIVVI_FORT_VS_MOUNTED', 'CIVVI_REQUIRES_IN_FORT'),
+('CIVVI_FORT_VS_MOUNTED', 'CIVVI_REQUIRES_OPPONENT_MOUNTED');
+
+-- 16. Siege breaks forts: siege units hit units in forts at full strength.
+-- They normally lose 17 strength against any unit, which makes them weaker than archers against a fort.
+-- Here the defender loses 17 instead, which cancels that. The fort's own defence still counts.
+INSERT INTO Types (Type, Kind) VALUES
+('ABILITY_CIVVI_FORT_BREAKER', 'KIND_ABILITY'), ('ABILITY_CIVVI_FORT_VS_SIEGE', 'KIND_ABILITY');
+INSERT INTO TypeTags (Type, Tag) VALUES
+('ABILITY_CIVVI_FORT_BREAKER', 'CLASS_SIEGE'), ('ABILITY_CIVVI_FORT_VS_SIEGE', 'CLASS_ALL_COMBAT_UNITS');
+-- Fort Breaker is only the text on the siege unit; the other ability does the work.
+INSERT INTO UnitAbilities (UnitAbilityType, Name, Description) VALUES
+('ABILITY_CIVVI_FORT_BREAKER', 'LOC_ABILITY_CIVVI_FORT_BREAKER_NAME', 'LOC_ABILITY_CIVVI_FORT_BREAKER_DESCRIPTION'),
+('ABILITY_CIVVI_FORT_VS_SIEGE', NULL, NULL);
+INSERT INTO Modifiers (ModifierId, ModifierType, SubjectRequirementSetId) VALUES
+('CIVVI_FORT_VS_SIEGE', 'MODIFIER_UNIT_ADJUST_COMBAT_STRENGTH', 'CIVVI_FORT_VS_SIEGE');
+INSERT INTO ModifierArguments (ModifierId, Name, Value) VALUES ('CIVVI_FORT_VS_SIEGE', 'Amount', '-17');
+INSERT INTO ModifierStrings (ModifierId, Context, Text) VALUES
+('CIVVI_FORT_VS_SIEGE', 'Preview', 'LOC_CIVVI_FORT_VS_SIEGE_PREVIEW');
+INSERT INTO UnitAbilityModifiers (UnitAbilityType, ModifierId) VALUES ('ABILITY_CIVVI_FORT_VS_SIEGE', 'CIVVI_FORT_VS_SIEGE');
+
+-- The game has no test for "the enemy stands in a fort", so the penalty sits on the defender: every combat unit
+-- carries a hidden ability that only counts while it defends on a tile with a defensive improvement.
+-- That covers Forts, Roman Forts, the Great Wall, the Pa and the Alcazar. OR IGNORE: Cavalry.sql adds the same rows.
+INSERT OR IGNORE INTO Requirements (RequirementId, RequirementType)
+SELECT 'CIVVI_REQUIRES_IN_' || ImprovementType, 'REQUIREMENT_PLOT_IMPROVEMENT_TYPE_MATCHES' FROM Improvements WHERE DefenseModifier > 0;
+INSERT OR IGNORE INTO RequirementArguments (RequirementId, Name, Value)
+SELECT 'CIVVI_REQUIRES_IN_' || ImprovementType, 'ImprovementType', ImprovementType FROM Improvements WHERE DefenseModifier > 0;
+INSERT OR IGNORE INTO RequirementSets (RequirementSetId, RequirementSetType) VALUES
+('CIVVI_IN_FORT', 'REQUIREMENTSET_TEST_ANY');
+INSERT OR IGNORE INTO RequirementSetRequirements (RequirementSetId, RequirementId)
+SELECT 'CIVVI_IN_FORT', 'CIVVI_REQUIRES_IN_' || ImprovementType FROM Improvements WHERE DefenseModifier > 0;
+INSERT OR IGNORE INTO Requirements (RequirementId, RequirementType) VALUES
+('CIVVI_REQUIRES_IN_FORT', 'REQUIREMENT_REQUIREMENTSET_IS_MET');
+INSERT OR IGNORE INTO RequirementArguments (RequirementId, Name, Value) VALUES
+('CIVVI_REQUIRES_IN_FORT', 'RequirementSetId', 'CIVVI_IN_FORT');
+INSERT INTO RequirementSets (RequirementSetId, RequirementSetType) VALUES
+('CIVVI_FORT_VS_SIEGE', 'REQUIREMENTSET_TEST_ALL');
+INSERT INTO RequirementSetRequirements (RequirementSetId, RequirementId) VALUES
+('CIVVI_FORT_VS_SIEGE', 'PLAYER_IS_DEFENDER_REQUIREMENTS'),
+('CIVVI_FORT_VS_SIEGE', 'CIVVI_REQUIRES_IN_FORT'),
+('CIVVI_FORT_VS_SIEGE', 'OPPONENT_SIEGE_REQUIREMENT');
 ```
