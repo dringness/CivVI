@@ -1,6 +1,6 @@
 # Rivals: a 1v1 map type
 
-Status on 2026-12-28: version 0.6 is written and passes tests outside the game. It has not been loaded in Civilization VI. The mod is in `drafts/Rivals1v1`.
+Status on 2026-12-28: version 0.7 is written. It is 0.6, which passed tests outside the game, with the map picture's name corrected. It has not been loaded in Civilization VI. The mod is in `drafts/Rivals1v1`.
 
 Rivals builds a new world every game for a war between two humans. The two sides look different, but the script measures them against fixed limits and rolls again when a map misses one. The intended setup is a Small map with two humans, three computer players and nine city-states.
 
