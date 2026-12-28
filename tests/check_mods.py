@@ -14,6 +14,7 @@ says where to find them. Never commit them.
 Passing here does not mean that a mod works in the game.
 """
 import argparse
+import itertools
 import os
 import pathlib
 import sqlite3
@@ -25,6 +26,32 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 def texts(node, tag):
     return [(f.text or "").strip() for f in node.iter(tag)] if node is not None else []
+
+
+def load_orders(mod, actions):
+    """Yield (label, files) for each combination of setup options that load different files.
+
+    Actions tied to different values of one option never load in the same game.
+    """
+    needs = {}
+    for criteria in mod.findall("ActionCriteria/Criteria"):
+        needs[criteria.get("id")] = [
+            (match.findtext("ConfigurationId", "").strip(), match.findtext("Value", "").strip())
+            for match in criteria.iter("ConfigurationValueMatches")
+        ]
+    steps = [
+        ([need for name in texts(action, "Criteria") for need in needs.get(name, [])], texts(action, "File"))
+        for action in (actions if actions is not None else [])
+    ]
+    values = {}
+    for step, _ in steps:
+        for option, value in step:
+            values.setdefault(option, set()).add(value)
+    choices = [[(option, v) for v in sorted(found)] for option, found in sorted(values.items()) if len(found) > 1]
+    for chosen in itertools.product(*choices):
+        setup = dict(chosen)
+        files = [n for step, names in steps if all(setup.get(o, v) == v for o, v in step) for n in names]
+        yield ", ".join("%s=%s" % pair for pair in chosen), files
 
 
 def run_sql(database, files):
@@ -79,21 +106,22 @@ def check(folder, options):
         used = texts(actions, "File")
         for name in sorted(set(used) - listed):
             problems.append("used in %s but not listed under Files: %s" % (section, name))
-        sql = [folder / n for n in used if n.endswith(".sql") and n in present]
-        if not sql:
+        if not any(n.endswith(".sql") and n in present for n in used):
             continue
         if not database:
             notes.append("%s SQL not run (no --%s)" % (label, label))
             continue
-        try:
-            rows, broken = run_sql(database, sql)
-            notes.append("%s SQL ran, %d row changes" % (label, rows))
-            if broken > 0:
-                problems.append("%s SQL adds %d broken links" % (label, broken))
-            if rows == 0:
-                problems.append("%s SQL changed nothing" % label)
-        except (sqlite3.Error, OSError) as error:
-            problems.append("%s SQL failed: %s" % (label, error))
+        for setup, names in load_orders(mod, actions):
+            title = "%s SQL%s" % (label, " with " + setup if setup else "")
+            try:
+                rows, broken = run_sql(database, [folder / n for n in names if n.endswith(".sql") and n in present])
+                notes.append("%s ran, %d row changes" % (title, rows))
+                if broken > 0:
+                    problems.append("%s adds %d broken links" % (title, broken))
+                if rows == 0:
+                    problems.append("%s changed nothing" % title)
+            except (sqlite3.Error, OSError) as error:
+                problems.append("%s failed: %s" % (title, error))
     return problems, notes, mod.get("id", "").lower()
 
 

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+  <LocalizedText>
+    <Row Tag="LOC_CIV2P_AI_ON" Language="en_US"><Text>On</Text></Row>
+    <Row Tag="LOC_CIV2P_AI_OFF" Language="en_US"><Text>Off</Text></Row>
+    <Row Tag="LOC_CIV2P_AI_CORE_NAME" Language="en_US"><Text>Sharper AI: Stronger Basics</Text></Row>
+    <Row Tag="LOC_CIV2P_AI_CORE_DESC" Language="en_US"><Text>Computer players value production more, settle faster and bring real siege units and bombers against walls.</Text></Row>
+    <Row Tag="LOC_CIV2P_AI_AIR_NAME" Language="en_US"><Text>Sharper AI: Air Power</Text></Row>
+    <Row Tag="LOC_CIV2P_AI_AIR_DESC" Language="en_US"><Text>Computer players value aircraft more, train anti-air units and use fighters to defend and attack cities.</Text></Row>
+    <Row Tag="LOC_CIV2P_AI_SCOUTING_NAME" Language="en_US"><Text>Sharper AI: Active Scouting</Text></Row>
+    <Row Tag="LOC_CIV2P_AI_SCOUTING_DESC" Language="en_US"><Text>Computer players use more scouts and value spies more.</Text></Row>
+    <Row Tag="LOC_CIV2P_AI_DIPLOMACY_NAME" Language="en_US"><Text>Sharper AI: Fair Diplomacy</Text></Row>
+    <Row Tag="LOC_CIV2P_AI_DIPLOMACY_DESC" Language="en_US"><Text>Computer players start out equally neutral to everyone at every difficulty and trade more often.</Text></Row>
+    <Row Tag="LOC_CIV2P_AI_ATTACK_NAME" Language="en_US"><Text>Sharper AI: Opportunistic Attacks</Text></Row>
+    <Row Tag="LOC_CIV2P_AI_ATTACK_DESC" Language="en_US"><Text>Computer players go after poorly defended cities sooner and avoid well defended ones.</Text></Row>
+    <Row Tag="LOC_CIV2P_AI_NUKES_NAME" Language="en_US"><Text>Sharper AI: Nuclear Weapons</Text></Row>
+    <Row Tag="LOC_CIV2P_AI_NUKES_DESC" Language="en_US"><Text>Whether computer players favor building nuclear weapons, and when they may launch them.</Text></Row>
+    <Row Tag="LOC_CIV2P_AI_NUKES_STOCK" Language="en_US"><Text>Standard</Text></Row>
+    <Row Tag="LOC_CIV2P_AI_NUKES_STOCK_DESC" Language="en_US"><Text>The game's own behavior. First strikes are possible.</Text></Row>
+    <Row Tag="LOC_CIV2P_AI_NUKES_BUILD" Language="en_US"><Text>Build Only</Text></Row>
+    <Row Tag="LOC_CIV2P_AI_NUKES_BUILD_DESC" Language="en_US"><Text>Computer players build nuclear weapons but plan no launches, not even in retaliation.</Text></Row>
+    <Row Tag="LOC_CIV2P_AI_NUKES_RETALIATE" Language="en_US"><Text>Retaliation (Experimental)</Text></Row>
+    <Row Tag="LOC_CIV2P_AI_NUKES_RETALIATE_DESC" Language="en_US"><Text>Meant to allow launches only during a Nuclear Emergency, after somebody has used a nuke. Unproven: first strikes may still happen.</Text></Row>
+  </LocalizedText>
+</GameData>

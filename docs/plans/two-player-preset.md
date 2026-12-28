@@ -108,6 +108,7 @@ This does not show that the game loads the mod, or what it does with the three s
 - **Change:** one database value, `WORLD_CONGRESS_INITIAL_ERA` set to 12, an era no game reaches. One modder [reports this worked](https://forums.civfanatics.com/threads/thoughts-on-world-congress-mods-and-balance.657483).
 - **Existing mod:** BBG edits the resolutions and keeps the Congress.
 - **Cost:** Diplomatic Favor loses its main use. Do this only if the Congress annoys the players after a full game.
+- **Conflict:** the experimental Retaliation setting for nuclear weapons in [Sharper AI](ai-improvements.md#nuclear-weapons-build-and-only-answer-in-kind) needs the World Congress. Don't combine the two.
 - **Test:** start in the Renaissance era and play 25 turns at Online speed with no session. Capture a city and confirm no special session opens.
 
 ## Considered and dropped
