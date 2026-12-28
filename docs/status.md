@@ -22,6 +22,7 @@ What the package adds to the game is in the [README](../README.md#what-we-built)
 - War Caravans: trade routes to distant cities pay production at both ends, other cities than the capital lose some, and distant mines fill the stockpile only while a trader from the capital is near. The numbers are still being tuned.
 - Armories, Military Engineers and forts come in the Classical Era, and forts can stand outside borders.
 - A trainable Commander fights, gives nearby land units +3, which cuts hunger's -5 to -2, and recruits infantry at barbarian camps once per era.
+- Barbarians are weaker everywhere and learn technologies more slowly. Scouts are stronger against them and never go hungry. This balances hunger in neutral land.
 - As an experiment, Military Engineers may build a ram and a siege tower from woods outside their territory. It is off by default.
 - Clearer unit roles: stronger flanking, Scouts that see further, cheaper Spearmen, cavalry that is weak against cities and forts, and siege units that break forts.
 - No scripts for now. New mechanics must work through the game's data alone. The Medic damage script above is the one exception, and it stays off by default.
@@ -48,7 +49,7 @@ Nothing here has been tested in the game, including the chosen mods.
 | Stronger computer players | [Planned](plans/ai-improvements.md). A draft mod, Sharper AI 0.4, is in `drafts/`. It has six groups of changes, each with its own option in game setup. By default the AI builds nuclear weapons and plans no launches, because an exact "only after being nuked" rule needs a script. It passed checks outside the game and has never been loaded in the game. |
 | 1v1 map type | [Planned](plans/map-1v1.md). A draft mod, Rivals 0.7, is in `drafts/`. The players approved the design from images of version 0.5. Since then the center became a little less rich, and the map's picture in game setup got its correct name. It passed tests outside the game and has never been loaded in the game. |
 | Border War, a play test scenario | Built. [A small fixed map](../drafts/BorderWar/README.md) where two players start close together with the new units, for testing the warfare rules in a few turns. It passed checks outside the game and has never been loaded in the game. |
-| New warfare and economy mechanics | [Planned](plans/warfare-economy.md). A draft mod with nineteen mechanics, each with its own option in game setup, is in `drafts/`. Fourteen were asked for by the players and five are still open. It passed checks outside the game and has never been loaded in the game. The biggest unknowns are whether a trader can affect a nearby city, which the ore rule depends on, and whether the Commander and Supply Wagon show their borrowed models. |
+| New warfare and economy mechanics | [Planned](plans/warfare-economy.md). A draft mod with twenty mechanics, each with its own option in game setup, is in `drafts/`. Fifteen were asked for by the players and five are still open. It passed checks outside the game and has never been loaded in the game. The biggest unknowns are whether a trader can affect a nearby city, which the ore rule depends on, and whether the Commander and Supply Wagon show their borrowed models. |
 
 Before you start on one of these, look at the open pull requests, so that two people don't do the same work.
 

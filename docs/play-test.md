@@ -91,6 +91,7 @@ It doesn't cover Sharper AI, the Rivals map or the lobby preset, and it isn't a 
 | Cheap Spearmen | Radar |
 | Cavalry Raids | Airlift with Advanced Flight |
 | Siege Breaks Forts | |
+| Weaker Barbarians | |
 
 Leave Field Siege Works and Medics Share Damage off. They start that way.
 
@@ -102,11 +103,12 @@ Leave Field Siege Works and Medics Share Damage off. They start that way.
 - From the Classical Era, does a unit in unowned land, and one deep in enemy territory, show **Hungry** and -5 in the combat preview? Does that go away next to a farm or a wagon, and in your own land?
 - Do your units stay fed in the land of an ally, and of a city-state you are suzerain of? They should, but we can't tell from the files.
 - Does a farm still feed units after it is pillaged? We expect so, but can't tell from the files.
-- Can invasions still succeed, or does hunger make defending too easy? Is exploring and clearing barbarian camps still fun? Is a wagon worth 1 population?
+- Can invasions still succeed, or does hunger make defending too easy? Is exploring still fun? Is a wagon worth 1 population?
 - Try to capture a wagon. Does it feed your units afterwards?
 - Are Medics worth 110 production, and do they arrive in time to matter?
 - Does anyone build forts? Does the combat preview show the cavalry and siege effects when you hover over a unit in one?
 - Are cheap Spearmen too good in the first 30 turns?
+- Are barbarians still a threat, or too easy now? Note when their Archers and Swordsmen first appear. If they never do, tell us.
 
 ## 5. Game 2: caravans and the Commander
 
@@ -174,6 +176,7 @@ All are on by default. These are tendencies, so judge them over a whole game.
 | Early Forts and Engineers | Classical | With Engineering: Armory, then Military Engineer, then a fort outside your borders |
 | Stronger Flanking | Classical | After Military Tradition, a melee attack shows 3 in the combat preview for each other friendly unit next to the target |
 | Sharp-eyed Scouts | Ancient | A Scout sees 3 tiles |
+| Weaker Barbarians | Ancient | The combat preview against a barbarian shows +5 for a Warrior, and +5 twice for a Scout |
 | Cheap Spearmen | Ancient | Spearmen cost 50 at Standard speed. Online speed halves production costs |
 | Cavalry Raids | Classical | Hover a Horseman over a city: -5 |
 | Siege Breaks Forts | Classical | Hover a Catapult over a unit in a fort: the preview shows -17 for the defender |

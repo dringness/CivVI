@@ -139,7 +139,7 @@ footer{font-size:15px;color:var(--soft)}
 <li><b>Supply Wagon:</b> unlocks with The Wheel. 80 production and 1 population, moves 2 tiles, cannot fight. It feeds its own tile and the 6 around it.</li>
 <li><b>It can be stolen.</b> An enemy who reaches your wagon captures it and can use it.</li>
 <li><b>Cavalry raids</b> outrun wagons, but can hop from farm to farm.</li>
-<li><b>Neutral land</b> is unowned land, and the land of anyone you are at peace with. Unowned land has almost no farms, so bring a wagon, also to clear barbarian camps.</li>
+<li><b>Neutral land</b> is unowned land, and the land of anyone you are at peace with. Unowned land has almost no farms, so bring a wagon. Against barbarians, every unit’s +5 cancels the −5, but a hungry unit still doesn’t heal.</li>
 <li><b>Forts outside your borders</b> need a wagon. Hunger’s −5 outweighs the fort’s +4.</li>
 <li><b>Never hungry:</b> units in your own land, Scouts, units at sea, computer players and barbarians.</li>
 </ul>
@@ -236,6 +236,8 @@ footer{font-size:15px;color:var(--soft)}
 <div><h3>Flanking pays 3, up from 2</h3><p>For each other friendly unit next to the target, on a melee attack. Starts with Military Tradition. The defender's support bonus stays at 2, so surrounding beats standing in line.</p></div>
 <div><h3>Spearmen cost 50, down from 65</h3><p>So do Hoplites. They are escorts, not rushers: they get -5 against cities until the Classical Era.</p></div>
 <div><h3>Scouts see 3 tiles, up from 2</h3><p>Spot the caravan, the wagon or the army one tile earlier.</p></div>
+<div><h3>Barbarians are weaker</h3><p>Every unit fights them at +5. They learn a technology only when every major civilization knows it, up from half. Their Spearmen, galleys and mounted raiders still come early.</p></div>
+<div><h3>Scouts can fight barbarians</h3><p>They get +10 against them, so a Scout is an even match for a barbarian Warrior.</p></div>
 <div><h3>Cavalry raids, siege breaks forts</h3><p>Mounted units get -5 attacking cities, encampments and forts. Tanks and helicopters don't.</p></div>
 </div>
 <p class="prove"><b>Still to prove:</b> that the game notices a unit standing in a fort. Check the combat preview.</p>
@@ -625,7 +627,7 @@ $('lateC').innerHTML=[
 ].map(c=>`<div>${c[0]}<h3>${c[1]}</h3><p>${c[2]}</p></div>`).join('')}
 
 /* ---------- eras ---------- */
-{const E={Ancient:[['Scouts see 3 tiles',''],['Spearmen cost 50','\u22125 against cities until the Classical Era'],['Flanking pays 3','Military Tradition'],['Supply Wagon','The Wheel'],['Half-price Traders, 1 extra route','Foreign Trade'],['Distant ore needs a caravan','From your first distant mine'],['Pillage for health or gold','']],
+{const E={Ancient:[['Scouts see 3 tiles',''],['Barbarians are weaker','+5 against them, +10 for Scouts'],['Spearmen cost 50','\u22125 against cities until the Classical Era'],['Flanking pays 3','Military Tradition'],['Supply Wagon','The Wheel'],['Half-price Traders, 1 extra route','Foreign Trade'],['Distant ore needs a caravan','From your first distant mine'],['Pillage for health or gold','']],
 Classical:[['Hunger begins','In enemy and neutral land, once the game reaches this era'],['15% less production outside the capital','Cities with 5 or more population'],['Armory, engineers, forts','Engineering'],['Commander','Engineering and an Armory'],['Field Medic','Military Training'],['Siege works in Woods','Masonry and Construction. Off by default']],
 Medieval:[['1 extra trade route','Medieval Faires'],['Commander rides like a Courser','Castles'],['Alliances with computer players','Civil Service'],['Pontoon bridges','Military Engineering. On trial']],
 Renaissance:[['Corps and fleets','Exploration. On trial']],

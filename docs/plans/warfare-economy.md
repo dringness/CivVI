@@ -1,6 +1,6 @@
 # New warfare and economy mechanics
 
-Design proposal, 2026-12-27. A draft mod exists and has never been loaded in the game. The players asked for food supply (first drafted as supply lines), field medics, simpler pillaging, War Caravans, early forts, the unit roles, the Commander and the siege works experiment. Pack 1's other four mechanics and the bridges are still open. Scripts are on hold: the players want only mechanics that need none for now, so pack 2 and two-unit tiles wait. The one script already in the draft, medic shared damage, stays off by default.
+Design proposal, 2026-12-27. A draft mod exists and has never been loaded in the game. The players asked for food supply (first drafted as supply lines), field medics, simpler pillaging, War Caravans, early forts, the unit roles, the Commander, weaker barbarians and the siege works experiment. Pack 1's other four mechanics and the bridges are still open. Scripts are on hold: the players want only mechanics that need none for now, so pack 2 and two-unit tiles wait. The one script already in the draft, medic shared damage, stays off by default.
 
 ## Recommendation
 
@@ -21,6 +21,7 @@ Build pack 1 first: five data-only changes covering airlift, radar, earlier merg
 | Forts | Armory, engineers and forts in the Classical Era | Data | Low to medium |
 | Unit roles | Flanking, scouts, spearmen, cavalry and siege | Data | Low; the fort rules need a test |
 | Commander | A trained leader with +3 strength nearby, who recruits at barbarian camps | Data, borrowed art | Medium; new unit |
+| Barbarians | Weaker barbarians with slower technology, scouts that can fight them | Data | Low |
 | Siege works | Engineers build a ram and a siege tower from Woods (off by default) | Data | Medium; new use of known effects |
 | Bridges | Pontoon bridges by Military Engineers | Data, plus art | Medium; several engine unknowns |
 | Pack 2 | Radar blips on the map | Interface script | Medium |
@@ -88,7 +89,7 @@ Counterplay is to sink the picket ship, use submarines, or strike from outside r
 
 - **Neutral land** means unowned land and the land of anyone you are at peace with. Unowned land has almost no farms, so a wagon is the only food there.
 - **Never hungry:** scouts and other recon units, units at sea, ships and aircraft.
-- **Computer players and barbarians** are exempt. In neutral land, your hungry units fight them at -5 too, so bring a wagon to clear camps.
+- **Computer players and barbarians** are exempt. With weaker barbarians on, a hungry unit still meets barbarians on even terms, because -5 and +5 cancel out.
 - **Reach:** one wagon feeds its own tile and the 6 around it, so at most 7 combat units. Several wagons do not add up.
 - **What -5 means:** in an even fight, a fed unit does about 37 damage and takes 25. Before healing and terrain, 5 fed units roughly match 6 hungry ones. Hunger punishes a big army without making it useless.
 - **Deep raids:** Horsemen outrun a wagon. They can stay fed by moving from farm to farm, and pillaging a farm still gives 50 health.
@@ -288,6 +289,25 @@ Four things need the game to confirm them:
 3. The recruit arrives once per era, and saving and reloading does not bring another.
 4. A unit near both a Commander and a Great General gets +5, not +8.
 
+## Weaker barbarians
+
+**Every unit fights barbarians at +5, recon units at +10, and barbarians learn technologies later.** Data only, with its own switch. It balances hunger, which hits armies in the neutral land where barbarians live. City-states and computer players get the same +5.
+
+| Early fight against barbarians, in the open | Better Balanced Game today | With this option |
+| --- | --- | --- |
+| Warrior against a Warrior | Even: 30 damage each | Deals 37, takes 25 |
+| Warrior against a camp's Spearman | Deals 25, takes 37 | Even: 30 damage each |
+| Scout against a Warrior | Deals 20, takes 45 | Even: 30 damage each |
+| Hungry Warrior against a Warrior | Deals 25, takes 37 | Even: 30 damage each |
+
+- **Technology:** barbarians get a technology when all major civilizations know it, up from half of them. A lower share could change nothing in a two-player game, because it may round down to one player.
+- **The price of that rule:** the slowest civilization, often a computer player, sets the pace.
+- **What still comes early:** Spearmen, galleys and mounted raiders do not wait for the players, so camps near horses stay dangerous.
+- **With the Discipline card:** Better Balanced Game gives it +10, so the total is +15. A Warrior then kills a barbarian Warrior in 2 attacks instead of 3. A camp's Spearman still takes 3, so camps are cheaper but not free.
+- **After Political Philosophy,** Better Balanced Game gives melee and anti-cavalry units 4 more strength. Barbarians should miss it, which widens the gap further.
+- **Cities** get no bonus. Barbarians attack them at full strength.
+- **The Commander** reaches camps more safely, so its free infantry comes easier. Which infantry it gets depends on your technology, not theirs.
+
 ## Field siege works (experiment)
 
 **A Military Engineer standing in Woods outside your borders can build a Battering Ram and a Siege Tower on the spot.** Data only, off by default. It works in unowned and enemy land, because nothing is placed on the map.
@@ -370,6 +390,7 @@ Check these in the game before relying on bridges:
 | Early forts and engineers | May build Armories and engineers earlier. Whether they place forts well is unknown |
 | Unit roles | The same rules apply. They will not know to keep cavalry away from forts |
 | Commander | They can train and use it as cavalry. They will not know to keep it near other units |
+| Weaker barbarians | They get the same +5, so they lose less to camps |
 | Field siege works | They may choose the promotions at random moments, which is harmless |
 | Pontoon bridges | May build stray ones, and may not plan routes over them. Give each a likely target on its own landmass |
 | Two units per tile | Assume they cannot use it well |
@@ -386,8 +407,9 @@ Check these in the game before relying on bridges:
 8. Check War Caravans in this order. A distant mine sends nothing home. It sends 6 a turn while a trader built in the capital is within 3 tiles, and stops when that trader is plundered. A trader built elsewhere changes nothing. Then check the production paid at both ends of a route.
 9. Check the unit roles with the combat preview: a siege unit and a mounted unit against a unit in a fort, a mounted unit against a city, and an attack with two flanking units.
 10. Check that the Commander and the Supply Wagon show their models. Then check hunger next to a farm, next to a wagon and away from both, in enemy land, unowned land and an ally's land, and run the Commander's four checks.
-11. Turn on field siege works only after that passes, and run its four checks.
-12. Start pack 2 only after pack 1 passes.
+11. Fight a barbarian with a Warrior and a Scout, and check the +5 and +10. Note when barbarian Archers and Swordsmen first appear.
+12. Turn on field siege works only after that passes, and run its four checks.
+13. Start pack 2 only after pack 1 passes.
 
 ## Draft data
 
@@ -1102,4 +1124,32 @@ UNION SELECT ModifierId, 'Amount', '1' FROM Modifiers WHERE ModifierId LIKE 'CIV
 INSERT INTO UnitAbilityModifiers (UnitAbilityType, ModifierId)
 SELECT CASE ModifierId WHEN 'CIVVI_COMMANDER_STRENGTH' THEN 'ABILITY_CIVVI_COMMANDER_STRENGTH' ELSE 'ABILITY_CIVVI_COMMANDER' END, ModifierId
 FROM Modifiers WHERE ModifierId LIKE 'CIVVI_COMMANDER_%';
+
+-- 19. Weaker Barbarians: every civilization and city-state fights them at +5, scouts at +10, and they learn technologies
+-- later. It balances Food Supply, which leaves armies hungry (-5) in the neutral land where barbarians live.
+
+-- +5 for all units, attacking or defending: the effect of the Discipline card, which still adds its own bonus on top.
+INSERT INTO Modifiers (ModifierId, ModifierType) VALUES
+('CIVVI_BARBARIANS_WEAKER', 'MODIFIER_PLAYER_UNITS_ADJUST_BARBARIAN_COMBAT');
+INSERT INTO ModifierArguments (ModifierId, Name, Value) VALUES ('CIVVI_BARBARIANS_WEAKER', 'Amount', '5');
+INSERT INTO TraitModifiers (TraitType, ModifierId) VALUES
+('TRAIT_LEADER_MAJOR_CIV', 'CIVVI_BARBARIANS_WEAKER'), ('MINOR_CIV_DEFAULT_TRAIT', 'CIVVI_BARBARIANS_WEAKER');
+
+-- Another +5 for scouts and later recon units, so a Scout (10) meets a barbarian Warrior (20) as an equal.
+INSERT INTO Types (Type, Kind) VALUES ('ABILITY_CIVVI_SCOUT_VS_BARBARIANS', 'KIND_ABILITY');
+INSERT INTO TypeTags (Type, Tag) VALUES ('ABILITY_CIVVI_SCOUT_VS_BARBARIANS', 'CLASS_RECON');
+INSERT INTO UnitAbilities (UnitAbilityType, Name, Description) VALUES
+('ABILITY_CIVVI_SCOUT_VS_BARBARIANS', 'LOC_ABILITY_CIVVI_SCOUT_VS_BARBARIANS_NAME',
+ 'LOC_ABILITY_CIVVI_SCOUT_VS_BARBARIANS_DESCRIPTION');
+INSERT INTO Modifiers (ModifierId, ModifierType, SubjectRequirementSetId) VALUES
+('CIVVI_SCOUT_VS_BARBARIANS', 'MODIFIER_UNIT_ADJUST_COMBAT_STRENGTH', 'REQUIREMENTS_OPPONENT_IS_BARBARIAN');
+INSERT INTO ModifierArguments (ModifierId, Name, Value) VALUES ('CIVVI_SCOUT_VS_BARBARIANS', 'Amount', '5');
+INSERT INTO ModifierStrings (ModifierId, Context, Text) VALUES
+('CIVVI_SCOUT_VS_BARBARIANS', 'Preview', 'LOC_CIVVI_SCOUT_VS_BARBARIANS_PREVIEW');
+INSERT INTO UnitAbilityModifiers (UnitAbilityType, ModifierId) VALUES
+('ABILITY_CIVVI_SCOUT_VS_BARBARIANS', 'CIVVI_SCOUT_VS_BARBARIANS');
+
+-- Barbarians use a technology once this share of the major civilizations knows it: all of them, up from half.
+-- With two players, anything below 100 may round down to one player, which is no change.
+UPDATE GlobalParameters SET Value = '100' WHERE Name = 'BARBARIAN_TECH_PERCENT';
 ```

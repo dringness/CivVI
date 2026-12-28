@@ -32,7 +32,7 @@ The Medieval start covers most rules. Use the Information start for airlift, rad
 
 The west player's far city site is 10 tiles north of the capital. The east player's is 10 tiles south. It is a hill beside a small lake, with two iron mines and a horse pasture next to it.
 
-1. **Turn 1.** Found the capital where you stand. Send the other Settler, with an escort, to the far city site. Move the Commander towards the barbarian camp, 6 tiles behind the capital. It goes hungry there, so send one of the two Supply Wagons along if you want to fight.
+1. **Turn 1.** Found the capital where you stand. Send the other Settler, with an escort, to the far city site. Move the Commander towards the barbarian camp, 6 tiles behind the capital. It goes hungry there, so it won't heal unless one of the two Supply Wagons comes along.
 2. **Turns 2 and 3.** Stop the Commander next to the camp. A Swordsman should appear in your capital.
 3. **Turns 3 to 5.** March on the rival's border with the other wagon, and declare war once you have met.
 4. **Turns 5 and 6.** Found the far city. Build or buy a Trader in the capital and send it there.
@@ -50,6 +50,7 @@ The west player's far city site is 10 tiles north of the capital. The east playe
 | Early forts, Siege Breaks Forts, Cavalry Raids | Build a fort in the open middle. Hover a Catapult and a Horseman over the unit inside |
 | Field Siege Works | Take the engineer into the woods north or south of the middle lake |
 | Pontoon bridges | The middle lake, after researching Military Engineering |
+| Weaker Barbarians | Hover a Swordsman, then the Scout, over a barbarian: +5, and +5 twice |
 | Stronger flanking, Scouts, Spearmen | Check the combat preview, the Scout's sight and the Spearman's cost |
 | Caravans Haul Ore | The far city's iron should pay nothing until a Trader **built in the capital** is within 3 tiles. The free Trader may not count |
 | War Caravans | Routes to the far city pay production at both ends. The far city starts at 5 population, where the 15% loss begins |

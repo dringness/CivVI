@@ -32,5 +32,8 @@
     <Row Tag="LOC_ABILITY_CIVVI_HUNGRY_NAME" Language="en_US"><Text>Hungry</Text></Row>
     <Row Tag="LOC_ABILITY_CIVVI_HUNGRY_DESCRIPTION" Language="en_US"><Text>No food nearby in enemy or neutral territory: no free healing and -5 [ICON_STRENGTH] Combat Strength. Move next to a Farm or a Supply Wagon.</Text></Row>
     <Row Tag="LOC_CIVVI_FOOD_HUNGRY_PREVIEW" Language="en_US"><Text>-5 [ICON_STRENGTH] Combat Strength: hungry, no food nearby.</Text></Row>
+    <Row Tag="LOC_ABILITY_CIVVI_SCOUT_VS_BARBARIANS_NAME" Language="en_US"><Text>Outpost Hunter</Text></Row>
+    <Row Tag="LOC_ABILITY_CIVVI_SCOUT_VS_BARBARIANS_DESCRIPTION" Language="en_US"><Text>+5 [ICON_STRENGTH] Combat Strength against Barbarians, on top of the +5 every unit gets.</Text></Row>
+    <Row Tag="LOC_CIVVI_SCOUT_VS_BARBARIANS_PREVIEW" Language="en_US"><Text>+5 [ICON_STRENGTH] Combat Strength: recon unit against Barbarians.</Text></Row>
   </LocalizedText>
 </GameData>

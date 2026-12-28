@@ -23,6 +23,7 @@
 - **Field Medics:** they arrive in the Classical Era, travel with your units and heal them in the field.
 - **Pillaging with a purpose:** farms and pastures give health, mines and quarries give gold.
 - **A job for every unit:** forts stop cavalry, siege breaks forts, and cavalry runs down siege in the open. Flanking pays more, Scouts see further and Spearmen are cheap.
+- **Weaker barbarians, braver Scouts:** everyone fights barbarians at an advantage, Scouts most of all, and barbarians learn new technologies later.
 - **On trial:** pontoon bridges, commerce raiding, earlier corps and armies, radar and earlier airlifts. Engineers who build rams and siege towers from the woods are included too, switched off until you want them.
 
 Each rule has its own on and off option in game setup, so you can test them one by one. In the end this becomes one switch.
