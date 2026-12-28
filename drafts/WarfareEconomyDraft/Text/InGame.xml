@@ -4,13 +4,17 @@
     <Row Tag="LOC_UNIT_CIVVI_SUPPLY_WAGON_NAME" Language="en_US"><Text>Supply Column</Text></Row>
     <Row Tag="LOC_UNIT_CIVVI_SUPPLY_WAGON_DESCRIPTION" Language="en_US"><Text>Supplies your land units within 3 tiles. Outside your own land, an army without supply fights at -10 [ICON_STRENGTH] Combat Strength and cannot heal. A civilian unit: it cannot fight, and enemies can capture and use it, so guard it. 4 [ICON_MOVEMENT] Movement once you have Combustion.</Text></Row>
     <Row Tag="LOC_ABILITY_CIVVI_SUPPLY_WAGON_DESCRIPTION" Language="en_US"><Text>Supplies your land units within 3 tiles.</Text></Row>
-    <Row Tag="LOC_ABILITY_CIVVI_CUT_OFF_NAME" Language="en_US"><Text>Needs Supply</Text></Row>
-    <Row Tag="LOC_ABILITY_CIVVI_CUT_OFF_DESCRIPTION" Language="en_US"><Text>All your land units carry this, and at home it costs nothing. Outside your own land, light cavalry and the horse archers of Mongolia and Scythia only in enemy land: -10 [ICON_STRENGTH] Combat Strength and no free healing, unless the unit is Supplied. Supply comes from a Supply Column within 3 tiles, a boat within 2 tiles (a Viking Longship 3), or a Fort or Airstrip that your land unit holds, on it or next to it.</Text></Row>
+    <Row Tag="LOC_ABILITY_CIVVI_CUT_OFF_NAME" Language="en_US"><Text>Needs Supply (-10 abroad)</Text></Row>
+    <Row Tag="LOC_ABILITY_CIVVI_CUT_OFF_DESCRIPTION" Language="en_US"><Text>In your own land this costs nothing. Everywhere else, allied land and the sea included: -10 [ICON_STRENGTH] Combat Strength unless the unit is Supplied, and no free healing in neutral or enemy land. Supply comes from a Supply Column within 3 tiles, a boat within 2 tiles (a Viking Longship 3), or a Fort or Airstrip that your land unit holds, on it or next to it.</Text></Row>
+    <Row Tag="LOC_ABILITY_CIVVI_CUT_OFF_RIDERS_NAME" Language="en_US"><Text>Needs Supply (-10 in enemy land)</Text></Row>
+    <Row Tag="LOC_ABILITY_CIVVI_CUT_OFF_RIDERS_DESCRIPTION" Language="en_US"><Text>This unit lives off the land, except in the land of a player you are at war with. There: -10 [ICON_STRENGTH] Combat Strength and no free healing, unless the unit is Supplied. Supply comes from a Supply Column within 3 tiles, a boat within 2 tiles (a Viking Longship 3), or a Fort or Airstrip that your land unit holds, on it or next to it.</Text></Row>
     <Row Tag="LOC_CIVVI_SUPPLY_CUT_OFF_PREVIEW" Language="en_US"><Text>-10 [ICON_STRENGTH] Combat Strength: far from home</Text></Row>
-    <Row Tag="LOC_ABILITY_CIVVI_SUPPLIED_NAME" Language="en_US"><Text>Supplied</Text></Row>
-    <Row Tag="LOC_ABILITY_CIVVI_SUPPLIED_DESCRIPTION" Language="en_US"><Text>A Supply Column, a boat, or a held Fort or Airstrip supplies this unit. Far from home it fights and heals as usual: the +10 [ICON_STRENGTH] Combat Strength cancels the -10. As the garrison of a restless captured city it loses 5 health a turn instead of 20.</Text></Row>
+    <Row Tag="LOC_ABILITY_CIVVI_SUPPLIED_NAME" Language="en_US"><Text>Supplied (+10 abroad)</Text></Row>
+    <Row Tag="LOC_ABILITY_CIVVI_SUPPLIED_RIDERS_NAME" Language="en_US"><Text>Supplied (+10 in enemy land)</Text></Row>
+    <Row Tag="LOC_ABILITY_CIVVI_SUPPLIED_DESCRIPTION" Language="en_US"><Text>A Supply Column, a boat, or a held Fort or Airstrip supplies this unit. Where it needs supply it fights and heals as usual: the +10 [ICON_STRENGTH] Combat Strength cancels the -10. As the garrison of a restless captured city it loses 5 health a turn instead of 20.</Text></Row>
     <Row Tag="LOC_CIVVI_SUPPLY_FULL_PREVIEW" Language="en_US"><Text>+10 [ICON_STRENGTH] Combat Strength: supplied, cancels far from home</Text></Row>
-    <Row Tag="LOC_ABILITY_CIVVI_HALF_SUPPLIED_NAME" Language="en_US"><Text>Half Supplied</Text></Row>
+    <Row Tag="LOC_ABILITY_CIVVI_HALF_SUPPLIED_NAME" Language="en_US"><Text>Half Supplied (+5 abroad)</Text></Row>
+    <Row Tag="LOC_ABILITY_CIVVI_HALF_SUPPLIED_RIDERS_NAME" Language="en_US"><Text>Half Supplied (+5 in enemy land)</Text></Row>
     <Row Tag="LOC_ABILITY_CIVVI_HALF_SUPPLIED_DESCRIPTION" Language="en_US"><Text>A Tank, Modern Armor, Varu or Domrey next to this unit shares its stores: -5 [ICON_STRENGTH] Combat Strength instead of -10 while cut off, still without free healing. Several do not add up.</Text></Row>
     <Row Tag="LOC_CIVVI_SUPPLY_HALF_PREVIEW" Language="en_US"><Text>+5 [ICON_STRENGTH] Combat Strength: half supplied by a tank</Text></Row>
     <Row Tag="LOC_ABILITY_CIVVI_SUPPLY_BOAT_NAME" Language="en_US"><Text>Supply Ship</Text></Row>
@@ -48,15 +52,15 @@
     <Row Tag="LOC_ABILITY_CIVVI_SCOUT_VS_BARBARIANS_DESCRIPTION" Language="en_US"><Text>+5 [ICON_STRENGTH] Combat Strength against Barbarians, on top of what every unit gets.</Text></Row>
     <Row Tag="LOC_CIVVI_SCOUT_VS_BARBARIANS_PREVIEW" Language="en_US"><Text>+5 [ICON_STRENGTH] Combat Strength: recon unit against Barbarians.</Text></Row>
     <Row Tag="LOC_UNIT_CIVVI_MILITIA_NAME" Language="en_US"><Text>Militia</Text></Row>
-    <Row Tag="LOC_UNIT_CIVVI_MILITIA_DESCRIPTION" Language="en_US"><Text>A citizen takes up arms. Costs 1 [ICON_Citizen] Population, never to return, and is quick to train, though each one makes the next more expensive. In your own land, enemies next to it cannot pillage or raid the coast, your Traders next to it cannot be plundered, and every enemy it kills pays [ICON_Gold] Gold. +5 [ICON_STRENGTH] Combat Strength in your own land, -5 everywhere else. Repairs pillaged tiles as long as it keeps its one build charge, which can also build a Fort. Weak in a fight: 10 below the infantry of your era at home and 20 below abroad, growing with your technology. Cannot form a corps.</Text></Row>
+    <Row Tag="LOC_UNIT_CIVVI_MILITIA_DESCRIPTION" Language="en_US"><Text>A citizen takes up arms. Costs 1 [ICON_Citizen] Population, never to return, and is quick to train, though each one makes the next more expensive. In your own land, enemies next to it cannot pillage or raid the coast, your Traders next to it cannot be plundered, and every enemy it kills pays [ICON_Gold] Gold. +5 [ICON_STRENGTH] Combat Strength in your own land, -10 everywhere else. Repairs pillaged tiles as long as it keeps its one build charge, which can also build a Fort. Weak in a fight: 10 below the infantry of your era at home and 25 below abroad, growing with your technology. Cannot form a corps.</Text></Row>
     <Row Tag="LOC_ABILITY_CIVVI_MILITIA_NAME" Language="en_US"><Text>Home Guard</Text></Row>
-    <Row Tag="LOC_ABILITY_CIVVI_MILITIA_DESCRIPTION" Language="en_US"><Text>In your own land: enemies next to it cannot pillage, your Traders next to it cannot be plundered, +5 [ICON_STRENGTH] Combat Strength, and [ICON_Gold] Gold for every enemy it kills. Outside your own land: -5 [ICON_STRENGTH] Combat Strength.</Text></Row>
+    <Row Tag="LOC_ABILITY_CIVVI_MILITIA_DESCRIPTION" Language="en_US"><Text>In your own land: enemies next to it cannot pillage, your Traders next to it cannot be plundered, +5 [ICON_STRENGTH] Combat Strength, and [ICON_Gold] Gold for every enemy it kills. Outside your own land: -10 [ICON_STRENGTH] Combat Strength.</Text></Row>
     <Row Tag="LOC_ABILITY_CIVVI_RAID_BLOCKED_NAME" Language="en_US"><Text>Held by Militia</Text></Row>
     <Row Tag="LOC_ABILITY_CIVVI_RAID_BLOCKED_DESCRIPTION" Language="en_US"><Text>Next to an enemy Militia in its own land: cannot pillage or raid the coast. Kill the Militia or move away from it.</Text></Row>
     <Row Tag="LOC_ABILITY_CIVVI_CARAVAN_GUARDED_NAME" Language="en_US"><Text>Guarded</Text></Row>
     <Row Tag="LOC_ABILITY_CIVVI_CARAVAN_GUARDED_DESCRIPTION" Language="en_US"><Text>Next to a Militia in your own land: cannot be plundered.</Text></Row>
     <Row Tag="LOC_CIVVI_MILITIA_HOME_PREVIEW" Language="en_US"><Text>+5 [ICON_STRENGTH] Combat Strength: Militia in its own land.</Text></Row>
-    <Row Tag="LOC_CIVVI_MILITIA_AWAY_PREVIEW" Language="en_US"><Text>-5 [ICON_STRENGTH] Combat Strength: Militia outside its own land.</Text></Row>
+    <Row Tag="LOC_CIVVI_MILITIA_AWAY_PREVIEW" Language="en_US"><Text>-10 [ICON_STRENGTH] Combat Strength: Militia outside its own land.</Text></Row>
     <Row Tag="LOC_CIVVI_CIVIL_SERVICE_DESCRIPTION" Language="en_US"><Text>Grants the ability to construct a Spy.</Text></Row>
   </LocalizedText>
 </GameData>

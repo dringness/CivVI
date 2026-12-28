@@ -47,7 +47,7 @@ One player does this first. Allow about an hour.
 - **Set up:** map **Border War (play test)**, two players, all four options on. The start era should say **Medieval**. Choose **Information** instead to try tanks, airlift and radar.
 - **Turn 1:** found your capital and buy a Galley there. Send the other Settler, escorted, to the far city site 10 tiles away. It is a hill beside a small lake, north for the west player and south for the east player. Send the Scout to look for a barbarian camp in the back land. The game places camps by itself, so where and when they appear varies.
 - **When you meet barbarians:** stop the Commander next to one of their units and press **Convert Barbarians**. The unit should join you, and the Commander should stay. A second time uses it up.
-- **Turns 2 to 5, test supply,** the most important check of all. Every land unit lists **Needs Supply**, at home too, where it should cost nothing. Walk a Swordsman out of your borders alone: the fight preview should say -10, far from home. Then see whether **Supplied** appears on it, and +10 in the preview, which cancels the -10. Try a fort first. Have a Builder raise one on open ground toward your rival on turn 1 or 2. Stand next to it while another unit of yours stands in it, then again after that unit steps off, when Supplied should go. Then try 3 tiles from a column, and 2 tiles from the Galley on the lake.
+- **Turns 2 to 5, test supply,** the most important check of all. Every land unit lists **Needs Supply (-10 abroad)**, at home too, where it should cost nothing. Walk a Swordsman out of your borders alone: the fight preview should say -10, far from home. Then see whether **Supplied (+10 abroad)** appears on it, and +10 in the preview, which cancels the -10. Try a fort first. Have a Builder raise one on open ground toward your rival on turn 1 or 2. Stand next to it while another unit of yours stands in it, then again after that unit steps off, when Supplied should go. Then try 3 tiles from a column, and 2 tiles from the Galley on the lake.
 - **Turns 2 to 5, test hiding in the trees,** which nobody has tried. With two people, put a Swordsman in woods outside anyone's borders and an enemy archer or Horseman 2 tiles away with a clear view. The other player should not see it until a unit steps next to it, but a Scout should spot it from 2 or 3 tiles away. Out of the woods, everyone sees it from 2 tiles. In Hot Seat, check from the other player's turn.
 - **Turns 4 to 7:** declare war and march on your rival with both columns. Merge your two Swordsmen into a corps on the way. Send a Horseman after their column.
 - **After war is declared, test cavalry supply.** A Horseman in unowned land should fight without the -10 and heal. In enemy land it should fight at -10, until a column within 3 tiles cancels that. A Swordsman needs supply in both places.
@@ -71,7 +71,7 @@ Watch for:
 - Does the map feel fair, and do the three passes give you real choices?
 - Does supply decide battles? Does killing a column stop an invasion, and can a well supplied one still win?
 - Is it easy to see who is in supply? Do ships make coastal cities too easy to take?
-- Do your units stay supplied in the land of an ally, and of a city-state you are suzerain of?
+- Is it too harsh that your army needs supply in the land of an ally, and at sea?
 - When you walk onto an enemy Medic standing alone, does it change sides or die?
 - Is there fighting before anyone is ready to conquer: probes, raids, forts in the middle?
 - Do garrisons hold captured cities, and is keeping them supplied a fair price? Do corps and armies come too soon?
@@ -120,7 +120,7 @@ Production costs are for Standard speed. On Online speed they are half.
 
 ### Supply
 
-**Outside your own land, your army needs supply close by. Without it, a unit fights at -10 and can't heal without a Medic.** This starts with the Classical Era.
+**Outside your own land, your army needs supply close by. Without it, a unit fights at -10 and can't heal without a Medic.** This starts with the Classical Era. The land of an ally or a city-state counts as outside, and so does the sea: a landing force on the water needs a boat within 2 tiles.
 
 | Where supply comes from | How close |
 | --- | --- |
@@ -130,12 +130,12 @@ Production costs are for Standard speed. On Online speed they are half.
 | A **tank** | Next to it, at half strength: -5, and still no healing |
 
 - **The Supply Column** comes with The Wheel and moves 4 tiles a turn from Combustion. It can't fight, and **an enemy can capture it and use it**. Guard yours, and go for theirs. Its price rises with the game: about 65 production in the Classical Era, 105 in the Medieval, 160 in the Industrial and 230 in the Atomic.
-- **Every land unit lists Needs Supply,** at home too. It only counts outside your own land. A supplied unit shows **-10 and +10** in the fight preview, so it fights as usual.
+- **Every land unit lists Needs Supply (-10 abroad),** at home too. It only counts outside your own land. A supplied unit also lists **Supplied (+10 abroad)** and shows **-10 and +10** in the fight preview, so it fights as usual. The tile under attack decides: attack across the border from home and you are abroad.
 - **What counts is the tile you attack.** Attacking from your land across the border is a fight abroad.
 - **An empty or enemy-held fort gives you nothing.** Any of your land combat units can hold it, Scouts and Horsemen too.
 - **Tanks** need supply themselves. Several don't add up, and neither do a tank and a Commander.
 - **Light cavalry needs supply only in enemy land,** never in the neutral land between you. The Commander counts as light cavalry.
-- **Always supplied:** boats, aircraft, Scouts and other recon units, helicopters, embarked units, and computer players. The land of allies, and of city-states you are suzerain of, should count as your own.
+- **Always supplied:** boats, aircraft, Scouts and other recon units, helicopters, and computer players. In the land of an ally or a city-state you are suzerain of, an army still fights at -10 without supply, though it should heal there as before.
 
 <a id="unique-supply"></a>**Five unique units bend the supply rule:**
 
@@ -241,8 +241,8 @@ A citizen takes up arms to keep raiders off your land. It is a new unit, there f
 
 - **Price:** 1 population, which never comes back, and 20 production. Each one you train makes the next cost 10 more. The city needs 2 population.
 - **It blocks raids.** In your own land, enemies next to it can't pillage or raid the coast, and your Traders next to it can't be plundered.
-- **It fights for its home:** +5 in your own land, -5 everywhere else, an ally's land included. Every enemy it kills at home pays gold equal to twice that unit's strength, and half that on Online speed.
-- **It is weak in every era:** 10 below the infantry you know at home, 20 below abroad, and it loses 10 more abroad without supply. It can't form a corps, and armies walk past it. Infantry, archers and Knights beat it, and so does a raid on two sides at once.
+- **It fights for its home:** +5 in your own land, -10 everywhere else, an ally's land included. Every enemy it kills at home pays gold equal to twice that unit's strength, and half that on Online speed.
+- **It is weak in every era:** 10 below the infantry you know at home, 25 below abroad, and it loses 10 more abroad without supply. It can't form a corps, and armies walk past it. Infantry, archers and Knights beat it, and so does a raid on two sides at once.
 - **It can work.** It has one build charge. While it keeps the charge it repairs pillaged tiles for free. Spend the charge on a fort and it can only fight.
 
 ### City-states, spies and diplomacy

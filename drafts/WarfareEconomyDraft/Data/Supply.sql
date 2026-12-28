@@ -4,14 +4,15 @@
 --   any boat within 2 tiles (embarked land units are not boats),
 --   a friendly land unit holding a Fort or Airstrip, for itself and for units next to it.
 -- A Tank or Modern Armor gives the units next to it half: -5, still without healing. It needs supply itself.
--- Light cavalry lives off the land between the players: it needs supply in enemy land only, never in neutral land.
--- Recon units, helicopters, aircraft, boats and embarked units never need supply. Computer players are
--- exempt, because they do not know how to use Supply Columns. Friendly land is your own and, if the game's check covers it,
--- that of allies and city-states you are suzerain of.
+-- Light cavalry ("riders" below) lives off the land between the players: it needs supply in enemy land only.
+-- Recon units, helicopters, aircraft and boats never need supply. Computer players are exempt, because they do not know how
+-- to use Supply Columns. The land of allies and the open sea count as abroad: an army there needs a source too.
 INSERT INTO Types (Type, Kind) VALUES
 ('UNIT_CIVVI_SUPPLY_WAGON', 'KIND_UNIT'),
 ('ABILITY_CIVVI_CUT_OFF', 'KIND_ABILITY'), ('ABILITY_CIVVI_SUPPLIED', 'KIND_ABILITY'),
-('ABILITY_CIVVI_HALF_SUPPLIED', 'KIND_ABILITY'), ('ABILITY_CIVVI_SUPPLY_WAGON', 'KIND_ABILITY'),
+('ABILITY_CIVVI_HALF_SUPPLIED', 'KIND_ABILITY'), ('ABILITY_CIVVI_CUT_OFF_RIDERS', 'KIND_ABILITY'),
+('ABILITY_CIVVI_SUPPLIED_RIDERS', 'KIND_ABILITY'), ('ABILITY_CIVVI_HALF_SUPPLIED_RIDERS', 'KIND_ABILITY'),
+('ABILITY_CIVVI_RELIEVED', 'KIND_ABILITY'), ('ABILITY_CIVVI_SUPPLY_WAGON', 'KIND_ABILITY'),
 ('ABILITY_CIVVI_SUPPLY_BOAT', 'KIND_ABILITY'), ('ABILITY_CIVVI_SUPPLY_BASE', 'KIND_ABILITY'),
 ('ABILITY_CIVVI_SUPPLY_TANK', 'KIND_ABILITY'), ('ABILITY_CIVVI_FORWARD_BASE', 'KIND_ABILITY');
 
@@ -28,7 +29,8 @@ INSERT INTO Units (UnitType, Name, Description, BaseSightRange, BaseMoves, Domai
 INSERT INTO UnitCaptures (CapturedUnitType, BecomesUnitType) VALUES ('UNIT_CIVVI_SUPPLY_WAGON', 'UNIT_CIVVI_SUPPLY_WAGON');
 
 -- Who is who. The lists are read from the units, so units added by other mods are included. An ability only ever goes to
--- units that carry its class, so units without CLASS_CIVVI_NEEDS_SUPPLY are never cut off.
+-- units that carry its class. A unit is in CLASS_CIVVI_NEEDS_SUPPLY, or in CLASS_CIVVI_HORSES (the riders), or in neither and
+-- never cut off. Never in both, or it would pay twice.
 INSERT INTO Tags (Tag, Vocabulary) VALUES
 ('CLASS_CIVVI_SUPPLY_WAGON', 'ABILITY_CLASS'), ('CLASS_CIVVI_SUPPLY_BOAT', 'ABILITY_CLASS'),
 ('CLASS_CIVVI_SUPPLY_TANK', 'ABILITY_CLASS'), ('CLASS_CIVVI_FORT_HOLDER', 'ABILITY_CLASS'),
@@ -39,27 +41,24 @@ INSERT INTO TypeTags (Type, Tag) VALUES
 ('ABILITY_CIVVI_SUPPLY_TANK', 'CLASS_CIVVI_SUPPLY_TANK'), ('ABILITY_CIVVI_SUPPLY_BASE', 'CLASS_CIVVI_FORT_HOLDER'),
 ('ABILITY_CIVVI_FORWARD_BASE', 'CLASS_CIVVI_FORT_HOLDER'),
 ('ABILITY_CIVVI_CUT_OFF', 'CLASS_CIVVI_NEEDS_SUPPLY'), ('ABILITY_CIVVI_SUPPLIED', 'CLASS_CIVVI_NEEDS_SUPPLY'),
-('ABILITY_CIVVI_HALF_SUPPLIED', 'CLASS_CIVVI_NEEDS_SUPPLY');
+('ABILITY_CIVVI_HALF_SUPPLIED', 'CLASS_CIVVI_NEEDS_SUPPLY'),
+('ABILITY_CIVVI_CUT_OFF_RIDERS', 'CLASS_CIVVI_HORSES'), ('ABILITY_CIVVI_SUPPLIED_RIDERS', 'CLASS_CIVVI_HORSES'),
+('ABILITY_CIVVI_HALF_SUPPLIED_RIDERS', 'CLASS_CIVVI_HORSES'), ('ABILITY_CIVVI_RELIEVED', 'CLASS_CIVVI_FORT_HOLDER');
 INSERT INTO TypeTags (Type, Tag)
 SELECT UnitType, 'CLASS_CIVVI_SUPPLY_BOAT' FROM Units WHERE Domain = 'DOMAIN_SEA'
 UNION SELECT UnitType, 'CLASS_CIVVI_SUPPLY_TANK' FROM Units WHERE UnitType IN ('UNIT_TANK', 'UNIT_MODERN_ARMOR')
 UNION SELECT UnitType, 'CLASS_CIVVI_FORT_HOLDER' FROM Units WHERE Domain = 'DOMAIN_LAND' AND FormationClass = 'FORMATION_CLASS_LAND_COMBAT'
 UNION SELECT UnitType, 'CLASS_CIVVI_NEEDS_SUPPLY' FROM Units WHERE Domain = 'DOMAIN_LAND' AND FormationClass = 'FORMATION_CLASS_LAND_COMBAT'
-  AND IFNULL(PromotionClass, '') <> 'PROMOTION_CLASS_RECON' AND UnitType <> 'UNIT_HELICOPTER'
+  AND IFNULL(PromotionClass, '') NOT IN ('PROMOTION_CLASS_RECON', 'PROMOTION_CLASS_LIGHT_CAVALRY') AND UnitType <> 'UNIT_HELICOPTER'
 UNION SELECT UnitType, 'CLASS_CIVVI_HORSES' FROM Units WHERE PromotionClass = 'PROMOTION_CLASS_LIGHT_CAVALRY' AND UnitType <> 'UNIT_HELICOPTER';
 
 INSERT INTO Requirements (RequirementId, RequirementType, Inverse) VALUES
 -- Who and when: human players, once the game reaches the Classical Era.
 ('CIVVI_SUPPLY_HUMAN', 'REQUIREMENT_PLAYER_IS_HUMAN', 0),
 ('CIVVI_SUPPLY_CLASSICAL', 'REQUIREMENT_GAME_ERA_ATLEAST_EXPANSION', 0),
--- Where: on land, outside your own and friendly borders.
-('CIVVI_SUPPLY_NOT_EMBARKED', 'REQUIREMENT_UNIT_EMBARKED', 1),
+-- Where. One question each, see "How it is built" below.
 ('CIVVI_SUPPLY_NOT_OWN_LAND', 'REQUIREMENT_UNIT_IN_OWNER_TERRITORY', 1),
-('CIVVI_SUPPLY_NOT_FRIENDLY_LAND', 'REQUIREMENT_PLOT_ADJACENT_FRIENDLY_TERRITORY', 1),
--- Light cavalry: in the land of a player it is at war with, and nowhere else.
-('CIVVI_SUPPLY_NOT_HORSES', 'REQUIREMENT_UNIT_TAG_MATCHES', 1),
 ('CIVVI_SUPPLY_ENEMY_LAND', 'REQUIREMENT_UNIT_IN_ENEMY_TERRITORY', 0),
-('CIVVI_SUPPLY_HORSES_IN_ENEMY_LAND', 'REQUIREMENT_REQUIREMENTSET_IS_MET', 0),
 -- How far supply reaches.
 ('CIVVI_SUPPLY_WAGON_REACH', 'REQUIREMENT_PLOT_ADJACENT_TO_OWNER', 0),
 ('CIVVI_SUPPLY_BOAT_REACH', 'REQUIREMENT_PLOT_ADJACENT_TO_OWNER', 0),
@@ -67,16 +66,13 @@ INSERT INTO Requirements (RequirementId, RequirementType, Inverse) VALUES
 ('CIVVI_SUPPLY_ON_FORT', 'REQUIREMENT_PLOT_IMPROVEMENT_TYPE_MATCHES', 0),
 ('CIVVI_SUPPLY_ON_ROMAN_FORT', 'REQUIREMENT_PLOT_IMPROVEMENT_TYPE_MATCHES', 0),
 ('CIVVI_SUPPLY_ON_AIRSTRIP', 'REQUIREMENT_PLOT_IMPROVEMENT_TYPE_MATCHES', 0),
--- Half supply never adds to full supply.
+-- Half supply never adds to full supply, and only a supplied garrison is relieved.
 ('CIVVI_SUPPLY_NOT_SUPPLIED', 'REQUIREMENT_UNIT_HAS_ABILITY', 1),
--- Not on water, for healing. A second way to say "not embarked": see Healing below.
-('CIVVI_SUPPLY_NOT_COAST', 'REQUIREMENT_PLOT_TERRAIN_TYPE_MATCHES', 1),
-('CIVVI_SUPPLY_NOT_OCEAN', 'REQUIREMENT_PLOT_TERRAIN_TYPE_MATCHES', 1);
+('CIVVI_SUPPLY_NOT_SUPPLIED_RIDERS', 'REQUIREMENT_UNIT_HAS_ABILITY', 1),
+('CIVVI_SUPPLY_IS_SUPPLIED', 'REQUIREMENT_UNIT_HAS_ABILITY', 0),
+('CIVVI_SUPPLY_IS_SUPPLIED_RIDERS', 'REQUIREMENT_UNIT_HAS_ABILITY', 0);
 INSERT INTO RequirementArguments (RequirementId, Name, Value) VALUES
 ('CIVVI_SUPPLY_CLASSICAL', 'EraType', 'ERA_CLASSICAL'),
-('CIVVI_SUPPLY_NOT_FRIENDLY_LAND', 'MinRange', '0'), ('CIVVI_SUPPLY_NOT_FRIENDLY_LAND', 'MaxRange', '0'),
-('CIVVI_SUPPLY_NOT_HORSES', 'Tag', 'CLASS_CIVVI_HORSES'),
-('CIVVI_SUPPLY_HORSES_IN_ENEMY_LAND', 'RequirementSetId', 'CIVVI_SUPPLY_HORSES_AWAY'),
 ('CIVVI_SUPPLY_WAGON_REACH', 'MinDistance', '0'), ('CIVVI_SUPPLY_WAGON_REACH', 'MaxDistance', '3'),
 ('CIVVI_SUPPLY_BOAT_REACH', 'MinDistance', '0'), ('CIVVI_SUPPLY_BOAT_REACH', 'MaxDistance', '2'),
 ('CIVVI_SUPPLY_NEXT_TO', 'MinDistance', '1'), ('CIVVI_SUPPLY_NEXT_TO', 'MaxDistance', '1'),
@@ -84,51 +80,53 @@ INSERT INTO RequirementArguments (RequirementId, Name, Value) VALUES
 ('CIVVI_SUPPLY_ON_ROMAN_FORT', 'ImprovementType', 'IMPROVEMENT_ROMAN_FORT'),
 ('CIVVI_SUPPLY_ON_AIRSTRIP', 'ImprovementType', 'IMPROVEMENT_AIRSTRIP'),
 ('CIVVI_SUPPLY_NOT_SUPPLIED', 'UnitAbilityType', 'ABILITY_CIVVI_SUPPLIED'),
-('CIVVI_SUPPLY_NOT_COAST', 'TerrainType', 'TERRAIN_COAST'), ('CIVVI_SUPPLY_NOT_OCEAN', 'TerrainType', 'TERRAIN_OCEAN');
+('CIVVI_SUPPLY_NOT_SUPPLIED_RIDERS', 'UnitAbilityType', 'ABILITY_CIVVI_SUPPLIED_RIDERS'),
+('CIVVI_SUPPLY_IS_SUPPLIED', 'UnitAbilityType', 'ABILITY_CIVVI_SUPPLIED'),
+('CIVVI_SUPPLY_IS_SUPPLIED_RIDERS', 'UnitAbilityType', 'ABILITY_CIVVI_SUPPLIED_RIDERS');
+-- On dry land, for healing: any terrain that is not water.
+INSERT INTO Requirements (RequirementId, RequirementType)
+SELECT 'CIVVI_SUPPLY_ON_' || TerrainType, 'REQUIREMENT_PLOT_TERRAIN_TYPE_MATCHES' FROM Terrains WHERE Water = 0;
+INSERT INTO RequirementArguments (RequirementId, Name, Value)
+SELECT 'CIVVI_SUPPLY_ON_' || TerrainType, 'TerrainType', TerrainType FROM Terrains WHERE Water = 0;
 
 INSERT INTO RequirementSets (RequirementSetId, RequirementSetType) VALUES
-('CIVVI_SUPPLY_HORSES_AWAY', 'REQUIREMENTSET_TEST_ANY'),
-('CIVVI_SUPPLY_RULE_ACTIVE', 'REQUIREMENTSET_TEST_ALL'), ('CIVVI_SUPPLY_UNIT_AWAY', 'REQUIREMENTSET_TEST_ALL'),
-('CIVVI_SUPPLY_HALF_FIGHTS', 'REQUIREMENTSET_TEST_ALL'),
-('CIVVI_SUPPLY_RESTS_ON_LAND', 'REQUIREMENTSET_TEST_ALL'), ('CIVVI_SUPPLY_FOOT_ON_LAND', 'REQUIREMENTSET_TEST_ALL'),
+('CIVVI_SUPPLY_RULE_ACTIVE', 'REQUIREMENTSET_TEST_ALL'),
+('CIVVI_SUPPLY_AWAY', 'REQUIREMENTSET_TEST_ALL'), ('CIVVI_SUPPLY_RIDERS_AWAY', 'REQUIREMENTSET_TEST_ALL'),
+('CIVVI_SUPPLY_ON_LAND', 'REQUIREMENTSET_TEST_ANY'), ('CIVVI_SUPPLY_BY_A_TANK', 'REQUIREMENTSET_TEST_ALL'),
 ('CIVVI_SUPPLY_NEAR_WAGON', 'REQUIREMENTSET_TEST_ALL'), ('CIVVI_SUPPLY_NEAR_BOAT', 'REQUIREMENTSET_TEST_ALL'),
 ('CIVVI_SUPPLY_NEIGHBOR', 'REQUIREMENTSET_TEST_ALL'), ('CIVVI_SUPPLY_ON_BASE', 'REQUIREMENTSET_TEST_ANY');
 INSERT INTO RequirementSetRequirements (RequirementSetId, RequirementId) VALUES
 ('CIVVI_SUPPLY_RULE_ACTIVE', 'CIVVI_SUPPLY_HUMAN'), ('CIVVI_SUPPLY_RULE_ACTIVE', 'CIVVI_SUPPLY_CLASSICAL'),
-('CIVVI_SUPPLY_UNIT_AWAY', 'CIVVI_SUPPLY_NOT_EMBARKED'),
-('CIVVI_SUPPLY_HORSES_AWAY', 'CIVVI_SUPPLY_NOT_HORSES'), ('CIVVI_SUPPLY_HORSES_AWAY', 'CIVVI_SUPPLY_ENEMY_LAND'),
-('CIVVI_SUPPLY_UNIT_AWAY', 'CIVVI_SUPPLY_HORSES_IN_ENEMY_LAND'),
-('CIVVI_SUPPLY_UNIT_AWAY', 'CIVVI_SUPPLY_NOT_OWN_LAND'), ('CIVVI_SUPPLY_UNIT_AWAY', 'CIVVI_SUPPLY_NOT_FRIENDLY_LAND'),
+('CIVVI_SUPPLY_AWAY', 'CIVVI_SUPPLY_NOT_OWN_LAND'), ('CIVVI_SUPPLY_RIDERS_AWAY', 'CIVVI_SUPPLY_ENEMY_LAND'),
 ('CIVVI_SUPPLY_NEAR_WAGON', 'CIVVI_SUPPLY_WAGON_REACH'), ('CIVVI_SUPPLY_NEAR_BOAT', 'CIVVI_SUPPLY_BOAT_REACH'),
 ('CIVVI_SUPPLY_NEIGHBOR', 'CIVVI_SUPPLY_NEXT_TO'),
 ('CIVVI_SUPPLY_ON_BASE', 'CIVVI_SUPPLY_ON_FORT'), ('CIVVI_SUPPLY_ON_BASE', 'CIVVI_SUPPLY_ON_ROMAN_FORT'),
 ('CIVVI_SUPPLY_ON_BASE', 'CIVVI_SUPPLY_ON_AIRSTRIP'),
-('CIVVI_SUPPLY_HALF_FIGHTS', 'CIVVI_SUPPLY_NOT_SUPPLIED'),
-('CIVVI_SUPPLY_RESTS_ON_LAND', 'CIVVI_SUPPLY_NOT_EMBARKED'), ('CIVVI_SUPPLY_RESTS_ON_LAND', 'CIVVI_SUPPLY_NOT_COAST'),
-('CIVVI_SUPPLY_RESTS_ON_LAND', 'CIVVI_SUPPLY_NOT_OCEAN'),
-('CIVVI_SUPPLY_FOOT_ON_LAND', 'CIVVI_SUPPLY_NOT_HORSES');
+('CIVVI_SUPPLY_BY_A_TANK', 'CIVVI_SUPPLY_NEXT_TO'), ('CIVVI_SUPPLY_BY_A_TANK', 'CIVVI_SUPPLY_NOT_SUPPLIED'),
+('CIVVI_SUPPLY_BY_A_TANK', 'CIVVI_SUPPLY_NOT_SUPPLIED_RIDERS');
 INSERT INTO RequirementSetRequirements (RequirementSetId, RequirementId)
-SELECT 'CIVVI_SUPPLY_HALF_FIGHTS', RequirementId FROM RequirementSetRequirements WHERE RequirementSetId = 'CIVVI_SUPPLY_UNIT_AWAY'
-UNION ALL
-SELECT 'CIVVI_SUPPLY_FOOT_ON_LAND', RequirementId FROM RequirementSetRequirements WHERE RequirementSetId = 'CIVVI_SUPPLY_RESTS_ON_LAND';
+SELECT 'CIVVI_SUPPLY_ON_LAND', 'CIVVI_SUPPLY_ON_' || TerrainType FROM Terrains WHERE Water = 0;
 
--- How it is built, and why. In the first real game nearly every unit had the -10, at home and next to a Supply Column too.
--- That version handed out the penalty as an ability by whose land the unit stood on. No bonus of the game does that, and it
--- did not hold. So now nothing is handed out by place, except by standing near a source:
--- 1. A human player's land units carry Needs Supply all the time, from the Classical Era on. The sources get their own abilities
---    at the same moment. Computer players get none of these. (Better Balanced Game starts a rule for all units this way.)
--- 2. The -10 asks where the fight is, when it happens, like the Digger's bonus and Better Balanced Game's Fascism.
--- 3. A source hands out Supplied to the units in reach, like a Great General. Supplied gives +10 under exactly the same
---    conditions as the -10. Whatever the game makes of those conditions, a supplied unit ends at 0.
--- The fight preview shows both lines for a supplied unit. A single rule, "-10 unless Supplied", would look cleaner, but it needs
--- a question nobody has been seen using on combat strength: whether a unit has an ability.
--- Two modders found that the game looks at the tile being attacked, not at the attacker's: an attack from home across the
--- border counts as abroad.
+-- How it is built, and why. Two versions failed in real games.
+-- The first handed out the penalty by whose land a unit stood on: nearly every unit had it, at home too. The second gave it to
+-- every unit and asked four things in the fight (not at home, not in a friend's land, not embarked, and for riders the enemy's
+-- land): the -10 never came. The Militia's penalty, which asks only "not at home", worked in the same game. So now:
+-- 1. A human player's land units carry Needs Supply all the time, from the Classical Era on.
+-- 2. EVERY STRENGTH BONUS ASKS ONE QUESTION, where the fight is. Never add a second one to it: a question the game cannot
+--    answer in a fight switches the bonus off without a word. All other conditions go where an ability is handed out.
+-- 3. A source hands out Supplied to the units in reach, like a Great General. Supplied gives +10 under the same question as the
+--    -10, so a supplied unit ends at 0. The fight preview shows both lines.
+-- 4. Riders have a copy of the three abilities, with the other question: is this enemy land? The game asks it for the Berserker's
+--    speed. In a fight nobody has been seen asking it. If it fails, riders never need supply, and nothing else changes.
+-- "Not at home" in a fight looks at the tile being attacked: an attack from home across the border counts as abroad.
 
 INSERT INTO UnitAbilities (UnitAbilityType, Name, Description, Inactive, Permanent) VALUES
 ('ABILITY_CIVVI_CUT_OFF', 'LOC_ABILITY_CIVVI_CUT_OFF_NAME', 'LOC_ABILITY_CIVVI_CUT_OFF_DESCRIPTION', 1, 0),
 ('ABILITY_CIVVI_SUPPLIED', 'LOC_ABILITY_CIVVI_SUPPLIED_NAME', 'LOC_ABILITY_CIVVI_SUPPLIED_DESCRIPTION', 1, 0),
 ('ABILITY_CIVVI_HALF_SUPPLIED', 'LOC_ABILITY_CIVVI_HALF_SUPPLIED_NAME', 'LOC_ABILITY_CIVVI_HALF_SUPPLIED_DESCRIPTION', 1, 0),
+('ABILITY_CIVVI_CUT_OFF_RIDERS', 'LOC_ABILITY_CIVVI_CUT_OFF_RIDERS_NAME', 'LOC_ABILITY_CIVVI_CUT_OFF_RIDERS_DESCRIPTION', 1, 0),
+('ABILITY_CIVVI_SUPPLIED_RIDERS', 'LOC_ABILITY_CIVVI_SUPPLIED_RIDERS_NAME', 'LOC_ABILITY_CIVVI_SUPPLIED_DESCRIPTION', 1, 0),
+('ABILITY_CIVVI_HALF_SUPPLIED_RIDERS', 'LOC_ABILITY_CIVVI_HALF_SUPPLIED_RIDERS_NAME', 'LOC_ABILITY_CIVVI_HALF_SUPPLIED_DESCRIPTION', 1, 0),
 ('ABILITY_CIVVI_SUPPLY_WAGON', 'LOC_UNIT_CIVVI_SUPPLY_WAGON_NAME', 'LOC_ABILITY_CIVVI_SUPPLY_WAGON_DESCRIPTION', 1, 0),
 ('ABILITY_CIVVI_SUPPLY_BOAT', 'LOC_ABILITY_CIVVI_SUPPLY_BOAT_NAME', 'LOC_ABILITY_CIVVI_SUPPLY_BOAT_DESCRIPTION', 1, 0),
 ('ABILITY_CIVVI_SUPPLY_TANK', 'LOC_ABILITY_CIVVI_SUPPLY_TANK_NAME', 'LOC_ABILITY_CIVVI_SUPPLY_TANK_DESCRIPTION', 1, 0);
@@ -146,21 +144,24 @@ INSERT INTO Modifiers (ModifierId, ModifierType, OwnerRequirementSetId, SubjectR
 -- it keeps Supplied when one of them leaves.
 ('CIVVI_SUPPLY_FROM_WAGON', 'MODIFIER_PLAYER_UNITS_GRANT_ABILITY', NULL, 'CIVVI_SUPPLY_NEAR_WAGON'),
 ('CIVVI_SUPPLY_FROM_BOAT', 'MODIFIER_PLAYER_UNITS_GRANT_ABILITY', NULL, 'CIVVI_SUPPLY_NEAR_BOAT'),
-('CIVVI_SUPPLY_FROM_TANK', 'MODIFIER_PLAYER_UNITS_GRANT_ABILITY', NULL, 'CIVVI_SUPPLY_NEIGHBOR'),
+('CIVVI_SUPPLY_FROM_TANK', 'MODIFIER_PLAYER_UNITS_GRANT_ABILITY', NULL, 'CIVVI_SUPPLY_BY_A_TANK'),
 -- The unit on the Fort or Airstrip is supplied by the tile. Its neighbors are supplied by the unit, while it stands there.
 -- An empty or enemy-held Fort gives you nothing.
 ('CIVVI_SUPPLY_BASE_HOLDER', 'MODIFIER_PLAYER_UNITS_GRANT_ABILITY', 'CIVVI_SUPPLY_RULE_ACTIVE', 'CIVVI_SUPPLY_ON_BASE'),
 ('CIVVI_SUPPLY_FROM_BASE', 'MODIFIER_PLAYER_UNITS_GRANT_ABILITY', 'CIVVI_SUPPLY_ON_BASE', 'CIVVI_SUPPLY_NEIGHBOR'),
--- Fighting: the same conditions on both sides.
-('CIVVI_SUPPLY_CUT_OFF_STRENGTH', 'MODIFIER_UNIT_ADJUST_COMBAT_STRENGTH', NULL, 'CIVVI_SUPPLY_UNIT_AWAY'),
-('CIVVI_SUPPLY_FULL_STRENGTH', 'MODIFIER_UNIT_ADJUST_COMBAT_STRENGTH', NULL, 'CIVVI_SUPPLY_UNIT_AWAY'),
-('CIVVI_SUPPLY_HALF_STRENGTH', 'MODIFIER_UNIT_ADJUST_COMBAT_STRENGTH', NULL, 'CIVVI_SUPPLY_HALF_FIGHTS'),
--- Healing: these name the land they work in, so a unit at home never feels them. Same conditions on both sides again. At sea
--- a land unit heals nothing anyway, and taking 10 from nothing would hurt it, so the water is excluded twice.
-('CIVVI_SUPPLY_CUT_OFF_HEAL_ENEMY', 'MODIFIER_PLAYER_UNIT_ADJUST_HEAL_PER_TURN', NULL, 'CIVVI_SUPPLY_RESTS_ON_LAND'),
-('CIVVI_SUPPLY_CUT_OFF_HEAL_NEUTRAL', 'MODIFIER_PLAYER_UNIT_ADJUST_HEAL_PER_TURN', NULL, 'CIVVI_SUPPLY_FOOT_ON_LAND'),
-('CIVVI_SUPPLY_FULL_HEAL_ENEMY', 'MODIFIER_PLAYER_UNIT_ADJUST_HEAL_PER_TURN', NULL, 'CIVVI_SUPPLY_RESTS_ON_LAND'),
-('CIVVI_SUPPLY_FULL_HEAL_NEUTRAL', 'MODIFIER_PLAYER_UNIT_ADJUST_HEAL_PER_TURN', NULL, 'CIVVI_SUPPLY_FOOT_ON_LAND');
+-- Fighting: one question each, the same on both sides.
+('CIVVI_SUPPLY_CUT_OFF_STRENGTH', 'MODIFIER_UNIT_ADJUST_COMBAT_STRENGTH', NULL, 'CIVVI_SUPPLY_AWAY'),
+('CIVVI_SUPPLY_FULL_STRENGTH', 'MODIFIER_UNIT_ADJUST_COMBAT_STRENGTH', NULL, 'CIVVI_SUPPLY_AWAY'),
+('CIVVI_SUPPLY_HALF_STRENGTH', 'MODIFIER_UNIT_ADJUST_COMBAT_STRENGTH', NULL, 'CIVVI_SUPPLY_AWAY'),
+('CIVVI_SUPPLY_CUT_OFF_STRENGTH_RIDERS', 'MODIFIER_UNIT_ADJUST_COMBAT_STRENGTH', NULL, 'CIVVI_SUPPLY_RIDERS_AWAY'),
+('CIVVI_SUPPLY_FULL_STRENGTH_RIDERS', 'MODIFIER_UNIT_ADJUST_COMBAT_STRENGTH', NULL, 'CIVVI_SUPPLY_RIDERS_AWAY'),
+('CIVVI_SUPPLY_HALF_STRENGTH_RIDERS', 'MODIFIER_UNIT_ADJUST_COMBAT_STRENGTH', NULL, 'CIVVI_SUPPLY_RIDERS_AWAY'),
+-- Healing: these name the land they work in, so a unit at home never feels them. At sea a land unit heals nothing anyway, and
+-- taking 10 from nothing would hurt it, so they work on dry land only. The game asks for terrain the same way (Longship).
+('CIVVI_SUPPLY_CUT_OFF_HEAL_ENEMY', 'MODIFIER_PLAYER_UNIT_ADJUST_HEAL_PER_TURN', NULL, 'CIVVI_SUPPLY_ON_LAND'),
+('CIVVI_SUPPLY_CUT_OFF_HEAL_NEUTRAL', 'MODIFIER_PLAYER_UNIT_ADJUST_HEAL_PER_TURN', NULL, 'CIVVI_SUPPLY_ON_LAND'),
+('CIVVI_SUPPLY_FULL_HEAL_ENEMY', 'MODIFIER_PLAYER_UNIT_ADJUST_HEAL_PER_TURN', NULL, 'CIVVI_SUPPLY_ON_LAND'),
+('CIVVI_SUPPLY_FULL_HEAL_NEUTRAL', 'MODIFIER_PLAYER_UNIT_ADJUST_HEAL_PER_TURN', NULL, 'CIVVI_SUPPLY_ON_LAND');
 INSERT INTO ModifierArguments (ModifierId, Name, Value) VALUES
 ('CIVVI_SUPPLY_GRANT_CUT_OFF', 'AbilityType', 'ABILITY_CIVVI_CUT_OFF'),
 ('CIVVI_SUPPLY_GRANT_WAGON', 'AbilityType', 'ABILITY_CIVVI_SUPPLY_WAGON'),
@@ -175,6 +176,9 @@ INSERT INTO ModifierArguments (ModifierId, Name, Value) VALUES
 ('CIVVI_SUPPLY_CUT_OFF_STRENGTH', 'Amount', '-10'),
 ('CIVVI_SUPPLY_FULL_STRENGTH', 'Amount', '10'),
 ('CIVVI_SUPPLY_HALF_STRENGTH', 'Amount', '5'),
+('CIVVI_SUPPLY_CUT_OFF_STRENGTH_RIDERS', 'Amount', '-10'),
+('CIVVI_SUPPLY_FULL_STRENGTH_RIDERS', 'Amount', '10'),
+('CIVVI_SUPPLY_HALF_STRENGTH_RIDERS', 'Amount', '5'),
 ('CIVVI_SUPPLY_CUT_OFF_HEAL_ENEMY', 'Type', 'ENEMY'), ('CIVVI_SUPPLY_CUT_OFF_HEAL_NEUTRAL', 'Type', 'NEUTRAL'),
 ('CIVVI_SUPPLY_FULL_HEAL_ENEMY', 'Type', 'ENEMY'), ('CIVVI_SUPPLY_FULL_HEAL_NEUTRAL', 'Type', 'NEUTRAL');
 -- Healing: take away exactly what the land gives for free, 5 a turn in enemy land and 10 in neutral land, and give it back.
@@ -189,7 +193,10 @@ SELECT 'CIVVI_SUPPLY_FULL_HEAL_NEUTRAL', 'Amount', Value FROM GlobalParameters W
 INSERT INTO ModifierStrings (ModifierId, Context, Text) VALUES
 ('CIVVI_SUPPLY_CUT_OFF_STRENGTH', 'Preview', 'LOC_CIVVI_SUPPLY_CUT_OFF_PREVIEW'),
 ('CIVVI_SUPPLY_FULL_STRENGTH', 'Preview', 'LOC_CIVVI_SUPPLY_FULL_PREVIEW'),
-('CIVVI_SUPPLY_HALF_STRENGTH', 'Preview', 'LOC_CIVVI_SUPPLY_HALF_PREVIEW');
+('CIVVI_SUPPLY_HALF_STRENGTH', 'Preview', 'LOC_CIVVI_SUPPLY_HALF_PREVIEW'),
+('CIVVI_SUPPLY_CUT_OFF_STRENGTH_RIDERS', 'Preview', 'LOC_CIVVI_SUPPLY_CUT_OFF_PREVIEW'),
+('CIVVI_SUPPLY_FULL_STRENGTH_RIDERS', 'Preview', 'LOC_CIVVI_SUPPLY_FULL_PREVIEW'),
+('CIVVI_SUPPLY_HALF_STRENGTH_RIDERS', 'Preview', 'LOC_CIVVI_SUPPLY_HALF_PREVIEW');
 
 -- With Combustion the Supply Column becomes a truck: 4 moves, so it keeps up with a modern army.
 INSERT INTO Requirements (RequirementId, RequirementType) VALUES ('CIVVI_SUPPLY_HAS_TRUCKS', 'REQUIREMENT_PLAYER_HAS_TECHNOLOGY');
@@ -220,6 +227,9 @@ INSERT INTO UnitAbilityModifiers (UnitAbilityType, ModifierId) VALUES
 ('ABILITY_CIVVI_SUPPLIED', 'CIVVI_SUPPLY_FULL_STRENGTH'), ('ABILITY_CIVVI_SUPPLIED', 'CIVVI_SUPPLY_FULL_HEAL_ENEMY'),
 ('ABILITY_CIVVI_SUPPLIED', 'CIVVI_SUPPLY_FULL_HEAL_NEUTRAL'),
 ('ABILITY_CIVVI_HALF_SUPPLIED', 'CIVVI_SUPPLY_HALF_STRENGTH'),
+('ABILITY_CIVVI_CUT_OFF_RIDERS', 'CIVVI_SUPPLY_CUT_OFF_STRENGTH_RIDERS'), ('ABILITY_CIVVI_CUT_OFF_RIDERS', 'CIVVI_SUPPLY_CUT_OFF_HEAL_ENEMY'),
+('ABILITY_CIVVI_SUPPLIED_RIDERS', 'CIVVI_SUPPLY_FULL_STRENGTH_RIDERS'), ('ABILITY_CIVVI_SUPPLIED_RIDERS', 'CIVVI_SUPPLY_FULL_HEAL_ENEMY'),
+('ABILITY_CIVVI_HALF_SUPPLIED_RIDERS', 'CIVVI_SUPPLY_HALF_STRENGTH_RIDERS'),
 ('ABILITY_CIVVI_SUPPLY_WAGON', 'CIVVI_SUPPLY_FROM_WAGON'), ('ABILITY_CIVVI_SUPPLY_WAGON', 'CIVVI_SUPPLY_TRUCK_MOVES'),
 ('ABILITY_CIVVI_SUPPLY_BOAT', 'CIVVI_SUPPLY_FROM_BOAT'), ('ABILITY_CIVVI_SUPPLY_TANK', 'CIVVI_SUPPLY_FROM_TANK'),
 ('ABILITY_CIVVI_SUPPLY_BASE', 'CIVVI_SUPPLY_FROM_BASE');
@@ -229,52 +239,84 @@ INSERT INTO TraitModifiers (TraitType, ModifierId) VALUES
 ('TRAIT_LEADER_MAJOR_CIV', 'CIVVI_SUPPLY_GRANT_BASE'), ('TRAIT_LEADER_MAJOR_CIV', 'CIVVI_SUPPLY_BASE_HOLDER'),
 ('TRAIT_LEADER_MAJOR_CIV', 'CIVVI_SUPPLY_GRANT_FORWARD_BASE');
 
+-- The riders' copies: whatever hands out Needs Supply, Supplied or Half Supplied above also hands out the riders' version.
+-- A unit takes only the one of its class.
+INSERT INTO Modifiers (ModifierId, ModifierType, OwnerRequirementSetId, SubjectRequirementSetId)
+SELECT m.ModifierId || '_RIDERS', m.ModifierType, m.OwnerRequirementSetId, m.SubjectRequirementSetId
+FROM Modifiers m JOIN ModifierArguments a ON a.ModifierId = m.ModifierId AND a.Name = 'AbilityType'
+WHERE a.Value IN ('ABILITY_CIVVI_CUT_OFF', 'ABILITY_CIVVI_SUPPLIED', 'ABILITY_CIVVI_HALF_SUPPLIED');
+INSERT INTO ModifierArguments (ModifierId, Name, Value)
+SELECT ModifierId || '_RIDERS', Name, Value || '_RIDERS' FROM ModifierArguments
+WHERE Name = 'AbilityType' AND Value IN ('ABILITY_CIVVI_CUT_OFF', 'ABILITY_CIVVI_SUPPLIED', 'ABILITY_CIVVI_HALF_SUPPLIED');
+INSERT INTO UnitAbilityModifiers (UnitAbilityType, ModifierId)
+SELECT UnitAbilityType, ModifierId || '_RIDERS' FROM UnitAbilityModifiers
+WHERE ModifierId LIKE 'CIVVI_SUPPLY_%' AND ModifierId || '_RIDERS' IN
+  (SELECT ModifierId FROM Modifiers WHERE ModifierType = 'MODIFIER_PLAYER_UNITS_GRANT_ABILITY');
+INSERT INTO TraitModifiers (TraitType, ModifierId)
+SELECT TraitType, ModifierId || '_RIDERS' FROM TraitModifiers
+WHERE ModifierId LIKE 'CIVVI_SUPPLY_%' AND ModifierId || '_RIDERS' IN
+  (SELECT ModifierId FROM Modifiers WHERE ModifierType = 'MODIFIER_PLAYER_UNITS_GRANT_ABILITY');
+
 -- Captured cities, for human players. A garrison holds a city's loyalty: 30 a turn in a city you took (8 from the game while
 -- it is occupied, 22 from here) and 10 in one you founded. The strongest pull of nearby citizens is 20, so a garrisoned
 -- conquest stays yours. The price: until the city is fully loyal, its people fight the garrison. The game never lets an
 -- enemy hit a unit inside a city, so lack of supply has to wear it down. A turn's rest in a city heals 20. Resistance
--- takes that and 20 more, from the Classical Era on, when supply exists too. Supply gives 15 back, a Medic 10. Alone a unit lasts 5 turns, supplied 20, with a Medic too it holds.
+-- takes that and 20 more, from the Classical Era on, when supply exists too. Supply gives 15 back, a Medic 10. Alone a unit
+-- lasts 5 turns, supplied 20, with a Medic too it holds.
 INSERT INTO Types (Type, Kind) VALUES ('ABILITY_CIVVI_RESISTANCE', 'KIND_ABILITY');
 INSERT INTO TypeTags (Type, Tag) VALUES ('ABILITY_CIVVI_RESISTANCE', 'CLASS_CIVVI_FORT_HOLDER');
 INSERT INTO UnitAbilities (UnitAbilityType, Name, Description, Inactive, Permanent) VALUES
 ('ABILITY_CIVVI_RESISTANCE', 'LOC_ABILITY_CIVVI_RESISTANCE_NAME', 'LOC_ABILITY_CIVVI_RESISTANCE_DESCRIPTION', 1, 0);
+-- No name: Supplied already says it.
+INSERT INTO UnitAbilities (UnitAbilityType, Inactive, Permanent) VALUES ('ABILITY_CIVVI_RELIEVED', 1, 0);
 INSERT INTO Requirements (RequirementId, RequirementType, Inverse) VALUES
 ('CIVVI_SUPPLY_CITY_FOUNDED', 'REQUIREMENT_CITY_IS_ORIGINAL_OWNER', 0),
 ('CIVVI_SUPPLY_CITY_CAPTURED', 'REQUIREMENT_CITY_IS_ORIGINAL_OWNER', 1),
 ('CIVVI_SUPPLY_CITY_GARRISONED', 'REQUIREMENT_CITY_HAS_GARRISON_UNIT', 0),
 ('CIVVI_SUPPLY_CITY_NOT_LOYAL', 'REQUIREMENT_CITY_HAS_FULL_LOYALTY', 1),
-('CIVVI_SUPPLY_IN_THE_CITY', 'REQUIREMENT_PLOT_ADJACENT_TO_OWNER', 0),
-('CIVVI_SUPPLY_FACES_RESISTANCE', 'REQUIREMENT_UNIT_HAS_ABILITY', 0);
+('CIVVI_SUPPLY_IN_THE_CITY', 'REQUIREMENT_PLOT_ADJACENT_TO_OWNER', 0);
 INSERT INTO RequirementArguments (RequirementId, Name, Value) VALUES
-('CIVVI_SUPPLY_IN_THE_CITY', 'MinDistance', '0'), ('CIVVI_SUPPLY_IN_THE_CITY', 'MaxDistance', '0'),
-('CIVVI_SUPPLY_FACES_RESISTANCE', 'UnitAbilityType', 'ABILITY_CIVVI_RESISTANCE');
+('CIVVI_SUPPLY_IN_THE_CITY', 'MinDistance', '0'), ('CIVVI_SUPPLY_IN_THE_CITY', 'MaxDistance', '0');
 INSERT INTO RequirementSets (RequirementSetId, RequirementSetType) VALUES
 ('CIVVI_SUPPLY_HUMAN_ONLY', 'REQUIREMENTSET_TEST_ALL'), ('CIVVI_SUPPLY_GARRISON_AT_HOME', 'REQUIREMENTSET_TEST_ALL'),
 ('CIVVI_SUPPLY_GARRISON_ABROAD', 'REQUIREMENTSET_TEST_ALL'), ('CIVVI_SUPPLY_CITY_RESISTS', 'REQUIREMENTSET_TEST_ALL'),
-('CIVVI_SUPPLY_IS_GARRISON', 'REQUIREMENTSET_TEST_ALL'), ('CIVVI_SUPPLY_RESISTED', 'REQUIREMENTSET_TEST_ALL');
+('CIVVI_SUPPLY_IS_GARRISON', 'REQUIREMENTSET_TEST_ALL'), ('CIVVI_SUPPLY_SUPPLIED_GARRISON', 'REQUIREMENTSET_TEST_ALL'),
+('CIVVI_SUPPLY_SUPPLIED_GARRISON_RIDERS', 'REQUIREMENTSET_TEST_ALL');
 INSERT INTO RequirementSetRequirements (RequirementSetId, RequirementId) VALUES
 ('CIVVI_SUPPLY_HUMAN_ONLY', 'CIVVI_SUPPLY_HUMAN'),
 ('CIVVI_SUPPLY_GARRISON_AT_HOME', 'CIVVI_SUPPLY_CITY_FOUNDED'), ('CIVVI_SUPPLY_GARRISON_AT_HOME', 'CIVVI_SUPPLY_CITY_GARRISONED'),
 ('CIVVI_SUPPLY_GARRISON_ABROAD', 'CIVVI_SUPPLY_CITY_CAPTURED'), ('CIVVI_SUPPLY_GARRISON_ABROAD', 'CIVVI_SUPPLY_CITY_GARRISONED'),
 ('CIVVI_SUPPLY_CITY_RESISTS', 'CIVVI_SUPPLY_CITY_CAPTURED'), ('CIVVI_SUPPLY_CITY_RESISTS', 'CIVVI_SUPPLY_CITY_NOT_LOYAL'),
-('CIVVI_SUPPLY_IS_GARRISON', 'CIVVI_SUPPLY_IN_THE_CITY'), ('CIVVI_SUPPLY_RESISTED', 'CIVVI_SUPPLY_FACES_RESISTANCE');
+('CIVVI_SUPPLY_IS_GARRISON', 'CIVVI_SUPPLY_IN_THE_CITY'),
+('CIVVI_SUPPLY_SUPPLIED_GARRISON', 'CIVVI_SUPPLY_IN_THE_CITY'), ('CIVVI_SUPPLY_SUPPLIED_GARRISON', 'CIVVI_SUPPLY_IS_SUPPLIED'),
+('CIVVI_SUPPLY_SUPPLIED_GARRISON_RIDERS', 'CIVVI_SUPPLY_IN_THE_CITY'),
+('CIVVI_SUPPLY_SUPPLIED_GARRISON_RIDERS', 'CIVVI_SUPPLY_IS_SUPPLIED_RIDERS');
 INSERT INTO Modifiers (ModifierId, ModifierType, OwnerRequirementSetId, SubjectRequirementSetId) VALUES
 ('CIVVI_SUPPLY_LOYALTY_AT_HOME', 'MODIFIER_PLAYER_CITIES_ADJUST_IDENTITY_PER_TURN', 'CIVVI_SUPPLY_HUMAN_ONLY', 'CIVVI_SUPPLY_GARRISON_AT_HOME'),
 ('CIVVI_SUPPLY_LOYALTY_ABROAD', 'MODIFIER_PLAYER_CITIES_ADJUST_IDENTITY_PER_TURN', 'CIVVI_SUPPLY_HUMAN_ONLY', 'CIVVI_SUPPLY_GARRISON_ABROAD'),
 ('CIVVI_SUPPLY_CITIES_RESIST', 'MODIFIER_PLAYER_CITIES_ATTACH_MODIFIER', 'CIVVI_SUPPLY_RULE_ACTIVE', 'CIVVI_SUPPLY_CITY_RESISTS'),
+('CIVVI_SUPPLY_CITIES_RELIEVE', 'MODIFIER_PLAYER_CITIES_ATTACH_MODIFIER', 'CIVVI_SUPPLY_RULE_ACTIVE', 'CIVVI_SUPPLY_CITY_RESISTS'),
+('CIVVI_SUPPLY_CITIES_RELIEVE_RIDERS', 'MODIFIER_PLAYER_CITIES_ATTACH_MODIFIER', 'CIVVI_SUPPLY_RULE_ACTIVE', 'CIVVI_SUPPLY_CITY_RESISTS'),
 ('CIVVI_SUPPLY_GRANT_RESISTANCE', 'MODIFIER_PLAYER_UNITS_GRANT_ABILITY', NULL, 'CIVVI_SUPPLY_IS_GARRISON'),
+('CIVVI_SUPPLY_GRANT_RELIEF', 'MODIFIER_PLAYER_UNITS_GRANT_ABILITY', NULL, 'CIVVI_SUPPLY_SUPPLIED_GARRISON'),
+('CIVVI_SUPPLY_GRANT_RELIEF_RIDERS', 'MODIFIER_PLAYER_UNITS_GRANT_ABILITY', NULL, 'CIVVI_SUPPLY_SUPPLIED_GARRISON_RIDERS'),
 ('CIVVI_SUPPLY_RESISTANCE_DAMAGE', 'MODIFIER_PLAYER_UNIT_ADJUST_HEAL_PER_TURN', NULL, NULL),
-('CIVVI_SUPPLY_RESISTANCE_RELIEF', 'MODIFIER_PLAYER_UNIT_ADJUST_HEAL_PER_TURN', NULL, 'CIVVI_SUPPLY_RESISTED');
+('CIVVI_SUPPLY_RESISTANCE_RELIEF', 'MODIFIER_PLAYER_UNIT_ADJUST_HEAL_PER_TURN', NULL, NULL);
 INSERT INTO ModifierArguments (ModifierId, Name, Value) VALUES
 ('CIVVI_SUPPLY_LOYALTY_AT_HOME', 'Amount', '10'), ('CIVVI_SUPPLY_LOYALTY_ABROAD', 'Amount', '22'),
 ('CIVVI_SUPPLY_CITIES_RESIST', 'ModifierId', 'CIVVI_SUPPLY_GRANT_RESISTANCE'),
+('CIVVI_SUPPLY_CITIES_RELIEVE', 'ModifierId', 'CIVVI_SUPPLY_GRANT_RELIEF'),
+('CIVVI_SUPPLY_CITIES_RELIEVE_RIDERS', 'ModifierId', 'CIVVI_SUPPLY_GRANT_RELIEF_RIDERS'),
 ('CIVVI_SUPPLY_GRANT_RESISTANCE', 'AbilityType', 'ABILITY_CIVVI_RESISTANCE'),
+('CIVVI_SUPPLY_GRANT_RELIEF', 'AbilityType', 'ABILITY_CIVVI_RELIEVED'),
+('CIVVI_SUPPLY_GRANT_RELIEF_RIDERS', 'AbilityType', 'ABILITY_CIVVI_RELIEVED'),
 ('CIVVI_SUPPLY_RESISTANCE_DAMAGE', 'Type', 'ALL'),
 ('CIVVI_SUPPLY_RESISTANCE_RELIEF', 'Type', 'ALL'), ('CIVVI_SUPPLY_RESISTANCE_RELIEF', 'Amount', '15');
 INSERT INTO ModifierArguments (ModifierId, Name, Value)
 SELECT 'CIVVI_SUPPLY_RESISTANCE_DAMAGE', 'Amount', '-' || (Value + 20) FROM GlobalParameters WHERE Name = 'COMBAT_HEAL_CITY_GARRISON';
 INSERT INTO UnitAbilityModifiers (UnitAbilityType, ModifierId) VALUES
-('ABILITY_CIVVI_RESISTANCE', 'CIVVI_SUPPLY_RESISTANCE_DAMAGE'), ('ABILITY_CIVVI_SUPPLIED', 'CIVVI_SUPPLY_RESISTANCE_RELIEF');
+('ABILITY_CIVVI_RESISTANCE', 'CIVVI_SUPPLY_RESISTANCE_DAMAGE'), ('ABILITY_CIVVI_RELIEVED', 'CIVVI_SUPPLY_RESISTANCE_RELIEF');
 INSERT INTO TraitModifiers (TraitType, ModifierId) VALUES
 ('TRAIT_LEADER_MAJOR_CIV', 'CIVVI_SUPPLY_LOYALTY_AT_HOME'), ('TRAIT_LEADER_MAJOR_CIV', 'CIVVI_SUPPLY_LOYALTY_ABROAD'),
-('TRAIT_LEADER_MAJOR_CIV', 'CIVVI_SUPPLY_CITIES_RESIST');
+('TRAIT_LEADER_MAJOR_CIV', 'CIVVI_SUPPLY_CITIES_RESIST'), ('TRAIT_LEADER_MAJOR_CIV', 'CIVVI_SUPPLY_CITIES_RELIEVE'),
+('TRAIT_LEADER_MAJOR_CIV', 'CIVVI_SUPPLY_CITIES_RELIEVE_RIDERS');
