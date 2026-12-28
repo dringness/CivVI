@@ -89,6 +89,7 @@ footer{font-size:15px;color:var(--soft)}
 .two,.hero .in{grid-template-columns:minmax(0,1fr)}.hero .map{margin-inline:-5vw;margin-top:14px;aspect-ratio:1.08}.hero canvas{border-radius:0}}
 @media(max-width:600px){.rules a{padding:8px 0;font-size:15.5px;line-height:1.3}#top h1{font-size:36px}#top{padding-block:22px 28px}.tl{gap:16px}.idea{font-size:18px;margin-top:8px}#top .note{display:none}#top .note.ph{display:block}.roster{grid-template-columns:1fr 1fr;gap:24px 16px}.roster>div>svg{height:auto}.bars div{grid-template-columns:minmax(0,8.4em) minmax(0,1fr) 2.8em;gap:8px;font-size:15px}.lbl{font-size:23px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(min-width:861px){#hold .two{grid-template-rows:auto 1fr;row-gap:0}#holdOut{grid-row:span 2}}
 @media print{nav{position:static}}
 </style>
 </head>
@@ -107,7 +108,7 @@ footer{font-size:15px;color:var(--soft)}
 </div>
 </div></header>
 
-<nav aria-label="Sections"><a href="#top">Short version</a><a href="#supply">Supply</a><a href="#caravans">Caravans</a><a href="#raid">Raiding</a><a href="#hold">Holding cities</a><a href="#map">Map</a><a href="#also">Also new</a><a href="#eras">By era</a><a href="#try">Try it fast</a><a href="#start">Before you play</a></nav>
+<nav aria-label="Sections"><a href="#top">Short version</a><a href="#supply">Supply</a><a href="#caravans">Caravans</a><a href="#raid">Raiding</a><a href="#hold">Holding cities</a><a href="#map">Map</a><a href="#spies">Spies</a><a href="#also">Also new</a><a href="#eras">By era</a><a href="#try">Try it fast</a><a href="#start">Before you play</a></nav>
 <section class="band sand" id="supply"><div class="in">
 <div class="two wide">
 <div class="bd"><svg class="brd" id="supB" role="group" aria-label="Supply board"></svg></div>
@@ -182,13 +183,15 @@ footer{font-size:15px;color:var(--soft)}
 <p>A garrison keeps a captured city from revolting. Until the city is fully loyal, usually 3 to 8 turns, its people wear the garrison down. Bring supply and a Medic.</p>
 <div class="seg" id="holdC" role="group" aria-label="Kind of city"></div>
 <div class="seg" id="holdO" role="group" aria-label="Help for the garrison"></div>
+</div>
+<div class="read" id="holdOut" aria-live="polite" style="margin-top:0"></div>
+<div>
 <ul>
 <li><b>Horses and scouts</b> make poor occupiers. They can&rsquo;t be supplied inside a captured city.</li>
 <li><b>Cities you found</b> near your rival get less loyalty from a garrison, so they still need a governor or a second city nearby.</li>
 </ul>
 <p class="prove"><b>Still to prove:</b> that the city really hurts its garrison. The loyalty bonus should work either way.</p>
 </div>
-<div class="read" id="holdOut" aria-live="polite" style="margin-top:0"></div>
 </div></section>
 
 <section class="band hero sand" id="map" style="padding-block:clamp(36px,5vw,76px)"><div class="in">
@@ -221,6 +224,25 @@ footer{font-size:15px;color:var(--soft)}
 <div class="bars" id="dens"></div>
 <p style="font-size:15px;color:var(--soft)">Distance to the nearest human player. Averages from 120 simulated Small maps.</p>
 </div>
+</div></section>
+
+<section class="band" id="spies"><div class="in">
+<div class="two">
+<div>
+<h2>Spies and hired armies</h2>
+<p>Your first spy arrives in the Medieval Era with <b>Civil Service</b>, at half the usual production. Each level counts double, and a capital is much harder than any other city. Pick a mission to see the odds.</p>
+<div class="seg" id="spyM" role="group" aria-label="Mission"></div>
+<div class="seg" id="spyC" role="group" aria-label="Target"></div>
+</div>
+<div class="read" id="spyOut" aria-live="polite" style="margin-top:0"></div>
+</div>
+<div class="cards">
+<div><h3>Train first</h3><p>Send a new spy to outer cities and city-states, then go for the capital.</p></div>
+<div><h3>Hire an army</h3><p>Become suzerain of a city-state, with 3 or more envoys and the most of anyone, and its army costs about half the gold. Four Medieval units cost about 350 instead of 740, and half of that on Online speed.</p></div>
+<div><h3>Break a contract</h3><p>It ends after 30 turns, or at once when someone else becomes suzerain. Send more envoys, or a spy with Fabricate Scandal. Hired units need supply abroad like your own.</p></div>
+<div><h3>No World Congress</h3><p>No votes, emergencies or scored competitions. Leave Diplomatic Victory off, because nobody can reach it. You can still trade Favor with computer players.</p></div>
+</div>
+<p class="prove"><b>Still to prove:</b> that each level really counts double and that capitals are harder. The odds come from missions counted in real games, plus our reading of the game&rsquo;s data.</p>
 </div></section>
 
 <section class="band sea" id="also"><div class="in">
@@ -266,7 +288,7 @@ footer{font-size:15px;color:var(--soft)}
 <section class="band sea" id="start"><div class="in">
 <h2>Before you play</h2>
 <div class="cards">
-<div><h3>Four switches</h3><p>Game setup has four, all on: <b>Supply</b>, <b>Caravans and Raids</b>, <b>Combat</b> and <b>Late Game</b>. The three main rules sit in the first two.</p></div>
+<div><h3>Four switches</h3><p>Game setup has four, all on: <b>Supply</b>, <b>Caravans and Raids</b>, <b>Combat</b>, and <b>Diplomacy and Late Game</b>. The three main rules sit in the first two.</p></div>
 <div><h3>Match your files</h3><p>Both run the installer on the same day and compare match codes. A different code means different files. Fix that first.</p></div>
 <div><h3>Barbarian Tribes: Standard</h3><p>The other setting can knock your games out of sync after a reload.</p></div>
 <div><h3>Avoid Seondeok</h3><p>One group reported that online games would not start with her.</p></div>
@@ -565,6 +587,13 @@ const go=()=>{const d=mine?0:(o.sup?-5:-20)+(o.med?10:0),loy=mine?10:30,H=Array.
 seg('holdC',[['cap','Captured city'],['own','City you founded']],k=>(k==='own')===mine,k=>{mine=k==='own';go()});
 seg('holdO',[['sup','Supply'],['med','Medic']],k=>o[k],k=>{o[k]=!o[k];go()});go()}
 
+/* ---------- spies ---------- */
+{const M={e:['Funds, unrest, scandal','Siphon Funds, Foment Unrest and Fabricate Scandal',[50,74,91,91],[9,26,50,74]],m:['Tech, sabotage, governor','Steal Tech Boost, Sabotage and Neutralize Governor',[38,63,84,91],[5,16,38,63]],h:['Heist, rockets','Great Work Heist and Disrupt Rocketry',[26,50,74,91],[5,9,26,50]]};let m='e',cap=false;
+const go=()=>{const x=M[m],v=x[cap?3:2],name=cap&&m==='e'?'Siphon Funds and Foment Unrest':x[1];
+ $('spyOut').innerHTML=`<h3>Chance of success</h3><p style="margin-top:4px;min-height:3em">${name}, ${cap?'in a capital':'in any other city'}.</p><div class="bars">${v.map((p,i)=>`<div style="--fill:${p>=70?'#2d8a4c':p>=38?'#c49a3c':'#d8391f'}"><span>Level ${i+1}</span><i style="width:${p}%"></i><span>${p}%</span></div>`).join('')}</div><p style="font-size:15px;color:var(--soft)">${cap?'A spy in a capital works as if it were 2 levels lower.':'91% is the most any spy can reach.'} A counterspy lowers these odds.</p>`};
+seg('spyM',Object.entries(M).map(([k,x])=>[k,x[0]]),k=>k===m,k=>{m=k;go()});
+seg('spyC',[['out','Other city'],['cap','Capital']],k=>(k==='cap')===cap,k=>{cap=k==='cap';go()});go()}
+
 /* ---------- caravans ---------- */
 {let D=14,p=.17,late=false,raf=0,last=0,say='';const T={h:1,d:0},svg=$('carS'),MAX=20,CB=[16,12],CMAX=38;
 const draw=()=>{const w=svg.clientWidth||340,x0=38,x1=w-46,y=112,step=(x1-x0)/MAX,cx=x0+step*D,pay=late?D:D/2,pc=T.h?pay:0,pd=T.d?pay:0,any=T.h||T.d;
@@ -593,9 +622,9 @@ seg('carE',[['late','Industrial Era or later']],()=>late,()=>{late=!late;draw()}
 const ro=new ResizeObserver(draw);ro.observe(svg);draw()}
 
 /* ---------- eras ---------- */
-{const E={Ancient:[['Militia','From the first turn, in a city of 2 or more'],['Supply Column','The Wheel'],['Half-price Traders, 1 extra route','Foreign Trade'],['Pillage for health or gold',''],['Scouts see 3 tiles',''],['Barbarians are weaker','+5 against them'],['Flanking pays 3','Military Tradition'],['Corps and armies, fleets and armadas','Military Tradition'],['Forts, built by any Builder','Masonry'],['Builders have 4 charges',''],['Pillaging costs 2 movement','Down from 3, for every unit'],['Kills outside your land pay','Science and culture, against your rival']],
+{const E={Ancient:[['City-state armies at half price','As suzerain, with 3 or more envoys'],['Militia','From the first turn, in a city of 2 or more'],['Supply Column','The Wheel'],['Half-price Traders, 1 extra route','Foreign Trade'],['Pillage for health or gold',''],['Scouts see 3 tiles',''],['Barbarians are weaker','+5 against them'],['Flanking pays 3','Military Tradition'],['Corps and armies, fleets and armadas','Military Tradition'],['Forts, built by any Builder','Masonry'],['Builders have 4 charges',''],['Pillaging costs 2 movement','Down from 3, for every unit'],['Kills outside your land pay','Science and culture, against your rival']],
 Classical:[['Supply begins','Outside your own land, once the game reaches this era'],['Armory, engineers','Engineering'],['Captured cities wear down garrisons','Bring supply and a Medic'],['Commander','Engineering and an Armory'],['Field Medic','Military Training'],['Barbarians weaker still','+10 against them']],
-Medieval:[['1 extra trade route','Medieval Faires'],['Commander rides like a Courser','Castles'],['Alliances with computer players','Civil Service']],
+Medieval:[['1 extra trade route','Medieval Faires'],['Commander rides like a Courser','Castles'],['Alliances with computer players','Civil Service'],['First spy, at half the production','Civil Service']],
 Renaissance:[['Raiding ships plunder double','Privateers, and later submarines']],
 Industrial:[['Roads pay double','1 production for every tile'],['Medics heal 20 a turn','Military Science'],['1 extra trade route','Colonialism']],
 Modern:[['Tanks give neighbors half supply','Combustion'],['Supply Columns move 4 tiles','Combustion'],['Airstrips supply like forts','Flight'],['Radar','Radio']],
