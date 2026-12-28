@@ -11,6 +11,7 @@ The owner's direction. When a change pulls against one of these, raise it before
 - **One big simple rule over many small ones.** The headline is **supply**: outside its own land an army needs a wagon, a boat or a held fort close by, or it fights at -10 and can't heal. A new rule must serve the headline, or be something a player can ignore. When in doubt, cut.
 - **Three lines say it all to a player:** supply your armies, connect your cities, raid theirs. Texts lead with them.
 - **Strategy and logistics come first.** Wars should be won by planning, supply, routes and terrain. Massing troops must not solve a logistics problem.
+- **Constant skirmishing.** Players should probe, raid, scout for new ways in and set up forward bases from early on. Raids pay without taking a city, forts far from home are easy, and damage repairs quickly so that no single raid decides the game.
 - **Distance pays, and distance is exposed.** A route between a player's own cities earns more the longer it is, from either end, and gives the rival more to raid.
 - **No gameplay scripts.** Rules work through the game's data alone, for stable online play. If an idea needs a script, find a version in data or ask the owner.
 - **Every strong option has a cost and a counter.** Give an honest opinion and tune the numbers before building.
@@ -85,7 +86,7 @@ If step 3, 4 or 5 fails, fix that before anything else.
 
 **Open questions for the owner:**
 
-- Do airlift, radar, and earlier corps and armies stay? They are on trial.
+- Do airlift and radar stay? They are on trial.
 - Do both players own New Frontier Pass or other DLC? Better Balanced Game says it needs only the two expansions, but an earlier release failed without all DLC.
 - What license should our own work have?
 
@@ -111,6 +112,10 @@ Numbers for players are in `docs/players.md`. This is what the files don't tell 
 - **Options:** `CIVVI_WE_LOGISTICS`, `_COMBAT`, `_TRADE` and `_LATE_GAME` decide which files load. To take out one rule, delete its `UpdateDatabase` block in the `.modinfo`. The medics have two blocks.
 - **Supply** (`Data/Supply.sql`) is two abilities that come and go with the unit's position. Far from Home takes 10 strength and the free healing. Supplied gives exactly that back, so the order in which the game works them out doesn't matter. It covers human players only, so that computer invasions don't weaken. In rough simulations of a walled Classical city, with an attacker spending 1.5 times the defender, the city fell in about 8 turns with a wagon and never without one. At -5 it still fell without one, in 12 turns, which is why the number is -10.
 - **The Supply Wagon's price** rises with the game to stay near half a unit. At a flat price, late spares would be nearly free and catching one wouldn't matter.
+- **Captured cities:** a garrison gives 30 loyalty a turn while the city is occupied, 8 of it from the game and 22 from us. Units inside a city can't be attacked, so resistance is what wears down one without supply. It takes away the 20 that resting in a city heals and 20 more, supply gives 15 back and a Medic 10. **It relies on negative healing doing damage, which only one modder's post supports.** Horsemen and Scouts can't be supplied there.
+- **Raid rewards** count only between human players, so nobody farms the computer players. The size of a pillaging payout belongs to the raider and can't depend on the victim, so it stays the same for everyone.
+- **Corps and armies:** a merged unit has one health bar, so +11 and +17 are where it breaks even with two and three single units in simulations. Shaka and Spain get the same date as everyone and lose their head start.
+- **Forts can't touch each other,** so they never wall off the middle, and they give no yields, so they never replace a farm.
 - **Forts supply through the unit standing on them,** because data can see that a fort is near but not whose it is.
 - **Medics** stay support units, so they share a tile with a combat unit and a wagon. `UnitCaptures` lists them as capturable. Nobody we found has tried that on a support unit, and the game's normal rule destroys them. If early invasions feel too easy, cut the Battlefield Medicine card first.
 - **War Caravans** use the game's own pay by the tile, as in Hunza's gold. Its modifier type exists only with the Gran Colombia and Maya pack, so ours has a name of its own. The effect counts foreign routes too, so their production is set to zero.
@@ -194,14 +199,19 @@ We know of no complete official reference. These facts come from the data of gam
 | New units | The Commander looks like Horsemen, the Supply Wagon like a Trader, icons at every size | Look for `WarfareEconomyDraft.dep` in `Modding.log` |
 | Supply | -10 and no healing in unowned and enemy land. None at home, for Scouts, light cavalry, aircraft, boats or embarked units | |
 | Supply sources | A wagon at 3 tiles, a boat at 2, a fort or airstrip only while a friendly unit stands on it, and it ends when that unit leaves. An embarked unit gives nothing. Test the fort first | The game doesn't update the check as units move. Change that source |
+| Garrison, early | In a captured city a unit loses 20 health a turn, 5 supplied, and gains 5 with a Medic too. It ends at full loyalty. Loyalty rises 30 a turn when the unit moves in | Negative healing does no damage. Let the wagon, boat and fort holder carry the 22 loyalty instead, so an unsupplied garrison no longer holds the city |
 | Half help | A cut-off unit next to a tank, or near a Commander, fights at -5. Two tanks, or a tank and a Commander, don't add up | |
 | Allied land | Allied and suzerained city-state land counts as friendly | It covers only your own land. Correct the texts |
 | Prices | The Supply Wagon costs about 65 in the Classical Era and 105 in the Medieval, the Commander about 145 and 265, at Standard speed | Tune the base cost and the progression number |
 | Supply Wagon | Moves 4 from Combustion, shares a tile with a unit and a Medic, and supplies whoever captures it | |
 | Medics | 10 on its tile and next to it. Two don't add up. An enemy captures one standing alone | If it is destroyed, change the texts. As a civilian it could be captured, but not share a tile with a wagon |
 | War Caravans | A route between two of your cities pays the sender 1 production per 2 tiles of road, 1 per tile from the Industrial Era, the same from either end. A foreign route pays none | The per-tile effect needs its content pack. Pay a flat amount instead |
-| Plunder | A Horseman gets double from a caravan and from a tile, a Swordsman the normal amount | |
-| Forts | An engineer needs an Armory. Forts work outside borders | |
+| Plunder | A Horseman gets double from a caravan, and the same as a Swordsman from a tile | |
+| Raid rewards | Killing the other human's unit outside your borders pays science and culture. Kills at home and of computer players' units pay nothing extra | |
+| Pillaging | Costs 2 movement: a Horseman with 4 left pillages twice, with 1 left it can't. The Depredation promotion still makes it 1. Note what a ship pays for a coastal raid | |
+| Repairs | A pillaged building and district both cost 10%. A new Builder has 4 charges | |
+| Corps and armies | With Military Tradition two units merge and a third joins, at +11 and +17. Ships too. Note when computer players start merging | |
+| Forts | A Builder raises one outside borders with Masonry, not in woods or next to another fort. The holder heals 10 more. An engineer needs an Armory. Note whether computer players waste Builders on them | |
 | Fort combat | A Catapult shows -17 for the defender, a Horseman +5, and nothing on open ground | Use `UNIT_IS_OCCUPYING_DEFENSE_IMPROVEMENT` instead |
 | Commander | Stats rise at Castles, Military Science, Combustion and Composites. One recruit per era, also after a reload | Mongolia's capture effect is the fallback |
 | Barbarians | A Warrior shows +5, and 5 more from the Classical Era. A Scout shows another +5. Their Archers appear at some point | Lower `BARBARIAN_TECH_PERCENT` to 80 |

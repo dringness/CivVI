@@ -2,5 +2,6 @@
 <GameData>
   <LocalizedText>
     <Replace Tag="LOC_UNIT_MEDIC_DESCRIPTION" Language="en_US"><Text>Classical era support unit. Link it with a combat unit. Units on its tile and next to it heal 10 more a turn when they rest. With Military Science it heals 20 and gives nearby Melee, Anti-Cavalry and Ranged units +1 Movement. Several Medics do not add up. Enemies can capture a Medic that stands without a combat unit.</Text></Replace>
+    <Replace Tag="LOC_IMPROVEMENT_FORT_DESCRIPTION" Language="en_US"><Text>Built by Builders and Military Engineers, also outside your borders. Two Forts cannot touch. The unit on it gets +4 [ICON_STRENGTH] Defense Strength, fortifies at once and heals 10 more a turn outside friendly land. It is supplied, and so are your land units next to it. An enemy who takes the tile gets all of this instead.</Text></Replace>
   </LocalizedText>
 </GameData>

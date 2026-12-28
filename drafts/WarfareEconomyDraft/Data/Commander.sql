@@ -135,3 +135,6 @@ UNION SELECT ModifierId, 'Amount', '1' FROM Modifiers WHERE ModifierId LIKE 'CIV
 INSERT INTO UnitAbilityModifiers (UnitAbilityType, ModifierId)
 SELECT CASE WHEN ModifierId LIKE 'CIVVI_COMMANDER_STRENGTH%' THEN 'ABILITY_CIVVI_COMMANDER_STRENGTH' ELSE 'ABILITY_CIVVI_COMMANDER' END, ModifierId
 FROM Modifiers WHERE ModifierId LIKE 'CIVVI_COMMANDER_%';
+
+-- Like any land unit, a Commander can hold a Fort for its neighbors, and faces resistance as the garrison of a captured city.
+INSERT OR IGNORE INTO TypeTags (Type, Tag) SELECT 'UNIT_CIVVI_COMMANDER', Tag FROM Tags WHERE Tag = 'CLASS_CIVVI_FORT_HOLDER';
