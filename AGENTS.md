@@ -2,7 +2,7 @@
 
 Everything needed to work on this project, with no earlier context. Players read [README.md](README.md) and [docs/players.md](docs/players.md).
 
-Last updated: 2026-12-28. **Nothing we built has been loaded in the game yet.** Say so plainly wherever it matters, and never call a rule tested because its files parse.
+Last updated: 2026-12-28. **Our mods have loaded in the game's setup screen, on one Mac. No game with our rules has been played yet.** Say so plainly wherever it matters, and never call a rule tested because its files parse.
 
 ## Design intent
 
@@ -51,7 +51,7 @@ Our mods in `drafts/`:
 | --- | --- |
 | `WarfareEconomyDraft` | Supply and the rules around it, one data file each, behind four options |
 | `Rivals1v1` | The Rivals map type, version 0.8 |
-| `SharperAI` | Six groups of changes to the computer players, each with an option, version 0.5 |
+| `SharperAI` | Six groups of changes to the computer players, each with an option, version 0.6 |
 | `TwoPlayerPreset` | Lobby defaults for two rivals |
 | `PolicyCardValues` | Interface only. Shows a policy card's worth on hover, using Better Report Screen's calculation |
 | `BorderWar` | A small fixed map for testing the war rules quickly |
@@ -167,17 +167,18 @@ Numbers for players are in `docs/players.md`. This is what the files don't tell 
 
 ### Two Player Preset
 
-- Leave numbers in `preset.sql` unquoted. The lobby compares defaults by type, so `'3'` does not match 3.
+- **Open bug:** on 2026-12-28 the owner could not create a game with this mod on. The setup screen said that an option was invalid. The cause is not known: its numbers are unquoted, and a copy of the lobby script outside the game shows no fault. First test: turn the preset off and set **Requirements** to **Custom** by hand. If that fails too, the fault is in Better Balanced Game's Custom setting.
 - It sets a 250 turn limit, because Better Balanced Game's Custom victory setting would make it 500. Diplomatic victory is off and must stay off: without the World Congress nobody can reach it.
 
 ## How Civ VI mods work
 
 We know of no complete official reference. These facts come from the data of game version 1.0.12.54 on a Mac, and from modders' reports.
 
-- **Mods folder on macOS:** `~/Library/Application Support/Sid Meier's Civilization VI/Sid Meier's Civilization VI/Mods`, with the name twice. Many guides show it once. The game was writing beside the inner one, so the installer prefers it when it exists. No mod has been seen loading from either.
+- **Mods folder on macOS:** `~/Library/Application Support/Sid Meier's Civilization VI/Sid Meier's Civilization VI/Mods`, with the name twice. Many guides show it once. The game was writing beside the inner one, so the installer prefers it when it exists. On 2026-12-28 our mods loaded from the inner one.
 - **Logs and caches:** in `~/Library/Application Support/Sid Meier's Civilization VI/Firaxis Games/Sid Meier's Civilization VI/`. `Logs/Modding.log` and `Logs/Database.log` show load and SQL errors, `Logs/Lua.log` script output. `Cache/DebugGameplay.sqlite` and `Cache/DebugConfiguration.sqlite` hold the last game's rules and the lobby.
 - **`.modinfo`:** `FrontEndActions` run for the menus and setup, `InGameActions` when a game loads. List every file under `Files`, with the same upper and lower case. `version` is a whole number. Lower `LoadOrder` loads earlier. Start from one of ours.
 - **Criteria:** `RuleSetInUse` with `RULESET_EXPANSION_2` means Gathering Storm rules. `ConfigurationValueMatches` reads a lobby option. The Gathering Storm mod id is `4873eb62-8ccc-4574-b784-dda455e74e68`.
+- **Numbers in lobby options must be unquoted** in SQL: `1`, never `'1'`. The columns have no type, so a quoted number stays text. On 2026-12-28 no game could be created while Sharper AI or Warfare and Economy was on, and both quoted theirs. Our reading is that the game stores the value as a number and then finds no matching choice. The check catches this.
 - **New units** need art links, or they show as Warriors, and `UnitAiInfos` tags, or the computer players ignore them.
 - Two mods that replace the same screen conflict.
 

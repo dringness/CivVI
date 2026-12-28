@@ -17,6 +17,7 @@ import argparse
 import itertools
 import os
 import pathlib
+import re
 import sqlite3
 import sys
 import xml.etree.ElementTree as ET
@@ -26,6 +27,17 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 def texts(node, tag):
     return [(f.text or "").strip() for f in node.iter(tag)] if node is not None else []
+
+
+def quoted_numbers(sql):
+    """Yield (line number, line) where a number is written as text, such as '1'.
+
+    The lobby reads such a value back as a number, finds no matching choice and
+    refuses to create a game.
+    """
+    for number, line in enumerate(sql.splitlines(), 1):
+        if re.search(r"'\s*-?\d+\s*'", line.split("--")[0]):
+            yield number, line.strip()
 
 
 def load_orders(mod, actions):
@@ -106,6 +118,10 @@ def check(folder, options):
         used = texts(actions, "File")
         for name in sorted(set(used) - listed):
             problems.append("used in %s but not listed under Files: %s" % (section, name))
+        if section == "FrontEndActions":
+            for name in sorted(n for n in set(used) if n.endswith(".sql") and n in present):
+                for number, line in quoted_numbers((folder / name).read_text(encoding="utf-8")):
+                    problems.append("%s line %d: quoted number in a lobby option: %s" % (name, number, line))
         if not any(n.endswith(".sql") and n in present for n in used):
             continue
         if not database:
