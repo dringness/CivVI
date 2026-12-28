@@ -5,7 +5,7 @@
     <Row Tag="LOC_UNIT_CIVVI_SUPPLY_WAGON_DESCRIPTION" Language="en_US"><Text>Supplies your land units within 3 tiles. Outside your own land, an army without supply fights at -10 [ICON_STRENGTH] Combat Strength and cannot heal. A civilian unit: it cannot fight, and enemies can capture and use it, so guard it. 4 [ICON_MOVEMENT] Movement once you have Combustion.</Text></Row>
     <Row Tag="LOC_ABILITY_CIVVI_SUPPLY_WAGON_DESCRIPTION" Language="en_US"><Text>Supplies your land units within 3 tiles.</Text></Row>
     <Row Tag="LOC_ABILITY_CIVVI_CUT_OFF_NAME" Language="en_US"><Text>Far from Home</Text></Row>
-    <Row Tag="LOC_ABILITY_CIVVI_CUT_OFF_DESCRIPTION" Language="en_US"><Text>Outside your own land this unit needs supply. Without it: -10 [ICON_STRENGTH] Combat Strength and no free healing. Supply comes from a Supply Column within 3 tiles, a boat within 2 tiles, or a Fort or Airstrip that your land unit holds, on it or next to it.</Text></Row>
+    <Row Tag="LOC_ABILITY_CIVVI_CUT_OFF_DESCRIPTION" Language="en_US"><Text>Outside your own land this unit needs supply, light cavalry only in enemy land. Without it: -10 [ICON_STRENGTH] Combat Strength and no free healing. Supply comes from a Supply Column within 3 tiles, a boat within 2 tiles, or a Fort or Airstrip that your land unit holds, on it or next to it.</Text></Row>
     <Row Tag="LOC_CIVVI_SUPPLY_CUT_OFF_PREVIEW" Language="en_US"><Text>-10 [ICON_STRENGTH] Combat Strength: far from home.</Text></Row>
     <Row Tag="LOC_ABILITY_CIVVI_SUPPLIED_NAME" Language="en_US"><Text>Supplied</Text></Row>
     <Row Tag="LOC_ABILITY_CIVVI_SUPPLIED_DESCRIPTION" Language="en_US"><Text>A Supply Column, a boat, or a held Fort or Airstrip supplies this unit. Being far from home costs it nothing. As the garrison of a restless captured city it loses 5 health a turn instead of 20.</Text></Row>
@@ -39,6 +39,8 @@
     <Row Tag="LOC_ABILITY_CIVVI_COMMANDER_DESCRIPTION" Language="en_US"><Text>+3 [ICON_STRENGTH] Combat Strength to land units within 2 tiles, +5 to those cut off from supply. Recruits infantry the first time it reaches a Barbarian Outpost in each era.</Text></Row>
     <Row Tag="LOC_ABILITY_CIVVI_COMMANDER_STRENGTH_DESCRIPTION" Language="en_US"><Text>+3 [ICON_STRENGTH] Combat Strength from a nearby Commander, +5 while cut off from supply.</Text></Row>
     <Row Tag="LOC_CIVVI_COMMANDER_STRENGTH_PREVIEW" Language="en_US"><Text>+3 [ICON_STRENGTH] Combat Strength: near a Commander.</Text></Row>
+    <Row Tag="LOC_ABILITY_CIVVI_IN_THE_TREES_NAME" Language="en_US"><Text>Hidden in the Trees</Text></Row>
+    <Row Tag="LOC_ABILITY_CIVVI_IN_THE_TREES_DESCRIPTION" Language="en_US"><Text>In Woods and Rainforest outside your own land, hidden until an enemy is next to it. Scouts and later recon units spot it from further away.</Text></Row>
     <Row Tag="LOC_ABILITY_CIVVI_SCOUT_VS_BARBARIANS_NAME" Language="en_US"><Text>Outpost Hunter</Text></Row>
     <Row Tag="LOC_ABILITY_CIVVI_SCOUT_VS_BARBARIANS_DESCRIPTION" Language="en_US"><Text>+5 [ICON_STRENGTH] Combat Strength against Barbarians, on top of what every unit gets.</Text></Row>
     <Row Tag="LOC_CIVVI_SCOUT_VS_BARBARIANS_PREVIEW" Language="en_US"><Text>+5 [ICON_STRENGTH] Combat Strength: recon unit against Barbarians.</Text></Row>

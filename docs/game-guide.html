@@ -103,12 +103,12 @@ footer{font-size:15px;color:var(--soft)}
 <div>
 <h2 class="sm">The short version</h2>
 <ol class="trio" id="rules"></ol>
-<p class="also">That&rsquo;s all you need to start. The rest is <a href="#also">small background changes</a>. You win as in normal Civ, and taking your rival&rsquo;s capital doesn&rsquo;t end the game.</p>
+<p class="also">That&rsquo;s all you need to start. The rest is <a href="#also">small background changes</a>, with one exception: infantry sees only 1 tile, so <a href="#ambush">bring a Scout</a>. You win as in normal Civ, and taking your rival&rsquo;s capital doesn&rsquo;t end the game.</p>
 <p class="note ph"><b>Draft rules.</b> None of this has been played in the game yet.</p>
 </div>
 </div></header>
 
-<nav aria-label="Sections"><a href="#top">Short version</a><a href="#supply">Supply</a><a href="#caravans">Caravans</a><a href="#raid">Raiding</a><a href="#hold">Holding cities</a><a href="#map">Map</a><a href="#spies">Spies</a><a href="#also">Also new</a><a href="#eras">By era</a><a href="#try">Try it fast</a><a href="#start">Before you play</a></nav>
+<nav aria-label="Sections"><a href="#top">Short version</a><a href="#supply">Supply</a><a href="#caravans">Caravans</a><a href="#raid">Raiding</a><a href="#ambush">Ambushes</a><a href="#hold">Holding cities</a><a href="#map">Map</a><a href="#spies">Spies</a><a href="#also">Also new</a><a href="#eras">By era</a><a href="#try">Try it fast</a><a href="#start">Before you play</a></nav>
 <section class="band sand" id="supply"><div class="in">
 <div class="two wide">
 <div class="bd"><svg class="brd" id="supB" role="group" aria-label="Supply board"></svg></div>
@@ -125,7 +125,7 @@ footer{font-size:15px;color:var(--soft)}
 <div><h3>Fort or airstrip</h3><p>Supplies the unit standing on it and friendly units next to it. The unit on it also heals 10 more a turn abroad. Empty or enemy-held, it gives you nothing.</p></div>
 <div><h3>Any boat</h3><p>Supplies land units within 2 tiles, also from an inland river. Embarked land units don&rsquo;t count as boats. Send the ship up the river on the board.</p></div>
 <div><h3>Tank</h3><p>Gives the units next to it half supply: &minus;5 where they would fight at &minus;10, still without healing. The tank needs supply itself.</p></div>
-<div><h3>Never cut off</h3><p>Units in your own land, scouts, light cavalry, boats, aircraft and computer players.</p></div>
+<div><h3>Never cut off</h3><p>Units in your own land, scouts, boats, aircraft and computer players. Light cavalry and the Commander need supply only in enemy land.</p></div>
 <div><h3>Build a forward base</h3><p>From Masonry, any Builder can raise a fort in unowned land for 1 charge. Flat land or hills, no trees, and two forts can&rsquo;t touch. A fort stops a probe and slows an army.</p></div>
 </div>
 <p class="prove"><b>Still to prove:</b> that the game applies the range exactly as shown, that a held fort supplies the units next to it, that boats reach units on land, and that allied and suzerain land counts as home.</p>
@@ -159,7 +159,7 @@ footer{font-size:15px;color:var(--soft)}
 <h2>Win by going around</h2>
 <p>Small raids on your rival pay well, and two Horsemen earn most of what five would. Look for a way past the front.</p>
 <ul>
-<li><b>Kills.</b> Beat a rival&rsquo;s unit outside your own land and you gain science and culture, each equal to its strength. Half of that on Online speed. Kills at home pay nothing.</li>
+<li><b>Kills.</b> Beat a rival&rsquo;s unit outside your own land and you gain science and culture, each equal to its strength. Half of that on Online speed. Kills at home pay nothing, and light cavalry earns only the culture.</li>
 <li><b>The Supply Column.</b> Reach it and it&rsquo;s yours. Every unit that relied on it drops to &minus;10 at once.</li>
 <li><b>The caravan.</b> Light cavalry and raiding ships plunder trade routes for double.</li>
 <li><b>The land.</b> Food tiles give health, industry gives gold. Pillaging costs 2 movement, down from 3, so a Horseman can ride 2 tiles and pillage, or pillage twice on the spot.</li>
@@ -177,6 +177,28 @@ footer{font-size:15px;color:var(--soft)}
 <div class="bd tiles" id="pilT"></div>
 </div></section>
 
+<section class="band sea" id="ambush"><div class="in">
+<div class="two wide">
+<div class="bd"><svg class="brd" id="ambB" role="group" aria-label="Ambush board"></svg></div>
+<div class="tx">
+<h2>Bring eyes, or walk into an ambush</h2>
+<p>Infantry sees only <b>1 tile</b>, and enemy infantry hides in the trees. Dark tiles are out of sight. Pick a unit, tap a tile to move it, and find all three enemies.</p>
+<div class="read" id="ambOut" aria-live="polite" style="min-height:150px"></div>
+<div class="seg" id="ambSeg" role="group" aria-label="Unit to move"></div>
+<div class="seg"><button id="ambShow">Show them</button><button id="ambNew">New ambush</button></div>
+</div>
+</div>
+<div class="src">
+<div><h3>Sight 1</h3><p>Infantry and Slingers through the Medieval Era, rams and siege towers. Militia, Medics, Engineers and Supply Columns in every era.</p></div>
+<div><h3>Sight 2</h3><p>Archers, catapults, cavalry, the Commander and ships. Infantry from Musketmen on.</p></div>
+<div><h3>Sight 3</h3><p>Scouts. One of them, or a rider or archer, should travel with every army.</p></div>
+<div><h3>Who hides</h3><p>Infantry and spear units in woods or rainforest outside their own land. You see them when you stand next to them, or with a Scout from further away.</p></div>
+<div><h3>Who can&rsquo;t</h3><p>Archers, cavalry, siege, Militia, Medics and Supply Columns. Barbarians and city-states never hide, but computer players do.</p></div>
+<div><h3>Use it</h3><p>Hide a raid near your rival&rsquo;s mines. At home, clear the woods on your border or keep a Scout on watch.</p></div>
+</div>
+<p class="prove"><b>Still to prove:</b> hiding is the least certain rule in this guide. The game hides submarines this way, but nobody has tested it for infantry in the trees. The board leaves out hills and woods that block the view.</p>
+</div></section>
+
 <section class="band" id="hold"><div class="in two">
 <div>
 <h2>Hold what you take</h2>
@@ -187,7 +209,7 @@ footer{font-size:15px;color:var(--soft)}
 <div class="read" id="holdOut" aria-live="polite" style="margin-top:0"></div>
 <div>
 <ul>
-<li><b>Horses and scouts</b> make poor occupiers. They can&rsquo;t be supplied inside a captured city.</li>
+<li><b>Scouts</b> make poor occupiers. They can&rsquo;t be supplied inside a captured city.</li>
 <li><b>Cities you found</b> near your rival get less loyalty from a garrison, so they still need a governor or a second city nearby.</li>
 </ul>
 <p class="prove"><b>Still to prove:</b> that the city really hurts its garrison. The loyalty bonus should work either way.</p>
@@ -524,7 +546,7 @@ $('rules').innerHTML=[['warcart','c','supply','Supply your armies','Outside your
 ['horse','m','raid','Raid theirs','Take the Supply Column and the whole army around it weakens. Plunder a caravan and its city loses its pay. Killing your rival\u2019s units outside your own land earns science and culture.']].map(x=>`<li><a href="#${x[2]}"><svg viewBox="-25 -24 52 56" aria-hidden="true">${token(x[0],YOU,x[1])}</svg><span><b>${x[3]}</b>${x[4]}</span></a></li>`).join('');
 
 /* ---------- new units ---------- */
-$('roster').innerHTML=[['militia','m','g','Militia','Costs 1 citizen for good and 20 production, 10 more for each one before it. Weak, but +15 against light cavalry at home. 1 build charge: raise a Fort, or keep it and repair pillaged tiles for free. Looks like your era\u2019s infantry, with a citizen on its flag.'],['medic','s','p','Field Medic','Heals resting units on its tile and next to it by 10, and by 20 from Military Science, even when they are cut off. Unguarded, the enemy takes it. At Combustion it upgrades to the Field Hospital, which heals and doesn\u2019t supply.'],['general','m','h','Commander','Trained with an Armory, about 145 production in the Classical Era and 265 in the Medieval. Units within 2 tiles get +3, or +5 when cut off. Once per era, a visit to a barbarian camp earns you free infantry.'],['engineer','s','g','Military Engineer','Arrives early, with Engineering, for 120. Has 3 charges for forts, and builds airstrips from Flight.'],['scout','m','w','Scout','Sees 3 tiles, one more than before. Never needs supply, and gets another +5 against barbarians.'],['horse','m','g','Cavalry','Made for raids: \u22125 when it attacks cities and forts. Tanks have no such penalty.']].map(([g,k,t,n,d])=>{
+$('roster').innerHTML=[['militia','m','g','Militia','Costs 1 citizen for good and 20 production, 10 more for each one before it. Weak, but +15 against light cavalry at home. 1 build charge: raise a Fort, or keep it and repair pillaged tiles for free. Looks like your era\u2019s infantry, with a citizen on its flag.'],['medic','s','p','Field Medic','Heals resting units on its tile and next to it by 10, and by 20 from Military Science, even when they are cut off. Unguarded, the enemy takes it. At Combustion it upgrades to the Field Hospital, which heals and doesn\u2019t supply.'],['general','m','h','Commander','Trained with an Armory, about 145 production in the Classical Era and 265 in the Medieval. Units within 2 tiles get +3, or +5 when cut off. Once per era, a visit to a barbarian camp earns you free infantry.'],['engineer','s','g','Military Engineer','Arrives early, with Engineering, for 120. Has 3 charges for forts, and builds airstrips from Flight.'],['scout','m','w','Scout','Sees 3 tiles, one more than before. Never needs supply, and gets another +5 against barbarians.'],['horse','m','g','Cavalry','Made for raids, but needs supply in enemy land. \u22125 when it attacks cities and forts. Tanks have no such penalty.']].map(([g,k,t,n,d])=>{
  const tile=(x,y,t)=>`<g transform="translate(${x} ${y})"><polygon points="${pts(1,0,9)}" fill="${dark(FILL[t])}"/><polygon points="${pts(1)}" fill="${FILL[t]}"/>${ART[t]()}</g>`;
  return `<div><svg viewBox="0 0 250 176" preserveAspectRatio="xMinYMid meet" aria-hidden="true">${tile(56,84,t==='w'?'w':'g')}${tile(125.300,84,'p')}${tile(194.600,84,t==='d'?'d':'w')}${tile(90.600,126,t==='h'?'p':t)}${tile(160,126,'g')}<g transform="translate(122 140) scale(1.45)">${FIG[g](YOU)}</g><g transform="translate(34 36) scale(1.150)">${token(g,YOU,k)}</g></svg><h3>${n}</h3><p>${d}</p></div>`}).join('');
 
@@ -580,6 +602,29 @@ $('pilT').innerHTML=P.map((p,i)=>`<button type="button" id="pil-${i}"><svg viewB
 [...$('pilT').children].forEach((b,i)=>b.onclick=()=>{if(done.has(i))msg='Already burned. It must be repaired first.';else{done.add(i);const k=P[i][1];msg=P[i][0]+': '+{h:'food or animals, so your unit heals.',g:'industry, so you take gold.',n:'no reward.',d:'a district. It keeps its usual science reward.'}[k]}go()});
 $('pilReset').onclick=()=>{done.clear();msg='';go()};go()}
 
+/* ---------- ambushes ---------- */
+{const MAP=['gwpgwpwg','pggwgwgp','gpwgpgwg','wgpgwpgw','pgwpggwp'],SEE={a:1,h:2,s:3},NM={a:'Swordsmen',h:'Horsemen',s:'Scout'};
+const P={a:{g:'sword',n:'Swordsmen',c:1,r:1,k:'m',mv:1},h:{g:'horse',n:'Horsemen',c:0,r:2,k:'m',mv:1},s:{g:'scout',n:'Scout',c:0,r:4,k:'m',mv:1},e1:{g:'spear',n:'Hidden',col:RIV,c:3,r:1,k:'m'},e2:{g:'sword',n:'Hidden',col:RIV,c:6,r:2,k:'m'},e3:{g:'siege',n:'Catapult',col:RIV,c:5,r:4,k:'m'}};
+const START=JSON.parse(JSON.stringify(P)),found=new Set();let all=false,say='',sel='a';
+const b=new Board('ambB',{map:MAP,cur:[1,1],sel,pieces:P});
+const d=(k,c,r)=>dist([P[k].c,P[k].r],[c,r]),MY=['a','h','s'],EN=['e1','e2','e3'],lit=(c,r)=>MY.some(k=>d(k,c,r)<=SEE[k]);
+const seen=e=>{const {c,r}=P[e];return b.ter(c,r)==='w'&&P[e].g!=='siege'?d('s',c,r)<=3||MY.some(k=>d(k,c,r)<=1):lit(c,r)};
+b.over=()=>{let h='';for(let r=0;r<b.rows;r++)for(let c=0;c<b.cols;c++)if(!lit(c,r)){const [x,y]=at(c,r);h+=`<polygon points="${pts(1,x,y)}" fill="#0b2230" fill-opacity=".62"/>`}return h};
+const show=()=>{b.sel=sel;const now=EN.filter(seen),fresh=now.filter(e=>!found.has(e));now.forEach(e=>found.add(e));EN.forEach(e=>{P[e].off=!all&&!now.includes(e);P[e].n=P[e].g==='siege'?'Catapult':P[e].g==='spear'?'Spearmen':'Infantry'});b.draw();
+ const near=EN.filter(e=>!now.includes(e)&&lit(P[e].c,P[e].r)).length;
+ $('ambOut').innerHTML=`<div class="big" style="margin:0"><div><b>${found.size} of 3</b>enemies found</div><div><b>${SEE[sel]}</b>sight of the ${NM[sel]}</div></div><p style="margin-top:8px;min-height:3em">${say||(all&&near?`${near===1?'One enemy stands':near+' enemies stand'} in tiles you can see, hidden by the trees.`:found.size===3?'All found. Now you choose the fight.':fresh.length?'You found '+fresh.map(e=>P[e].n).join(' and ')+'.':now.length?'You have '+now.map(e=>P[e].n).join(' and ')+' in view.':'Nothing in sight. That proves little.')}</p>`;
+ $('ambShow').textContent=all?'Hide them again':'Show them';say=''};
+const sync=seg('ambSeg',MY.map(k=>[k,NM[k]]),k=>sel===k,k=>{sel=k;show()});
+b.tap=(c,r)=>{const mine=MY.find(k=>P[k].c===c&&P[k].r===r),foe=EN.find(e=>P[e].c===c&&P[e].r===r);
+ if(mine)sel=mine;
+ else if(foe){const known=!P[foe].off;const n=nb(c,r).find(n=>b.in(...n)&&!Object.values(P).some(p=>p.c===n[0]&&p.r===n[1]));if(n){P[sel].c=n[0];P[sel].r=n[1]}say=known?'You stop next to the enemy.':'Ambush! You walked right into them.'}
+ else{P[sel].c=c;P[sel].r=r}
+ show();sync()};
+$('ambShow').onclick=()=>{all=!all;show()};
+$('ambNew').onclick=()=>{for(const k of MY)Object.assign(P[k],{c:START[k].c,r:START[k].r});const pick=t=>{const o=[];for(let r=0;r<b.rows;r++)for(let c=3;c<b.cols;c++)if(t.includes(b.ter(c,r))&&!EN.some(e=>P[e].c===c&&P[e].r===r))o.push([c,r]);return o[Math.floor(Math.random()*o.length)]};
+ for(const e of EN)P[e].c=P[e].r=-9;for(const e of EN){const q=pick(e==='e3'?'gp':'w');P[e].c=q[0];P[e].r=q[1]}found.clear();all=false;sel='a';show();sync()};
+show()}
+
 /* ---------- holding a city ---------- */
 {let mine=false;const o={sup:false,med:false};
 const go=()=>{const d=mine?0:(o.sup?-5:-20)+(o.med?10:0),loy=mine?10:30,H=Array.from({length:8},(_,i)=>Math.max(0,Math.min(100,100+d*(i+1)))),dead=H.indexOf(0);
@@ -622,10 +667,10 @@ seg('carE',[['late','Industrial Era or later']],()=>late,()=>{late=!late;draw()}
 const ro=new ResizeObserver(draw);ro.observe(svg);draw()}
 
 /* ---------- eras ---------- */
-{const E={Ancient:[['City-state armies at half price','As suzerain, with 3 or more envoys'],['Militia','From the first turn, in a city of 2 or more'],['Supply Column','The Wheel'],['Half-price Traders, 1 extra route','Foreign Trade'],['Pillage for health or gold',''],['Scouts see 3 tiles',''],['Barbarians are weaker','+5 against them'],['Flanking pays 3','Military Tradition'],['Corps and armies, fleets and armadas','Military Tradition'],['Forts, built by any Builder','Masonry'],['Builders have 4 charges',''],['Pillaging costs 2 movement','Down from 3, for every unit'],['Kills outside your land pay','Science and culture, against your rival']],
+{const E={Ancient:[['City-state armies at half price','As suzerain, with 3 or more envoys'],['Militia','From the first turn, in a city of 2 or more'],['Supply Column','The Wheel'],['Half-price Traders, 1 extra route','Foreign Trade'],['Pillage for health or gold',''],['Scouts see 3 tiles, infantry sees 1',''],['Infantry hides in the trees','Outside its own land'],['Barbarians are weaker','+5 against them'],['Flanking pays 3','Military Tradition'],['Corps and armies, fleets and armadas','Military Tradition'],['Forts, built by any Builder','Masonry'],['Builders have 4 charges',''],['Pillaging costs 2 movement','Down from 3, for every unit'],['Kills outside your land pay','Science and culture, against your rival']],
 Classical:[['Supply begins','Outside your own land, once the game reaches this era'],['Armory, engineers','Engineering'],['Captured cities wear down garrisons','Bring supply and a Medic'],['Commander','Engineering and an Armory'],['Field Medic','Military Training'],['Barbarians weaker still','+10 against them']],
 Medieval:[['1 extra trade route','Medieval Faires'],['Commander rides like a Courser','Castles'],['Alliances with computer players','Civil Service'],['First spy, at half the production','Civil Service']],
-Renaissance:[['Raiding ships plunder double','Privateers, and later submarines']],
+Renaissance:[['Infantry sees 2 tiles again','Musketmen and later'],['Raiding ships plunder double','Privateers, and later submarines']],
 Industrial:[['Roads pay double','1 production for every tile'],['Medics heal 20 a turn','Military Science'],['1 extra trade route','Colonialism']],
 Modern:[['Tanks give neighbors half supply','Combustion'],['Supply Columns move 4 tiles','Combustion'],['Airstrips supply like forts','Flight'],['Radar','Radio']],
 Atomic:[['Airlift','Advanced Flight and two Airports']],

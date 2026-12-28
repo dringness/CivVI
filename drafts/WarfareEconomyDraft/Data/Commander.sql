@@ -8,7 +8,7 @@ INSERT INTO Tags (Tag, Vocabulary) VALUES ('CLASS_CIVVI_COMMANDER', 'ABILITY_CLA
 
 -- Starts as a Horseman without the horses, and arrives with the Armory's technology.
 -- The price rises with the game and stays above the cavalry of the era: about 145 in the Classical Era, 265 in the Medieval,
--- 425 in the Industrial and 520 in the Modern. It needs no horses, no oil, no upgrades and no supply, so at a lower price
+-- 425 in the Industrial and 520 in the Modern. It needs no horses, no oil and no upgrades, so at a lower price
 -- an army of nothing but Commanders would be the best buy.
 INSERT INTO Units (UnitType, Name, Description, BaseSightRange, BaseMoves, Combat, Domain, FormationClass, PromotionClass,
   ZoneOfControl, Cost, CostProgressionModel, CostProgressionParam1, PurchaseYield, Maintenance, PrereqTech, AdvisorType)
@@ -27,6 +27,10 @@ INSERT INTO TypeTags (Type, Tag) VALUES
 ('ABILITY_CIVVI_COMMANDER', 'CLASS_CIVVI_COMMANDER');
 INSERT OR IGNORE INTO TypeTags (Type, Tag)
 SELECT 'UNIT_CIVVI_COMMANDER', Tag FROM Tags WHERE Tag = 'CLASS_CIVVI_MOUNTED';
+-- With the Supply option on it needs supply in enemy land, like all light cavalry, and it can hold a fort.
+INSERT OR IGNORE INTO TypeTags (Type, Tag)
+SELECT 'UNIT_CIVVI_COMMANDER', Tag FROM Tags
+WHERE Tag IN ('CLASS_CIVVI_NEEDS_SUPPLY', 'CLASS_CIVVI_HORSES', 'CLASS_CIVVI_FORT_HOLDER');
 INSERT INTO UnitAbilities (UnitAbilityType, Name, Description, Inactive, Permanent) VALUES
 ('ABILITY_CIVVI_COMMANDER', 'LOC_ABILITY_CIVVI_COMMANDER_NAME', 'LOC_ABILITY_CIVVI_COMMANDER_DESCRIPTION', 0, 1),
 ('ABILITY_CIVVI_COMMANDER_STRENGTH', 'LOC_UNIT_CIVVI_COMMANDER_NAME', 'LOC_ABILITY_CIVVI_COMMANDER_STRENGTH_DESCRIPTION', 1, 0);

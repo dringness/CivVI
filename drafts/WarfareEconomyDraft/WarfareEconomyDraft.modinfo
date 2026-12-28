@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Mod id="19838545-50bd-4edd-9ae8-a2e865b6784b" version="8">
+<Mod id="19838545-50bd-4edd-9ae8-a2e865b6784b" version="9">
   <Properties>
     <Name>Warfare and Economy (draft)</Name>
     <Teaser>Supply your armies, connect your cities, raid theirs</Teaser>
-    <Description>Outside your own land, an army needs supply: a Supply Column, a boat, or a Fort or Airstrip you hold. Cut off, it fights at -10 and cannot heal. Trade routes between your own cities pay the sender by distance. Raids on the other player pay, repairs are cheap, and Builders raise forts in the middle of the map. Spies arrive in the Medieval Era, city-state armies cost half, and there is no World Congress. Four options in game setup, all on by default: Supply, Caravans and Raids, Combat, and Diplomacy and Late Game. Data only, no gameplay scripts. Untested draft.</Description>
+    <Description>Outside your own land, an army needs supply: a Supply Column, a boat, or a Fort or Airstrip you hold. Cut off, it fights at -10 and cannot heal. Trade routes between your own cities pay the sender by distance. Raids on the other player pay, repairs are cheap, and Builders raise forts in the middle of the map. On foot you see only 1 tile until gunpowder, and infantry hides in the trees, so bring Scouts, archers or cavalry. Spies arrive in the Medieval Era, city-state armies cost half, and there is no World Congress. Four options in game setup, all on by default: Supply, Caravans and Raids, Combat, and Diplomacy and Late Game. Data only, no gameplay scripts. Untested draft.</Description>
     <Authors>CivVI contributors</Authors>
     <CompatibleVersions>2.0</CompatibleVersions>
     <AffectsSavedGames>1</AffectsSavedGames>
@@ -136,11 +136,6 @@
       <Criteria>WE_Combat</Criteria>
       <File>Data/Flanking.sql</File>
     </UpdateDatabase>
-    <UpdateDatabase id="WE_Scouts_Data">
-      <Properties><LoadOrder>300000000</LoadOrder></Properties>
-      <Criteria>WE_Combat</Criteria>
-      <File>Data/Scouts.sql</File>
-    </UpdateDatabase>
     <UpdateDatabase id="WE_Cavalry_Data">
       <Properties><LoadOrder>300000000</LoadOrder></Properties>
       <Criteria>WE_Combat</Criteria>
@@ -155,6 +150,17 @@
       <Properties><LoadOrder>300000000</LoadOrder></Properties>
       <Criteria>WE_Combat</Criteria>
       <File>Data/Barbarians.sql</File>
+    </UpdateDatabase>
+    <!-- These two load after everything else, because they also cover the units that the other files add or move to another era. -->
+    <UpdateDatabase id="WE_Sight_Data">
+      <Properties><LoadOrder>300000001</LoadOrder></Properties>
+      <Criteria>WE_Combat</Criteria>
+      <File>Data/Sight.sql</File>
+    </UpdateDatabase>
+    <UpdateDatabase id="WE_Ambush_Data">
+      <Properties><LoadOrder>300000001</LoadOrder></Properties>
+      <Criteria>WE_Combat</Criteria>
+      <File>Data/Ambush.sql</File>
     </UpdateDatabase>
 
     <!-- Diplomacy and Late Game -->
@@ -206,7 +212,8 @@
     <File>Data/WarCaravans.sql</File>
     <File>Data/Forts.sql</File>
     <File>Data/Flanking.sql</File>
-    <File>Data/Scouts.sql</File>
+    <File>Data/Sight.sql</File>
+    <File>Data/Ambush.sql</File>
     <File>Data/Cavalry.sql</File>
     <File>Data/SiegeForts.sql</File>
     <File>Data/Commander.sql</File>
