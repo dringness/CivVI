@@ -2,7 +2,7 @@
 
 The new rules on one page, for both players. You already know Civilization VI, so this only lists what is different. The numbers come from our mods' files, and none of it has been played yet. Production costs are for Standard speed. On Online speed, the usual setting, they are half.
 
-Before each game, agree which parts are on. The [play test guide](play-test.md) starts with the rules marked **Game 1**.
+Before each game, agree which parts are on. For pictures and boards to try each rule on, open the [interactive guide](../README.md#see-the-rules). The [play test guide](play-test.md) starts with the rules marked **Game 1**.
 
 ## The map (Game 1)
 
@@ -41,7 +41,7 @@ A Medic heals 10 more once you have Military Science.
 | Spearmen | Cost 50 production, down from 65 |
 | Cavalry | 5 weaker when attacking cities, encampments and units in forts |
 | Siege units | Hit units in forts at full strength, without the usual -17 against units |
-| Any attacker | 3 strength for each friendly unit next to the target, up from 2. Needs Military Tradition |
+| Melee attackers | Flanking gives 3 strength for each other friendly unit next to the target, up from 2. Needs Military Tradition |
 
 In short: forts stop cavalry, siege breaks forts, and cavalry runs down siege in the open.
 

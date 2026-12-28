@@ -45,6 +45,16 @@ curl -fsSL https://raw.githubusercontent.com/dringness/CivVI/main/install.sh | b
 
 The normal install line takes them out again. The [play test guide](docs/play-test.md) shows which options to turn on and what to look for. The [cheat sheet](docs/cheat-sheet.md) explains the rules on one page.
 
+### See the rules
+
+The interactive guide explains every new rule with pictures and small boards you can play with. It works on a phone too. GitHub shows the file as code, so open it on your own computer. Paste this into Terminal, and it lands on your Desktop and opens in your browser:
+
+```
+curl -fsSL https://raw.githubusercontent.com/dringness/CivVI/main/docs/game-guide.html -o ~/Desktop/game-guide.html && open ~/Desktop/game-guide.html
+```
+
+To read it on a phone, send yourself that file. It is one file and needs no internet connection.
+
 ## Check your files
 
 ```
@@ -88,4 +98,4 @@ LC_ALL=C; export LC_ALL; find FOLDER -type f ! -name .DS_Store ! -name '._*' -pr
 
 ## Credits
 
-[Better Balanced Game](https://github.com/CivilizationVIBetterBalancedGame/BetterBalancedGame) (MIT) and [Better Balanced Maps](https://github.com/CivilizationVIBetterBalancedGame/BetterBalancedStarts) (Apache 2.0) belong to their authors and are installed unmodified, with their license files. [Better Report Screen](https://github.com/Infixo/Civ6-Better-Report-Screen) belongs to Infixo. It has no license, so this repository holds no copy. Each Mac downloads it, unmodified, from Infixo's own repository.
+[Better Balanced Game](https://github.com/CivilizationVIBetterBalancedGame/BetterBalancedGame) (MIT) and [Better Balanced Maps](https://github.com/CivilizationVIBetterBalancedGame/BetterBalancedStarts) (Apache 2.0) belong to their authors and are installed unmodified, with their license files. [Better Report Screen](https://github.com/Infixo/Civ6-Better-Report-Screen) belongs to Infixo. It has no license, so this repository holds no copy. Each Mac downloads it, unmodified, from Infixo's own repository. The interactive guide includes the [Barlow](https://github.com/jpt/barlow) typeface, under the [SIL Open Font License](licenses/Barlow-OFL.txt).

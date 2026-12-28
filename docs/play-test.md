@@ -1,6 +1,6 @@
 # Play test guide
 
-How to play the new rules for the first time: what to install, which options to turn on, and what to watch for. Print or send the [cheat sheet](cheat-sheet.md) for the rules themselves.
+How to play the new rules for the first time: what to install, which options to turn on, and what to watch for. The rules themselves are in the [interactive guide](../README.md#see-the-rules) and, on one page, the [cheat sheet](cheat-sheet.md).
 
 **Nothing here has been run in the game yet, so expect problems.** The long list of options is only for testing. The goal is one package with a single switch.
 
@@ -171,7 +171,7 @@ All are on by default. These are tendencies, so judge them over a whole game.
 | Field Medics | Classical | Medics unlock at Military Training. A resting unit heals 5 more next to one, 10 more on its tile |
 | Pillage for Health or Gold | Any | A pasture gives health, a quarry gives gold |
 | Early Forts and Engineers | Classical | With Engineering: Armory, then Military Engineer, then a fort outside your borders |
-| Stronger Flanking | Classical | After Military Tradition, the combat preview shows 3 for each friendly unit next to the target |
+| Stronger Flanking | Classical | After Military Tradition, a melee attack shows 3 in the combat preview for each other friendly unit next to the target |
 | Sharp-eyed Scouts | Ancient | A Scout sees 3 tiles |
 | Cheap Spearmen | Ancient | Spearmen cost 50 at Standard speed. Online speed halves production costs |
 | Cavalry Raids | Classical | Hover a Horseman over a city: -5 |
