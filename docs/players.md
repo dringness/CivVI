@@ -130,6 +130,7 @@ Production costs are for Standard speed. On Online speed they are half.
 | A **tank** | Next to it, at half strength: -5, and still no healing |
 
 - **The Supply Column** comes with The Wheel and moves 4 tiles a turn from Combustion. It can't fight, and **an enemy can capture it and use it**. Guard yours, and go for theirs. Its price rises with the game: about 65 production in the Classical Era, 105 in the Medieval, 160 in the Industrial and 230 in the Atomic.
+- **Far from Home may linger** on a unit that stood still while your borders grew around it. It costs nothing in a fight in your own land. Moving the unit should clear it.
 - **An empty or enemy-held fort gives you nothing.** Any of your land combat units can hold it, Scouts and Horsemen too.
 - **Tanks** need supply themselves. Several don't add up, and neither do a tank and a Commander.
 - **Light cavalry needs supply only in enemy land,** never in the neutral land between you. The Commander counts as light cavalry.

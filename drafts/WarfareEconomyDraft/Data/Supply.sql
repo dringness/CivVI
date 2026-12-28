@@ -68,7 +68,8 @@ INSERT INTO Requirements (RequirementId, RequirementType, Inverse) VALUES
 ('CIVVI_SUPPLY_ON_ROMAN_FORT', 'REQUIREMENT_PLOT_IMPROVEMENT_TYPE_MATCHES', 0),
 ('CIVVI_SUPPLY_ON_AIRSTRIP', 'REQUIREMENT_PLOT_IMPROVEMENT_TYPE_MATCHES', 0),
 -- Half supply never adds to full supply.
-('CIVVI_SUPPLY_NOT_SUPPLIED', 'REQUIREMENT_UNIT_HAS_ABILITY', 1);
+('CIVVI_SUPPLY_NOT_SUPPLIED', 'REQUIREMENT_UNIT_HAS_ABILITY', 1),
+('CIVVI_SUPPLY_IS_CUT_OFF', 'REQUIREMENT_UNIT_HAS_ABILITY', 0);
 INSERT INTO RequirementArguments (RequirementId, Name, Value) VALUES
 ('CIVVI_SUPPLY_CLASSICAL', 'EraType', 'ERA_CLASSICAL'),
 ('CIVVI_SUPPLY_NOT_FRIENDLY_LAND', 'MinRange', '0'), ('CIVVI_SUPPLY_NOT_FRIENDLY_LAND', 'MaxRange', '0'),
@@ -80,12 +81,14 @@ INSERT INTO RequirementArguments (RequirementId, Name, Value) VALUES
 ('CIVVI_SUPPLY_ON_FORT', 'ImprovementType', 'IMPROVEMENT_FORT'),
 ('CIVVI_SUPPLY_ON_ROMAN_FORT', 'ImprovementType', 'IMPROVEMENT_ROMAN_FORT'),
 ('CIVVI_SUPPLY_ON_AIRSTRIP', 'ImprovementType', 'IMPROVEMENT_AIRSTRIP'),
-('CIVVI_SUPPLY_NOT_SUPPLIED', 'UnitAbilityType', 'ABILITY_CIVVI_SUPPLIED');
+('CIVVI_SUPPLY_NOT_SUPPLIED', 'UnitAbilityType', 'ABILITY_CIVVI_SUPPLIED'),
+('CIVVI_SUPPLY_IS_CUT_OFF', 'UnitAbilityType', 'ABILITY_CIVVI_CUT_OFF');
 
 INSERT INTO RequirementSets (RequirementSetId, RequirementSetType) VALUES
 ('CIVVI_SUPPLY_HORSES_AWAY', 'REQUIREMENTSET_TEST_ANY'),
 ('CIVVI_SUPPLY_RULE_ACTIVE', 'REQUIREMENTSET_TEST_ALL'), ('CIVVI_SUPPLY_UNIT_AWAY', 'REQUIREMENTSET_TEST_ALL'),
-('CIVVI_SUPPLY_COUNTS', 'REQUIREMENTSET_TEST_ALL'), ('CIVVI_SUPPLY_HALF_COUNTS', 'REQUIREMENTSET_TEST_ALL'),
+('CIVVI_SUPPLY_COUNTS', 'REQUIREMENTSET_TEST_ALL'),
+('CIVVI_SUPPLY_FULL_FIGHTS', 'REQUIREMENTSET_TEST_ALL'), ('CIVVI_SUPPLY_HALF_FIGHTS', 'REQUIREMENTSET_TEST_ALL'),
 ('CIVVI_SUPPLY_NEAR_WAGON', 'REQUIREMENTSET_TEST_ALL'), ('CIVVI_SUPPLY_NEAR_BOAT', 'REQUIREMENTSET_TEST_ALL'),
 ('CIVVI_SUPPLY_NEIGHBOR', 'REQUIREMENTSET_TEST_ALL'), ('CIVVI_SUPPLY_ON_BASE', 'REQUIREMENTSET_TEST_ANY');
 INSERT INTO RequirementSetRequirements (RequirementSetId, RequirementId) VALUES
@@ -98,16 +101,25 @@ INSERT INTO RequirementSetRequirements (RequirementSetId, RequirementId) VALUES
 ('CIVVI_SUPPLY_NEIGHBOR', 'CIVVI_SUPPLY_NEXT_TO'),
 ('CIVVI_SUPPLY_ON_BASE', 'CIVVI_SUPPLY_ON_FORT'), ('CIVVI_SUPPLY_ON_BASE', 'CIVVI_SUPPLY_ON_ROMAN_FORT'),
 ('CIVVI_SUPPLY_ON_BASE', 'CIVVI_SUPPLY_ON_AIRSTRIP'),
-('CIVVI_SUPPLY_HALF_COUNTS', 'CIVVI_SUPPLY_NOT_SUPPLIED');
--- Supply counts for exactly the players, times and places where a unit would be cut off. Without this, a computer
--- player's boats would hand its armies +10 for free.
+('CIVVI_SUPPLY_FULL_FIGHTS', 'CIVVI_SUPPLY_IS_CUT_OFF'),
+('CIVVI_SUPPLY_HALF_FIGHTS', 'CIVVI_SUPPLY_IS_CUT_OFF'), ('CIVVI_SUPPLY_HALF_FIGHTS', 'CIVVI_SUPPLY_NOT_SUPPLIED');
+-- Healing: supply counts for exactly the players, times and places where a unit would be cut off.
+INSERT INTO RequirementSetRequirements (RequirementSetId, RequirementId)
+SELECT 'CIVVI_SUPPLY_COUNTS', RequirementId FROM RequirementSetRequirements
+WHERE RequirementSetId IN ('CIVVI_SUPPLY_RULE_ACTIVE', 'CIVVI_SUPPLY_UNIT_AWAY');
+-- Fighting: the -10 and what gives it back all ask again where the fight is. In the first real game an Archer inside its own
+-- borders had the -10. The likely cause, not proven: the game takes Far from Home off a unit only when it moves, so it stays on
+-- a unit that stood still while a city's borders grew around it. No bonus of the game itself hands out an ability by whose
+-- land it is. All of them put the question on the strength, as here. Two modders found that the game then looks at the tile
+-- being attacked, not at the attacker. So supply gives back only to a unit that has Far from Home. Otherwise a supplied unit
+-- at home would get +10 for attacking across its border.
 INSERT INTO RequirementSetRequirements (RequirementSetId, RequirementId)
 SELECT s.Target, r.RequirementId FROM RequirementSetRequirements r,
-  (SELECT 'CIVVI_SUPPLY_COUNTS' AS Target UNION SELECT 'CIVVI_SUPPLY_HALF_COUNTS') s
-WHERE r.RequirementSetId IN ('CIVVI_SUPPLY_RULE_ACTIVE', 'CIVVI_SUPPLY_UNIT_AWAY');
+  (SELECT 'CIVVI_SUPPLY_FULL_FIGHTS' AS Target UNION SELECT 'CIVVI_SUPPLY_HALF_FIGHTS') s
+WHERE r.RequirementSetId = 'CIVVI_SUPPLY_UNIT_AWAY';
 
 -- The player sees Far from Home on every unit abroad, and Supplied beside it while supply reaches the unit. Supplied gives
--- back exactly what Far from Home takes, so the result never depends on which of the two the game works out first. Both
+-- back exactly what Far from Home takes. Both
 -- come and go as units move, like a Great General's bonus, and several sources do not add up.
 INSERT INTO UnitAbilities (UnitAbilityType, Name, Description, Inactive, Permanent) VALUES
 ('ABILITY_CIVVI_CUT_OFF', 'LOC_ABILITY_CIVVI_CUT_OFF_NAME', 'LOC_ABILITY_CIVVI_CUT_OFF_DESCRIPTION', 1, 0),
@@ -128,13 +140,14 @@ INSERT INTO Modifiers (ModifierId, ModifierType, OwnerRequirementSetId, SubjectR
 -- An empty or enemy-held Fort gives you nothing.
 ('CIVVI_SUPPLY_BASE_HOLDER', 'MODIFIER_PLAYER_UNITS_GRANT_ABILITY', NULL, 'CIVVI_SUPPLY_ON_BASE', NULL),
 ('CIVVI_SUPPLY_FROM_BASE', 'MODIFIER_PLAYER_UNITS_GRANT_ABILITY', 'CIVVI_SUPPLY_ON_BASE', 'CIVVI_SUPPLY_NEIGHBOR', 1),
-('CIVVI_SUPPLY_CUT_OFF_STRENGTH', 'MODIFIER_UNIT_ADJUST_COMBAT_STRENGTH', NULL, NULL, NULL),
+('CIVVI_SUPPLY_CUT_OFF_STRENGTH', 'MODIFIER_UNIT_ADJUST_COMBAT_STRENGTH', NULL, 'CIVVI_SUPPLY_UNIT_AWAY', NULL),
+-- These two name the land they work in, so a unit at home never feels them.
 ('CIVVI_SUPPLY_CUT_OFF_HEAL_ENEMY', 'MODIFIER_PLAYER_UNIT_ADJUST_HEAL_PER_TURN', NULL, NULL, NULL),
 ('CIVVI_SUPPLY_CUT_OFF_HEAL_NEUTRAL', 'MODIFIER_PLAYER_UNIT_ADJUST_HEAL_PER_TURN', NULL, NULL, NULL),
-('CIVVI_SUPPLY_FULL_STRENGTH', 'MODIFIER_UNIT_ADJUST_COMBAT_STRENGTH', NULL, 'CIVVI_SUPPLY_COUNTS', NULL),
+('CIVVI_SUPPLY_FULL_STRENGTH', 'MODIFIER_UNIT_ADJUST_COMBAT_STRENGTH', NULL, 'CIVVI_SUPPLY_FULL_FIGHTS', NULL),
 ('CIVVI_SUPPLY_FULL_HEAL_ENEMY', 'MODIFIER_PLAYER_UNIT_ADJUST_HEAL_PER_TURN', NULL, 'CIVVI_SUPPLY_COUNTS', NULL),
 ('CIVVI_SUPPLY_FULL_HEAL_NEUTRAL', 'MODIFIER_PLAYER_UNIT_ADJUST_HEAL_PER_TURN', NULL, 'CIVVI_SUPPLY_COUNTS', NULL),
-('CIVVI_SUPPLY_HALF_STRENGTH', 'MODIFIER_UNIT_ADJUST_COMBAT_STRENGTH', NULL, 'CIVVI_SUPPLY_HALF_COUNTS', NULL);
+('CIVVI_SUPPLY_HALF_STRENGTH', 'MODIFIER_UNIT_ADJUST_COMBAT_STRENGTH', NULL, 'CIVVI_SUPPLY_HALF_FIGHTS', NULL);
 INSERT INTO ModifierArguments (ModifierId, Name, Value) VALUES
 ('CIVVI_SUPPLY_GRANT_CUT_OFF', 'AbilityType', 'ABILITY_CIVVI_CUT_OFF'),
 ('CIVVI_SUPPLY_FROM_WAGON', 'AbilityType', 'ABILITY_CIVVI_SUPPLIED'),
