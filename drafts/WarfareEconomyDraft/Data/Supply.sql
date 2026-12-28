@@ -6,8 +6,8 @@
 -- A Tank or Modern Armor gives the units next to it half: -5, still without healing. It needs supply itself.
 -- Light cavalry lives off the land between the players: it needs supply in enemy land only, never in neutral land.
 -- Recon units, helicopters, aircraft, boats and embarked units never need supply. Computer players are
--- exempt, because they do not know how to use Supply Columns. Friendly land is your own and, if the game's check covers it, that
--- of allies and city-states you are suzerain of.
+-- exempt, because they do not know how to use Supply Columns. Friendly land is your own and, if the game's check covers it,
+-- that of allies and city-states you are suzerain of.
 INSERT INTO Types (Type, Kind) VALUES
 ('UNIT_CIVVI_SUPPLY_WAGON', 'KIND_UNIT'),
 ('ABILITY_CIVVI_CUT_OFF', 'KIND_ABILITY'), ('ABILITY_CIVVI_SUPPLIED', 'KIND_ABILITY'),
@@ -69,7 +69,9 @@ INSERT INTO Requirements (RequirementId, RequirementType, Inverse) VALUES
 ('CIVVI_SUPPLY_ON_AIRSTRIP', 'REQUIREMENT_PLOT_IMPROVEMENT_TYPE_MATCHES', 0),
 -- Half supply never adds to full supply.
 ('CIVVI_SUPPLY_NOT_SUPPLIED', 'REQUIREMENT_UNIT_HAS_ABILITY', 1),
-('CIVVI_SUPPLY_IS_CUT_OFF', 'REQUIREMENT_UNIT_HAS_ABILITY', 0);
+-- Not on water, for healing. A second way to say "not embarked": see Healing below.
+('CIVVI_SUPPLY_NOT_COAST', 'REQUIREMENT_PLOT_TERRAIN_TYPE_MATCHES', 1),
+('CIVVI_SUPPLY_NOT_OCEAN', 'REQUIREMENT_PLOT_TERRAIN_TYPE_MATCHES', 1);
 INSERT INTO RequirementArguments (RequirementId, Name, Value) VALUES
 ('CIVVI_SUPPLY_CLASSICAL', 'EraType', 'ERA_CLASSICAL'),
 ('CIVVI_SUPPLY_NOT_FRIENDLY_LAND', 'MinRange', '0'), ('CIVVI_SUPPLY_NOT_FRIENDLY_LAND', 'MaxRange', '0'),
@@ -82,13 +84,13 @@ INSERT INTO RequirementArguments (RequirementId, Name, Value) VALUES
 ('CIVVI_SUPPLY_ON_ROMAN_FORT', 'ImprovementType', 'IMPROVEMENT_ROMAN_FORT'),
 ('CIVVI_SUPPLY_ON_AIRSTRIP', 'ImprovementType', 'IMPROVEMENT_AIRSTRIP'),
 ('CIVVI_SUPPLY_NOT_SUPPLIED', 'UnitAbilityType', 'ABILITY_CIVVI_SUPPLIED'),
-('CIVVI_SUPPLY_IS_CUT_OFF', 'UnitAbilityType', 'ABILITY_CIVVI_CUT_OFF');
+('CIVVI_SUPPLY_NOT_COAST', 'TerrainType', 'TERRAIN_COAST'), ('CIVVI_SUPPLY_NOT_OCEAN', 'TerrainType', 'TERRAIN_OCEAN');
 
 INSERT INTO RequirementSets (RequirementSetId, RequirementSetType) VALUES
 ('CIVVI_SUPPLY_HORSES_AWAY', 'REQUIREMENTSET_TEST_ANY'),
 ('CIVVI_SUPPLY_RULE_ACTIVE', 'REQUIREMENTSET_TEST_ALL'), ('CIVVI_SUPPLY_UNIT_AWAY', 'REQUIREMENTSET_TEST_ALL'),
-('CIVVI_SUPPLY_COUNTS', 'REQUIREMENTSET_TEST_ALL'),
-('CIVVI_SUPPLY_FULL_FIGHTS', 'REQUIREMENTSET_TEST_ALL'), ('CIVVI_SUPPLY_HALF_FIGHTS', 'REQUIREMENTSET_TEST_ALL'),
+('CIVVI_SUPPLY_HALF_FIGHTS', 'REQUIREMENTSET_TEST_ALL'),
+('CIVVI_SUPPLY_RESTS_ON_LAND', 'REQUIREMENTSET_TEST_ALL'), ('CIVVI_SUPPLY_FOOT_ON_LAND', 'REQUIREMENTSET_TEST_ALL'),
 ('CIVVI_SUPPLY_NEAR_WAGON', 'REQUIREMENTSET_TEST_ALL'), ('CIVVI_SUPPLY_NEAR_BOAT', 'REQUIREMENTSET_TEST_ALL'),
 ('CIVVI_SUPPLY_NEIGHBOR', 'REQUIREMENTSET_TEST_ALL'), ('CIVVI_SUPPLY_ON_BASE', 'REQUIREMENTSET_TEST_ANY');
 INSERT INTO RequirementSetRequirements (RequirementSetId, RequirementId) VALUES
@@ -101,55 +103,70 @@ INSERT INTO RequirementSetRequirements (RequirementSetId, RequirementId) VALUES
 ('CIVVI_SUPPLY_NEIGHBOR', 'CIVVI_SUPPLY_NEXT_TO'),
 ('CIVVI_SUPPLY_ON_BASE', 'CIVVI_SUPPLY_ON_FORT'), ('CIVVI_SUPPLY_ON_BASE', 'CIVVI_SUPPLY_ON_ROMAN_FORT'),
 ('CIVVI_SUPPLY_ON_BASE', 'CIVVI_SUPPLY_ON_AIRSTRIP'),
-('CIVVI_SUPPLY_FULL_FIGHTS', 'CIVVI_SUPPLY_IS_CUT_OFF'),
-('CIVVI_SUPPLY_HALF_FIGHTS', 'CIVVI_SUPPLY_IS_CUT_OFF'), ('CIVVI_SUPPLY_HALF_FIGHTS', 'CIVVI_SUPPLY_NOT_SUPPLIED');
--- Healing: supply counts for exactly the players, times and places where a unit would be cut off.
+('CIVVI_SUPPLY_HALF_FIGHTS', 'CIVVI_SUPPLY_NOT_SUPPLIED'),
+('CIVVI_SUPPLY_RESTS_ON_LAND', 'CIVVI_SUPPLY_NOT_EMBARKED'), ('CIVVI_SUPPLY_RESTS_ON_LAND', 'CIVVI_SUPPLY_NOT_COAST'),
+('CIVVI_SUPPLY_RESTS_ON_LAND', 'CIVVI_SUPPLY_NOT_OCEAN'),
+('CIVVI_SUPPLY_FOOT_ON_LAND', 'CIVVI_SUPPLY_NOT_HORSES');
 INSERT INTO RequirementSetRequirements (RequirementSetId, RequirementId)
-SELECT 'CIVVI_SUPPLY_COUNTS', RequirementId FROM RequirementSetRequirements
-WHERE RequirementSetId IN ('CIVVI_SUPPLY_RULE_ACTIVE', 'CIVVI_SUPPLY_UNIT_AWAY');
--- Fighting: the -10 and what gives it back all ask again where the fight is. In the first real game an Archer inside its own
--- borders had the -10. The likely cause, not proven: the game takes Far from Home off a unit only when it moves, so it stays on
--- a unit that stood still while a city's borders grew around it. No bonus of the game itself hands out an ability by whose
--- land it is. All of them put the question on the strength, as here. Two modders found that the game then looks at the tile
--- being attacked, not at the attacker. So supply gives back only to a unit that has Far from Home. Otherwise a supplied unit
--- at home would get +10 for attacking across its border.
-INSERT INTO RequirementSetRequirements (RequirementSetId, RequirementId)
-SELECT s.Target, r.RequirementId FROM RequirementSetRequirements r,
-  (SELECT 'CIVVI_SUPPLY_FULL_FIGHTS' AS Target UNION SELECT 'CIVVI_SUPPLY_HALF_FIGHTS') s
-WHERE r.RequirementSetId = 'CIVVI_SUPPLY_UNIT_AWAY';
+SELECT 'CIVVI_SUPPLY_HALF_FIGHTS', RequirementId FROM RequirementSetRequirements WHERE RequirementSetId = 'CIVVI_SUPPLY_UNIT_AWAY'
+UNION ALL
+SELECT 'CIVVI_SUPPLY_FOOT_ON_LAND', RequirementId FROM RequirementSetRequirements WHERE RequirementSetId = 'CIVVI_SUPPLY_RESTS_ON_LAND';
 
--- The player sees Far from Home on every unit abroad, and Supplied beside it while supply reaches the unit. Supplied gives
--- back exactly what Far from Home takes. Both
--- come and go as units move, like a Great General's bonus, and several sources do not add up.
+-- How it is built, and why. In the first real game nearly every unit had the -10, at home and next to a Supply Column too.
+-- That version handed out the penalty as an ability by whose land the unit stood on. No bonus of the game does that, and it
+-- did not hold. So now nothing is handed out by place, except by standing near a source:
+-- 1. A human player's land units carry Needs Supply all the time, from the Classical Era on. The sources get their own abilities
+--    at the same moment. Computer players get none of these. (Better Balanced Game starts a rule for all units this way.)
+-- 2. The -10 asks where the fight is, when it happens, like the Digger's bonus and Better Balanced Game's Fascism.
+-- 3. A source hands out Supplied to the units in reach, like a Great General. Supplied gives +10 under exactly the same
+--    conditions as the -10. Whatever the game makes of those conditions, a supplied unit ends at 0.
+-- The fight preview shows both lines for a supplied unit. A single rule, "-10 unless Supplied", would look cleaner, but it needs
+-- a question nobody has been seen using on combat strength: whether a unit has an ability.
+-- Two modders found that the game looks at the tile being attacked, not at the attacker's: an attack from home across the
+-- border counts as abroad.
+
 INSERT INTO UnitAbilities (UnitAbilityType, Name, Description, Inactive, Permanent) VALUES
 ('ABILITY_CIVVI_CUT_OFF', 'LOC_ABILITY_CIVVI_CUT_OFF_NAME', 'LOC_ABILITY_CIVVI_CUT_OFF_DESCRIPTION', 1, 0),
 ('ABILITY_CIVVI_SUPPLIED', 'LOC_ABILITY_CIVVI_SUPPLIED_NAME', 'LOC_ABILITY_CIVVI_SUPPLIED_DESCRIPTION', 1, 0),
 ('ABILITY_CIVVI_HALF_SUPPLIED', 'LOC_ABILITY_CIVVI_HALF_SUPPLIED_NAME', 'LOC_ABILITY_CIVVI_HALF_SUPPLIED_DESCRIPTION', 1, 0),
-('ABILITY_CIVVI_SUPPLY_WAGON', 'LOC_UNIT_CIVVI_SUPPLY_WAGON_NAME', 'LOC_ABILITY_CIVVI_SUPPLY_WAGON_DESCRIPTION', 0, 1),
-('ABILITY_CIVVI_SUPPLY_BOAT', 'LOC_ABILITY_CIVVI_SUPPLY_BOAT_NAME', 'LOC_ABILITY_CIVVI_SUPPLY_BOAT_DESCRIPTION', 0, 1),
-('ABILITY_CIVVI_SUPPLY_TANK', 'LOC_ABILITY_CIVVI_SUPPLY_TANK_NAME', 'LOC_ABILITY_CIVVI_SUPPLY_TANK_DESCRIPTION', 0, 1);
+('ABILITY_CIVVI_SUPPLY_WAGON', 'LOC_UNIT_CIVVI_SUPPLY_WAGON_NAME', 'LOC_ABILITY_CIVVI_SUPPLY_WAGON_DESCRIPTION', 1, 0),
+('ABILITY_CIVVI_SUPPLY_BOAT', 'LOC_ABILITY_CIVVI_SUPPLY_BOAT_NAME', 'LOC_ABILITY_CIVVI_SUPPLY_BOAT_DESCRIPTION', 1, 0),
+('ABILITY_CIVVI_SUPPLY_TANK', 'LOC_ABILITY_CIVVI_SUPPLY_TANK_NAME', 'LOC_ABILITY_CIVVI_SUPPLY_TANK_DESCRIPTION', 1, 0);
 -- No name and no text, so it stays out of the unit panel: every land unit has it.
-INSERT INTO UnitAbilities (UnitAbilityType, Inactive, Permanent) VALUES ('ABILITY_CIVVI_SUPPLY_BASE', 0, 1);
+INSERT INTO UnitAbilities (UnitAbilityType, Inactive, Permanent) VALUES ('ABILITY_CIVVI_SUPPLY_BASE', 1, 0);
 
-INSERT INTO Modifiers (ModifierId, ModifierType, OwnerRequirementSetId, SubjectRequirementSetId, SubjectStackLimit) VALUES
-('CIVVI_SUPPLY_GRANT_CUT_OFF', 'MODIFIER_PLAYER_UNITS_GRANT_ABILITY', 'CIVVI_SUPPLY_RULE_ACTIVE', 'CIVVI_SUPPLY_UNIT_AWAY', NULL),
-('CIVVI_SUPPLY_FROM_WAGON', 'MODIFIER_PLAYER_UNITS_GRANT_ABILITY', NULL, 'CIVVI_SUPPLY_NEAR_WAGON', 1),
-('CIVVI_SUPPLY_FROM_BOAT', 'MODIFIER_PLAYER_UNITS_GRANT_ABILITY', NULL, 'CIVVI_SUPPLY_NEAR_BOAT', 1),
-('CIVVI_SUPPLY_FROM_TANK', 'MODIFIER_PLAYER_UNITS_GRANT_ABILITY', NULL, 'CIVVI_SUPPLY_NEIGHBOR', 1),
+INSERT INTO Modifiers (ModifierId, ModifierType, OwnerRequirementSetId, SubjectRequirementSetId) VALUES
+-- One switch for the whole rule: a human player, from the Classical Era on.
+('CIVVI_SUPPLY_GRANT_CUT_OFF', 'MODIFIER_PLAYER_UNITS_GRANT_ABILITY', 'CIVVI_SUPPLY_RULE_ACTIVE', NULL),
+('CIVVI_SUPPLY_GRANT_WAGON', 'MODIFIER_PLAYER_UNITS_GRANT_ABILITY', 'CIVVI_SUPPLY_RULE_ACTIVE', NULL),
+('CIVVI_SUPPLY_GRANT_BOAT', 'MODIFIER_PLAYER_UNITS_GRANT_ABILITY', 'CIVVI_SUPPLY_RULE_ACTIVE', NULL),
+('CIVVI_SUPPLY_GRANT_TANK', 'MODIFIER_PLAYER_UNITS_GRANT_ABILITY', 'CIVVI_SUPPLY_RULE_ACTIVE', NULL),
+('CIVVI_SUPPLY_GRANT_BASE', 'MODIFIER_PLAYER_UNITS_GRANT_ABILITY', 'CIVVI_SUPPLY_RULE_ACTIVE', NULL),
+-- The sources. No stack limit, as with Great Generals: a unit has Supplied or it does not, so two sources do not add up, and
+-- it keeps Supplied when one of them leaves.
+('CIVVI_SUPPLY_FROM_WAGON', 'MODIFIER_PLAYER_UNITS_GRANT_ABILITY', NULL, 'CIVVI_SUPPLY_NEAR_WAGON'),
+('CIVVI_SUPPLY_FROM_BOAT', 'MODIFIER_PLAYER_UNITS_GRANT_ABILITY', NULL, 'CIVVI_SUPPLY_NEAR_BOAT'),
+('CIVVI_SUPPLY_FROM_TANK', 'MODIFIER_PLAYER_UNITS_GRANT_ABILITY', NULL, 'CIVVI_SUPPLY_NEIGHBOR'),
 -- The unit on the Fort or Airstrip is supplied by the tile. Its neighbors are supplied by the unit, while it stands there.
 -- An empty or enemy-held Fort gives you nothing.
-('CIVVI_SUPPLY_BASE_HOLDER', 'MODIFIER_PLAYER_UNITS_GRANT_ABILITY', NULL, 'CIVVI_SUPPLY_ON_BASE', NULL),
-('CIVVI_SUPPLY_FROM_BASE', 'MODIFIER_PLAYER_UNITS_GRANT_ABILITY', 'CIVVI_SUPPLY_ON_BASE', 'CIVVI_SUPPLY_NEIGHBOR', 1),
-('CIVVI_SUPPLY_CUT_OFF_STRENGTH', 'MODIFIER_UNIT_ADJUST_COMBAT_STRENGTH', NULL, 'CIVVI_SUPPLY_UNIT_AWAY', NULL),
--- These two name the land they work in, so a unit at home never feels them.
-('CIVVI_SUPPLY_CUT_OFF_HEAL_ENEMY', 'MODIFIER_PLAYER_UNIT_ADJUST_HEAL_PER_TURN', NULL, NULL, NULL),
-('CIVVI_SUPPLY_CUT_OFF_HEAL_NEUTRAL', 'MODIFIER_PLAYER_UNIT_ADJUST_HEAL_PER_TURN', NULL, NULL, NULL),
-('CIVVI_SUPPLY_FULL_STRENGTH', 'MODIFIER_UNIT_ADJUST_COMBAT_STRENGTH', NULL, 'CIVVI_SUPPLY_FULL_FIGHTS', NULL),
-('CIVVI_SUPPLY_FULL_HEAL_ENEMY', 'MODIFIER_PLAYER_UNIT_ADJUST_HEAL_PER_TURN', NULL, 'CIVVI_SUPPLY_COUNTS', NULL),
-('CIVVI_SUPPLY_FULL_HEAL_NEUTRAL', 'MODIFIER_PLAYER_UNIT_ADJUST_HEAL_PER_TURN', NULL, 'CIVVI_SUPPLY_COUNTS', NULL),
-('CIVVI_SUPPLY_HALF_STRENGTH', 'MODIFIER_UNIT_ADJUST_COMBAT_STRENGTH', NULL, 'CIVVI_SUPPLY_HALF_FIGHTS', NULL);
+('CIVVI_SUPPLY_BASE_HOLDER', 'MODIFIER_PLAYER_UNITS_GRANT_ABILITY', 'CIVVI_SUPPLY_RULE_ACTIVE', 'CIVVI_SUPPLY_ON_BASE'),
+('CIVVI_SUPPLY_FROM_BASE', 'MODIFIER_PLAYER_UNITS_GRANT_ABILITY', 'CIVVI_SUPPLY_ON_BASE', 'CIVVI_SUPPLY_NEIGHBOR'),
+-- Fighting: the same conditions on both sides.
+('CIVVI_SUPPLY_CUT_OFF_STRENGTH', 'MODIFIER_UNIT_ADJUST_COMBAT_STRENGTH', NULL, 'CIVVI_SUPPLY_UNIT_AWAY'),
+('CIVVI_SUPPLY_FULL_STRENGTH', 'MODIFIER_UNIT_ADJUST_COMBAT_STRENGTH', NULL, 'CIVVI_SUPPLY_UNIT_AWAY'),
+('CIVVI_SUPPLY_HALF_STRENGTH', 'MODIFIER_UNIT_ADJUST_COMBAT_STRENGTH', NULL, 'CIVVI_SUPPLY_HALF_FIGHTS'),
+-- Healing: these name the land they work in, so a unit at home never feels them. Same conditions on both sides again. At sea
+-- a land unit heals nothing anyway, and taking 10 from nothing would hurt it, so the water is excluded twice.
+('CIVVI_SUPPLY_CUT_OFF_HEAL_ENEMY', 'MODIFIER_PLAYER_UNIT_ADJUST_HEAL_PER_TURN', NULL, 'CIVVI_SUPPLY_RESTS_ON_LAND'),
+('CIVVI_SUPPLY_CUT_OFF_HEAL_NEUTRAL', 'MODIFIER_PLAYER_UNIT_ADJUST_HEAL_PER_TURN', NULL, 'CIVVI_SUPPLY_FOOT_ON_LAND'),
+('CIVVI_SUPPLY_FULL_HEAL_ENEMY', 'MODIFIER_PLAYER_UNIT_ADJUST_HEAL_PER_TURN', NULL, 'CIVVI_SUPPLY_RESTS_ON_LAND'),
+('CIVVI_SUPPLY_FULL_HEAL_NEUTRAL', 'MODIFIER_PLAYER_UNIT_ADJUST_HEAL_PER_TURN', NULL, 'CIVVI_SUPPLY_FOOT_ON_LAND');
 INSERT INTO ModifierArguments (ModifierId, Name, Value) VALUES
 ('CIVVI_SUPPLY_GRANT_CUT_OFF', 'AbilityType', 'ABILITY_CIVVI_CUT_OFF'),
+('CIVVI_SUPPLY_GRANT_WAGON', 'AbilityType', 'ABILITY_CIVVI_SUPPLY_WAGON'),
+('CIVVI_SUPPLY_GRANT_BOAT', 'AbilityType', 'ABILITY_CIVVI_SUPPLY_BOAT'),
+('CIVVI_SUPPLY_GRANT_TANK', 'AbilityType', 'ABILITY_CIVVI_SUPPLY_TANK'),
+('CIVVI_SUPPLY_GRANT_BASE', 'AbilityType', 'ABILITY_CIVVI_SUPPLY_BASE'),
 ('CIVVI_SUPPLY_FROM_WAGON', 'AbilityType', 'ABILITY_CIVVI_SUPPLIED'),
 ('CIVVI_SUPPLY_FROM_BOAT', 'AbilityType', 'ABILITY_CIVVI_SUPPLIED'),
 ('CIVVI_SUPPLY_BASE_HOLDER', 'AbilityType', 'ABILITY_CIVVI_SUPPLIED'),
@@ -207,14 +224,16 @@ INSERT INTO UnitAbilityModifiers (UnitAbilityType, ModifierId) VALUES
 ('ABILITY_CIVVI_SUPPLY_BOAT', 'CIVVI_SUPPLY_FROM_BOAT'), ('ABILITY_CIVVI_SUPPLY_TANK', 'CIVVI_SUPPLY_FROM_TANK'),
 ('ABILITY_CIVVI_SUPPLY_BASE', 'CIVVI_SUPPLY_FROM_BASE');
 INSERT INTO TraitModifiers (TraitType, ModifierId) VALUES
-('TRAIT_LEADER_MAJOR_CIV', 'CIVVI_SUPPLY_GRANT_CUT_OFF'), ('TRAIT_LEADER_MAJOR_CIV', 'CIVVI_SUPPLY_BASE_HOLDER'),
+('TRAIT_LEADER_MAJOR_CIV', 'CIVVI_SUPPLY_GRANT_CUT_OFF'), ('TRAIT_LEADER_MAJOR_CIV', 'CIVVI_SUPPLY_GRANT_WAGON'),
+('TRAIT_LEADER_MAJOR_CIV', 'CIVVI_SUPPLY_GRANT_BOAT'), ('TRAIT_LEADER_MAJOR_CIV', 'CIVVI_SUPPLY_GRANT_TANK'),
+('TRAIT_LEADER_MAJOR_CIV', 'CIVVI_SUPPLY_GRANT_BASE'), ('TRAIT_LEADER_MAJOR_CIV', 'CIVVI_SUPPLY_BASE_HOLDER'),
 ('TRAIT_LEADER_MAJOR_CIV', 'CIVVI_SUPPLY_GRANT_FORWARD_BASE');
 
 -- Captured cities, for human players. A garrison holds a city's loyalty: 30 a turn in a city you took (8 from the game while
 -- it is occupied, 22 from here) and 10 in one you founded. The strongest pull of nearby citizens is 20, so a garrisoned
 -- conquest stays yours. The price: until the city is fully loyal, its people fight the garrison. The game never lets an
 -- enemy hit a unit inside a city, so lack of supply has to wear it down. A turn's rest in a city heals 20. Resistance
--- takes that and 20 more, supply gives 15 back, a Medic 10. Alone a unit lasts 5 turns, supplied 20, with a Medic too it holds.
+-- takes that and 20 more, from the Classical Era on, when supply exists too. Supply gives 15 back, a Medic 10. Alone a unit lasts 5 turns, supplied 20, with a Medic too it holds.
 INSERT INTO Types (Type, Kind) VALUES ('ABILITY_CIVVI_RESISTANCE', 'KIND_ABILITY');
 INSERT INTO TypeTags (Type, Tag) VALUES ('ABILITY_CIVVI_RESISTANCE', 'CLASS_CIVVI_FORT_HOLDER');
 INSERT INTO UnitAbilities (UnitAbilityType, Name, Description, Inactive, Permanent) VALUES
@@ -242,7 +261,7 @@ INSERT INTO RequirementSetRequirements (RequirementSetId, RequirementId) VALUES
 INSERT INTO Modifiers (ModifierId, ModifierType, OwnerRequirementSetId, SubjectRequirementSetId) VALUES
 ('CIVVI_SUPPLY_LOYALTY_AT_HOME', 'MODIFIER_PLAYER_CITIES_ADJUST_IDENTITY_PER_TURN', 'CIVVI_SUPPLY_HUMAN_ONLY', 'CIVVI_SUPPLY_GARRISON_AT_HOME'),
 ('CIVVI_SUPPLY_LOYALTY_ABROAD', 'MODIFIER_PLAYER_CITIES_ADJUST_IDENTITY_PER_TURN', 'CIVVI_SUPPLY_HUMAN_ONLY', 'CIVVI_SUPPLY_GARRISON_ABROAD'),
-('CIVVI_SUPPLY_CITIES_RESIST', 'MODIFIER_PLAYER_CITIES_ATTACH_MODIFIER', 'CIVVI_SUPPLY_HUMAN_ONLY', 'CIVVI_SUPPLY_CITY_RESISTS'),
+('CIVVI_SUPPLY_CITIES_RESIST', 'MODIFIER_PLAYER_CITIES_ATTACH_MODIFIER', 'CIVVI_SUPPLY_RULE_ACTIVE', 'CIVVI_SUPPLY_CITY_RESISTS'),
 ('CIVVI_SUPPLY_GRANT_RESISTANCE', 'MODIFIER_PLAYER_UNITS_GRANT_ABILITY', NULL, 'CIVVI_SUPPLY_IS_GARRISON'),
 ('CIVVI_SUPPLY_RESISTANCE_DAMAGE', 'MODIFIER_PLAYER_UNIT_ADJUST_HEAL_PER_TURN', NULL, NULL),
 ('CIVVI_SUPPLY_RESISTANCE_RELIEF', 'MODIFIER_PLAYER_UNIT_ADJUST_HEAL_PER_TURN', NULL, 'CIVVI_SUPPLY_RESISTED');

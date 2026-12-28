@@ -18,8 +18,8 @@
 - **Ambushes.** Foot soldiers from before gunpowder see only 1 tile, and infantry in the woods stays hidden until an enemy is next to it. Send Scouts ahead, or walk into a trap.
 - **Raids and forward bases.** Kills in the field pay science and culture, and pillaging takes less time, so riders can burn a tile and get away. One Builder charge raises a fort far from home. You can fight from early on without needing to take a city.
 - **The Militia.** Turn a citizen into a guard. It is cheap and weak, but no enemy can pillage next to it, so a quiet frontier costs you people instead of soldiers.
-- **New ways to fight.** Merge units into corps and armies early, lead with a Commander, bring Field Medics, and keep a garrison supplied in every city you capture.
-- **A job for every unit.** Light cavalry needs supply only in enemy land, so it roams the middle and hunts Supply Columns and caravans. Forts stop cavalry, siege breaks forts, and Scouts see the furthest, spot hidden troops and can take on barbarians.
+- **New ways to fight.** Merge units into corps and armies early, lead with a Commander who can win over barbarians, bring Field Medics, and keep a garrison supplied in every city you capture.
+- **A job for every unit.** Light cavalry needs supply only in enemy land, so it roams the middle and hunts Supply Columns and caravans. Spears hit cavalry harder than before, forts slow it down, siege breaks forts, and Scouts see the furthest, spot hidden troops and can take on barbarians.
 - **Spies and hired armies.** Spies arrive in the Medieval Era, and a skilled one is far more likely to succeed, though a capital is a hard target. The suzerain of a city-state hires its army for about half the gold. The World Congress is gone, so no votes interrupt the war.
 - **Computer players worth courting.** They expand, scout and trade more, start neutral toward both of you, and strike when you leave a city open.
 - **Tools for the two of you.** Lobby settings filled in for two rivals, the worth of each policy card when you hover over it, and a small test map to try the war rules in about ten turns.

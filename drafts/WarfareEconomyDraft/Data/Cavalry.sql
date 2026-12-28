@@ -1,3 +1,9 @@
+-- Spears against horses: every anti-cavalry unit, from the Spearman to the Modern AT Crew, gets +14 against cavalry instead of
+-- +10. That is 17% more damage dealt and 15% less taken, in every era, against tanks and helicopters too. A home army that is
+-- one quarter spears now stops an army of nothing but Horsemen, which won four fights in ten before. Three Horsemen still ride
+-- down a lone Spearman, but each loses half its health doing it. Text/Cavalry.xml says the new number.
+UPDATE ModifierArguments SET Value = '14' WHERE ModifierId = 'ANTI_CAVALRY_COMBAT_BONUS' AND Name = 'Amount';
+
 -- 15. Cavalry raids: mounted units get -5 when they attack cities, encampments and units in forts.
 -- Mounted means light and heavy cavalry from before the Modern Era. Tanks and helicopters are exempt.
 INSERT INTO Tags (Tag, Vocabulary) VALUES ('CLASS_CIVVI_MOUNTED', 'ABILITY_CLASS');

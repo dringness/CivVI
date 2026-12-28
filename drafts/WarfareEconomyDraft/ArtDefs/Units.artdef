@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<!-- New units that borrow the game's own models by name: Horseman for the Commander, Trader for the Supply Column, the infantry of each era for the Militia. A name that ends in an era is the look from that era on, the way the game does it for its Builder and Trader. No art files. DoNotDisplayCharges is true for the Militia: otherwise the game shows one figure per build charge left, as for the Builder, and the Militia has one charge. -->
+<!-- New units that borrow the game's own models by name: Horseman for the Commander, Trader for the Supply Column, the infantry of each era for the Militia. A name that ends in an era is the look from that era on, the way the game does it for its Builder and Trader. No art files. DoNotDisplayCharges is true for the Militia and the Commander: otherwise the game shows one figure per charge left, as for the Builder. -->
 <AssetObjects..ArtDefSet>
 	<m_Version>
 		<major>4</major>
@@ -48,7 +48,7 @@
 							<m_ParamName text="EmbarkedUnit"/>
 						</Element>
 						<Element class="AssetObjects..BoolValue">
-							<m_bValue>false</m_bValue>
+							<m_bValue>true</m_bValue>
 							<m_ParamName text="DoNotDisplayCharges"/>
 						</Element>
 						<Element class="AssetObjects..ArtDefReferenceValue">
