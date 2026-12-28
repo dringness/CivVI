@@ -262,7 +262,6 @@ curl -fsSL https://raw.githubusercontent.com/dringness/CivVI/main/install.sh | b
 ```
 
 - **The two games go out of sync:** write down the turn and what each player had just done. Copy the `Logs` folder on both Macs before you restart. Compare match codes, then try again without our mods.
-- **No logo on the main menu:** our gold crest should be there. Turn Start Screen Crest off to get the game's own logo back. It has no effect on games.
 - **The game misbehaves in the reports or government screen:** turn Policy Card Values off first, then Better Report Screen.
 - **Where are my backups?** In `CivVI-2P-installer/backups`, beside the Mods folder. The installer never touches your saves.
 

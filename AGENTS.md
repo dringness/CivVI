@@ -54,7 +54,6 @@ Our mods in `drafts/`:
 | `SharperAI` | Six groups of changes to the computer players, each with an option, version 0.5 |
 | `TwoPlayerPreset` | Lobby defaults for two rivals |
 | `PolicyCardValues` | Interface only. Shows a policy card's worth on hover, using Better Report Screen's calculation |
-| `StartScreenCrest` | Main menu only. Our gold crest in place of the game's logo, through the `Logos` table, no script |
 | `BorderWar` | A small fixed map for testing the war rules quickly |
 
 ## Working rules
@@ -195,7 +194,7 @@ We know of no complete official reference. These facts come from the data of gam
 ### First game session
 
 1. Run the install line, and note the `Mods` folder and match code it prints.
-2. Under **Additional Content**, **Mods**, look for the three outside mods and our seven. If they are missing, uninstall and [use the other folder](docs/players.md#help), then fix `find_mods_dir` in `install.sh`.
+2. Under **Additional Content**, **Mods**, look for the three outside mods and our six. If they are missing, uninstall and [use the other folder](docs/players.md#help), then fix `find_mods_dir` in `install.sh`.
 3. Enable the three outside mods only. Play 10 turns with Gathering Storm rules, save, quit to the desktop and load the save.
 4. Read `Modding.log` and `Database.log` for errors, and record the result here.
 
@@ -240,7 +239,6 @@ We know of no complete official reference. These facts come from the data of gam
 | Border War | About 18 starting units fit. Tiles placed before anyone owns them work, the fort too. The capital can buy a ship on its lake. The camp counts for the Commander | Lower the numbers in `Data/Start.sql`, or set Ready-made Tiles to Off |
 | Preset | Restore Defaults shows five players, Dynamic turns and 250 turns | |
 | Policy Card Values | The value matches the Policies tab. It assumes the game builds cards with `RealizePolicyCard` | It does nothing and writes a line to `Lua.log` |
-| Start Screen Crest | The crest replaces the game's logo on the main menu, about 300 pixels wide, over the usual background movie. If not, restart the game once. One modder reports that Macs ignore loose `.dds` pictures | The logo is blank or unchanged. Pack the picture as a `.blp` with the Windows modding tools, or delete the mod |
 | Sharper AI | No first impression in the relationship panel. No launches on Build Only | |
 
 ### Online

@@ -19,7 +19,7 @@
 - **A job for every unit.** Light cavalry needs no supply, so it hunts Supply Columns and caravans. Forts stop cavalry, siege breaks forts, and Scouts see further and can take on barbarians.
 - **Spies and hired armies.** Spies arrive in the Medieval Era, and a skilled one is far more likely to succeed, though a capital is a hard target. The suzerain of a city-state hires its army for about half the gold. The World Congress is gone, so no votes interrupt the war.
 - **Computer players worth courting.** They expand, scout and trade more, start neutral toward both of you, and strike when you leave a city open.
-- **Tools for the two of you.** Lobby settings filled in for two rivals, the worth of each policy card when you hover over it, a small test map to try the war rules in about ten turns, and our gold crest on the main menu.
+- **Tools for the two of you.** Lobby settings filled in for two rivals, the worth of each policy card when you hover over it, and a small test map to try the war rules in about ten turns.
 
 ## What the other mods do
 
