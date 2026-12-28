@@ -112,12 +112,22 @@ local function StampImprovements()
 	end)
 end
 
+-- No other map script we found asks a player's setup entry whether it is human, so a game that lacks the question
+-- there must not stop the map. The player itself is asked too. The answer is the same on every computer.
+local function IsHuman(id)
+	for _, who in ipairs({ PlayerConfigurations[id], Players[id] }) do
+		local ok, human = pcall(function() return who:IsHuman() end)
+		if ok and human then return true end
+	end
+	return false
+end
+
 local function StampPlayers()
 	local humans, computers, others = {}, {}, {}
 	for _, id in ipairs(PlayerManager.GetAliveMajorIDs()) do
 		local config = PlayerConfigurations[id]
 		if config:GetLeaderTypeName() == "LEADER_SPECTATOR" then others[#others + 1] = id
-		elseif config:IsHuman() then humans[#humans + 1] = id
+		elseif IsHuman(id) then humans[#humans + 1] = id
 		else computers[#computers + 1] = id end
 	end
 	for _, id in ipairs(computers) do humans[#humans + 1] = id end -- alone, you face the computer
