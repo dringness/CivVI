@@ -17,7 +17,7 @@ Before each game, agree which parts are on. For pictures and boards to try each 
 
 - **Neutral land** is unowned land, and the land of anyone you are at peace with. Unowned land has almost no farms, so bring a wagon.
 - **Never hungry:** units in your own land, Scouts and other recon units, and units at sea. Computer players and barbarians are exempt. The land of allies, and of city-states you are suzerain of, should be safe too, but that needs a test in the game.
-- **Barbarian camps:** clearing one from the Classical Era on means fighting at -5 without a wagon.
+- **Barbarians:** with Weaker Barbarians on, a hungry unit gets +5 against them, which cancels hunger's -5. It still doesn't heal without food.
 
 - **Supply Wagon:** comes with The Wheel and costs 80 production and 1 population. It feeds its own tile and the 6 around it. It can't fight, and **an enemy can capture it and use it**, so escort it.
 - **Medic:** comes with the **Military Training** civic. Link one to a unit so they move together. Two Medics don't add up.
@@ -42,13 +42,19 @@ A Medic heals 10 more once you have Military Science.
 
 | Unit | What changed |
 | --- | --- |
-| Scouts | See 3 tiles, up from 2 |
+| Scouts | See 3 tiles, up from 2. Fight barbarians at +10, so a Scout is an even match for a barbarian Warrior |
 | Spearmen | Cost 50 production, down from 65 |
 | Cavalry | 5 weaker when attacking cities, encampments and units in forts |
 | Siege units | Hit units in forts at full strength, without the usual -17 against units |
 | Melee attackers | Flanking gives 3 strength for each other friendly unit next to the target, up from 2. Needs Military Tradition |
 
 In short: forts stop cavalry, siege breaks forts, and cavalry runs down siege in the open.
+
+## Barbarians (Game 1)
+
+- Every unit fights them at **+5**, and Scouts and other recon units at **+10**. City-states and computer players get this too. The Discipline card adds its own bonus on top.
+- They learn a technology only when **every** major civilization knows it, up from half. The slowest player sets their pace.
+- Their Spearmen, galleys and mounted raiders still come early, and they attack cities at full strength.
 
 ## War Caravans (Game 2)
 

@@ -2,8 +2,8 @@
 <Mod id="19838545-50bd-4edd-9ae8-a2e865b6784b" version="1">
   <Properties>
     <Name>Warfare and Economy (draft)</Name>
-    <Teaser>Nineteen switchable warfare and economy mechanics</Teaser>
-    <Description>Airlift, radar, early corps and armies, food supply, commerce raiding, war caravans, pontoon bridges, field medics, early forts, pillaging, clearer unit roles and a Commander. Each has its own option in game setup. Untested draft.</Description>
+    <Teaser>Twenty switchable warfare and economy mechanics</Teaser>
+    <Description>Airlift, radar, early corps and armies, food supply, commerce raiding, war caravans, pontoon bridges, field medics, early forts, pillaging, clearer unit roles, a Commander and weaker barbarians. Each has its own option in game setup. Untested draft.</Description>
     <Authors>CivVI contributors</Authors>
     <CompatibleVersions>2.0</CompatibleVersions>
     <AffectsSavedGames>1</AffectsSavedGames>
@@ -140,6 +140,14 @@
         <Value>1</Value>
       </ConfigurationValueMatches>
     </Criteria>
+    <Criteria id="WE_Barbarians">
+      <RuleSetInUse>RULESET_EXPANSION_2</RuleSetInUse>
+      <ConfigurationValueMatches>
+        <Group>Game</Group>
+        <ConfigurationId>CIVVI_WE_BARBARIANS</ConfigurationId>
+        <Value>1</Value>
+      </ConfigurationValueMatches>
+    </Criteria>
     <Criteria id="WE_SiegeWorks">
       <RuleSetInUse>RULESET_EXPANSION_2</RuleSetInUse>
       <ConfigurationValueMatches>
@@ -273,6 +281,11 @@
       <Criteria>WE_Commander</Criteria>
       <File>Data/Commander.sql</File>
     </UpdateDatabase>
+    <UpdateDatabase id="WE_Barbarians_Data">
+      <Properties><LoadOrder>300000000</LoadOrder></Properties>
+      <Criteria>WE_Barbarians</Criteria>
+      <File>Data/Barbarians.sql</File>
+    </UpdateDatabase>
     <UpdateIcons id="WE_Commander_Icons">
       <Properties><LoadOrder>300000000</LoadOrder></Properties>
       <Criteria>WE_Commander</Criteria>
@@ -333,6 +346,7 @@
     <File>Data/SiegeForts.sql</File>
     <File>Data/Commander.sql</File>
     <File>Data/CommanderIcons.xml</File>
+    <File>Data/Barbarians.sql</File>
     <File>WarfareEconomyDraft.dep</File>
     <File>ArtDefs/Units.artdef</File>
     <File>Data/SiegeWorks.sql</File>

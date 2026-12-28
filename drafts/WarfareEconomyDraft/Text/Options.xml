@@ -37,6 +37,8 @@
     <Row Tag="LOC_CIVVI_WE_SIEGE_DESC" Language="en_US"><Text>Siege units hit units in forts at full strength. Their usual -17 Combat Strength against units does not count there.</Text></Row>
     <Row Tag="LOC_CIVVI_WE_COMMANDER_NAME" Language="en_US"><Text>Commander</Text></Row>
     <Row Tag="LOC_CIVVI_WE_COMMANDER_DESC" Language="en_US"><Text>Adds the Commander, trained in a city with an Armory. It fights and moves like the light cavalry of its era, gives land units within 2 tiles +3 Combat Strength, and recruits infantry the first time it reaches a barbarian camp in each era.</Text></Row>
+    <Row Tag="LOC_CIVVI_WE_BARBARIANS_NAME" Language="en_US"><Text>Weaker Barbarians</Text></Row>
+    <Row Tag="LOC_CIVVI_WE_BARBARIANS_DESC" Language="en_US"><Text>All units fight Barbarians at +5 Combat Strength, and recon units at +10. Barbarians learn a technology only when every major civilization knows it, up from half of them.</Text></Row>
     <Row Tag="LOC_CIVVI_WE_SIEGEWORKS_NAME" Language="en_US"><Text>Field Siege Works</Text></Row>
     <Row Tag="LOC_CIVVI_WE_SIEGEWORKS_DESC" Language="en_US"><Text>Experiment. Military Engineers can build one Battering Ram and one Siege Tower from Woods outside your territory, for one build charge each. Choose them as promotions while the engineer stands in the Woods.</Text></Row>
     <Row Tag="LOC_CIVVI_WE_MEDIC_DAMAGE_NAME" Language="en_US"><Text>Medics Share Damage</Text></Row>
