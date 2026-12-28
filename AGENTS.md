@@ -51,7 +51,7 @@ Our mods in `drafts/`:
 | --- | --- |
 | `WarfareEconomyDraft` | Supply and the rules around it, one data file each, behind four options |
 | `Rivals1v1` | The Rivals map type, version 0.8 |
-| `SharperAI` | Six groups of changes to the computer players, each with an option, version 0.4 |
+| `SharperAI` | Six groups of changes to the computer players, each with an option, version 0.5 |
 | `TwoPlayerPreset` | Lobby defaults for two rivals |
 | `PolicyCardValues` | Interface only. Shows a policy card's worth on hover, using Better Report Screen's calculation |
 | `BorderWar` | A small fixed map for testing the war rules quickly |
@@ -102,7 +102,7 @@ If step 3, 4 or 5 fails, fix that before anything else.
 | Cheap Spearmen | Two of them stopped an attack that cost 1.5 times as much |
 | The Supply Column's population cost | The column is now needed for every invasion, and losing it is cost enough |
 
-**Parked or dropped:** rams and siege towers built in woods (in the history before version 0.10.0), medics sharing their unit's damage (needs a script), winning by taking the rival's capital, two combat units per tile (needs scripts, high desync risk), radar markers and naval blockades (need scripts), and Extended Policy Cards (Steam only, no license). Later ideas: City Lights (Steam 2190389813, no license found, test it alone first), a faster finish through Better Balanced Game's own victory settings, and removing the World Congress.
+**Parked or dropped:** rams and siege towers built in woods (in the history before version 0.10.0), medics sharing their unit's damage (needs a script), winning by taking the rival's capital, two combat units per tile (needs scripts, high desync risk), radar markers and naval blockades (need scripts), and Extended Policy Cards (Steam only, no license). Later ideas: City Lights (Steam 2190389813, no license found, test it alone first), a faster finish through Better Balanced Game's own victory settings.
 
 ## How the rules work
 
@@ -116,6 +116,9 @@ Numbers for players are in `docs/players.md`. This is what the files don't tell 
 - **Unit pictures** are the game's own, linked by name in the `Icons.xml` files. The game asks for the unit panel's picture by civilization, so each unit needs one link per group of civilizations.
 - **The Supply Column's price** rises with the game to stay near half a unit. At a flat price, late spares would be nearly free and catching one wouldn't matter.
 - **Captured cities:** a garrison gives 30 loyalty a turn while the city is occupied, 8 of it from the game and 22 from us. Units inside a city can't be attacked, so resistance is what wears down one without supply. It takes away the 20 that resting in a city heals and 20 more, supply gives 15 back and a Medic 10. **It relies on negative healing doing damage, which only one modder's post supports.** Horsemen and Scouts can't be supplied there.
+- **World Congress** (`Data/Congress.sql`): the owner wants it gone. It uses the switch of the game's own scenarios, plus a start era that never comes. Emergencies, aid requests and scored competitions go with it. Diplomatic Favor stays and can be traded.
+- **Spies** (`Data/Spies.sql`): a mission succeeds when three dice reach a target, and each level lowers that target by 2 instead of 1. A new spy keeps the usual odds. A major player's capital counts as 2 levels harder, which doubles too. Gain Sources gives 1 level, worth the same as the old 2. The later spy slots keep their dates, so everyone can have one more spy.
+- **City-state armies** (`Data/Levy.sql`): hiring costs 12% of the units' purchase price instead of 25%. Discounts from leaders and policies still apply on top.
 - **Raid rewards** count only between human players, so nobody farms the computer players. The size of a pillaging payout belongs to the raider and can't depend on the victim, so it stays the same for everyone.
 - **Militia** (`Data/Militia.sql`): the owner chose that the citizen never returns to the city, and that it can build and repair in exchange. It stops small raids and nothing bigger: with the army away, 2 Militia about halve what 2 or 3 Horsemen cost you in simulations. The rising price, no zone of control and no corps keep a crowd from paying off. It has no `UnitAiInfos` on purpose, because computer players would trade growth for units they use badly. **The block takes the pillage order away from a unit, a switch that no mod we found has used on pillaging.**
 - **Corps and armies:** a merged unit has one health bar, so +11 and +17 are where it breaks even with two and three single units in simulations. Shaka and Spain get the same date as everyone and lose their head start.
@@ -154,7 +157,7 @@ Numbers for players are in `docs/players.md`. This is what the files don't tell 
 ### Sharper AI
 
 - Data only, with no resource bonuses. The lobby's difficulty setting makes the computer players stronger: humans on Prince, computer players on Immortal.
-- **Nuclear weapons:** Build Only is the default, because "only after being nuked" needs a script. Retaliation is unproven, and it needs the World Congress.
+- **Nuclear weapons:** Build Only is the default, because "only after being nuked" needs a script. Retaliation is unproven, and it does nothing while the World Congress is off, because it waits for a Nuclear Emergency.
 - **Diplomacy:** the random first impression and the difficulty penalty are removed. Friendship needs an opinion of 5, an alliance 15 and Civil Service.
 - **Opportunism:** a target's score falls with the strength of the units within 3 tiles. Both the base score and that penalty are raised by 40%.
 - Run only one AI mod at a time. Real Strategy is the alternative to compare against.
@@ -162,7 +165,7 @@ Numbers for players are in `docs/players.md`. This is what the files don't tell 
 ### Two Player Preset
 
 - Leave numbers in `preset.sql` unquoted. The lobby compares defaults by type, so `'3'` does not match 3.
-- It sets a 250 turn limit, because Better Balanced Game's Custom victory setting would make it 500. Diplomatic victory is off, because computer votes would help pick the winner.
+- It sets a 250 turn limit, because Better Balanced Game's Custom victory setting would make it 500. Diplomatic victory is off and must stay off: without the World Congress nobody can reach it.
 
 ## How Civ VI mods work
 
@@ -224,6 +227,13 @@ We know of no complete official reference. These facts come from the data of gam
 | Fort combat | A Catapult shows -17 for the defender, a Horseman +5, and nothing on open ground | Use `UNIT_IS_OCCUPYING_DEFENSE_IMPROVEMENT` instead |
 | Commander | Stats rise at Castles, Military Science, Combustion and Composites. One recruit per era, also after a reload | Mongolia's capture effect is the fallback |
 | Barbarians | A Warrior shows +5, and 5 more from the Classical Era. A Scout shows another +5. Their Archers appear at some point | Lower `BARBARIAN_TECH_PERCENT` to 80 |
+| **World Congress, early** | Play or autoplay 30 turns past the start of the Medieval Era. No Congress button or tab, no session, no vote. Capturing a city-state calls no emergency. The government and great people screens still work | A session starts or the turn hangs: turn off Diplomacy and Late Game |
+| Diplomatic Favor | Still shows and can be traded with computer players. Note whether selling it brings in too much gold | |
+| City-state army | The suzerain's hiring price is about half with Diplomacy and Late Game on. Hired units need supply abroad. For Hungary, Sumer and the Foreign Ministry it costs next to nothing | |
+| Spies | Civil Service allows one, at about 145 production in the Medieval Era. Diplomatic Service allows a second | |
+| **Spy odds, early** | The mission list shows about 50% for Siphon Funds and 38% for Steal Tech Boost at level 1, then 74% and 63% at level 2 | At 63% and 50%, `LevelProbChange` does nothing. Take the line out |
+| Spies in a capital | About 9% and 5% at level 1, 26% and 16% at level 2. Nothing changes in a city-state | At 26% and 16% on level 1, raise the Amount to 4 |
+| Gain Sources | Says 1 level. Afterwards a new spy shows about 74% for Siphon Funds | |
 | Airlift | Works before Rapid Deployment | The rule is in the game's code. Drop it |
 | Rivals | Loads in a bearable time, and `Lua.log` shows `RIVALS fairness` lines ending in `ok`, the same on both Macs | |
 | Border War | About 18 starting units fit. Tiles placed before anyone owns them work, the fort too. The capital can buy a ship on its lake. The camp counts for the Commander | Lower the numbers in `Data/Start.sql`, or set Ready-made Tiles to Off |

@@ -2,7 +2,7 @@
 
 **Everything on this page is ideation and not due for implementation.** Nothing here is built, decided or scheduled. Don't start on any of it without the owner's go.
 
-All four are new units meant for two people trying to outthink each other.
+The four units are meant for two people trying to outthink each other. A smaller note is at the end.
 
 ## The Ambusher
 
@@ -53,3 +53,7 @@ It looks exactly like a Supply Column to your rival, costs very little and suppl
 **Why it fits:** hunting columns is a main plan in this mod, so a false one makes the hunter think twice. It looks like the simplest of the four to make.
 
 **Unchecked:** nobody has looked at the game's data for this, including whether the rival can tell the two apart by name, icon or ability text.
+
+## Smaller note: spies in a capital
+
+A Listening Post always succeeds, even in a capital, while every other mission there is hard. Making it able to fail in a capital needs a script, so it stays as it is.

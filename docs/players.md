@@ -25,7 +25,7 @@ Four options cover our rules of war and trade. All start on. In the end they bec
 | **Supply** | Supply, the Supply Column, Medics, forts, garrisons in captured cities, the Commander |
 | **Caravans and Raids** | Pay by distance, extra routes, rewards for raiding your rival, pillaging, cheap repairs, the Militia |
 | **Combat** | Corps and armies, flanking, Scouts, cavalry, siege, barbarians |
-| **Late Game** | Airlift, radar |
+| **Diplomacy and Late Game** | No World Congress, city-state armies, spies, airlift, radar |
 
 Sharper AI adds six more for the computer players. Leave them as they are.
 
@@ -60,7 +60,7 @@ One player does this first. Allow about an hour.
 
 - **Mods:** the three above, Two Player Preset, Rivals 1v1 Map, Warfare and Economy.
 - **Setup:** map **Rivals (1v1)**, size **Small**, two humans and three computer players, **Online** speed, all game modes off. **Restore Defaults** fills in most of this.
-- **Options:** Supply and Combat **on**. Caravans and Raids and Late Game **off**.
+- **Options:** Supply and Combat **on**. Caravans and Raids, and Diplomacy and Late Game, **off**.
 
 **Around turn 20, test the connection.** Save, both leave, load the save and play on. Then one player disconnects and rejoins.
 
@@ -90,7 +90,12 @@ Watch for:
 
 ### 4. Later
 
-Turn on **Late Game**, and enable the mod Policy Card Values. Airlift and radar are on trial, so note whether each is worth having.
+Turn on **Diplomacy and Late Game**, and enable the mod Policy Card Values.
+
+- **Test the World Congress first.** Play 30 turns past the start of the Medieval Era. No Congress button, session or vote should appear. If one does, or a turn hangs, turn the option off.
+- **Then test the spies.** In the mission list, does the chance of success jump when a spy gains a level? Is it far lower in a capital?
+- Is hiring a city-state's army worth the gold? Can you sell Diplomatic Favor for too much?
+- Airlift and radar are on trial, so note whether each is worth having.
 
 ### What to write down
 
@@ -206,6 +211,21 @@ A citizen takes up arms to keep raiders off your land. It is a new unit, there f
 - **It stands up to light cavalry,** at +15 in your own land. Every enemy it kills there pays gold equal to twice that unit's strength, and half that on Online speed.
 - **It is weak otherwise:** 10 strength at first, then 15 below the infantry you know. It can't form a corps, and armies walk past it. Infantry, archers and Knights beat it, and so does a raid on two sides at once.
 - **It can work.** It has one build charge. While it keeps the charge it repairs pillaged tiles for free. Spend the charge on a fort and it can only fight.
+
+### City-states, spies and diplomacy
+
+- **There is no World Congress,** and no votes, emergencies or scored competitions. Leave Diplomatic Victory off, because nobody can reach it. You can still trade Diplomatic Favor.
+- **Hire an army for half price.** The suzerain of a city-state, with at least 3 envoys and more than anyone else, pays about half the usual gold for its units. Abroad they need supply like your own.
+- **Your first spy comes with Civil Service** in the Medieval Era. Spies cost half the production, about 145 at that point.
+- **A spy's level counts double.** Example chances in an ordinary city:
+
+| Mission | Level 1 | Level 2 | Level 3 | Level 4 |
+| --- | --- | --- | --- | --- |
+| Siphon Funds | 50% | 74% | 91% | 91% |
+| Steal Tech Boost | 38% | 63% | 84% | 91% |
+
+- **Capitals are hard targets.** Enemy spies work there as if they were 2 levels lower: a new spy has about a 9% chance to siphon funds. Listening posts always succeed, in a capital too.
+- **Gain Sources** gives 1 level instead of 2, worth the same as before.
 
 ### Late game
 
