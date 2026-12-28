@@ -9,7 +9,7 @@ Each mechanic has its own on/off option in game setup. All are on by default exc
 | Airlift with Advanced Flight | `Data/Airlift.sql` | Airlift asks for Advanced Flight. Airports are still needed. |
 | Radar | `Data/Radar.sql` | +2 sight for major warships, carriers and anti-air units with Radio. Carriers and Missile Cruisers detect submarines. |
 | Early Corps and Armies | `Data/Merging.sql` | Corps at Exploration, armies at Scorched Earth. |
-| Food Supply | `Data/FoodSupply.sql`, `Data/FoodSupplyIcons.xml`, `ArtDefs/Units.artdef` | From the Classical Era, human land units in enemy territory lose their free healing and get -5, unless a Farm or a Supply Wagon is on their tile or next to it. Adds the Supply Wagon (The Wheel, 80 production, 1 population, civilian, can be captured). Computer players are exempt. |
+| Food Supply | `Data/FoodSupply.sql`, `Data/FoodSupplyIcons.xml`, `ArtDefs/Units.artdef` | From the Classical Era, human land units in enemy or neutral territory lose their free healing and get -5, unless a Farm or a Supply Wagon is on their tile or next to it. Recon units and units at sea never go hungry. Adds the Supply Wagon (The Wheel, 80 production, 1 population, civilian, can be captured). Computer players are exempt. |
 | Commerce Raiding | `Data/CommerceRaiding.sql` | +3 Gold on foreign routes, +50% plunder for naval raiders and light cavalry. |
 | War Caravans | `Data/WarCaravans.sql` | Routes into a distant city (10+ tiles from the capital) pay production to both ends. Other cities than the capital lose 15% production from the Classical Era at 5 population (humans only). Half-cost traders, 3 extra routes, bigger plunder. |
 | Caravans Haul Ore | `Data/CaravanOre.sql`, `Data/CaravanOreRates.sql` | Distant mines fill the stockpile only while a trader built in the capital is within 3 tiles of their city. Traders cannot move to another city. Humans only, except that every mine gives 2 a turn for all players. |
@@ -38,12 +38,12 @@ Each mechanic has its own on/off option in game setup. All are on by default exc
 
 1. The nineteen options appear in game setup, and turning one off removes its effect. In a lobby, both players see the host's choice.
 2. Airlift works before Rapid Deployment. If it does not, the rule is in the game's code and needs a script. The in-game help still names Rapid Deployment.
-3. Food Supply: in the Classical Era, a human land unit deep in enemy territory shows Hungry, heals 0 and gets -5 in the combat preview. It loses Hungry on or next to a Farm, next to a Supply Wagon, and in unowned land. It still heals with a Medic. Before the Classical Era, nothing happens.
+3. Food Supply: in the Classical Era, a human land unit in unowned land, and one deep in enemy territory, show Hungry, heal 0 and get -5 in the combat preview. They lose Hungry on or next to a Farm, next to a Supply Wagon, and in your own land. A Scout and an embarked unit never show it. Then stand in an ally's land and in the land of a city-state you are suzerain of: the unit should be fed. If it is Hungry there, the game's friendly-land check covers only your own land. It still heals with a Medic. Before the Classical Era, nothing happens.
 4. With Food Supply on, one player drops out so the computer takes the seat, then rejoins. Check for a desync, because the rule depends on who is human.
 5. Radar adds 2 sight only after Radio. Note whether aircraft on a tile become visible.
 6. The 50% plunder bonus: note whether it also applies to pillaging tiles.
 7. Bridges: run the six checks in the "Pontoon bridges" section of the plan.
-8. Medics: a resting unit in enemy territory heals 5 next to a Medic and 10 on its tile with Food Supply on and no food nearby. Two Medics do not add up. Rams and siege towers can still be built once Medics unlock.
+8. Medics: a resting unit in enemy or unowned territory heals 5 next to a Medic and 10 on its tile with Food Supply on and no food nearby. Two Medics do not add up. Rams and siege towers can still be built once Medics unlock.
 9. An AI attack on a walled city in the Classical or Medieval Era: count Medics against rams and siege towers.
 10. Pillage a pasture (health) and a quarry (gold), and note the amounts.
 11. Medics Share Damage, tested last: the Medic loses the same health as its unit when attacking and defending, dies at 0, and is handled when its unit advances or dies. Then save, reload and rejoin, and check for a desync.

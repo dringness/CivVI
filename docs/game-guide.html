@@ -132,16 +132,18 @@ footer{font-size:15px;color:var(--soft)}
 <div class="bd"><svg class="brd" id="foodB" role="group" aria-label="Food supply board"></svg>
 <div class="seg" id="foodSeg" role="group" aria-label="Piece to move"></div></div>
 <div class="tx">
-<h2>Armies go hungry in enemy land</h2>
-<p>From the Classical Era, your land units need food in enemy territory: a <b>Farm</b> or a <b>Supply Wagon</b> on their tile or next to it. Pick a piece, then tap a tile to move it.</p>
+<h2>Armies go hungry away from home</h2>
+<p>From the Classical Era, your land units need food in enemy and neutral land: a <b>Farm</b> or a <b>Supply Wagon</b> on their tile or next to it. Pick a piece, then tap a tile to move it.</p>
 <div class="read" id="foodOut" aria-live="polite" style="min-height:150px"></div>
 <ul>
 <li><b>Supply Wagon:</b> unlocks with The Wheel. 80 production and 1 population, moves 2 tiles, cannot fight. It feeds its own tile and the 6 around it.</li>
 <li><b>It can be stolen.</b> An enemy who reaches your wagon captures it and can use it.</li>
 <li><b>Cavalry raids</b> outrun wagons, but can hop from farm to farm.</li>
-<li>Your own, neutral and unowned land is always safe. Computer players never go hungry.</li>
+<li><b>Neutral land</b> is unowned land, and the land of anyone you are at peace with. Unowned land has almost no farms, so bring a wagon, also to clear barbarian camps.</li>
+<li><b>Forts outside your borders</b> need a wagon. Hunger’s −5 outweighs the fort’s +4.</li>
+<li><b>Never hungry:</b> units in your own land, Scouts, units at sea, computer players and barbarians.</li>
 </ul>
-<p class="prove"><b>Still to prove:</b> the wagon shows its model. A burned farm probably still feeds units, because the game's data can't tell the difference.</p>
+<p class="prove"><b>Still to prove:</b> the land of allies and of city-states you are suzerain of should be safe. The wagon shows its model. A burned farm probably still feeds units, because the game's data can't tell the difference.</p>
 </div>
 </div></section>
 
@@ -313,7 +315,7 @@ footer{font-size:15px;color:var(--soft)}
 <ol class="try">
 <li><b>Turn 1</b>Found your capital. Send the second Settler, escorted, to the far city site 10 tiles away. Send the Commander to the barbarian camp.</li>
 <li><b>Turns 2 to 3</b>Stop next to the camp. A Swordsman should appear in your capital.</li>
-<li><b>Turns 3 to 5</b>March on the rival and declare war. Look for Hungry and -5, then bring up a wagon.</li>
+<li><b>Turns 3 to 5</b>March on the rival and declare war. Look for Hungry and -5 as soon as you leave your borders, then bring up a wagon.</li>
 <li><b>Turns 5 to 6</b>Found the far city, then send it a Trader built in the capital. Its iron should start to flow.</li>
 <li><b>Any time</b>Rest beside the Medic, pillage a pasture, and build a fort in the open middle.</li>
 </ol>
@@ -462,10 +464,10 @@ $('dens').innerHTML=[['Home, 0 to 5 tiles',2.5],['6 to 8',2.9],['9 to 12',3.1],[
 let sync=()=>{};
 b.over=()=>b.ring(b.pieces.w.c,b.pieces.w.r,1,'#ffffff',.28);
 b.after=()=>{const u=b.pieces.u,w=b.pieces.w,en=b.own(u.c,u.r)==='e',mine=b.own(u.c,u.r)==='y',far=dist([u.c,u.r],[w.c,w.r])<=1,farm=b.ter(u.c,u.r)==='f'||nb(u.c,u.r).some(n=>b.in(...n)&&b.ter(...n)==='f');
- const hungry=en&&!far&&!farm;
- const why=!en?(mine?'Your own land always feeds you.':'Nobody owns this land, so there is no hunger.'):far?'The wagon is close enough.':farm?'They live off the farm next door.':'No farm or wagon on this tile or next to it.';
+ const hungry=!mine&&!far&&!farm;
+ const why=mine?'Your own land always feeds you.':far?'The wagon is close enough.':farm?'They live off the farm next door.':'No farm or wagon on this tile or next to it.';
  const deal=Math.round(30*Math.exp((hungry?-5:0)/25)),take=Math.round(30*Math.exp((hungry?5:0)/25));
- $('foodOut').innerHTML=`<h3 class="${hungry?'bad':'ok'}">${hungry?'Hungry':'Fed'}</h3><p style="margin-top:4px">${why}</p><div class="big"><div><b class="${hungry?'bad':''}">${hungry?'\u22125':'0'}</b>strength</div><div><b class="${hungry?'bad':''}">${en?(hungry?0:5):mine?15:10}</b>health a turn at rest</div><div><b>${deal} / ${take}</b>damage dealt / taken in an even fight</div></div>`;sync()};
+ $('foodOut').innerHTML=`<h3 class="${hungry?'bad':'ok'}">${hungry?'Hungry':'Fed'}</h3><p style="margin-top:4px">${why}</p><div class="big"><div><b class="${hungry?'bad':''}">${hungry?'\u22125':'0'}</b>strength</div><div><b class="${hungry?'bad':''}">${mine?15:hungry?0:en?5:10}</b>health a turn at rest</div><div><b>${deal} / ${take}</b>damage dealt / taken in an even fight</div></div>`;sync()};
 b.tap=(()=>{const m=mover(b,'mc');return m})();
 sync=seg('foodSeg',[['u','Move the army'],['w','Move the wagon']],k=>b.sel===k,k=>{b.sel=k;b.draw()})||sync;b.draw()}
 
@@ -475,7 +477,7 @@ sync=seg('foodSeg',[['u','Move the army'],['w','Move the wagon']],k=>b.sel===k,k
 const st={fed:false,sci:false};let sync=()=>{};
 b.over=()=>b.ring(b.pieces.m.c,b.pieces.m.r,1,'#ffffff',.28);
 b.after=()=>{const u=b.pieces.u,m=b.pieces.m,d=dist([u.c,u.r],[m.c,m.r]),o=b.own(u.c,u.r);
- const rows=[[o==='y'?'Your own land':o==='e'?(st.fed?'Enemy land, fed':'Enemy land, hungry'):'Unowned land',o==='y'?15:o==='e'?(st.fed?5:0):10],['Medic within 1 tile',d<=1?5:0],['Medic on the same tile',d===0?5:0],['Military Science',d<=1&&st.sci?10:0]];
+ const rows=[[o==='y'?'Your own land':o==='e'?(st.fed?'Enemy land, fed':'Enemy land, hungry'):(st.fed?'Unowned land, fed':'Unowned land, hungry'),o==='y'?15:st.fed?(o==='e'?5:10):0],['Medic within 1 tile',d<=1?5:0],['Medic on the same tile',d===0?5:0],['Military Science',d<=1&&st.sci?10:0]];
  const sum=rows.reduce((a,x)=>a+x[1],0);
  $('medOut').innerHTML=`<div class="big" style="margin:0"><div><b class="${sum?'ok':'bad'}">${sum}</b>health a turn</div></div><div class="bars" style="--fill:light-dark(#2d8a4c,#5cb878)">${rows.map(x=>`<div><span>${x[0]}</span><i style="width:${x[1]/15*100}%"></i><span>${x[1]}</span></div>`).join('')}</div>`;sync()};
 b.tap=mover(b,'m');
@@ -624,7 +626,7 @@ $('lateC').innerHTML=[
 
 /* ---------- eras ---------- */
 {const E={Ancient:[['Scouts see 3 tiles',''],['Spearmen cost 50','\u22125 against cities until the Classical Era'],['Flanking pays 3','Military Tradition'],['Supply Wagon','The Wheel'],['Half-price Traders, 1 extra route','Foreign Trade'],['Distant ore needs a caravan','From your first distant mine'],['Pillage for health or gold','']],
-Classical:[['Hunger begins','In enemy land, once the game reaches this era'],['15% less production outside the capital','Cities with 5 or more population'],['Armory, engineers, forts','Engineering'],['Commander','Engineering and an Armory'],['Field Medic','Military Training'],['Siege works in Woods','Masonry and Construction. Off by default']],
+Classical:[['Hunger begins','In enemy and neutral land, once the game reaches this era'],['15% less production outside the capital','Cities with 5 or more population'],['Armory, engineers, forts','Engineering'],['Commander','Engineering and an Armory'],['Field Medic','Military Training'],['Siege works in Woods','Masonry and Construction. Off by default']],
 Medieval:[['1 extra trade route','Medieval Faires'],['Commander rides like a Courser','Castles'],['Alliances with computer players','Civil Service'],['Pontoon bridges','Military Engineering. On trial']],
 Renaissance:[['Corps and fleets','Exploration. On trial']],
 Industrial:[['Medics heal 10 more','Military Science'],['Commander rides like Cavalry','Military Science'],['Siege works end','Military Science'],['Distant cities get 5 per route, up from 3','Once the game reaches this era'],['1 extra trade route','Colonialism'],['Armies and armadas','Scorched Earth. On trial']],

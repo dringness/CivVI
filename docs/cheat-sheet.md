@@ -13,16 +13,20 @@ Before each game, agree which parts are on. For pictures and boards to try each 
 
 ## Food and medics (Game 1)
 
-**Armies need food in enemy territory.** Once the game reaches the Classical Era, your land units there go **hungry** unless they are on or next to a **Farm** or a **Supply Wagon**. A hungry unit fights at **-5** and doesn't heal for free. Your own land and unclaimed land are always fine, and computer players are exempt.
+**Armies need food outside friendly territory.** Once the game reaches the Classical Era, your land units go **hungry** in enemy and neutral land, unless they are on or next to a **Farm** or a **Supply Wagon**. A hungry unit fights at **-5** and doesn't heal for free.
+
+- **Neutral land** is unowned land, and the land of anyone you are at peace with. Unowned land has almost no farms, so bring a wagon.
+- **Never hungry:** units in your own land, Scouts and other recon units, and units at sea. Computer players and barbarians are exempt. The land of allies, and of city-states you are suzerain of, should be safe too, but that needs a test in the game.
+- **Barbarian camps:** clearing one from the Classical Era on means fighting at -5 without a wagon.
 
 - **Supply Wagon:** comes with The Wheel and costs 80 production and 1 population. It feeds its own tile and the 6 around it. It can't fight, and **an enemy can capture it and use it**, so escort it.
 - **Medic:** comes with the **Military Training** civic. Link one to a unit so they move together. Two Medics don't add up.
 
-| A resting unit in enemy territory heals each turn | Hungry | Fed |
-| --- | --- | --- |
-| No Medic | 0 | 5 |
-| Next to a Medic | 5 | 10 |
-| On the Medic's tile | 10 | 15 |
+| A resting unit heals each turn | Hungry | Fed, enemy land | Fed, neutral land |
+| --- | --- | --- | --- |
+| No Medic | 0 | 5 | 10 |
+| Next to a Medic | 5 | 10 | 15 |
+| On the Medic's tile | 10 | 15 | 20 |
 
 A Medic heals 10 more once you have Military Science.
 
@@ -32,6 +36,7 @@ A Medic heals 10 more once you have Military Science.
 
 - With **Engineering**, you can build an Armory, then Military Engineers, then forts.
 - An engineer builds three. Forts can stand outside your borders, on flat land or hills, but not in woods or rainforest.
+- A fort outside your borders needs a wagon. Without one, hunger's -5 outweighs the fort's +4.
 
 ## Units (Game 1)
 
@@ -59,7 +64,7 @@ A **distant city** is 10 or more tiles from your capital.
 
 - Train one in a city with an Armory. It costs about 250 production in the Classical Era, and more later.
 - It fights like the light cavalry of your era and gets stronger with your technology. No upgrades, no horses. Spearmen beat it.
-- Your land units within 2 tiles get **+3**. That cuts hunger from -5 to -2. Two Commanders don't add up, and a Great General's +5 replaces it.
+- Your land units within 2 tiles get **+3**. That cuts hunger from -5 to -2. The Commander gets no +3 itself, so it needs food too. Two Commanders don't add up, and a Great General's +5 replaces it.
 - The first time each era that it stands next to a **barbarian camp**, a free infantry unit appears at your nearest city.
 
 ## Every game

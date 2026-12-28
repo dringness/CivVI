@@ -99,9 +99,10 @@ Leave Field Siege Works and Medics Share Damage off. They start that way.
 **Watch for:**
 
 - Does the map feel fair, and do the three passes give you real choices?
-- From the Classical Era, does a unit deep in enemy territory show **Hungry** and -5 in the combat preview? Does that go away next to a farm or a wagon?
+- From the Classical Era, does a unit in unowned land, and one deep in enemy territory, show **Hungry** and -5 in the combat preview? Does that go away next to a farm or a wagon, and in your own land?
+- Do your units stay fed in the land of an ally, and of a city-state you are suzerain of? They should, but we can't tell from the files.
 - Does a farm still feed units after it is pillaged? We expect so, but can't tell from the files.
-- Can invasions still succeed, or does hunger make defending too easy? Is a wagon worth 1 population?
+- Can invasions still succeed, or does hunger make defending too easy? Is exploring and clearing barbarian camps still fun? Is a wagon worth 1 population?
 - Try to capture a wagon. Does it feed your units afterwards?
 - Are Medics worth 110 production, and do they arrive in time to matter?
 - Does anyone build forts? Does the combat preview show the cavalry and siege effects when you hover over a unit in one?
@@ -167,7 +168,7 @@ All are on by default. These are tendencies, so judge them over a whole game.
 
 | Option | Start era | What to look for |
 | --- | --- | --- |
-| Food Supply | Classical | A unit deep in enemy land shows Hungry and -5. Next to a farm or Supply Wagon it doesn't |
+| Food Supply | Classical | A unit in unowned or enemy land shows Hungry and -5. Next to a farm or Supply Wagon it doesn't. A Scout never does |
 | Field Medics | Classical | Medics unlock at Military Training. A resting unit heals 5 more next to one, 10 more on its tile |
 | Pillage for Health or Gold | Any | A pasture gives health, a quarry gives gold |
 | Early Forts and Engineers | Classical | With Engineering: Armory, then Military Engineer, then a fort outside your borders |

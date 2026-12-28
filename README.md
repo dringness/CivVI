@@ -16,7 +16,7 @@
 
 ### New rules of war
 
-- **Food and Supply Wagons:** from the Classical Era, your army goes hungry in enemy land, fights worse and stops healing, unless a farm or a Supply Wagon is close. Wagons can be stolen.
+- **Food and Supply Wagons:** from the Classical Era, your army goes hungry outside friendly land, in enemy and neutral land alike. It fights worse and stops healing, unless a farm or a Supply Wagon is close. Wagons can be stolen.
 - **War Caravans:** trade with your distant cities makes both ends stronger. Their iron and oil reach you only while a caravan from your capital is near them, so guard yours and hunt your rival's.
 - **The Commander:** a new unit you train. It fights like cavalry, strengthens the troops around it, and wins you a free infantry unit the first time it reaches a barbarian camp in each era.
 - **Early forts and engineers:** build forts from the Classical Era, even outside your borders, and hold a pass with them.

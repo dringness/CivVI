@@ -32,9 +32,9 @@ The Medieval start covers most rules. Use the Information start for airlift, rad
 
 The west player's far city site is 10 tiles north of the capital. The east player's is 10 tiles south. It is a hill beside a small lake, with two iron mines and a horse pasture next to it.
 
-1. **Turn 1.** Found the capital where you stand. Send the other Settler, with an escort, to the far city site. Move the Commander towards the barbarian camp, 6 tiles behind the capital.
+1. **Turn 1.** Found the capital where you stand. Send the other Settler, with an escort, to the far city site. Move the Commander towards the barbarian camp, 6 tiles behind the capital. It goes hungry there, so send one of the two Supply Wagons along if you want to fight.
 2. **Turns 2 and 3.** Stop the Commander next to the camp. A Swordsman should appear in your capital.
-3. **Turns 3 to 5.** March on the rival's border and declare war once you have met.
+3. **Turns 3 to 5.** March on the rival's border with the other wagon, and declare war once you have met.
 4. **Turns 5 and 6.** Found the far city. Build or buy a Trader in the capital and send it there.
 5. Save the game once both sides are in place. That save is a test position to reload, as long as the mods stay the same.
 
@@ -42,7 +42,7 @@ The west player's far city site is 10 tiles north of the capital. The east playe
 
 | Rule | How |
 | --- | --- |
-| Hunger | Enter the rival's border on the side without farms: no healing and -5. Step next to a farm: both go away |
+| Hunger | Leave your borders without a wagon, or enter the rival's border on the side without farms: no healing and -5. Step next to a farm: both go away. The Scout is never hungry |
 | Supply Wagon | Bring one along and the hunger ends. Let your rival capture it, and it should feed them |
 | Commander | Units within 2 tiles show +3 in the combat preview |
 | Medics | Rest a hurt unit beside the Medic, then on its tile |

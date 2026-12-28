@@ -28,9 +28,9 @@
     <Row Tag="LOC_ABILITY_CIVVI_COMMANDER_STRENGTH_DESCRIPTION" Language="en_US"><Text>+3 [ICON_STRENGTH] Combat Strength from a nearby Commander.</Text></Row>
     <Row Tag="LOC_CIVVI_COMMANDER_STRENGTH_PREVIEW" Language="en_US"><Text>+3 [ICON_STRENGTH] Combat Strength: near a Commander.</Text></Row>
     <Row Tag="LOC_UNIT_CIVVI_SUPPLY_WAGON_NAME" Language="en_US"><Text>Supply Wagon</Text></Row>
-    <Row Tag="LOC_UNIT_CIVVI_SUPPLY_WAGON_DESCRIPTION" Language="en_US"><Text>Feeds your land units on its own tile and all adjacent tiles, so they do not go hungry in enemy territory. Costs 1 [ICON_CITIZEN] Population. A civilian unit: it cannot fight, and enemies can capture and use it.</Text></Row>
+    <Row Tag="LOC_UNIT_CIVVI_SUPPLY_WAGON_DESCRIPTION" Language="en_US"><Text>Feeds your land units on its own tile and all adjacent tiles, so they do not go hungry in enemy or neutral territory. Costs 1 [ICON_CITIZEN] Population. A civilian unit: it cannot fight, and enemies can capture and use it.</Text></Row>
     <Row Tag="LOC_ABILITY_CIVVI_HUNGRY_NAME" Language="en_US"><Text>Hungry</Text></Row>
-    <Row Tag="LOC_ABILITY_CIVVI_HUNGRY_DESCRIPTION" Language="en_US"><Text>No food nearby in enemy territory: no free healing and -5 [ICON_STRENGTH] Combat Strength. Move next to a Farm or a Supply Wagon.</Text></Row>
-    <Row Tag="LOC_CIVVI_FOOD_HUNGRY_PREVIEW" Language="en_US"><Text>-5 [ICON_STRENGTH] Combat Strength: hungry in enemy territory.</Text></Row>
+    <Row Tag="LOC_ABILITY_CIVVI_HUNGRY_DESCRIPTION" Language="en_US"><Text>No food nearby in enemy or neutral territory: no free healing and -5 [ICON_STRENGTH] Combat Strength. Move next to a Farm or a Supply Wagon.</Text></Row>
+    <Row Tag="LOC_CIVVI_FOOD_HUNGRY_PREVIEW" Language="en_US"><Text>-5 [ICON_STRENGTH] Combat Strength: hungry, no food nearby.</Text></Row>
   </LocalizedText>
 </GameData>
