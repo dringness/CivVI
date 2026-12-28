@@ -33,7 +33,6 @@ INSERT INTO TraitModifiers (TraitType, ModifierId) VALUES
 -- setting of its own. The size of a tile's payout belongs to the raiding player and cannot depend on the victim, so it stays.
 UPDATE GlobalParameters SET Value = '2' WHERE Name = 'PILLAGE_MOVEMENT_COST';
 
--- 3. Fast recovery, for everyone. Repairs in a city cost 10% of the price instead of 25%, and Builders, who repair tiles
--- for free, carry one more charge. After a bad raid a city is whole again in about half the turns.
+-- 3. Fast recovery, for everyone. Repairs in a city cost 10% of the price instead of 25%. Builders repair tiles
+-- for free, as in the normal game. After a bad raid a city is whole again in about half the turns.
 UPDATE GlobalParameters SET Value = '10' WHERE Name = 'PILLAGE_BUILDING_REPAIR_PERCENT';
-UPDATE Units SET BuildCharges = BuildCharges + 1 WHERE UnitType = 'UNIT_BUILDER';

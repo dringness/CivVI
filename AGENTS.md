@@ -100,6 +100,7 @@ If step 3, 4 or 5 fails, fix that before anything else.
 | 15% less production outside the capital | A punishment for having cities. Routes now only reward |
 | Pontoon bridges | A small extra with no model. Boats matter through supply instead |
 | Cheap Spearmen | Two of them stopped an attack that cost 1.5 times as much |
+| One more charge for Builders | The owner's call after the first games. Repairs never use a charge, so recovery from raids stays fast |
 | The Supply Column's population cost | The column is now needed for every invasion, and losing it is cost enough |
 
 **Parked or dropped:** rams and siege towers built in woods (in the history before version 0.10.0), medics sharing their unit's damage (needs a script), winning by taking the rival's capital, two combat units per tile (needs scripts, high desync risk), radar markers and naval blockades (need scripts), Extended Policy Cards (Steam only, no license), and our crest on the main menu (needs a changed copy of the game's menu layout, which a game update could break). Later ideas: City Lights (Steam 2190389813, no license found, test it alone first), and a faster finish through Better Balanced Game's own victory settings.
@@ -233,7 +234,7 @@ We know of no complete official reference. These facts come from the data of gam
 | Militia, early | An enemy Horseman on a mine next to a Militia shows Held by Militia and can't pillage. It can again once the Militia leaves. Also a ship raiding the coast, and a barbarian | Set `PILLAGE_ADVANCED_MOVEMENT_COST` to 99 and let the Militia hand out `MODIFIER_PLAYER_UNIT_ADJUST_ADVANCED_PILLAGING`, so a raider can't pillage on the turn it arrives |
 | Militia | Takes 1 population, also when bought. The next costs 10 more. Repairs keep its charge, a fort uses it. The preview shows +5 in its own land and -5 anywhere else. Gold for kills only at home. A Trader next to it is safe. Computer players never train it | |
 | Militia's look | A full squad of 4, the infantry of the era, with the population icon on its flag. The production list and Civilopedia show the Warrior's club, because the population icon doesn't exist at those sizes | Point `Data/MilitiaIcons.xml` at `ICON_UNIT_WARRIOR`, or delete the wrong era from `ArtDefs/Units.artdef` |
-| Repairs | A pillaged building and district both cost 10%. A new Builder has 4 charges | |
+| Repairs | A pillaged building and district both cost 10%. A new Builder has the usual 3 charges | |
 | Corps and armies | With Military Tradition two units merge and a third joins, at +11 and +17. Ships too. Note when computer players start merging | |
 | Forts | A Builder raises one outside borders with Masonry, not in woods or next to another fort. The holder heals 10 more. An engineer needs an Armory. Note whether computer players waste Builders on them | |
 | Fort combat | A Catapult shows -17 for the defender, a Horseman +5, and nothing on open ground | Use `UNIT_IS_OCCUPYING_DEFENSE_IMPROVEMENT` instead |

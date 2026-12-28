@@ -172,7 +172,7 @@ footer{font-size:15px;color:var(--soft)}
 <button class="btn" id="pilReset" style="margin-top:12px">Repair everything</button>
 <p style="font-size:15px;color:var(--soft)">50 health and 35 gold are the base amounts. The game scales gold further. Pillaging also heals a unit that is cut off.</p>
 <p><b>Guard your land with Militia.</b> In your own land, enemies next to one can&rsquo;t pillage or raid the coast, and your Traders next to it can&rsquo;t be plundered. Every raider it kills pays you gold. Infantry, archers and a raid from two sides beat it.</p>
-<p><b>Getting raided hurts, but you recover.</b> Repairs in a city cost 10% of the price, down from 25%. Builders have 4 charges, up from 3, and repair tiles for free.</p>
+<p><b>Getting raided hurts, but you recover.</b> Repairs in a city cost 10% of the price, down from 25%. Builders repair tiles for free.</p>
 </div>
 <div class="bd tiles" id="pilT"></div>
 </div></section>
@@ -667,7 +667,7 @@ seg('carE',[['late','Industrial Era or later']],()=>late,()=>{late=!late;draw()}
 const ro=new ResizeObserver(draw);ro.observe(svg);draw()}
 
 /* ---------- eras ---------- */
-{const E={Ancient:[['City-state armies at half price','As suzerain, with 3 or more envoys'],['Militia','From the first turn, in a city of 2 or more'],['Supply Column','The Wheel'],['Half-price Traders, 1 extra route','Foreign Trade'],['Pillage for health or gold',''],['Scouts see 3 tiles, infantry sees 1',''],['Infantry hides in the trees','Outside its own land'],['Barbarians are weaker','+5 against them'],['Flanking pays 3','Military Tradition'],['Corps and armies, fleets and armadas','Military Tradition'],['Forts, built by any Builder','Masonry'],['Builders have 4 charges',''],['Pillaging costs 2 movement','Down from 3, for every unit'],['Kills outside your land pay','Science and culture, against your rival']],
+{const E={Ancient:[['City-state armies at half price','As suzerain, with 3 or more envoys'],['Militia','From the first turn, in a city of 2 or more'],['Supply Column','The Wheel'],['Half-price Traders, 1 extra route','Foreign Trade'],['Pillage for health or gold',''],['Scouts see 3 tiles, infantry sees 1',''],['Infantry hides in the trees','Outside its own land'],['Barbarians are weaker','+5 against them'],['Flanking pays 3','Military Tradition'],['Corps and armies, fleets and armadas','Military Tradition'],['Forts, built by any Builder','Masonry'],['Pillaging costs 2 movement','Down from 3, for every unit'],['Kills outside your land pay','Science and culture, against your rival']],
 Classical:[['Supply begins','Outside your own land, once the game reaches this era'],['Armory, engineers','Engineering'],['Captured cities wear down garrisons','Bring supply and a Medic'],['Commander','Engineering and an Armory'],['Field Medic','Military Training'],['Barbarians weaker still','+10 against them']],
 Medieval:[['1 extra trade route','Medieval Faires'],['Commander rides like a Courser','Castles'],['Alliances with computer players','Civil Service'],['First spy, at half the production','Civil Service']],
 Renaissance:[['Infantry sees 2 tiles again','Musketmen and later'],['Raiding ships plunder double','Privateers, and later submarines']],

@@ -220,7 +220,7 @@ You don't have to take a city to profit from your rival.
 - **Kills pay.** Each unit of the other human that you kill outside your own borders gives science and culture, each equal to its strength, and half that on Online speed. Light cavalry earns only the culture. Kills at home pay nothing extra.
 - **Pillaging costs 2 movement** instead of 3, for every unit. A Horseman can ride 2 tiles and pillage, or pillage and ride away.
 - **Caravans:** light cavalry and raiding ships plunder trade routes for **double**.
-- **Damage heals fast.** Repairing buildings and districts costs 10% of their price instead of 25%, and Builders have one more charge.
+- **Damage heals fast.** Repairing buildings and districts costs 10% of their price instead of 25%, and Builders repair tiles for free.
 - **Pillaging** farms, pastures, camps, plantations or fishing boats gives **health**. Any other tile improvement gives **gold**. Districts work as before.
 
 ### The Militia
