@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+  <LocalizedText>
+    <!-- The game's own texts with the new number from Data/Cavalry.sql. -->
+    <Replace Tag="LOC_ABILITY_ANTI_CAVALRY_DESCRIPTION" Language="en_US"><Text>+14 [ICON_Strength] Combat Strength against Light and Heavy cavalry units.</Text></Replace>
+    <Replace Tag="LOC_ABILITY_ANTI_CAVALRY_MODIFIER_DESCRIPTION" Language="en_US"><Text>+14 [ICON_Strength] Combat Strength against cavalry</Text></Replace>
+  </LocalizedText>
+</GameData>

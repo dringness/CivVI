@@ -1,6 +1,6 @@
 -- The Militia: a citizen with a spear. It costs 1 population and very little production, is weak in a fight, and guards the
 -- home land against raids: an enemy next to it cannot pillage. It answers small raids and nothing else. Infantry, archers
--- and knights walk over it, a raid on two sides gets around it, and abroad it is only a weak body. The citizen never comes
+-- and knights walk over it, and a raid on two sides gets around it. It fights better at home and worse everywhere else. The citizen never comes
 -- back, so in exchange it can work: it repairs what raiders burned, or builds one Fort.
 INSERT INTO Types (Type, Kind) VALUES
 ('UNIT_CIVVI_MILITIA', 'KIND_UNIT'),
@@ -60,26 +60,25 @@ SELECT 'CIVVI_MILITIA_COMBAT_' || u.UnitType, 'Amount', u.Combat - COALESCE((SEL
   AND 'CIVVI_MILITIA_KNOWS_' || p.UnitType IN (SELECT RequirementId FROM Requirements)), 25)
 FROM Units u WHERE 'CIVVI_MILITIA_KNOWS_' || u.UnitType IN (SELECT RequirementId FROM Requirements);
 
--- Everything below works only while the Militia stands in its owner's land.
+-- Everything below works only while the Militia stands in its owner's land, except the penalty for standing anywhere else.
+INSERT INTO Requirements (RequirementId, RequirementType, Inverse) VALUES
+('CIVVI_MILITIA_ON_HOME_SOIL', 'REQUIREMENT_UNIT_IN_OWNER_TERRITORY', 0),
+('CIVVI_MILITIA_NOT_ON_HOME_SOIL', 'REQUIREMENT_UNIT_IN_OWNER_TERRITORY', 1);
 INSERT INTO Requirements (RequirementId, RequirementType) VALUES
-('CIVVI_MILITIA_ON_HOME_SOIL', 'REQUIREMENT_UNIT_IN_OWNER_TERRITORY'),
 ('CIVVI_MILITIA_ENEMY_NEXT_TO', 'REQUIREMENT_PLOT_ADJACENT_TO_OWNER_AT_WAR'),
 ('CIVVI_MILITIA_FRIEND_NEXT_TO', 'REQUIREMENT_PLOT_ADJACENT_TO_OWNER'),
-('CIVVI_MILITIA_IS_TRADER', 'REQUIREMENT_UNIT_TAG_MATCHES'),
-('CIVVI_MILITIA_FOE_IS_LIGHT_CAVALRY', 'REQUIREMENT_OPPONENT_UNIT_PROMOTION_CLASS_MATCHES');
+('CIVVI_MILITIA_IS_TRADER', 'REQUIREMENT_UNIT_TAG_MATCHES');
 INSERT INTO RequirementArguments (RequirementId, Name, Value) VALUES
 ('CIVVI_MILITIA_ENEMY_NEXT_TO', 'MinDistance', '1'), ('CIVVI_MILITIA_ENEMY_NEXT_TO', 'MaxDistance', '1'),
 ('CIVVI_MILITIA_FRIEND_NEXT_TO', 'MinDistance', '0'), ('CIVVI_MILITIA_FRIEND_NEXT_TO', 'MaxDistance', '1'),
-('CIVVI_MILITIA_IS_TRADER', 'Tag', 'CLASS_TRADER'),
-('CIVVI_MILITIA_FOE_IS_LIGHT_CAVALRY', 'UnitPromotionClass', 'PROMOTION_CLASS_LIGHT_CAVALRY');
+('CIVVI_MILITIA_IS_TRADER', 'Tag', 'CLASS_TRADER');
 INSERT INTO RequirementSets (RequirementSetId, RequirementSetType) VALUES
-('CIVVI_MILITIA_AT_HOME', 'REQUIREMENTSET_TEST_ALL'), ('CIVVI_MILITIA_BLOCKS', 'REQUIREMENTSET_TEST_ALL'),
-('CIVVI_MILITIA_GUARDS', 'REQUIREMENTSET_TEST_ALL'), ('CIVVI_MILITIA_VS_LIGHT_CAVALRY', 'REQUIREMENTSET_TEST_ALL');
+('CIVVI_MILITIA_AT_HOME', 'REQUIREMENTSET_TEST_ALL'), ('CIVVI_MILITIA_AWAY', 'REQUIREMENTSET_TEST_ALL'),
+('CIVVI_MILITIA_BLOCKS', 'REQUIREMENTSET_TEST_ALL'), ('CIVVI_MILITIA_GUARDS', 'REQUIREMENTSET_TEST_ALL');
 INSERT INTO RequirementSetRequirements (RequirementSetId, RequirementId) VALUES
-('CIVVI_MILITIA_AT_HOME', 'CIVVI_MILITIA_ON_HOME_SOIL'), ('CIVVI_MILITIA_BLOCKS', 'CIVVI_MILITIA_ENEMY_NEXT_TO'),
-('CIVVI_MILITIA_GUARDS', 'CIVVI_MILITIA_FRIEND_NEXT_TO'), ('CIVVI_MILITIA_GUARDS', 'CIVVI_MILITIA_IS_TRADER'),
-('CIVVI_MILITIA_VS_LIGHT_CAVALRY', 'CIVVI_MILITIA_ON_HOME_SOIL'),
-('CIVVI_MILITIA_VS_LIGHT_CAVALRY', 'CIVVI_MILITIA_FOE_IS_LIGHT_CAVALRY');
+('CIVVI_MILITIA_AT_HOME', 'CIVVI_MILITIA_ON_HOME_SOIL'), ('CIVVI_MILITIA_AWAY', 'CIVVI_MILITIA_NOT_ON_HOME_SOIL'),
+('CIVVI_MILITIA_BLOCKS', 'CIVVI_MILITIA_ENEMY_NEXT_TO'),
+('CIVVI_MILITIA_GUARDS', 'CIVVI_MILITIA_FRIEND_NEXT_TO'), ('CIVVI_MILITIA_GUARDS', 'CIVVI_MILITIA_IS_TRADER');
 
 -- 1. The block. An enemy unit next to a Militia loses the orders to pillage a tile, to pillage a road and to raid a coast.
 -- The Varu weakens the enemies next to it with the same test. The game has the switch for orders but ships it only for all
@@ -95,8 +94,11 @@ INSERT INTO Modifiers (ModifierId, ModifierType, OwnerRequirementSetId, SubjectR
 ('CIVVI_MILITIA_GUARD', 'MODIFIER_PLAYER_UNITS_GRANT_ABILITY', 'CIVVI_MILITIA_AT_HOME', 'CIVVI_MILITIA_GUARDS'),
 ('CIVVI_CARAVAN_GUARDED_LAND', 'MODIFIER_PLAYER_UNIT_ADJUST_TRADE_ROUTE_PLUNDER_IMMUNITY', NULL, NULL),
 ('CIVVI_CARAVAN_GUARDED_SEA', 'MODIFIER_PLAYER_UNIT_ADJUST_TRADE_ROUTE_PLUNDER_IMMUNITY', NULL, NULL),
--- 3. +15 against light cavalry: even with the horses of its era.
-('CIVVI_MILITIA_STANDS', 'MODIFIER_UNIT_ADJUST_COMBAT_STRENGTH', NULL, 'CIVVI_MILITIA_VS_LIGHT_CAVALRY'),
+-- 3. +5 in its owner's land and -5 everywhere else, an ally's land included, against every enemy. So it is 10 below the era's
+-- infantry at home and 20 below it abroad. A fight depends on the difference in strength, so 5 is worth the same in every era.
+-- Vietnam's own bonus uses the same two tests. Abroad this adds to the -10 for being cut off.
+('CIVVI_MILITIA_HOME_STRENGTH', 'MODIFIER_UNIT_ADJUST_COMBAT_STRENGTH', NULL, 'CIVVI_MILITIA_AT_HOME'),
+('CIVVI_MILITIA_AWAY_STRENGTH', 'MODIFIER_UNIT_ADJUST_COMBAT_STRENGTH', NULL, 'CIVVI_MILITIA_AWAY'),
 -- 4. Every enemy it kills pays Gold equal to twice the victim's strength. Online speed pays half: 36 for a Horseman.
 ('CIVVI_MILITIA_BOUNTY', 'MODIFIER_UNIT_ADJUST_POST_COMBAT_YIELD', NULL, 'CIVVI_MILITIA_AT_HOME');
 INSERT INTO ModifierArguments (ModifierId, Name, Value) VALUES
@@ -106,10 +108,11 @@ INSERT INTO ModifierArguments (ModifierId, Name, Value) VALUES
 ('CIVVI_RAID_BLOCKED_COAST', 'OperationType', 'UNITOPERATION_COASTAL_RAID'), ('CIVVI_RAID_BLOCKED_COAST', 'Available', '0'),
 ('CIVVI_MILITIA_GUARD', 'AbilityType', 'ABILITY_CIVVI_CARAVAN_GUARDED'),
 ('CIVVI_CARAVAN_GUARDED_LAND', 'DomainType', 'DOMAIN_LAND'), ('CIVVI_CARAVAN_GUARDED_SEA', 'DomainType', 'DOMAIN_SEA'),
-('CIVVI_MILITIA_STANDS', 'Amount', '15'),
+('CIVVI_MILITIA_HOME_STRENGTH', 'Amount', '5'), ('CIVVI_MILITIA_AWAY_STRENGTH', 'Amount', '-5'),
 ('CIVVI_MILITIA_BOUNTY', 'YieldType', 'YIELD_GOLD'), ('CIVVI_MILITIA_BOUNTY', 'PercentDefeatedStrength', '200');
 INSERT INTO ModifierStrings (ModifierId, Context, Text) VALUES
-('CIVVI_MILITIA_STANDS', 'Preview', 'LOC_CIVVI_MILITIA_STANDS_PREVIEW');
+('CIVVI_MILITIA_HOME_STRENGTH', 'Preview', 'LOC_CIVVI_MILITIA_HOME_PREVIEW'),
+('CIVVI_MILITIA_AWAY_STRENGTH', 'Preview', 'LOC_CIVVI_MILITIA_AWAY_PREVIEW');
 INSERT INTO UnitAbilityModifiers (UnitAbilityType, ModifierId)
 SELECT CASE WHEN ModifierId LIKE 'CIVVI_RAID_BLOCKED_%' THEN 'ABILITY_CIVVI_RAID_BLOCKED'
   WHEN ModifierId LIKE 'CIVVI_CARAVAN_GUARDED_%' THEN 'ABILITY_CIVVI_CARAVAN_GUARDED' ELSE 'ABILITY_CIVVI_MILITIA' END, ModifierId

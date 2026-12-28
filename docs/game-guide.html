@@ -172,7 +172,7 @@ footer{font-size:15px;color:var(--soft)}
 <button class="btn" id="pilReset" style="margin-top:12px">Repair everything</button>
 <p style="font-size:15px;color:var(--soft)">50 health and 35 gold are the base amounts. The game scales gold further. Pillaging also heals a unit that is cut off.</p>
 <p><b>Guard your land with Militia.</b> In your own land, enemies next to one can&rsquo;t pillage or raid the coast, and your Traders next to it can&rsquo;t be plundered. Every raider it kills pays you gold. Infantry, archers and a raid from two sides beat it.</p>
-<p><b>Getting raided hurts, but you recover.</b> Repairs in a city cost 10% of the price, down from 25%. Builders have 4 charges, up from 3, and repair tiles for free.</p>
+<p><b>Getting raided hurts, but you recover.</b> Repairs in a city cost 10% of the price, down from 25%. Builders repair tiles for free.</p>
 </div>
 <div class="bd tiles" id="pilT"></div>
 </div></section>
@@ -191,7 +191,7 @@ footer{font-size:15px;color:var(--soft)}
 <div class="src">
 <div><h3>Sight 1</h3><p>Infantry and Slingers through the Medieval Era, rams and siege towers. Militia, Medics, Engineers and Supply Columns in every era.</p></div>
 <div><h3>Sight 2</h3><p>Archers, catapults, cavalry, the Commander and ships. Infantry from Musketmen on.</p></div>
-<div><h3>Sight 3</h3><p>Scouts. One of them, or a rider or archer, should travel with every army.</p></div>
+<div><h3>Sight 3</h3><p>Scouts, with or without the Discipline card. One of them, or a rider or archer, should travel with every army.</p></div>
 <div><h3>Who hides</h3><p>Infantry and spear units in woods or rainforest outside their own land. You see them when you stand next to them, or with a Scout from further away.</p></div>
 <div><h3>Who can&rsquo;t</h3><p>Archers, cavalry, siege, Militia, Medics and Supply Columns. Barbarians and city-states never hide, but computer players do.</p></div>
 <div><h3>Use it</h3><p>Hide a raid near your rival&rsquo;s mines. At home, clear the woods on your border or keep a Scout on watch.</p></div>
@@ -273,6 +273,7 @@ footer{font-size:15px;color:var(--soft)}
 <div class="roster" id="roster"></div>
 <div class="cards">
 <div><h3>Flanking pays 3, up from 2</h3><p>For each other friendly unit next to the target of a melee attack.</p></div>
+<div><h3>Spears stop horses</h3><p>Spearmen, pikes and other anti-cavalry units get +14 against cavalry, up from +10. Bring one for every three other units.</p></div>
 <div><h3>Siege breaks forts</h3><p>A fort gives no protection against it. Keep it covered, because cavalry catches it in the open.</p></div>
 <div><h3>Barbarians are weaker</h3><p>Every unit fights them at +5, and at +10 from the Classical Era. They learn new technology later.</p></div>
 <div><h3>The neighbor between you</h3><p>A computer player shares your land, equally far from both capitals. An embassy and open borders lead to friendship, then an alliance.</p></div>
@@ -292,19 +293,19 @@ footer{font-size:15px;color:var(--soft)}
 
 <section class="band sand" id="try"><div class="in">
 <h2>Try almost everything in ten turns</h2>
-<p><b>Border War</b> is a small fixed test map. You start in the Medieval Era, 12 tiles from your rival, with an army, a Commander, two Supply Columns, a Medic, an engineer and 2,000 gold. Five tiles toward the front stands an empty fort, and beside your capital lies a lake. Both sides have the same land.</p>
+<p><b>Border War</b> is a small fixed test map. You start in the Medieval Era, 12 tiles from your rival, with an army, a Commander, two Supply Columns, a Medic, an engineer and 2,000 gold. Beside your capital lies a lake. Both sides have the same land.</p>
 <p>Both quit the game, paste this into Terminal and compare the match codes it prints:</p>
 <div class="cmd"><code id="cmdT">curl -fsSL https://raw.githubusercontent.com/dringness/CivVI/main/install.sh | bash</code><button class="btn" id="cmdB">Copy</button></div>
 <p>Turn on Border War and Warfare and Economy beside the usual mods. Choose the map <b>Border War (play test)</b> with Gathering Storm rules and two players, and check that the start era says Medieval.</p>
 <ol class="try">
-<li><b>Turn 1</b>Found your capital. Send the second Settler, escorted, to the far city site 10 tiles away. Send the Commander to the barbarian camp.</li>
-<li><b>Turns 2 to 3</b>Stop next to the camp. A Swordsman should appear in your capital.</li>
-<li><b>Turns 3 to 5</b>March on the rival, merge your two Swordsmen into a corps on the way, and declare war. Leave the Supply Column behind and look for &minus;10, then bring it within 3 tiles. The empty fort works too, once a unit stands on it.</li>
+<li><b>Turn 1</b>Found your capital. Send the second Settler, escorted, to the far city site 10 tiles away. Send the Scout to look for a barbarian camp.</li>
+<li><b>When you meet barbarians</b>Stop the Commander next to one and press Convert Barbarians. It should join you, and the Commander should stay.</li>
+<li><b>Turns 3 to 5</b>March on the rival, merge your two Swordsmen into a corps on the way, and declare war. Leave the Supply Column behind and look for &minus;10, then bring it within 3 tiles. A fort raised by a Builder works too, once a unit stands on it.</li>
 <li><b>Turns 5 to 6</b>Found the far city, then connect it to the capital with a Trader. The city that sends it gains 1 production for every 2 tiles.</li>
 <li><b>Any time</b>Buy a ship on the lake and see it supply the shore. If you capture a city, watch its garrison lose health with and without supply. Rest beside the Medic, pillage a pasture, and build a fort in the open middle. Keep a unit on it to supply the ones beside it.</li>
 </ol>
 <p>For tanks, airstrips, airlift and radar, use the second start, in the Information Era.</p>
-<p class="prove"><b>Still to prove:</b> this map hasn't been loaded in the game either. If it fails to load, set Ready-made Tiles to Off and try again.</p>
+<p class="prove"><b>Still to prove:</b> this map has loaded in the game once, but none of its tests have been played. Leave Ready-made Tiles off, because an earlier version of them crashed the game.</p>
 </div></section>
 
 <section class="band sea" id="start"><div class="in">
@@ -546,7 +547,7 @@ $('rules').innerHTML=[['warcart','c','supply','Supply your armies','Outside your
 ['horse','m','raid','Raid theirs','Take the Supply Column and the whole army around it weakens. Plunder a caravan and its city loses its pay. Killing your rival\u2019s units outside your own land earns science and culture.']].map(x=>`<li><a href="#${x[2]}"><svg viewBox="-25 -24 52 56" aria-hidden="true">${token(x[0],YOU,x[1])}</svg><span><b>${x[3]}</b>${x[4]}</span></a></li>`).join('');
 
 /* ---------- new units ---------- */
-$('roster').innerHTML=[['militia','m','g','Militia','Costs 1 citizen for good and 20 production, 10 more for each one before it. Weak, but +15 against light cavalry at home. 1 build charge: raise a Fort, or keep it and repair pillaged tiles for free. Looks like your era\u2019s infantry, with a citizen on its flag.'],['medic','s','p','Field Medic','Heals resting units on its tile and next to it by 10, and by 20 from Military Science, even when they are cut off. Unguarded, the enemy takes it. At Combustion it upgrades to the Field Hospital, which heals and doesn\u2019t supply.'],['general','m','h','Commander','Trained with an Armory, about 145 production in the Classical Era and 265 in the Medieval. Units within 2 tiles get +3, or +5 when cut off. Once per era, a visit to a barbarian camp earns you free infantry.'],['engineer','s','g','Military Engineer','Arrives early, with Engineering, for 120. Has 3 charges for forts, and builds airstrips from Flight.'],['scout','m','w','Scout','Sees 3 tiles, one more than before. Never needs supply, and gets another +5 against barbarians.'],['horse','m','g','Cavalry','Made for raids, but needs supply in enemy land. \u22125 when it attacks cities and forts. Tanks have no such penalty.']].map(([g,k,t,n,d])=>{
+$('roster').innerHTML=[['militia','m','g','Militia','Costs 1 citizen for good and 20 production, 10 more for each one before it. 10 below your era\u2019s infantry at home, 20 below anywhere else. 1 build charge: raise a Fort, or keep it and repair pillaged tiles for free. Looks like your era\u2019s infantry, with a citizen on its flag.'],['medic','s','p','Field Medic','Heals resting units on its tile and next to it by 10, and by 20 from Military Science, even when they are cut off. Unguarded, the enemy takes it. At Combustion it upgrades to the Field Hospital, which heals and doesn\u2019t supply.'],['general','m','h','Commander','Trained with an Armory, about 145 production in the Classical Era and 265 in the Medieval. Units within 2 tiles get +3, or +5 when cut off. Next to barbarian units it can win them all over: once for free, and a second time at the cost of the Commander itself.'],['engineer','s','g','Military Engineer','Arrives early, with Engineering, for 120. Has 3 charges for forts, and builds airstrips from Flight.'],['scout','m','w','Scout','Sees 3 tiles, one more than before. Never needs supply, and gets another +5 against barbarians.'],['horse','m','g','Cavalry','Made for raids, but needs supply in enemy land. \u22125 when it attacks cities and forts. Tanks have no such penalty.']].map(([g,k,t,n,d])=>{
  const tile=(x,y,t)=>`<g transform="translate(${x} ${y})"><polygon points="${pts(1,0,9)}" fill="${dark(FILL[t])}"/><polygon points="${pts(1)}" fill="${FILL[t]}"/>${ART[t]()}</g>`;
  return `<div><svg viewBox="0 0 250 176" preserveAspectRatio="xMinYMid meet" aria-hidden="true">${tile(56,84,t==='w'?'w':'g')}${tile(125.300,84,'p')}${tile(194.600,84,t==='d'?'d':'w')}${tile(90.600,126,t==='h'?'p':t)}${tile(160,126,'g')}<g transform="translate(122 140) scale(1.45)">${FIG[g](YOU)}</g><g transform="translate(34 36) scale(1.150)">${token(g,YOU,k)}</g></svg><h3>${n}</h3><p>${d}</p></div>`}).join('');
 
@@ -667,7 +668,7 @@ seg('carE',[['late','Industrial Era or later']],()=>late,()=>{late=!late;draw()}
 const ro=new ResizeObserver(draw);ro.observe(svg);draw()}
 
 /* ---------- eras ---------- */
-{const E={Ancient:[['City-state armies at half price','As suzerain, with 3 or more envoys'],['Militia','From the first turn, in a city of 2 or more'],['Supply Column','The Wheel'],['Half-price Traders, 1 extra route','Foreign Trade'],['Pillage for health or gold',''],['Scouts see 3 tiles, infantry sees 1',''],['Infantry hides in the trees','Outside its own land'],['Barbarians are weaker','+5 against them'],['Flanking pays 3','Military Tradition'],['Corps and armies, fleets and armadas','Military Tradition'],['Forts, built by any Builder','Masonry'],['Builders have 4 charges',''],['Pillaging costs 2 movement','Down from 3, for every unit'],['Kills outside your land pay','Science and culture, against your rival']],
+{const E={Ancient:[['City-state armies at half price','As suzerain, with 3 or more envoys'],['Militia','From the first turn, in a city of 2 or more'],['Supply Column','The Wheel'],['Half-price Traders, 1 extra route','Foreign Trade'],['Pillage for health or gold',''],['Scouts see 3 tiles, infantry sees 1',''],['Infantry hides in the trees','Outside its own land'],['Barbarians are weaker','+5 against them'],['Flanking pays 3','Military Tradition'],['Corps and armies, fleets and armadas','Military Tradition'],['Forts, built by any Builder','Masonry'],['Pillaging costs 2 movement','Down from 3, for every unit'],['Kills outside your land pay','Science and culture, against your rival']],
 Classical:[['Supply begins','Outside your own land, once the game reaches this era'],['Armory, engineers','Engineering'],['Captured cities wear down garrisons','Bring supply and a Medic'],['Commander','Engineering and an Armory'],['Field Medic','Military Training'],['Barbarians weaker still','+10 against them']],
 Medieval:[['1 extra trade route','Medieval Faires'],['Commander rides like a Courser','Castles'],['Alliances with computer players','Civil Service'],['First spy, at half the production','Civil Service']],
 Renaissance:[['Infantry sees 2 tiles again','Musketmen and later'],['Raiding ships plunder double','Privateers, and later submarines']],

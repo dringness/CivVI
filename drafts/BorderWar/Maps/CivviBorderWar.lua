@@ -57,7 +57,7 @@ local KEY = {
 	["F"] = { "PLAINS_HILLS", "FOREST" },
 	["A"] = { "PLAINS_HILLS" }, -- the capital
 	["D"] = { "PLAINS_HILLS" }, -- the far city site, 10 tiles from the capital
-	["K"] = { "PLAINS", nil, nil, "BARBARIAN_CAMP" },
+	["K"] = { "PLAINS" }, -- open ground behind the capital. No barbarian camp here: placing one without an owner crashed the game
 	["T"] = { "PLAINS", nil, nil, "FORT" }, -- outside the starting borders, out of reach of the lake
 	["1"] = { "GRASS", nil, nil, "FARM" },
 	["2"] = { "PLAINS", nil, "WHEAT", "FARM" },
@@ -100,17 +100,14 @@ local function StampResources()
 	end)
 end
 
--- Forts, farms, mines and pastures that nobody owns yet, so the rules about them can be tested as soon as a
--- border covers them. The host can switch them off, in case the game does not accept them.
-local function StampImprovements()
-	if MapConfiguration.GetValue("CivviReadyTiles") == 0 then return end
-	local noCamps = GameConfiguration.GetValue("GAME_NO_BARBARIANS") == true
-	Each(function(plot, tile)
-		local name = tile[4]
-		if name and not (name == "BARBARIAN_CAMP" and noCamps) then
-			ImprovementBuilder.SetImprovementType(plot, GameInfo.Improvements["IMPROVEMENT_" .. name].Index, -1)
-		end
-	end)
+-- No other map script we found asks a player's setup entry whether it is human, so a game that lacks the question
+-- there must not stop the map. The player itself is asked too. The answer is the same on every computer.
+local function IsHuman(id)
+	for _, who in ipairs({ PlayerConfigurations[id], Players[id] }) do
+		local ok, human = pcall(function() return who:IsHuman() end)
+		if ok and human then return true end
+	end
+	return false
 end
 
 local function StampPlayers()
@@ -118,7 +115,7 @@ local function StampPlayers()
 	for _, id in ipairs(PlayerManager.GetAliveMajorIDs()) do
 		local config = PlayerConfigurations[id]
 		if config:GetLeaderTypeName() == "LEADER_SPECTATOR" then others[#others + 1] = id
-		elseif config:IsHuman() then humans[#humans + 1] = id
+		elseif IsHuman(id) then humans[#humans + 1] = id
 		else computers[#computers + 1] = id end
 	end
 	for _, id in ipairs(computers) do humans[#humans + 1] = id end -- alone, you face the computer
@@ -141,6 +138,21 @@ local function StampPlayers()
 		end
 	end
 	for k, id in ipairs(others) do Players[id]:SetStartingPlot(spare[(k - 1) % #spare + 1]) end
+	return humans[1], humans[2] -- west, east
+end
+
+-- Forts, farms, mines and pastures before anyone owns the land, so the rules about them can be tested as soon as a
+-- border covers them. An option, off by default. Placed without an owner they crashed the game, so each now belongs to
+-- the player on its side of the map, like a fort raised outside borders. That version has not been loaded yet.
+local function StampImprovements(west, east)
+	if MapConfiguration.GetValue("CivviReadyTiles") ~= 1 or not (west and east) then return end
+	Each(function(plot, tile)
+		local name = tile[4]
+		if name then
+			local owner = plot:GetX() < W / 2 and west or east
+			ImprovementBuilder.SetImprovementType(plot, GameInfo.Improvements["IMPROVEMENT_" .. name].Index, owner)
+		end
+	end)
 end
 
 ------------------------------------------------------------------------------
@@ -154,8 +166,7 @@ function GenerateMap()
 	print("BORDER WAR: generating map")
 	StampLand()
 	StampResources()
-	StampImprovements()
-	StampPlayers()
+	StampImprovements(StampPlayers())
 	AreaBuilder.Recalculate()
 	TerrainBuilder.AnalyzeChokepoints()
 	print("BORDER WAR: done")

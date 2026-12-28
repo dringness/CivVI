@@ -1,9 +1,10 @@
 -- 18. The Commander: one trained leader who fights like the cavalry of the era, gives nearby land units +3
--- (a Great General gives +5), halves the penalty of units that are cut off from supply, and recruits at barbarian camps.
+-- (a Great General gives +5), halves the penalty of units that are cut off from supply, and turns barbarians to your side.
 -- Needs an Armory.
 INSERT INTO Types (Type, Kind) VALUES
 ('UNIT_CIVVI_COMMANDER', 'KIND_UNIT'),
-('ABILITY_CIVVI_COMMANDER', 'KIND_ABILITY'), ('ABILITY_CIVVI_COMMANDER_STRENGTH', 'KIND_ABILITY');
+('ABILITY_CIVVI_COMMANDER', 'KIND_ABILITY'), ('ABILITY_CIVVI_COMMANDER_STRENGTH', 'KIND_ABILITY'),
+('ABILITY_CIVVI_WIN_BARBARIANS', 'KIND_ABILITY'), ('MODIFIER_CIVVI_UNIT_CHARGES', 'KIND_MODIFIER');
 INSERT INTO Tags (Tag, Vocabulary) VALUES ('CLASS_CIVVI_COMMANDER', 'ABILITY_CLASS');
 
 -- Starts as a Horseman without the horses, and arrives with the Armory's technology.
@@ -24,7 +25,7 @@ INSERT INTO UnitAiInfos (UnitType, AiType) VALUES
 -- Light cavalry in every way: promotions, training bonuses and anti-cavalry weaknesses. If the Combat option is on, its rule for mounted units too.
 INSERT INTO TypeTags (Type, Tag) VALUES
 ('UNIT_CIVVI_COMMANDER', 'CLASS_LIGHT_CAVALRY'), ('UNIT_CIVVI_COMMANDER', 'CLASS_CIVVI_COMMANDER'),
-('ABILITY_CIVVI_COMMANDER', 'CLASS_CIVVI_COMMANDER');
+('ABILITY_CIVVI_COMMANDER', 'CLASS_CIVVI_COMMANDER'), ('ABILITY_CIVVI_WIN_BARBARIANS', 'CLASS_CIVVI_COMMANDER');
 INSERT OR IGNORE INTO TypeTags (Type, Tag)
 SELECT 'UNIT_CIVVI_COMMANDER', Tag FROM Tags WHERE Tag = 'CLASS_CIVVI_MOUNTED';
 -- With the Supply option on it needs supply in enemy land, like all light cavalry, and it can hold a fort.
@@ -33,17 +34,16 @@ SELECT 'UNIT_CIVVI_COMMANDER', Tag FROM Tags
 WHERE Tag IN ('CLASS_CIVVI_NEEDS_SUPPLY', 'CLASS_CIVVI_HORSES', 'CLASS_CIVVI_FORT_HOLDER');
 INSERT INTO UnitAbilities (UnitAbilityType, Name, Description, Inactive, Permanent) VALUES
 ('ABILITY_CIVVI_COMMANDER', 'LOC_ABILITY_CIVVI_COMMANDER_NAME', 'LOC_ABILITY_CIVVI_COMMANDER_DESCRIPTION', 0, 1),
-('ABILITY_CIVVI_COMMANDER_STRENGTH', 'LOC_UNIT_CIVVI_COMMANDER_NAME', 'LOC_ABILITY_CIVVI_COMMANDER_STRENGTH_DESCRIPTION', 1, 0);
+('ABILITY_CIVVI_COMMANDER_STRENGTH', 'LOC_UNIT_CIVVI_COMMANDER_NAME', 'LOC_ABILITY_CIVVI_COMMANDER_STRENGTH_DESCRIPTION', 1, 0),
+('ABILITY_CIVVI_WIN_BARBARIANS', 'LOC_ABILITY_CIVVI_WIN_BARBARIANS_NAME', 'LOC_ABILITY_CIVVI_WIN_BARBARIANS_DESCRIPTION', 1, 0);
 
--- Technologies used below, as "has it" and "does not have it yet". Read from the units, so other mods' changes carry over.
-INSERT INTO Requirements (RequirementId, RequirementType, Inverse)
-SELECT DISTINCT 'CIVVI_COMMANDER_HAS_' || PrereqTech, 'REQUIREMENT_PLAYER_HAS_TECHNOLOGY', 0 FROM Units WHERE PrereqTech IS NOT NULL AND UnitType IN
-('UNIT_COURSER', 'UNIT_CAVALRY', 'UNIT_TANK', 'UNIT_MODERN_ARMOR', 'UNIT_SWORDSMAN', 'UNIT_MAN_AT_ARMS', 'UNIT_MUSKETMAN', 'UNIT_LINE_INFANTRY', 'UNIT_INFANTRY', 'UNIT_MECHANIZED_INFANTRY')
-UNION SELECT DISTINCT 'CIVVI_COMMANDER_LACKS_' || PrereqTech, 'REQUIREMENT_PLAYER_HAS_TECHNOLOGY', 1 FROM Units WHERE PrereqTech IS NOT NULL AND UnitType IN
-('UNIT_SWORDSMAN', 'UNIT_MAN_AT_ARMS', 'UNIT_MUSKETMAN', 'UNIT_LINE_INFANTRY', 'UNIT_INFANTRY', 'UNIT_MECHANIZED_INFANTRY');
+-- Technologies used below. Read from the units, so other mods' changes carry over.
+INSERT INTO Requirements (RequirementId, RequirementType)
+SELECT DISTINCT 'CIVVI_COMMANDER_HAS_' || PrereqTech, 'REQUIREMENT_PLAYER_HAS_TECHNOLOGY' FROM Units WHERE PrereqTech IS NOT NULL
+AND UnitType IN ('UNIT_COURSER', 'UNIT_CAVALRY', 'UNIT_TANK', 'UNIT_MODERN_ARMOR');
 INSERT INTO RequirementArguments (RequirementId, Name, Value)
-SELECT RequirementId, 'TechnologyType', REPLACE(REPLACE(RequirementId, 'CIVVI_COMMANDER_HAS_', ''), 'CIVVI_COMMANDER_LACKS_', '')
-FROM Requirements WHERE RequirementId LIKE 'CIVVI_COMMANDER_HAS_%' OR RequirementId LIKE 'CIVVI_COMMANDER_LACKS_%';
+SELECT RequirementId, 'TechnologyType', REPLACE(RequirementId, 'CIVVI_COMMANDER_HAS_', '')
+FROM Requirements WHERE RequirementId LIKE 'CIVVI_COMMANDER_HAS_%';
 
 -- Strength and moves follow Horseman, Courser, Cavalry, Tank and Modern Armor. Each step adds the difference to the
 -- one before, as soon as the player knows the technology. No upgrade to pay for.
@@ -99,11 +99,14 @@ INSERT INTO RequirementSetRequirements (RequirementSetId, RequirementId) VALUES
 ('CIVVI_COMMANDER_AURA_ALONE', 'CIVVI_COMMANDER_NO_GENERAL'),
 ('CIVVI_COMMANDER_HOLDS_THEM', 'CIVVI_COMMANDER_NO_GENERAL'), ('CIVVI_COMMANDER_HOLDS_THEM', 'CIVVI_COMMANDER_CUT_OFF'),
 ('CIVVI_COMMANDER_HOLDS_THEM', 'CIVVI_COMMANDER_NO_SUPPLY'), ('CIVVI_COMMANDER_HOLDS_THEM', 'CIVVI_COMMANDER_NO_TANK');
-INSERT INTO Modifiers (ModifierId, ModifierType, SubjectRequirementSetId, SubjectStackLimit) VALUES
-('CIVVI_COMMANDER_AURA', 'MODIFIER_PLAYER_UNITS_GRANT_ABILITY', 'CIVVI_COMMANDER_AURA', 1),
-('CIVVI_COMMANDER_STRENGTH', 'MODIFIER_UNIT_ADJUST_COMBAT_STRENGTH', 'CIVVI_COMMANDER_AURA_ALONE', NULL),
+-- Only where the -10 counts (Supply.sql says why it asks for the place again).
+INSERT INTO RequirementSetRequirements (RequirementSetId, RequirementId)
+SELECT 'CIVVI_COMMANDER_HOLDS_THEM', RequirementId FROM RequirementSetRequirements WHERE RequirementSetId = 'CIVVI_SUPPLY_UNIT_AWAY';
+INSERT INTO Modifiers (ModifierId, ModifierType, SubjectRequirementSetId) VALUES
+('CIVVI_COMMANDER_AURA', 'MODIFIER_PLAYER_UNITS_GRANT_ABILITY', 'CIVVI_COMMANDER_AURA'),
+('CIVVI_COMMANDER_STRENGTH', 'MODIFIER_UNIT_ADJUST_COMBAT_STRENGTH', 'CIVVI_COMMANDER_AURA_ALONE'),
 -- Another +2 for a unit without supply (Supply.sql): with the +3 that is half of the -10 it suffers.
-('CIVVI_COMMANDER_STRENGTH_CUT_OFF', 'MODIFIER_UNIT_ADJUST_COMBAT_STRENGTH', 'CIVVI_COMMANDER_HOLDS_THEM', NULL);
+('CIVVI_COMMANDER_STRENGTH_CUT_OFF', 'MODIFIER_UNIT_ADJUST_COMBAT_STRENGTH', 'CIVVI_COMMANDER_HOLDS_THEM');
 INSERT INTO ModifierArguments (ModifierId, Name, Value) VALUES
 ('CIVVI_COMMANDER_AURA', 'AbilityType', 'ABILITY_CIVVI_COMMANDER_STRENGTH'), ('CIVVI_COMMANDER_STRENGTH', 'Amount', '3'),
 ('CIVVI_COMMANDER_STRENGTH_CUT_OFF', 'Amount', '2');
@@ -111,31 +114,28 @@ INSERT INTO ModifierStrings (ModifierId, Context, Text) VALUES
 ('CIVVI_COMMANDER_STRENGTH', 'Preview', 'LOC_CIVVI_COMMANDER_STRENGTH_PREVIEW'),
 ('CIVVI_COMMANDER_STRENGTH_CUT_OFF', 'Preview', 'LOC_CIVVI_COMMANDER_CUT_OFF_PREVIEW');
 
--- Recruiting: the first time in each era that a Commander stands next to a barbarian camp, the era's basic infantry
--- joins at the player's nearest city. This is the effect tribal villages use to hand out a builder. RunOnce keeps it to
--- one unit for each step from Warrior to Mechanized Infantry.
-INSERT INTO Requirements (RequirementId, RequirementType) VALUES
-('CIVVI_COMMANDER_AT_CAMP', 'REQUIREMENT_PLOT_ADJACENT_IMPROVEMENT_TYPE_MATCHES');
-INSERT INTO RequirementArguments (RequirementId, Name, Value) VALUES
-('CIVVI_COMMANDER_AT_CAMP', 'ImprovementType', 'IMPROVEMENT_BARBARIAN_CAMP');
-INSERT INTO RequirementSets (RequirementSetId, RequirementSetType)
-SELECT 'CIVVI_COMMANDER_RECRUIT_' || UnitType, 'REQUIREMENTSET_TEST_ALL' FROM Units WHERE UnitType IN
-('UNIT_WARRIOR', 'UNIT_SWORDSMAN', 'UNIT_MAN_AT_ARMS', 'UNIT_MUSKETMAN', 'UNIT_LINE_INFANTRY', 'UNIT_INFANTRY', 'UNIT_MECHANIZED_INFANTRY');
-INSERT INTO RequirementSetRequirements (RequirementSetId, RequirementId)
-SELECT RequirementSetId, 'CIVVI_COMMANDER_AT_CAMP' FROM RequirementSets WHERE RequirementSetId LIKE 'CIVVI_COMMANDER_RECRUIT_%'
-UNION SELECT 'CIVVI_COMMANDER_RECRUIT_' || UnitType, 'CIVVI_COMMANDER_HAS_' || PrereqTech FROM Units WHERE PrereqTech IS NOT NULL
-AND 'CIVVI_COMMANDER_RECRUIT_' || UnitType IN (SELECT RequirementSetId FROM RequirementSets)
-UNION SELECT 'CIVVI_COMMANDER_RECRUIT_' || u.UnitType, 'CIVVI_COMMANDER_LACKS_' || better.PrereqTech FROM Units u JOIN Units better ON better.Combat > u.Combat
-WHERE 'CIVVI_COMMANDER_RECRUIT_' || u.UnitType IN (SELECT RequirementSetId FROM RequirementSets)
-AND 'CIVVI_COMMANDER_RECRUIT_' || better.UnitType IN (SELECT RequirementSetId FROM RequirementSets);
-INSERT INTO Modifiers (ModifierId, ModifierType, RunOnce, Permanent, OwnerRequirementSetId)
-SELECT RequirementSetId, 'MODIFIER_SINGLE_CITY_GRANT_UNIT_IN_NEAREST_CITY', 1, 1, RequirementSetId
-FROM RequirementSets WHERE RequirementSetId LIKE 'CIVVI_COMMANDER_RECRUIT_%';
-INSERT INTO ModifierArguments (ModifierId, Name, Value)
-SELECT ModifierId, 'UnitType', REPLACE(ModifierId, 'CIVVI_COMMANDER_RECRUIT_', '') FROM Modifiers WHERE ModifierId LIKE 'CIVVI_COMMANDER_RECRUIT_%'
-UNION SELECT ModifierId, 'Amount', '1' FROM Modifiers WHERE ModifierId LIKE 'CIVVI_COMMANDER_RECRUIT_%';
+-- Winning over barbarians: next to barbarians the Commander gets the game's own button "Convert Barbarians". Every barbarian
+-- unit next to it joins the player. It has 2 charges. A unit that spends its last charge is gone, so the first use costs
+-- nothing but the turn, and the second one costs the Commander. The player decides whether the haul is worth it.
+-- This is what Qin's (Unifier) melee units do in the game, with 1 charge, and what an Apostle's promotion does. No religion is
+-- needed. The version for a single unit comes with Qin's DLC, so this adds its own copy.
+-- Two other ways do not work. The chance to capture a unit you beat (Mongolia, Eagle Warriors, Prize Ships) works on other
+-- civilizations' units only: players report that barbarians never count. And the first version, a unit the first time a Commander
+-- stood next to a camp, asked for something no rule of the game does: hand out a unit because of where another one stands.
+INSERT INTO DynamicModifiers (ModifierType, CollectionType, EffectType) VALUES
+('MODIFIER_CIVVI_UNIT_CHARGES', 'COLLECTION_OWNER', 'EFFECT_ADJUST_BUILDING_SPREAD_CHARGES');
+INSERT INTO Modifiers (ModifierId, ModifierType) VALUES
+('CIVVI_WIN_BARBARIANS_GRANT', 'MODIFIER_PLAYER_UNITS_GRANT_ABILITY'),
+('CIVVI_WIN_BARBARIANS_CHARGES', 'MODIFIER_CIVVI_UNIT_CHARGES'),
+('CIVVI_WIN_BARBARIANS_BUTTON', 'MODIFIER_PLAYER_UNIT_ADJUST_CONVERTS_BARBARIANS');
+INSERT INTO ModifierArguments (ModifierId, Name, Value) VALUES
+('CIVVI_WIN_BARBARIANS_GRANT', 'AbilityType', 'ABILITY_CIVVI_WIN_BARBARIANS'),
+('CIVVI_WIN_BARBARIANS_CHARGES', 'Amount', '2'), ('CIVVI_WIN_BARBARIANS_BUTTON', 'Converts', '1');
+INSERT INTO UnitAbilityModifiers (UnitAbilityType, ModifierId) VALUES
+('ABILITY_CIVVI_WIN_BARBARIANS', 'CIVVI_WIN_BARBARIANS_CHARGES'), ('ABILITY_CIVVI_WIN_BARBARIANS', 'CIVVI_WIN_BARBARIANS_BUTTON');
+INSERT INTO TraitModifiers (TraitType, ModifierId) VALUES ('TRAIT_LEADER_MAJOR_CIV', 'CIVVI_WIN_BARBARIANS_GRANT');
 
--- Everything the Commander does hangs on its one visible ability.
+-- Its strength, moves and help for nearby units hang on one visible ability.
 INSERT INTO UnitAbilityModifiers (UnitAbilityType, ModifierId)
 SELECT CASE WHEN ModifierId LIKE 'CIVVI_COMMANDER_STRENGTH%' THEN 'ABILITY_CIVVI_COMMANDER_STRENGTH' ELSE 'ABILITY_CIVVI_COMMANDER' END, ModifierId
 FROM Modifiers WHERE ModifierId LIKE 'CIVVI_COMMANDER_%';

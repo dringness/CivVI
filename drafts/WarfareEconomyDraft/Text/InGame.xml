@@ -4,15 +4,15 @@
     <Row Tag="LOC_UNIT_CIVVI_SUPPLY_WAGON_NAME" Language="en_US"><Text>Supply Column</Text></Row>
     <Row Tag="LOC_UNIT_CIVVI_SUPPLY_WAGON_DESCRIPTION" Language="en_US"><Text>Supplies your land units within 3 tiles. Outside your own land, an army without supply fights at -10 [ICON_STRENGTH] Combat Strength and cannot heal. A civilian unit: it cannot fight, and enemies can capture and use it, so guard it. 4 [ICON_MOVEMENT] Movement once you have Combustion.</Text></Row>
     <Row Tag="LOC_ABILITY_CIVVI_SUPPLY_WAGON_DESCRIPTION" Language="en_US"><Text>Supplies your land units within 3 tiles.</Text></Row>
-    <Row Tag="LOC_ABILITY_CIVVI_CUT_OFF_NAME" Language="en_US"><Text>Far from Home</Text></Row>
-    <Row Tag="LOC_ABILITY_CIVVI_CUT_OFF_DESCRIPTION" Language="en_US"><Text>Outside your own land this unit needs supply, light cavalry only in enemy land. Without it: -10 [ICON_STRENGTH] Combat Strength and no free healing. Supply comes from a Supply Column within 3 tiles, a boat within 2 tiles, or a Fort or Airstrip that your land unit holds, on it or next to it.</Text></Row>
-    <Row Tag="LOC_CIVVI_SUPPLY_CUT_OFF_PREVIEW" Language="en_US"><Text>-10 [ICON_STRENGTH] Combat Strength: far from home.</Text></Row>
+    <Row Tag="LOC_ABILITY_CIVVI_CUT_OFF_NAME" Language="en_US"><Text>Needs Supply</Text></Row>
+    <Row Tag="LOC_ABILITY_CIVVI_CUT_OFF_DESCRIPTION" Language="en_US"><Text>All your land units carry this, and at home it costs nothing. Outside your own land, light cavalry only in enemy land: -10 [ICON_STRENGTH] Combat Strength and no free healing, unless the unit is Supplied. Supply comes from a Supply Column within 3 tiles, a boat within 2 tiles, or a Fort or Airstrip that your land unit holds, on it or next to it.</Text></Row>
+    <Row Tag="LOC_CIVVI_SUPPLY_CUT_OFF_PREVIEW" Language="en_US"><Text>-10 [ICON_STRENGTH] Combat Strength: far from home</Text></Row>
     <Row Tag="LOC_ABILITY_CIVVI_SUPPLIED_NAME" Language="en_US"><Text>Supplied</Text></Row>
-    <Row Tag="LOC_ABILITY_CIVVI_SUPPLIED_DESCRIPTION" Language="en_US"><Text>A Supply Column, a boat, or a held Fort or Airstrip supplies this unit. Being far from home costs it nothing. As the garrison of a restless captured city it loses 5 health a turn instead of 20.</Text></Row>
-    <Row Tag="LOC_CIVVI_SUPPLY_FULL_PREVIEW" Language="en_US"><Text>+10 [ICON_STRENGTH] Combat Strength: supplied.</Text></Row>
+    <Row Tag="LOC_ABILITY_CIVVI_SUPPLIED_DESCRIPTION" Language="en_US"><Text>A Supply Column, a boat, or a held Fort or Airstrip supplies this unit. Far from home it fights and heals as usual: the +10 [ICON_STRENGTH] Combat Strength cancels the -10. As the garrison of a restless captured city it loses 5 health a turn instead of 20.</Text></Row>
+    <Row Tag="LOC_CIVVI_SUPPLY_FULL_PREVIEW" Language="en_US"><Text>+10 [ICON_STRENGTH] Combat Strength: supplied, cancels far from home</Text></Row>
     <Row Tag="LOC_ABILITY_CIVVI_HALF_SUPPLIED_NAME" Language="en_US"><Text>Half Supplied</Text></Row>
     <Row Tag="LOC_ABILITY_CIVVI_HALF_SUPPLIED_DESCRIPTION" Language="en_US"><Text>A Tank or Modern Armor next to this unit shares its stores: -5 [ICON_STRENGTH] Combat Strength instead of -10 while cut off, still without free healing. Several tanks do not add up.</Text></Row>
-    <Row Tag="LOC_CIVVI_SUPPLY_HALF_PREVIEW" Language="en_US"><Text>+5 [ICON_STRENGTH] Combat Strength: half supplied by a tank.</Text></Row>
+    <Row Tag="LOC_CIVVI_SUPPLY_HALF_PREVIEW" Language="en_US"><Text>+5 [ICON_STRENGTH] Combat Strength: half supplied by a tank</Text></Row>
     <Row Tag="LOC_ABILITY_CIVVI_SUPPLY_BOAT_NAME" Language="en_US"><Text>Supply Ship</Text></Row>
     <Row Tag="LOC_ABILITY_CIVVI_SUPPLY_BOAT_DESCRIPTION" Language="en_US"><Text>Supplies your land units within 2 tiles.</Text></Row>
     <Row Tag="LOC_ABILITY_CIVVI_SUPPLY_TANK_NAME" Language="en_US"><Text>Shared Stores</Text></Row>
@@ -34,9 +34,11 @@
     <Row Tag="LOC_ABILITY_CIVVI_FORT_BREAKER_DESCRIPTION" Language="en_US"><Text>A fort gives no protection against this unit: its garrison fights at -27 [ICON_STRENGTH] Combat Strength under siege fire, which cancels the usual -17 against units and the fort's own +10.</Text></Row>
     <Row Tag="LOC_CIVVI_FORT_VS_SIEGE_PREVIEW" Language="en_US"><Text>-27 [ICON_STRENGTH] Combat Strength: in a fort under siege fire.</Text></Row>
     <Row Tag="LOC_UNIT_CIVVI_COMMANDER_NAME" Language="en_US"><Text>Commander</Text></Row>
-    <Row Tag="LOC_UNIT_CIVVI_COMMANDER_DESCRIPTION" Language="en_US"><Text>A leader you can train. Fights and moves like the light cavalry of your era, and grows stronger with your technology instead of upgrading. Land units within 2 tiles get +3 [ICON_STRENGTH] Combat Strength, unless a Great General already helps them. For units cut off from supply this rises to +5, half of what they lose. The first time in each era that it stands next to a Barbarian Outpost, infantry joins you at your nearest city.</Text></Row>
+    <Row Tag="LOC_UNIT_CIVVI_COMMANDER_DESCRIPTION" Language="en_US"><Text>A leader you can train. Fights and moves like the light cavalry of your era, and grows stronger with your technology instead of upgrading. Land units within 2 tiles get +3 [ICON_STRENGTH] Combat Strength, unless a Great General already helps them. For units cut off from supply this rises to +5, half of what they lose. Next to barbarian units it can win them over with Convert Barbarians: all of them join you. The first time is free, the second time the Commander is used up.</Text></Row>
     <Row Tag="LOC_ABILITY_CIVVI_COMMANDER_NAME" Language="en_US"><Text>Field Command</Text></Row>
-    <Row Tag="LOC_ABILITY_CIVVI_COMMANDER_DESCRIPTION" Language="en_US"><Text>+3 [ICON_STRENGTH] Combat Strength to land units within 2 tiles, +5 to those cut off from supply. Recruits infantry the first time it reaches a Barbarian Outpost in each era.</Text></Row>
+    <Row Tag="LOC_ABILITY_CIVVI_COMMANDER_DESCRIPTION" Language="en_US"><Text>+3 [ICON_STRENGTH] Combat Strength to land units within 2 tiles, +5 to those cut off from supply.</Text></Row>
+    <Row Tag="LOC_ABILITY_CIVVI_WIN_BARBARIANS_NAME" Language="en_US"><Text>Win Over Barbarians</Text></Row>
+    <Row Tag="LOC_ABILITY_CIVVI_WIN_BARBARIANS_DESCRIPTION" Language="en_US"><Text>Next to barbarian units, Convert Barbarians brings all of them to your side. 2 charges, shown as Spreads. When the last one is spent, the Commander is gone.</Text></Row>
     <Row Tag="LOC_ABILITY_CIVVI_COMMANDER_STRENGTH_DESCRIPTION" Language="en_US"><Text>+3 [ICON_STRENGTH] Combat Strength from a nearby Commander, +5 while cut off from supply.</Text></Row>
     <Row Tag="LOC_CIVVI_COMMANDER_STRENGTH_PREVIEW" Language="en_US"><Text>+3 [ICON_STRENGTH] Combat Strength: near a Commander.</Text></Row>
     <Row Tag="LOC_ABILITY_CIVVI_IN_THE_TREES_NAME" Language="en_US"><Text>Hidden in the Trees</Text></Row>
@@ -45,14 +47,15 @@
     <Row Tag="LOC_ABILITY_CIVVI_SCOUT_VS_BARBARIANS_DESCRIPTION" Language="en_US"><Text>+5 [ICON_STRENGTH] Combat Strength against Barbarians, on top of what every unit gets.</Text></Row>
     <Row Tag="LOC_CIVVI_SCOUT_VS_BARBARIANS_PREVIEW" Language="en_US"><Text>+5 [ICON_STRENGTH] Combat Strength: recon unit against Barbarians.</Text></Row>
     <Row Tag="LOC_UNIT_CIVVI_MILITIA_NAME" Language="en_US"><Text>Militia</Text></Row>
-    <Row Tag="LOC_UNIT_CIVVI_MILITIA_DESCRIPTION" Language="en_US"><Text>A citizen takes up arms. Costs 1 [ICON_Citizen] Population, never to return, and is quick to train, though each one makes the next more expensive. In your own land, enemies next to it cannot pillage or raid the coast, your Traders next to it cannot be plundered, it fights light cavalry at +15 [ICON_STRENGTH] Combat Strength, and every enemy it kills pays [ICON_Gold] Gold. Repairs pillaged tiles as long as it keeps its one build charge, which can also build a Fort. Weak in a fight: 15 below the infantry of your era, growing with your technology. Cannot form a corps.</Text></Row>
+    <Row Tag="LOC_UNIT_CIVVI_MILITIA_DESCRIPTION" Language="en_US"><Text>A citizen takes up arms. Costs 1 [ICON_Citizen] Population, never to return, and is quick to train, though each one makes the next more expensive. In your own land, enemies next to it cannot pillage or raid the coast, your Traders next to it cannot be plundered, and every enemy it kills pays [ICON_Gold] Gold. +5 [ICON_STRENGTH] Combat Strength in your own land, -5 everywhere else. Repairs pillaged tiles as long as it keeps its one build charge, which can also build a Fort. Weak in a fight: 10 below the infantry of your era at home and 20 below abroad, growing with your technology. Cannot form a corps.</Text></Row>
     <Row Tag="LOC_ABILITY_CIVVI_MILITIA_NAME" Language="en_US"><Text>Home Guard</Text></Row>
-    <Row Tag="LOC_ABILITY_CIVVI_MILITIA_DESCRIPTION" Language="en_US"><Text>In your own land: enemies next to it cannot pillage, your Traders next to it cannot be plundered, +15 [ICON_STRENGTH] Combat Strength against light cavalry, and [ICON_Gold] Gold for every enemy it kills.</Text></Row>
+    <Row Tag="LOC_ABILITY_CIVVI_MILITIA_DESCRIPTION" Language="en_US"><Text>In your own land: enemies next to it cannot pillage, your Traders next to it cannot be plundered, +5 [ICON_STRENGTH] Combat Strength, and [ICON_Gold] Gold for every enemy it kills. Outside your own land: -5 [ICON_STRENGTH] Combat Strength.</Text></Row>
     <Row Tag="LOC_ABILITY_CIVVI_RAID_BLOCKED_NAME" Language="en_US"><Text>Held by Militia</Text></Row>
     <Row Tag="LOC_ABILITY_CIVVI_RAID_BLOCKED_DESCRIPTION" Language="en_US"><Text>Next to an enemy Militia in its own land: cannot pillage or raid the coast. Kill the Militia or move away from it.</Text></Row>
     <Row Tag="LOC_ABILITY_CIVVI_CARAVAN_GUARDED_NAME" Language="en_US"><Text>Guarded</Text></Row>
     <Row Tag="LOC_ABILITY_CIVVI_CARAVAN_GUARDED_DESCRIPTION" Language="en_US"><Text>Next to a Militia in your own land: cannot be plundered.</Text></Row>
-    <Row Tag="LOC_CIVVI_MILITIA_STANDS_PREVIEW" Language="en_US"><Text>+15 [ICON_STRENGTH] Combat Strength: Militia against light cavalry in its own land.</Text></Row>
+    <Row Tag="LOC_CIVVI_MILITIA_HOME_PREVIEW" Language="en_US"><Text>+5 [ICON_STRENGTH] Combat Strength: Militia in its own land.</Text></Row>
+    <Row Tag="LOC_CIVVI_MILITIA_AWAY_PREVIEW" Language="en_US"><Text>-5 [ICON_STRENGTH] Combat Strength: Militia outside its own land.</Text></Row>
     <Row Tag="LOC_CIVVI_CIVIL_SERVICE_DESCRIPTION" Language="en_US"><Text>Grants the ability to construct a Spy.</Text></Row>
   </LocalizedText>
 </GameData>

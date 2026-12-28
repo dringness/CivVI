@@ -41,20 +41,20 @@ One player does this first. Allow about an hour.
 2. Play the first turns of Border War, below. The Commander should look like Horsemen, the Supply Column like a Trader, and the Militia like the infantry of your era with the population icon.
 3. Set up Game 1 as a single-player game. Time how long the Rivals map takes to load. Finding a fair map took about 5 seconds on average outside the game, and 37 at worst. Play 10 turns, save, quit and load.
 
-**Border War** is a small fixed map with the same land for both sides. You start 12 tiles apart in the Medieval Era with an army, a Commander, two Supply Columns, a Medic, an engineer and 2,000 gold. An empty fort, a lake for a ship and a far city site are close by. You can try most of the war rules in about ten turns, alone or together. Alone, choose a **Hot Seat** game with two human players and play both sides, because the raid rewards count only between humans.
+**Border War** is a small fixed map with the same land for both sides. You start 12 tiles apart in the Medieval Era with an army, a Commander, two Supply Columns, a Medic, an engineer and 2,000 gold. A lake for a ship and a far city site are close by. You can try most of the war rules in about ten turns, alone or together. Alone, choose a **Hot Seat** game with two human players and play both sides, because the raid rewards count only between humans.
 
 - **Enable:** the three mods above, Warfare and Economy, and Border War. Turn Two Player Preset off, because it sets up five players.
 - **Set up:** map **Border War (play test)**, two players, all four options on. The start era should say **Medieval**. Choose **Information** instead to try tanks, airlift and radar.
-- **Turn 1:** found your capital and buy a Galley there. Send the other Settler, escorted, to the far city site 10 tiles away. It is a hill beside a small lake, north for the west player and south for the east player. Send the Commander to the barbarian camp 6 tiles behind you.
-- **Turns 2 and 3:** stop the Commander next to the camp. A Swordsman should appear in your capital.
-- **Turns 2 to 5, test supply,** the most important check of all. Walk a Swordsman out of your borders alone. It should show **Far from Home** and fight at -10. Then see whether **Supplied** appears beside it, which cancels the -10. Try the fort first: next to it while another unit of yours stands in it, and again after that unit steps off, when Supplied should go. Then try 3 tiles from a column, and 2 tiles from the Galley on the lake.
+- **Turn 1:** found your capital and buy a Galley there. Send the other Settler, escorted, to the far city site 10 tiles away. It is a hill beside a small lake, north for the west player and south for the east player. Send the Scout to look for a barbarian camp in the back land. The game places camps by itself, so where and when they appear varies.
+- **When you meet barbarians:** stop the Commander next to one of their units and press **Convert Barbarians**. The unit should join you, and the Commander should stay. A second time uses it up.
+- **Turns 2 to 5, test supply,** the most important check of all. Every land unit lists **Needs Supply**, at home too, where it should cost nothing. Walk a Swordsman out of your borders alone: the fight preview should say -10, far from home. Then see whether **Supplied** appears on it, and +10 in the preview, which cancels the -10. Try a fort first. Have a Builder raise one on open ground toward your rival on turn 1 or 2. Stand next to it while another unit of yours stands in it, then again after that unit steps off, when Supplied should go. Then try 3 tiles from a column, and 2 tiles from the Galley on the lake.
 - **Turns 2 to 5, test hiding in the trees,** which nobody has tried. With two people, put a Swordsman in woods outside anyone's borders and an enemy archer or Horseman 2 tiles away with a clear view. The other player should not see it until a unit steps next to it, but a Scout should spot it from 2 or 3 tiles away. Out of the woods, everyone sees it from 2 tiles. In Hot Seat, check from the other player's turn.
 - **Turns 4 to 7:** declare war and march on your rival with both columns. Merge your two Swordsmen into a corps on the way. Send a Horseman after their column.
-- **After war is declared, test cavalry supply.** A Horseman in unowned land should show no Far from Home and heal. In enemy land it should show it and fight at -10, until a column is within 3 tiles. A Swordsman needs supply in both places.
+- **After war is declared, test cavalry supply.** A Horseman in unowned land should fight without the -10 and heal. In enemy land it should fight at -10, until a column within 3 tiles cancels that. A Swordsman needs supply in both places.
 - **When you take their city, test the garrison,** the least certain rule. Leave a unit in the city without a column or Medic near. It should show **Resistance** and lose 20 health a turn, 5 with a column in reach, and gain 5 with a Medic as well. Note whether it loses any health at all, and whether the loss can kill it.
 - **Any time after war is declared, test the Militia,** which uses the game's data in a way we have seen nobody try. Train one and stand it next to a farm or mine in your own land. Move an enemy Horseman onto that tile. It should show **Held by Militia** and be unable to pillage. Move the Militia away, and pillaging should work again.
 - **Turns 5 to 7:** found the far city, send it a Trader from your capital, and note what the route pays. Then send one from the far city to the capital: the pay should match.
-- If the map does not load, set **Ready-made Tiles** to Off.
+- Leave **Ready-made Tiles** off. It places forts, farms and mines for you, but its first version crashed the game and the new one is untested. Without it, use your Builders, and buy more with your gold.
 
 ![The Border War map. West and east are the same land turned around](../images/border-war.png)
 
@@ -130,6 +130,8 @@ Production costs are for Standard speed. On Online speed they are half.
 | A **tank** | Next to it, at half strength: -5, and still no healing |
 
 - **The Supply Column** comes with The Wheel and moves 4 tiles a turn from Combustion. It can't fight, and **an enemy can capture it and use it**. Guard yours, and go for theirs. Its price rises with the game: about 65 production in the Classical Era, 105 in the Medieval, 160 in the Industrial and 230 in the Atomic.
+- **Every land unit lists Needs Supply,** at home too. It only counts outside your own land. A supplied unit shows **-10 and +10** in the fight preview, so it fights as usual.
+- **What counts is the tile you attack.** Attacking from your land across the border is a fight abroad.
 - **An empty or enemy-held fort gives you nothing.** Any of your land combat units can hold it, Scouts and Horsemen too.
 - **Tanks** need supply themselves. Several don't add up, and neither do a tank and a Commander.
 - **Light cavalry needs supply only in enemy land,** never in the neutral land between you. The Commander counts as light cavalry.
@@ -138,7 +140,7 @@ Production costs are for Standard speed. On Online speed they are half.
 ### Captured cities
 
 - **A garrison keeps a city loyal:** 30 a turn in a city you captured, 10 in one you founded. The strongest pull from nearby citizens is 20, so a garrisoned conquest stays yours.
-- **The people fight back until the city is fully loyal.** The unit in the city center loses 20 health a turn, 5 when supplied. With supply and a Medic it gains 5, so it holds.
+- **From the Classical Era, the people fight back until the city is fully loyal.** The unit in the city center loses 20 health a turn, 5 when supplied. With supply and a Medic it gains 5, so it holds.
 - Scouts can't be supplied there, so use them only for a few turns.
 - This covers human players only.
 
@@ -160,7 +162,7 @@ From Military Science a Medic heals 20 instead of 10. Its later upgrade is calle
 - Train one in a city with an Armory. Its price rises with the game: about 145 production in the Classical Era, 265 in the Medieval, 425 in the Industrial and 520 in the Modern.
 - It fights like the light cavalry of your era and grows with your technology. It needs no upgrades and no horses, and like light cavalry it needs supply only in enemy land. Spearmen beat it.
 - Your land units within 2 tiles get **+3**. A unit cut off from supply gets **+5**, half of what it lost. The Commander gets no bonus itself, two don't add up, and a Great General's +5 replaces the +3.
-- The first time each era that it stands next to a **barbarian camp**, a free infantry unit appears at your nearest city.
+- **It can win over barbarians.** Next to barbarian units, press **Convert Barbarians**, and all of those next to it join you. It has 2 charges, which the game labels Spreads. The first is free. The second uses up the Commander.
 
 ### Forts
 
@@ -177,6 +179,7 @@ Forts are your forward bases. They come with **Masonry**, and **a Builder can ra
 | --- | --- |
 | Corps and armies | Both come with Military Tradition, for ships too. A corps gets +11 and an army +17, about what two or three single units are worth |
 | Cavalry | Light cavalry needs supply only in enemy land. All cavalry is 5 weaker when attacking cities, encampments and units in forts |
+| Spearmen, pikes and other anti-cavalry | +14 against cavalry, up from +10. Three Horsemen still beat one Spearman, at a price. A quarter of your army in spears stops an army of horses |
 | Siege units | Ignore a fort's protection, and hit the unit inside at full strength |
 | Melee attackers | Flanking gives 3 strength for each other friendly unit next to the target, up from 2. Needs Military Tradition |
 
@@ -190,6 +193,7 @@ Forts are your forward bases. They come with **Masonry**, and **a Builder can ra
 | Archers, catapults, cavalry, the Commander and ships | 2 tiles |
 | Scouts | 3 tiles |
 
+- The Discipline card no longer adds sight. It still gives +10 against barbarians.
 - Musketmen and Pike and Shot see 2 tiles again.
 - A unit in a fort sees 1 tile further, so forts are watchtowers too.
 - **Infantry and spearmen hide in woods and rainforest** outside their own land, until an enemy is next to them. Only Scouts, later recon units, submarines and the warships that hunt them spot them from further away.
@@ -219,7 +223,7 @@ You don't have to take a city to profit from your rival.
 - **Kills pay.** Each unit of the other human that you kill outside your own borders gives science and culture, each equal to its strength, and half that on Online speed. Light cavalry earns only the culture. Kills at home pay nothing extra.
 - **Pillaging costs 2 movement** instead of 3, for every unit. A Horseman can ride 2 tiles and pillage, or pillage and ride away.
 - **Caravans:** light cavalry and raiding ships plunder trade routes for **double**.
-- **Damage heals fast.** Repairing buildings and districts costs 10% of their price instead of 25%, and Builders have one more charge.
+- **Damage heals fast.** Repairing buildings and districts costs 10% of their price instead of 25%, and Builders repair tiles for free.
 - **Pillaging** farms, pastures, camps, plantations or fishing boats gives **health**. Any other tile improvement gives **gold**. Districts work as before.
 
 ### The Militia
@@ -228,8 +232,8 @@ A citizen takes up arms to keep raiders off your land. It is a new unit, there f
 
 - **Price:** 1 population, which never comes back, and 20 production. Each one you train makes the next cost 10 more. The city needs 2 population.
 - **It blocks raids.** In your own land, enemies next to it can't pillage or raid the coast, and your Traders next to it can't be plundered.
-- **It stands up to light cavalry,** at +15 in your own land. Every enemy it kills there pays gold equal to twice that unit's strength, and half that on Online speed.
-- **It is weak otherwise:** 10 strength at first, then 15 below the infantry you know. It can't form a corps, and armies walk past it. Infantry, archers and Knights beat it, and so does a raid on two sides at once.
+- **It fights for its home:** +5 in your own land, -5 everywhere else, an ally's land included. Every enemy it kills at home pays gold equal to twice that unit's strength, and half that on Online speed.
+- **It is weak in every era:** 10 below the infantry you know at home, 20 below abroad, and it loses 10 more abroad without supply. It can't form a corps, and armies walk past it. Infantry, archers and Knights beat it, and so does a raid on two sides at once.
 - **It can work.** It has one build charge. While it keeps the charge it repairs pillaged tiles for free. Spend the charge on a fort and it can only fight.
 
 ### City-states, spies and diplomacy

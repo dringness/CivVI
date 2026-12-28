@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Mod id="19838545-50bd-4edd-9ae8-a2e865b6784b" version="9">
+<Mod id="19838545-50bd-4edd-9ae8-a2e865b6784b" version="13">
   <Properties>
     <Name>Warfare and Economy (draft)</Name>
     <Teaser>Supply your armies, connect your cities, raid theirs</Teaser>
@@ -141,6 +141,11 @@
       <Criteria>WE_Combat</Criteria>
       <File>Data/Cavalry.sql</File>
     </UpdateDatabase>
+    <UpdateText id="WE_Cavalry_Text">
+      <Properties><LoadOrder>300000000</LoadOrder></Properties>
+      <Criteria>WE_Combat</Criteria>
+      <File>Text/Cavalry.xml</File>
+    </UpdateText>
     <UpdateDatabase id="WE_SiegeForts_Data">
       <Properties><LoadOrder>300000000</LoadOrder></Properties>
       <Criteria>WE_Combat</Criteria>
@@ -151,12 +156,17 @@
       <Criteria>WE_Combat</Criteria>
       <File>Data/Barbarians.sql</File>
     </UpdateDatabase>
-    <!-- These two load after everything else, because they also cover the units that the other files add or move to another era. -->
+    <!-- These load after everything else, because they also cover the units that the other files add or move to another era. -->
     <UpdateDatabase id="WE_Sight_Data">
       <Properties><LoadOrder>300000001</LoadOrder></Properties>
       <Criteria>WE_Combat</Criteria>
       <File>Data/Sight.sql</File>
     </UpdateDatabase>
+    <UpdateText id="WE_Sight_Text">
+      <Properties><LoadOrder>300000001</LoadOrder></Properties>
+      <Criteria>WE_Combat</Criteria>
+      <File>Text/Sight.xml</File>
+    </UpdateText>
     <UpdateDatabase id="WE_Ambush_Data">
       <Properties><LoadOrder>300000001</LoadOrder></Properties>
       <Criteria>WE_Combat</Criteria>
@@ -213,8 +223,10 @@
     <File>Data/Forts.sql</File>
     <File>Data/Flanking.sql</File>
     <File>Data/Sight.sql</File>
+    <File>Text/Sight.xml</File>
     <File>Data/Ambush.sql</File>
     <File>Data/Cavalry.sql</File>
+    <File>Text/Cavalry.xml</File>
     <File>Data/SiegeForts.sql</File>
     <File>Data/Commander.sql</File>
     <File>Data/CommanderIcons.xml</File>

@@ -2198,13 +2198,23 @@ end
 ------------------------------------------------------------------------------
 -- Players
 ------------------------------------------------------------------------------
+-- No other map script we found asks a player's setup entry whether it is human, so a game that lacks the question
+-- there must not stop the map. The player itself is asked too. The answer is the same on every computer.
+local function IsHuman(id)
+	for _, who in ipairs({ PlayerConfigurations[id], Players[id] }) do
+		local ok, human = pcall(function() return who:IsHuman() end)
+		if ok and human then return true end
+	end
+	return false
+end
+
 local function ReadPlayers()
 	local humans, others, spectators = {}, {}, {}
 	local ids = PlayerManager.GetAliveMajorIDs()
 	for _, id in ipairs(ids) do
 		local config = PlayerConfigurations[id]
 		if config:GetLeaderTypeName() == "LEADER_SPECTATOR" then spectators[#spectators + 1] = id
-		elseif config:IsHuman() then humans[#humans + 1] = id
+		elseif IsHuman(id) then humans[#humans + 1] = id
 		else others[#others + 1] = id end
 	end
 	-- The rivals are the first two humans. In a solo test the first computer player fills in.

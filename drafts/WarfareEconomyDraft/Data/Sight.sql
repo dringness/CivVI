@@ -19,3 +19,7 @@ WHERE BaseSightRange > 1 AND Range < 2 AND UnitType NOT LIKE 'UNIT_HERO_%'
 
 -- Better Balanced Game already gives every later recon unit more sight and leaves only the Scout at 2.
 UPDATE Units SET BaseSightRange = 3 WHERE PromotionClass = 'PROMOTION_CLASS_RECON' AND BaseSightRange < 3;
+
+-- Scouts stop at 3. Better Balanced Game's Discipline card adds 1 sight to recon units, which was made for Scouts that see 2.
+-- With ours it would be 4, on a card that everyone takes early anyway. The card keeps its +10 against barbarians.
+DELETE FROM PolicyModifiers WHERE PolicyType = 'POLICY_DISCIPLINE' AND ModifierId = 'BBG_DISCIPLINE_RECON_VISION_GIVER';
