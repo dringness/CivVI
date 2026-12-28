@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Mod id="eface4ff-6167-4cf1-ba85-f145951b73c4" version="1">
+  <Properties>
+    <Name>Policy Card Values</Name>
+    <Teaser>Hover over a policy card to see what it is worth now.</Teaser>
+    <Description>Shows what each policy card would give you right now when you hover over it. Needs Better Report Screen, which does the calculation. Interface only. Do not combine with Extended Policy Cards. Untested draft.</Description>
+    <Authors>CivVI contributors</Authors>
+    <CompatibleVersions>2.0</CompatibleVersions>
+    <AffectsSavedGames>0</AffectsSavedGames>
+  </Properties>
+  <Dependencies>
+    <Mod id="4873eb62-8ccc-4574-b784-dda455e74e68" title="Expansion: Gathering Storm" />
+    <Mod id="6f2888d4-79dc-415f-a8ff-f9d81d7afb53" title="Better Report Screen (UI)" />
+  </Dependencies>
+  <ActionCriteria>
+    <Criteria id="GatheringStorm">
+      <RuleSetInUse>RULESET_EXPANSION_2</RuleSetInUse>
+    </Criteria>
+  </ActionCriteria>
+  <InGameActions>
+    <UpdateText id="PolicyCardValues_Text">
+      <File>Text.xml</File>
+    </UpdateText>
+    <ImportFiles id="PolicyCardValues_Import">
+      <Criteria>GatheringStorm</Criteria>
+      <File>UI/GovernmentScreen_PolicyCardValues.lua</File>
+    </ImportFiles>
+    <ReplaceUIScript id="PolicyCardValues_Screen">
+      <Properties>
+        <LoadOrder>2000</LoadOrder>
+        <LuaContext>GovernmentScreen</LuaContext>
+        <LuaReplace>UI/GovernmentScreen_PolicyCardValues.lua</LuaReplace>
+      </Properties>
+      <Criteria>GatheringStorm</Criteria>
+    </ReplaceUIScript>
+  </InGameActions>
+  <Files>
+    <File>Text.xml</File>
+    <File>UI/GovernmentScreen_PolicyCardValues.lua</File>
+  </Files>
+</Mod>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+  <LocalizedText>
+    <Replace Tag="LOC_UNIT_MEDIC_DESCRIPTION" Language="en_US"><Text>Classical era support unit. Link it with a combat unit. Units that rest heal 5 more a turn next to it and 10 more on its tile. With Military Science it heals 10 more and gives nearby Melee, Anti-Cavalry and Ranged units +1 Movement. Several Medics do not add up.</Text></Replace>
+  </LocalizedText>
+</GameData>

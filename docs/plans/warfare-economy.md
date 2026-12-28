@@ -1,6 +1,6 @@
 # New warfare and economy mechanics
 
-Design proposal, 2026-12-27. Pack 1 exists as an untested draft mod. The mechanics are not yet approved.
+Design proposal, 2026-12-27. A draft mod exists and has never been loaded in the game. Supply lines are approved, with field medics and simpler pillaging added around them. The other mechanics are still open.
 
 ## Recommendation
 
@@ -13,12 +13,15 @@ Build pack 1 first: five data-only changes covering airlift, radar, earlier merg
 | Pack 1 | Corps and armies earlier | Data | Low |
 | Pack 1 | Supply lines | Data | Low |
 | Pack 1 | Commerce raiding | Data | Low |
+| Medics | Field medics from the Classical Era | Data | Medium; changes early war balance |
+| Medics | Medics share the damage of their unit (off by default) | Gameplay script | Low to medium |
+| Pillaging | Tiles give health or gold | Data | Low |
 | Bridges | Pontoon bridges by Military Engineers | Data, plus art | Medium; several engine unknowns |
 | Pack 2 | Radar blips on the map | Interface script | Medium |
 | Pack 2 | Naval blockade | Gameplay script | Medium |
 | Experiment | Two combat units per tile | Data, interface and gameplay scripts | High |
 
-Nothing here has been loaded in the game. A draft of pack 1 and the bridges ran without errors against a copy of a real game database, which confirms the names and links but not the behaviour in play. That database used Rise and Fall rules without Better Balanced Game.
+Nothing here has been loaded in the game. The whole draft ran without errors against a copy of a real game database, which confirms the names and links but not the behaviour in play. That database used Rise and Fall rules without Better Balanced Game.
 
 ## Unit stacking
 
@@ -66,6 +69,51 @@ Counterplay is to sink the picket ship, use submarines, or strike from outside r
 ## Supply lines
 
 **Human players' land units stop healing for free in enemy territory** (5 health a turn becomes 0). Computer players are exempt, so their invasions do not weaken. An invasion then needs Medics, captured ground, promotions or rotation home. Better Balanced Game's Battlefield Medicine card, which adds 10 healing there, becomes a real choice.
+
+## Field medics
+
+**The Medic moves from the Industrial Era to the Classical Era and starts weak.** It unlocks with the Military Training civic. Keeping the existing unit means no new art and a role computer players already know.
+
+| Health a turn for a resting unit | No medic | Next to a medic | On the medic's tile |
+| --- | --- | --- | --- |
+| Enemy territory, supply lines on | 0 | 5 | 10 |
+| Enemy territory, from Military Science | 0 | 15 | 20 |
+| Friendly territory, before Military Science | 15 | 20 | 25 |
+
+- **Against supply lines:** 10 health a turn means a badly hurt unit still needs several turns of rest, close to an enemy who can attack it. The medic slows the drain and does not remove it.
+- **Linking:** Medics are support units, so they can already share a tile with a combat unit and link with it. The extra 5 health on the shared tile rewards that.
+- **Range:** one tile. Two medics near the same unit do not add up.
+- **Cost:** 110 production, 15 more for each one built, and 2 gold a turn. Better Balanced Game's Medic costs 300.
+- **Movement bonus:** Better Balanced Game's Medic also gives nearby infantry +1 movement. That now waits for Military Science.
+- **Healing charges:** the game's data has charges only for religious healing, so a limited number of heals would need a script. Rising cost and short range do that job instead.
+- **Watch the Battlefield Medicine card:** it adds another 10 health a turn in enemy territory and unlocks with the same civic. With a linked medic that makes 20. If early invasions feel too comfortable, cut the card first.
+
+Rams and siege towers now upgrade into Supply Convoys instead of Medics, so an early Medic does not make them obsolete. The Medic keeps its modern model, which will look out of place on a Classical battlefield.
+
+**Optional: medics share the damage of their unit.** When the unit on a medic's tile loses health in combat, the medic loses the same amount and can die from it. Without this, players [report](https://steamcommunity.com/app/289070/discussions/0/6918175214323786911) that support units take no damage from their stack's fights.
+
+- **Why a script:** the game's data offers no way to copy damage from one unit to another, so this is the draft's only gameplay script. It has its own switch and is off by default.
+- **Desync risk:** low to medium. It uses no randomness and stores its memory on the units, and Better Balanced Game's multiplayer script relies on the same combat, turn and pillage events. It still changes shared game state, unlike the data-only parts.
+- **Accuracy:** the combat event does not say how much damage was dealt, so the script compares health with its last note. Healing between notes, such as a promotion, can make the medic lose less than it should.
+- **If the unit dies:** the game's own rules decide what happens to the medic.
+- **Balance:** a front-line medic can now be worn down, so use this with the cheap early medic. It also applies to computer players.
+
+## Pillaging for health or gold
+
+**Every pillaged tile gives either health or gold, set by the tile.**
+
+| Reward | Tiles | Amount |
+| --- | --- | --- |
+| Health | Farms, fishing boats, pastures, camps, plantations and a few unique food tiles | 50 |
+| Gold | Mines, quarries, lumber mills, wells and all other improvements | 35, before the game's own scaling |
+
+Pastures, camps, plantations and quarries used to give faith. Districts keep science, culture, faith and gold, so raiding a Campus still differs from raiding a farm. Amounts match Better Balanced Game's lower pillage values. Forts and airstrips still give nothing.
+
+Pillaging becomes the invader's main source of health under supply lines, so defenders have a reason to guard the tiles near the front.
+
+- **Pillaging twice:** a pillaged tile has to be repaired first, and we found no data setting that changes this. It needs a script. More healing tiles near most cities is the simple substitute.
+- **Choosing each time:** also a script, plus a new button on Better Balanced Game's unit panel. It would replace the game's own pillage action, so the risk of desyncs is medium.
+- **Automatic choice:** a smaller script could give health to a hurt unit and gold to a healthy one, with no button. Better Balanced Game already listens for the same pillage event in multiplayer. Try this first if fixed rewards feel too rigid.
 
 ## Commerce raiding
 
@@ -125,6 +173,8 @@ Check these in the game before relying on bridges:
 | Radar sight | Applies automatically |
 | Radar blips | No benefit, because blips are drawn only for humans |
 | Supply lines | None, because the rule applies only to human players |
+| Field medics | Can use them, but two medics may take the slots of a ram or siege tower in an attack |
+| Pillaging | The same rewards apply |
 | Commerce raiding | The same rules apply, but they may not seek routes out |
 | Pontoon bridges | May build stray ones, and may not plan routes over them. Give each a likely target on its own landmass |
 | Two units per tile | Assume they cannot use it well |
@@ -135,9 +185,12 @@ Check these in the game before relying on bridges:
 2. Start in the Atomic Era and check airlift, radar sight, submarine detection, healing and plunder. Check the merge timing in an earlier start.
 3. Play 50 turns online with one save, one reload and one rejoin.
 4. Repeat the rejoin with the computer holding the empty seat. The supply line rule depends on who is human, so it is the likeliest pack 1 desync.
-5. Start pack 2 only after pack 1 passes.
+5. Check medics: healing in enemy territory matches the table, two medics do not add up, and the medic links with a combat unit. Watch a computer attack on a walled city and count medics against rams.
+6. Turn on shared medic damage only after that passes. Check attacks and defences by melee and ranged units, a medic's death, and a unit that advances after a kill. Then repeat the save, reload and rejoin test.
+7. Pillage one tile of each kind and note the reward and whether health scales.
+8. Start pack 2 only after pack 1 passes.
 
-## Draft data for pack 1 and bridges
+## Draft data
 
 Not loaded in the game. Each part is a separate file in the draft mod, with its own on/off option in game setup.
 
@@ -246,4 +299,51 @@ INSERT INTO ModifierArguments (ModifierId, Name, Value) VALUES
 ('CIVVI_BRIDGE_SHORES', 'ModifierId', 'AMPHIBIOUS_BONUS_IGNORE_SHORES'),
 ('CIVVI_BRIDGE_CLIFFS', 'ModifierId', 'COMMANDO_BONUS_IGNORE_CLIFF_WALLS');
 INSERT INTO GameModifiers (ModifierId) VALUES ('CIVVI_BRIDGE_SHORES'), ('CIVVI_BRIDGE_CLIFFS');
+
+-- 7. Field medics: the existing Medic arrives at Military Training and starts weak.
+-- Each copy costs more, so armies cannot be padded with cheap medics late in the game.
+UPDATE Units SET PrereqTech=NULL, PrereqCivic='CIVIC_MILITARY_TRAINING', Cost=110, Maintenance=2,
+  CostProgressionModel='COST_PROGRESSION_PREVIOUS_COPIES', CostProgressionParam1=15
+WHERE UnitType='UNIT_MEDIC';
+-- Rams and siege towers used to upgrade into the Medic. Skip it, so an early Medic does not make them obsolete.
+UPDATE UnitUpgrades SET UpgradeUnit='UNIT_SUPPLY_CONVOY'
+WHERE UpgradeUnit='UNIT_MEDIC' AND Unit IN ('UNIT_BATTERING_RAM', 'UNIT_SIEGE_TOWER');
+-- Healing a turn: 5 within one tile, plus 5 on the medic's own tile, plus 10 within one tile from Military Science.
+-- Two medics do not add up. Supply Convoys share these numbers.
+INSERT INTO Requirements (RequirementId, RequirementType) VALUES
+('CIVVI_REQUIRES_SAME_TILE', 'REQUIREMENT_PLOT_ADJACENT_TO_OWNER'),
+('CIVVI_REQUIRES_MODERN_MEDICINE', 'REQUIREMENT_PLAYER_HAS_TECHNOLOGY');
+INSERT INTO RequirementArguments (RequirementId, Name, Value) VALUES
+('CIVVI_REQUIRES_SAME_TILE', 'MinDistance', '0'), ('CIVVI_REQUIRES_SAME_TILE', 'MaxDistance', '0'),
+('CIVVI_REQUIRES_MODERN_MEDICINE', 'TechnologyType', 'TECH_MILITARY_SCIENCE');
+INSERT INTO RequirementSets (RequirementSetId, RequirementSetType) VALUES
+('CIVVI_MEDIC_SAME_TILE', 'REQUIREMENTSET_TEST_ALL'), ('CIVVI_MEDIC_MODERN', 'REQUIREMENTSET_TEST_ALL');
+INSERT INTO RequirementSetRequirements (RequirementSetId, RequirementId) VALUES
+('CIVVI_MEDIC_SAME_TILE', 'CIVVI_REQUIRES_SAME_TILE'),
+('CIVVI_MEDIC_MODERN', 'ADJACENT_UNIT_REQUIREMENT'), ('CIVVI_MEDIC_MODERN', 'CIVVI_REQUIRES_MODERN_MEDICINE');
+UPDATE ModifierArguments SET Value='5' WHERE ModifierId='MEDIC_INCREASE_HEAL_RATE' AND Name='Amount';
+UPDATE Modifiers SET SubjectStackLimit=1 WHERE ModifierId='MEDIC_INCREASE_HEAL_RATE';
+INSERT INTO Modifiers (ModifierId, ModifierType, SubjectRequirementSetId, SubjectStackLimit) VALUES
+('CIVVI_MEDIC_SAME_TILE_HEAL', 'MODIFIER_PLAYER_UNITS_ADJUST_HEAL_PER_TURN', 'CIVVI_MEDIC_SAME_TILE', 1),
+('CIVVI_MEDIC_MODERN_HEAL', 'MODIFIER_PLAYER_UNITS_ADJUST_HEAL_PER_TURN', 'CIVVI_MEDIC_MODERN', 1);
+INSERT INTO ModifierArguments (ModifierId, Name, Value) VALUES
+('CIVVI_MEDIC_SAME_TILE_HEAL', 'Type', 'ALL'), ('CIVVI_MEDIC_SAME_TILE_HEAL', 'Amount', '5'),
+('CIVVI_MEDIC_MODERN_HEAL', 'Type', 'ALL'), ('CIVVI_MEDIC_MODERN_HEAL', 'Amount', '10');
+INSERT INTO UnitAbilityModifiers (UnitAbilityType, ModifierId) VALUES
+('ABILITY_MEDIC_HEAL', 'CIVVI_MEDIC_SAME_TILE_HEAL'), ('ABILITY_MEDIC_HEAL', 'CIVVI_MEDIC_MODERN_HEAL');
+-- Better Balanced Game's Medic also gives nearby infantry +1 movement. Hold that back until Military Science.
+-- Does nothing without Better Balanced Game.
+INSERT INTO RequirementSetRequirements (RequirementSetId, RequirementId)
+SELECT DISTINCT m.SubjectRequirementSetId, 'CIVVI_REQUIRES_MODERN_MEDICINE'
+FROM UnitAbilityModifiers a JOIN Modifiers m ON m.ModifierId=a.ModifierId
+WHERE a.UnitAbilityType='BBG_MEDIC_MOVEMENT_AOE_MELEE_ANTICAV_RANGE_ABILITY' AND m.SubjectRequirementSetId IS NOT NULL;
+
+-- 8. Tile pillaging gives health or gold only. Tiles that feed people or keep animals heal, everything else pays.
+-- Healing tiles keep their amount (50). Districts and their buildings keep science, culture, faith and gold.
+UPDATE Improvements SET PlunderType='PLUNDER_HEAL',
+  PlunderAmount=(SELECT PlunderAmount FROM Improvements WHERE ImprovementType='IMPROVEMENT_FARM')
+WHERE ImprovementType IN ('IMPROVEMENT_PASTURE', 'IMPROVEMENT_CAMP', 'IMPROVEMENT_PLANTATION');
+UPDATE Improvements SET PlunderType='PLUNDER_GOLD',
+  PlunderAmount=(SELECT PlunderAmount FROM Improvements WHERE ImprovementType='IMPROVEMENT_MINE')
+WHERE PlunderType IN ('PLUNDER_FAITH', 'PLUNDER_SCIENCE', 'PLUNDER_CULTURE');
 ```
