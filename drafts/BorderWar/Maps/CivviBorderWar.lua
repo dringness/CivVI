@@ -57,7 +57,7 @@ local KEY = {
 	["F"] = { "PLAINS_HILLS", "FOREST" },
 	["A"] = { "PLAINS_HILLS" }, -- the capital
 	["D"] = { "PLAINS_HILLS" }, -- the far city site, 10 tiles from the capital
-	["K"] = { "PLAINS" }, -- open ground behind the capital. No barbarian camp here: placing one crashed the game, see AGENTS.md
+	["K"] = { "PLAINS" }, -- open ground behind the capital. No barbarian camp here: placing one without an owner crashed the game
 	["T"] = { "PLAINS", nil, nil, "FORT" }, -- outside the starting borders, out of reach of the lake
 	["1"] = { "GRASS", nil, nil, "FARM" },
 	["2"] = { "PLAINS", nil, "WHEAT", "FARM" },
@@ -142,10 +142,10 @@ local function StampPlayers()
 end
 
 -- Forts, farms, mines and pastures before anyone owns the land, so the rules about them can be tested as soon as a
--- border covers them. Each belongs to the player on its side of the map, like a fort raised outside borders. Without
--- an owner the game crashed, probably as its first units looked at one. The host can switch them off.
+-- border covers them. An option, off by default. Placed without an owner they crashed the game, so each now belongs to
+-- the player on its side of the map, like a fort raised outside borders. That version has not been loaded yet.
 local function StampImprovements(west, east)
-	if MapConfiguration.GetValue("CivviReadyTiles") == 0 or not (west and east) then return end
+	if MapConfiguration.GetValue("CivviReadyTiles") ~= 1 or not (west and east) then return end
 	Each(function(plot, tile)
 		local name = tile[4]
 		if name then
