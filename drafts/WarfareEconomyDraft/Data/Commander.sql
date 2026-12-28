@@ -1,24 +1,25 @@
 -- 18. The Commander: one trained leader who fights like the cavalry of the era, gives nearby land units +3
--- (a Great General gives +5) and recruits at barbarian camps. Needs an Armory.
+-- (a Great General gives +5), halves the penalty of units that are cut off from supply, and recruits at barbarian camps.
+-- Needs an Armory.
 INSERT INTO Types (Type, Kind) VALUES
 ('UNIT_CIVVI_COMMANDER', 'KIND_UNIT'),
 ('ABILITY_CIVVI_COMMANDER', 'KIND_ABILITY'), ('ABILITY_CIVVI_COMMANDER_STRENGTH', 'KIND_ABILITY');
 INSERT INTO Tags (Tag, Vocabulary) VALUES ('CLASS_CIVVI_COMMANDER', 'ABILITY_CLASS');
 
 -- Starts as a Horseman without the horses, and arrives with the Armory's technology.
--- The price rises with the game: about 250 in the Classical Era, 400 in the Industrial Era and 600 at the end.
+-- The price rises with the game: about 200 in the Classical Era, 330 in the Industrial Era and 500 at the end.
 INSERT INTO Units (UnitType, Name, Description, BaseSightRange, BaseMoves, Combat, Domain, FormationClass, PromotionClass,
   ZoneOfControl, Cost, CostProgressionModel, CostProgressionParam1, PurchaseYield, Maintenance, PrereqTech, AdvisorType)
 SELECT 'UNIT_CIVVI_COMMANDER', 'LOC_UNIT_CIVVI_COMMANDER_NAME', 'LOC_UNIT_CIVVI_COMMANDER_DESCRIPTION',
   h.BaseSightRange, h.BaseMoves, h.Combat, h.Domain, h.FormationClass, h.PromotionClass,
-  1, 180, 'COST_PROGRESSION_GAME_PROGRESS', 250, 'YIELD_GOLD', 4,
+  1, 150, 'COST_PROGRESSION_GAME_PROGRESS', 250, 'YIELD_GOLD', 4,
   (SELECT PrereqTech FROM Buildings WHERE BuildingType = 'BUILDING_ARMORY'), 'ADVISOR_CONQUEST'
 FROM Units h WHERE h.UnitType = 'UNIT_HORSEMAN';
 INSERT INTO Unit_BuildingPrereqs (Unit, PrereqBuilding) VALUES ('UNIT_CIVVI_COMMANDER', 'BUILDING_ARMORY');
 INSERT INTO UnitAiInfos (UnitType, AiType) VALUES
 ('UNIT_CIVVI_COMMANDER', 'UNITAI_COMBAT'), ('UNIT_CIVVI_COMMANDER', 'UNITTYPE_LAND_COMBAT'),
 ('UNIT_CIVVI_COMMANDER', 'UNITTYPE_MELEE'), ('UNIT_CIVVI_COMMANDER', 'UNITTYPE_CAVALRY');
--- Light cavalry in every way: promotions, training bonuses and anti-cavalry weaknesses. If Cavalry Raids is on, that rule too.
+-- Light cavalry in every way: promotions, training bonuses and anti-cavalry weaknesses. If the Combat option is on, its rule for mounted units too.
 INSERT INTO TypeTags (Type, Tag) VALUES
 ('UNIT_CIVVI_COMMANDER', 'CLASS_LIGHT_CAVALRY'), ('UNIT_CIVVI_COMMANDER', 'CLASS_CIVVI_COMMANDER'),
 ('ABILITY_CIVVI_COMMANDER', 'CLASS_CIVVI_COMMANDER');
@@ -71,25 +72,38 @@ INSERT INTO Requirements (RequirementId, RequirementType, Inverse) VALUES
 ('CIVVI_COMMANDER_NEAR', 'REQUIREMENT_PLOT_ADJACENT_TO_OWNER', 0),
 ('CIVVI_COMMANDER_LAND', 'REQUIREMENT_UNIT_DOMAIN_MATCHES', 0),
 ('CIVVI_COMMANDER_NOT_ITSELF', 'REQUIREMENT_UNIT_TAG_MATCHES', 1),
-('CIVVI_COMMANDER_NO_GENERAL', 'REQUIREMENT_UNIT_HAS_ABILITY', 1);
+('CIVVI_COMMANDER_NO_GENERAL', 'REQUIREMENT_UNIT_HAS_ABILITY', 1),
+('CIVVI_COMMANDER_CUT_OFF', 'REQUIREMENT_UNIT_HAS_ABILITY', 0),
+('CIVVI_COMMANDER_NO_SUPPLY', 'REQUIREMENT_UNIT_HAS_ABILITY', 1),
+('CIVVI_COMMANDER_NO_TANK', 'REQUIREMENT_UNIT_HAS_ABILITY', 1);
 INSERT INTO RequirementArguments (RequirementId, Name, Value) VALUES
 ('CIVVI_COMMANDER_NEAR', 'MinDistance', '0'), ('CIVVI_COMMANDER_NEAR', 'MaxDistance', '2'),
 ('CIVVI_COMMANDER_LAND', 'UnitDomain', 'DOMAIN_LAND'),
 ('CIVVI_COMMANDER_NOT_ITSELF', 'Tag', 'CLASS_CIVVI_COMMANDER'),
-('CIVVI_COMMANDER_NO_GENERAL', 'UnitAbilityType', 'ABILITY_GREAT_GENERAL_STRENGTH');
+('CIVVI_COMMANDER_NO_GENERAL', 'UnitAbilityType', 'ABILITY_GREAT_GENERAL_STRENGTH'),
+('CIVVI_COMMANDER_CUT_OFF', 'UnitAbilityType', 'ABILITY_CIVVI_CUT_OFF'),
+('CIVVI_COMMANDER_NO_SUPPLY', 'UnitAbilityType', 'ABILITY_CIVVI_SUPPLIED'),
+('CIVVI_COMMANDER_NO_TANK', 'UnitAbilityType', 'ABILITY_CIVVI_HALF_SUPPLIED');
 INSERT INTO RequirementSets (RequirementSetId, RequirementSetType) VALUES
-('CIVVI_COMMANDER_AURA', 'REQUIREMENTSET_TEST_ALL'), ('CIVVI_COMMANDER_AURA_ALONE', 'REQUIREMENTSET_TEST_ALL');
+('CIVVI_COMMANDER_AURA', 'REQUIREMENTSET_TEST_ALL'), ('CIVVI_COMMANDER_AURA_ALONE', 'REQUIREMENTSET_TEST_ALL'),
+('CIVVI_COMMANDER_HOLDS_THEM', 'REQUIREMENTSET_TEST_ALL');
 INSERT INTO RequirementSetRequirements (RequirementSetId, RequirementId) VALUES
 ('CIVVI_COMMANDER_AURA', 'CIVVI_COMMANDER_NEAR'), ('CIVVI_COMMANDER_AURA', 'CIVVI_COMMANDER_LAND'),
 ('CIVVI_COMMANDER_AURA', 'CIVVI_COMMANDER_NOT_ITSELF'),
-('CIVVI_COMMANDER_AURA_ALONE', 'CIVVI_COMMANDER_NO_GENERAL');
+('CIVVI_COMMANDER_AURA_ALONE', 'CIVVI_COMMANDER_NO_GENERAL'),
+('CIVVI_COMMANDER_HOLDS_THEM', 'CIVVI_COMMANDER_NO_GENERAL'), ('CIVVI_COMMANDER_HOLDS_THEM', 'CIVVI_COMMANDER_CUT_OFF'),
+('CIVVI_COMMANDER_HOLDS_THEM', 'CIVVI_COMMANDER_NO_SUPPLY'), ('CIVVI_COMMANDER_HOLDS_THEM', 'CIVVI_COMMANDER_NO_TANK');
 INSERT INTO Modifiers (ModifierId, ModifierType, SubjectRequirementSetId, SubjectStackLimit) VALUES
 ('CIVVI_COMMANDER_AURA', 'MODIFIER_PLAYER_UNITS_GRANT_ABILITY', 'CIVVI_COMMANDER_AURA', 1),
-('CIVVI_COMMANDER_STRENGTH', 'MODIFIER_UNIT_ADJUST_COMBAT_STRENGTH', 'CIVVI_COMMANDER_AURA_ALONE', NULL);
+('CIVVI_COMMANDER_STRENGTH', 'MODIFIER_UNIT_ADJUST_COMBAT_STRENGTH', 'CIVVI_COMMANDER_AURA_ALONE', NULL),
+-- Another +2 for a unit without supply (Supply.sql): with the +3 that is half of the -10 it suffers.
+('CIVVI_COMMANDER_STRENGTH_CUT_OFF', 'MODIFIER_UNIT_ADJUST_COMBAT_STRENGTH', 'CIVVI_COMMANDER_HOLDS_THEM', NULL);
 INSERT INTO ModifierArguments (ModifierId, Name, Value) VALUES
-('CIVVI_COMMANDER_AURA', 'AbilityType', 'ABILITY_CIVVI_COMMANDER_STRENGTH'), ('CIVVI_COMMANDER_STRENGTH', 'Amount', '3');
+('CIVVI_COMMANDER_AURA', 'AbilityType', 'ABILITY_CIVVI_COMMANDER_STRENGTH'), ('CIVVI_COMMANDER_STRENGTH', 'Amount', '3'),
+('CIVVI_COMMANDER_STRENGTH_CUT_OFF', 'Amount', '2');
 INSERT INTO ModifierStrings (ModifierId, Context, Text) VALUES
-('CIVVI_COMMANDER_STRENGTH', 'Preview', 'LOC_CIVVI_COMMANDER_STRENGTH_PREVIEW');
+('CIVVI_COMMANDER_STRENGTH', 'Preview', 'LOC_CIVVI_COMMANDER_STRENGTH_PREVIEW'),
+('CIVVI_COMMANDER_STRENGTH_CUT_OFF', 'Preview', 'LOC_CIVVI_COMMANDER_CUT_OFF_PREVIEW');
 
 -- Recruiting: the first time in each era that a Commander stands next to a barbarian camp, the era's basic infantry
 -- joins at the player's nearest city. This is the effect tribal villages use to hand out a builder. RunOnce keeps it to
@@ -117,5 +131,5 @@ UNION SELECT ModifierId, 'Amount', '1' FROM Modifiers WHERE ModifierId LIKE 'CIV
 
 -- Everything the Commander does hangs on its one visible ability.
 INSERT INTO UnitAbilityModifiers (UnitAbilityType, ModifierId)
-SELECT CASE ModifierId WHEN 'CIVVI_COMMANDER_STRENGTH' THEN 'ABILITY_CIVVI_COMMANDER_STRENGTH' ELSE 'ABILITY_CIVVI_COMMANDER' END, ModifierId
+SELECT CASE WHEN ModifierId LIKE 'CIVVI_COMMANDER_STRENGTH%' THEN 'ABILITY_CIVVI_COMMANDER_STRENGTH' ELSE 'ABILITY_CIVVI_COMMANDER' END, ModifierId
 FROM Modifiers WHERE ModifierId LIKE 'CIVVI_COMMANDER_%';

@@ -22,9 +22,9 @@ Four options cover our rules of war and trade. All start on. In the end they bec
 
 | Option | What it covers |
 | --- | --- |
-| **Army Logistics** | Supply, Supply Wagons, Medics, forts and engineers, the Commander |
+| **Supply** | Supply, the Supply Wagon, Medics, forts and engineers, the Commander |
+| **Caravans and Raids** | Pay by distance, extra routes, double plunder for raiders, pillaging |
 | **Combat** | Flanking, Scouts, cavalry, siege, barbarians |
-| **Trade and Caravans** | War Caravans, extra routes, pillaging, plunder |
 | **Late Game** | Airlift, radar, earlier corps and armies |
 
 Sharper AI adds six more for the computer players. Leave them as they are.
@@ -47,7 +47,7 @@ One player does this first. Allow about an hour.
 - **Set up:** map **Border War (play test)**, two players, all four options on. The start era should say **Medieval**. Choose **Information** instead to try airlift, radar, corps and armies.
 - **Turn 1:** found your capital and buy a Galley there. Send the other Settler, escorted, to the far city site 10 tiles away. It is a hill beside a small lake, north for the west player and south for the east player. Send the Commander to the barbarian camp 6 tiles behind you.
 - **Turns 2 and 3:** stop the Commander next to the camp. A Swordsman should appear in your capital.
-- **Turns 2 to 5, test supply.** Walk a Swordsman out of your borders alone: it should show -10. It should lose that within 3 tiles of a wagon, within 2 tiles of the Galley on the lake, and on or next to the fort while one of your units stands in it. Walk that unit off the fort and the -10 should return.
+- **Turns 2 to 5, test supply,** the most important check of all. Walk a Swordsman out of your borders alone. It should show **Far from Home** and fight at -10. Then see whether **Supplied** appears beside it, which cancels the -10. Try the fort first: next to it while another unit of yours stands in it, and again after that unit steps off, when Supplied should go. Then try 3 tiles from a wagon, and 2 tiles from the Galley on the lake.
 - **Turns 4 to 7:** declare war and march on your rival with both wagons. Send a Horseman after theirs.
 - **Turns 5 to 7:** found the far city, send it a Trader from your capital, and note what the route pays. Then send one from the far city to the capital: the pay should match.
 - If the map does not load, set **Ready-made Tiles** to Off.
@@ -58,7 +58,7 @@ One player does this first. Allow about an hour.
 
 - **Mods:** the three above, Two Player Preset, Rivals 1v1 Map, Warfare and Economy.
 - **Setup:** map **Rivals (1v1)**, size **Small**, two humans and three computer players, **Online** speed, all game modes off. **Restore Defaults** fills in most of this.
-- **Options:** Army Logistics and Combat **on**. Trade and Caravans and Late Game **off**.
+- **Options:** Supply and Combat **on**. Caravans and Raids and Late Game **off**.
 
 **Around turn 20, test the connection.** Save, both leave, load the save and play on. Then one player disconnects and rejoins.
 
@@ -74,7 +74,7 @@ Watch for:
 
 ### 3. Game 2, online: caravans
 
-Play this once Game 1 has passed its save and rejoin test. Add the mod Sharper AI and turn **Trade and Caravans** on.
+Play this once Game 1 has passed its save and rejoin test. Add the mod Sharper AI and turn **Caravans and Raids** on.
 
 Watch for:
 
@@ -107,43 +107,44 @@ Production costs are for Standard speed. On Online speed they are half.
 
 ### Supply
 
-**Outside your own land, your army needs supply close by. Without it, a unit fights at -10 and can't heal.** This starts with the Classical Era.
+**Outside your own land, your army needs supply close by. Without it, a unit fights at -10 and can't heal without a Medic.** This starts with the Classical Era.
 
 | Where supply comes from | How close |
 | --- | --- |
 | A **Supply Wagon** | Within 3 tiles |
 | Any friendly **boat** | Within 2 tiles. Embarked units don't count as boats |
-| A **fort or airstrip** with your unit standing on it | On it or next to it |
+| A **fort or airstrip** held by your unit | On it or next to it |
 | A **tank** | Next to it, at half strength: -5, and still no healing |
 
-- **The Supply Wagon** comes with The Wheel and costs 60 production. It can't fight, and **an enemy can capture it and use it**. Guard yours, and go for theirs.
-- **An empty or enemy-held fort gives you nothing.** Take it and it works for you.
-- **Tanks** need supply themselves. Several don't add up.
-- **Always supplied:** boats, aircraft, Scouts and other recon units, light cavalry, embarked units, and computer players. The land of allies, and of city-states you are suzerain of, should count as your own.
+- **The Supply Wagon** comes with The Wheel and costs 60 production. It moves 4 tiles a turn from Combustion. It can't fight, and **an enemy can capture it and use it**. Guard yours, and go for theirs.
+- **An empty or enemy-held fort gives you nothing.** Any of your land combat units can hold it, Scouts and Horsemen too.
+- **Tanks** need supply themselves. Several don't add up, and neither do a tank and a Commander.
+- **Always supplied:** boats, aircraft, Scouts and other recon units, light cavalry, helicopters, embarked units, and computer players. The land of allies, and of city-states you are suzerain of, should count as your own.
 
 ### Medics
 
 They come with the **Military Training** civic and cost 110 production. Link one to a unit so they move together. Two don't add up. **An enemy can capture a Medic that stands alone**, or at worst destroys it.
 
-| A resting unit heals each turn | No supply | Supplied, enemy land | Supplied, neutral land |
+A resting unit heals each turn, on the Medic's tile and next to it:
+
+| | Cut off | Supplied, enemy land | Supplied, neutral land |
 | --- | --- | --- | --- |
 | No Medic | 0 | 5 | 10 |
-| Next to a Medic | 5 | 10 | 15 |
-| On the Medic's tile | 10 | 15 | 20 |
+| With a Medic | 10 | 15 | 20 |
 
-A Medic heals 10 more once you have Military Science.
+From Military Science a Medic heals 20 instead of 10.
 
 ### The Commander
 
-- Train one in a city with an Armory. It costs about 250 production in the Classical Era, and more later.
+- Train one in a city with an Armory. It costs about 200 production in the Classical Era, and more later.
 - It fights like the light cavalry of your era and grows with your technology. It needs no upgrades and no horses. Spearmen beat it.
-- Your land units within 2 tiles get **+3**. The Commander gets no +3 itself. Two don't add up, and a Great General's +5 replaces it.
+- Your land units within 2 tiles get **+3**. A unit cut off from supply gets **+5**, half of what it lost. The Commander gets no bonus itself, two don't add up, and a Great General's +5 replaces the +3.
 - The first time each era that it stands next to a **barbarian camp**, a free infantry unit appears at your nearest city.
 
 ### Forts
 
 - With **Engineering** you can build an Armory, then Military Engineers, then forts. An engineer builds three.
-- Forts can stand outside your borders, on flat land or hills, but not in woods or rainforest. A held one supplies the units around it, so forts make a supply line that nobody can steal.
+- Forts can stand outside your borders, on flat land or hills, but not in woods or rainforest. A held one supplies the units around it, so forts make a supply line for as long as you hold them.
 
 ### Units
 
@@ -151,7 +152,7 @@ A Medic heals 10 more once you have Military Science.
 | --- | --- |
 | Scouts | See 3 tiles, up from 2 |
 | Cavalry | Light cavalry needs no supply. All cavalry is 5 weaker when attacking cities, encampments and units in forts |
-| Siege units | Hit units in forts at full strength, without the usual -17 against units |
+| Siege units | Ignore a fort's protection, and hit the unit inside at full strength |
 | Melee attackers | Flanking gives 3 strength for each other friendly unit next to the target, up from 2. Needs Military Tradition |
 
 ### Barbarians
@@ -168,7 +169,7 @@ A Medic heals 10 more once you have Military Science.
 - **The longer the road, the more it pays,** and the more of it your rival can reach. Guard it.
 - Routes to other players pay no production. Their other yields stay.
 - Traders cost half as much, and you get 3 extra routes over the game.
-- Plundering pays 50% more, or 100% more for light cavalry and raiding ships.
+- Light cavalry and raiding ships **plunder double**, from caravans and tiles alike.
 - **Pillaging** farms, pastures, camps, plantations or fishing boats gives **health**. Any other tile improvement gives **gold**. Districts work as before.
 
 ### Late game

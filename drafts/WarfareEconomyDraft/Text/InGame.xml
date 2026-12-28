@@ -1,39 +1,42 @@
 <?xml version="1.0" encoding="utf-8"?>
 <GameData>
   <LocalizedText>
+    <Row Tag="LOC_UNIT_CIVVI_SUPPLY_WAGON_NAME" Language="en_US"><Text>Supply Wagon</Text></Row>
+    <Row Tag="LOC_UNIT_CIVVI_SUPPLY_WAGON_DESCRIPTION" Language="en_US"><Text>Supplies your land units within 3 tiles. Outside your own land, an army without supply fights at -10 [ICON_STRENGTH] Combat Strength and cannot heal. A civilian unit: it cannot fight, and enemies can capture and use it, so guard it. 4 [ICON_MOVEMENT] Movement once you have Combustion.</Text></Row>
+    <Row Tag="LOC_ABILITY_CIVVI_SUPPLY_WAGON_DESCRIPTION" Language="en_US"><Text>Supplies your land units within 3 tiles.</Text></Row>
+    <Row Tag="LOC_ABILITY_CIVVI_CUT_OFF_NAME" Language="en_US"><Text>Far from Home</Text></Row>
+    <Row Tag="LOC_ABILITY_CIVVI_CUT_OFF_DESCRIPTION" Language="en_US"><Text>Outside your own land this unit needs supply. Without it: -10 [ICON_STRENGTH] Combat Strength and no free healing. Supply comes from a Supply Wagon within 3 tiles, a boat within 2 tiles, or a Fort or Airstrip that your land unit holds, on it or next to it.</Text></Row>
+    <Row Tag="LOC_CIVVI_SUPPLY_CUT_OFF_PREVIEW" Language="en_US"><Text>-10 [ICON_STRENGTH] Combat Strength: far from home.</Text></Row>
+    <Row Tag="LOC_ABILITY_CIVVI_SUPPLIED_NAME" Language="en_US"><Text>Supplied</Text></Row>
+    <Row Tag="LOC_ABILITY_CIVVI_SUPPLIED_DESCRIPTION" Language="en_US"><Text>A wagon, a boat, or a held Fort or Airstrip supplies this unit. Being far from home costs it nothing.</Text></Row>
+    <Row Tag="LOC_CIVVI_SUPPLY_FULL_PREVIEW" Language="en_US"><Text>+10 [ICON_STRENGTH] Combat Strength: supplied.</Text></Row>
+    <Row Tag="LOC_ABILITY_CIVVI_HALF_SUPPLIED_NAME" Language="en_US"><Text>Half Supplied</Text></Row>
+    <Row Tag="LOC_ABILITY_CIVVI_HALF_SUPPLIED_DESCRIPTION" Language="en_US"><Text>A Tank or Modern Armor next to this unit shares its stores: -5 [ICON_STRENGTH] Combat Strength instead of -10 while cut off, still without free healing. Several tanks do not add up.</Text></Row>
+    <Row Tag="LOC_CIVVI_SUPPLY_HALF_PREVIEW" Language="en_US"><Text>+5 [ICON_STRENGTH] Combat Strength: half supplied by a tank.</Text></Row>
+    <Row Tag="LOC_ABILITY_CIVVI_SUPPLY_BOAT_NAME" Language="en_US"><Text>Supply Ship</Text></Row>
+    <Row Tag="LOC_ABILITY_CIVVI_SUPPLY_BOAT_DESCRIPTION" Language="en_US"><Text>Supplies your land units within 2 tiles.</Text></Row>
+    <Row Tag="LOC_ABILITY_CIVVI_SUPPLY_TANK_NAME" Language="en_US"><Text>Shared Stores</Text></Row>
+    <Row Tag="LOC_ABILITY_CIVVI_SUPPLY_TANK_DESCRIPTION" Language="en_US"><Text>Gives land units next to it half supply. Needs supply itself.</Text></Row>
+    <Row Tag="LOC_CIVVI_COMMANDER_CUT_OFF_PREVIEW" Language="en_US"><Text>+2 [ICON_STRENGTH] Combat Strength: a Commander holds this cut-off unit together.</Text></Row>
     <Row Tag="LOC_ABILITY_CIVVI_RADAR_NAME" Language="en_US"><Text>Radar</Text></Row>
     <Row Tag="LOC_ABILITY_CIVVI_RADAR_DESCRIPTION" Language="en_US"><Text>+2 sight once you have Radio.</Text></Row>
     <Row Tag="LOC_ABILITY_CIVVI_RAIDER_NAME" Language="en_US"><Text>Commerce Raider</Text></Row>
-    <Row Tag="LOC_ABILITY_CIVVI_RAIDER_DESCRIPTION" Language="en_US"><Text>+50% yields from plundering.</Text></Row>
-    <Row Tag="LOC_ABILITY_CIVVI_CARAVAN_NAME" Language="en_US"><Text>Royal Caravan</Text></Row>
-    <Row Tag="LOC_ABILITY_CIVVI_CARAVAN_DESCRIPTION" Language="en_US"><Text>Built in the capital. Distant cities within 3 tiles send 6 of each improved strategic resource to your stockpile every turn.</Text></Row>
-    <Row Tag="LOC_IMPROVEMENT_CIVVI_PONTOON_BRIDGE_NAME" Language="en_US"><Text>Pontoon Bridge</Text></Row>
-    <Row Tag="LOC_IMPROVEMENT_CIVVI_PONTOON_BRIDGE_DESCRIPTION" Language="en_US"><Text>Built on coast and lake tiles by Military Engineers, also outside your borders. Land units on or next to it pay no extra movement to embark or disembark, and ignore cliffs. Every player can use it.</Text></Row>
+    <Row Tag="LOC_ABILITY_CIVVI_RAIDER_DESCRIPTION" Language="en_US"><Text>Plunders double, from trade routes and tiles alike.</Text></Row>
     <Row Tag="LOC_ABILITY_CIVVI_MOUNTED_NAME" Language="en_US"><Text>Raider, Not Besieger</Text></Row>
     <Row Tag="LOC_ABILITY_CIVVI_MOUNTED_DESCRIPTION" Language="en_US"><Text>-5 [ICON_STRENGTH] Combat Strength when attacking cities, encampments and units in forts.</Text></Row>
     <Row Tag="LOC_CIVVI_MOUNTED_VS_CITY_PREVIEW" Language="en_US"><Text>-5 [ICON_STRENGTH] Combat Strength: mounted unit attacking a city or encampment.</Text></Row>
     <Row Tag="LOC_CIVVI_FORT_VS_MOUNTED_PREVIEW" Language="en_US"><Text>+5 [ICON_STRENGTH] Combat Strength: in a fort against a mounted unit.</Text></Row>
     <Row Tag="LOC_ABILITY_CIVVI_FORT_BREAKER_NAME" Language="en_US"><Text>Fort Breaker</Text></Row>
-    <Row Tag="LOC_ABILITY_CIVVI_FORT_BREAKER_DESCRIPTION" Language="en_US"><Text>Hits units in forts at full strength. The usual -17 [ICON_STRENGTH] Combat Strength against units does not count there.</Text></Row>
-    <Row Tag="LOC_CIVVI_FORT_VS_SIEGE_PREVIEW" Language="en_US"><Text>-17 [ICON_STRENGTH] Combat Strength: in a fort under siege fire.</Text></Row>
-    <Row Tag="LOC_PROMOTION_CLASS_CIVVI_ENGINEER_NAME" Language="en_US"><Text>Military Engineer</Text></Row>
-    <Row Tag="LOC_PROMOTION_CIVVI_BUILD_RAM_NAME" Language="en_US"><Text>Build a Battering Ram</Text></Row>
-    <Row Tag="LOC_PROMOTION_CIVVI_BUILD_RAM_DESCRIPTION" Language="en_US"><Text>Choose this in Woods outside your territory. Uses 1 build charge and creates a Battering Ram. Needs Masonry, and ends with Military Science.</Text></Row>
-    <Row Tag="LOC_PROMOTION_CIVVI_BUILD_TOWER_NAME" Language="en_US"><Text>Build a Siege Tower</Text></Row>
-    <Row Tag="LOC_PROMOTION_CIVVI_BUILD_TOWER_DESCRIPTION" Language="en_US"><Text>Choose this in Woods outside your territory. Uses 1 build charge and creates a Siege Tower. Needs Construction, and ends with Military Science.</Text></Row>
+    <Row Tag="LOC_ABILITY_CIVVI_FORT_BREAKER_DESCRIPTION" Language="en_US"><Text>A fort gives no protection against this unit: its garrison fights at -27 [ICON_STRENGTH] Combat Strength under siege fire, which cancels the usual -17 against units and the fort's own +10.</Text></Row>
+    <Row Tag="LOC_CIVVI_FORT_VS_SIEGE_PREVIEW" Language="en_US"><Text>-27 [ICON_STRENGTH] Combat Strength: in a fort under siege fire.</Text></Row>
     <Row Tag="LOC_UNIT_CIVVI_COMMANDER_NAME" Language="en_US"><Text>Commander</Text></Row>
-    <Row Tag="LOC_UNIT_CIVVI_COMMANDER_DESCRIPTION" Language="en_US"><Text>A leader you can train. Fights and moves like the light cavalry of your era, and grows stronger with your technology instead of upgrading. Land units within 2 tiles get +3 [ICON_STRENGTH] Combat Strength, unless a Great General already helps them. The first time in each era that it stands next to a Barbarian Outpost, infantry joins you at your nearest city.</Text></Row>
+    <Row Tag="LOC_UNIT_CIVVI_COMMANDER_DESCRIPTION" Language="en_US"><Text>A leader you can train. Fights and moves like the light cavalry of your era, and grows stronger with your technology instead of upgrading. Land units within 2 tiles get +3 [ICON_STRENGTH] Combat Strength, unless a Great General already helps them. For units cut off from supply this rises to +5, half of what they lose. The first time in each era that it stands next to a Barbarian Outpost, infantry joins you at your nearest city.</Text></Row>
     <Row Tag="LOC_ABILITY_CIVVI_COMMANDER_NAME" Language="en_US"><Text>Field Command</Text></Row>
-    <Row Tag="LOC_ABILITY_CIVVI_COMMANDER_DESCRIPTION" Language="en_US"><Text>+3 [ICON_STRENGTH] Combat Strength to land units within 2 tiles. Recruits infantry the first time it reaches a Barbarian Outpost in each era.</Text></Row>
-    <Row Tag="LOC_ABILITY_CIVVI_COMMANDER_STRENGTH_DESCRIPTION" Language="en_US"><Text>+3 [ICON_STRENGTH] Combat Strength from a nearby Commander.</Text></Row>
+    <Row Tag="LOC_ABILITY_CIVVI_COMMANDER_DESCRIPTION" Language="en_US"><Text>+3 [ICON_STRENGTH] Combat Strength to land units within 2 tiles, +5 to those cut off from supply. Recruits infantry the first time it reaches a Barbarian Outpost in each era.</Text></Row>
+    <Row Tag="LOC_ABILITY_CIVVI_COMMANDER_STRENGTH_DESCRIPTION" Language="en_US"><Text>+3 [ICON_STRENGTH] Combat Strength from a nearby Commander, +5 while cut off from supply.</Text></Row>
     <Row Tag="LOC_CIVVI_COMMANDER_STRENGTH_PREVIEW" Language="en_US"><Text>+3 [ICON_STRENGTH] Combat Strength: near a Commander.</Text></Row>
-    <Row Tag="LOC_UNIT_CIVVI_SUPPLY_WAGON_NAME" Language="en_US"><Text>Supply Wagon</Text></Row>
-    <Row Tag="LOC_UNIT_CIVVI_SUPPLY_WAGON_DESCRIPTION" Language="en_US"><Text>Feeds your land units on its own tile and all adjacent tiles, so they do not go hungry in enemy or neutral territory. Costs 1 [ICON_CITIZEN] Population. A civilian unit: it cannot fight, and enemies can capture and use it.</Text></Row>
-    <Row Tag="LOC_ABILITY_CIVVI_HUNGRY_NAME" Language="en_US"><Text>Hungry</Text></Row>
-    <Row Tag="LOC_ABILITY_CIVVI_HUNGRY_DESCRIPTION" Language="en_US"><Text>No food nearby in enemy or neutral territory: no free healing and -5 [ICON_STRENGTH] Combat Strength. Move next to a Farm or a Supply Wagon.</Text></Row>
-    <Row Tag="LOC_CIVVI_FOOD_HUNGRY_PREVIEW" Language="en_US"><Text>-5 [ICON_STRENGTH] Combat Strength: hungry, no food nearby.</Text></Row>
     <Row Tag="LOC_ABILITY_CIVVI_SCOUT_VS_BARBARIANS_NAME" Language="en_US"><Text>Outpost Hunter</Text></Row>
-    <Row Tag="LOC_ABILITY_CIVVI_SCOUT_VS_BARBARIANS_DESCRIPTION" Language="en_US"><Text>+5 [ICON_STRENGTH] Combat Strength against Barbarians, on top of the +5 every unit gets.</Text></Row>
+    <Row Tag="LOC_ABILITY_CIVVI_SCOUT_VS_BARBARIANS_DESCRIPTION" Language="en_US"><Text>+5 [ICON_STRENGTH] Combat Strength against Barbarians, on top of what every unit gets.</Text></Row>
     <Row Tag="LOC_CIVVI_SCOUT_VS_BARBARIANS_PREVIEW" Language="en_US"><Text>+5 [ICON_STRENGTH] Combat Strength: recon unit against Barbarians.</Text></Row>
   </LocalizedText>
 </GameData>
