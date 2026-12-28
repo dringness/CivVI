@@ -257,7 +257,7 @@ This removes only what the package installed. If a mod with the same folder name
 
 ## Credits
 
-The package builds on three mods by other people, installed unmodified from their authors' own repositories:
+The package builds on three mods by other people, installed unmodified from their authors' own repositories. The [README](../README.md#what-the-other-mods-do) explains what each one does:
 
 - [Better Balanced Game](https://github.com/CivilizationVIBetterBalancedGame/BetterBalancedGame) 7.5.1 rebalances civs, units, wonders and policies. MIT license.
 - [Better Balanced Maps](https://github.com/CivilizationVIBetterBalancedGame/BetterBalancedStarts) 1.40.1 brings fair starting positions and more map types. Apache 2.0 license.
