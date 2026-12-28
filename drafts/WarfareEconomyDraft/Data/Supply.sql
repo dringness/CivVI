@@ -4,7 +4,8 @@
 --   any boat within 2 tiles (embarked land units are not boats),
 --   a friendly land unit holding a Fort or Airstrip, for itself and for units next to it.
 -- A Tank or Modern Armor gives the units next to it half: -5, still without healing. It needs supply itself.
--- Recon units, light cavalry, helicopters, aircraft, boats and embarked units never need supply. Computer players are
+-- Light cavalry lives off the land between the players: it needs supply in enemy land only, never in neutral land.
+-- Recon units, helicopters, aircraft, boats and embarked units never need supply. Computer players are
 -- exempt, because they do not know how to use Supply Columns. Friendly land is your own and, if the game's check covers it, that
 -- of allies and city-states you are suzerain of.
 INSERT INTO Types (Type, Kind) VALUES
@@ -31,7 +32,7 @@ INSERT INTO UnitCaptures (CapturedUnitType, BecomesUnitType) VALUES ('UNIT_CIVVI
 INSERT INTO Tags (Tag, Vocabulary) VALUES
 ('CLASS_CIVVI_SUPPLY_WAGON', 'ABILITY_CLASS'), ('CLASS_CIVVI_SUPPLY_BOAT', 'ABILITY_CLASS'),
 ('CLASS_CIVVI_SUPPLY_TANK', 'ABILITY_CLASS'), ('CLASS_CIVVI_FORT_HOLDER', 'ABILITY_CLASS'),
-('CLASS_CIVVI_NEEDS_SUPPLY', 'ABILITY_CLASS');
+('CLASS_CIVVI_NEEDS_SUPPLY', 'ABILITY_CLASS'), ('CLASS_CIVVI_HORSES', 'ABILITY_CLASS');
 INSERT INTO TypeTags (Type, Tag) VALUES
 ('UNIT_CIVVI_SUPPLY_WAGON', 'CLASS_LANDCIVILIAN'), ('UNIT_CIVVI_SUPPLY_WAGON', 'CLASS_CIVVI_SUPPLY_WAGON'),
 ('ABILITY_CIVVI_SUPPLY_WAGON', 'CLASS_CIVVI_SUPPLY_WAGON'), ('ABILITY_CIVVI_SUPPLY_BOAT', 'CLASS_CIVVI_SUPPLY_BOAT'),
@@ -44,7 +45,8 @@ SELECT UnitType, 'CLASS_CIVVI_SUPPLY_BOAT' FROM Units WHERE Domain = 'DOMAIN_SEA
 UNION SELECT UnitType, 'CLASS_CIVVI_SUPPLY_TANK' FROM Units WHERE UnitType IN ('UNIT_TANK', 'UNIT_MODERN_ARMOR')
 UNION SELECT UnitType, 'CLASS_CIVVI_FORT_HOLDER' FROM Units WHERE Domain = 'DOMAIN_LAND' AND FormationClass = 'FORMATION_CLASS_LAND_COMBAT'
 UNION SELECT UnitType, 'CLASS_CIVVI_NEEDS_SUPPLY' FROM Units WHERE Domain = 'DOMAIN_LAND' AND FormationClass = 'FORMATION_CLASS_LAND_COMBAT'
-  AND IFNULL(PromotionClass, '') NOT IN ('PROMOTION_CLASS_RECON', 'PROMOTION_CLASS_LIGHT_CAVALRY');
+  AND IFNULL(PromotionClass, '') <> 'PROMOTION_CLASS_RECON' AND UnitType <> 'UNIT_HELICOPTER'
+UNION SELECT UnitType, 'CLASS_CIVVI_HORSES' FROM Units WHERE PromotionClass = 'PROMOTION_CLASS_LIGHT_CAVALRY' AND UnitType <> 'UNIT_HELICOPTER';
 
 INSERT INTO Requirements (RequirementId, RequirementType, Inverse) VALUES
 -- Who and when: human players, once the game reaches the Classical Era.
@@ -54,6 +56,10 @@ INSERT INTO Requirements (RequirementId, RequirementType, Inverse) VALUES
 ('CIVVI_SUPPLY_NOT_EMBARKED', 'REQUIREMENT_UNIT_EMBARKED', 1),
 ('CIVVI_SUPPLY_NOT_OWN_LAND', 'REQUIREMENT_UNIT_IN_OWNER_TERRITORY', 1),
 ('CIVVI_SUPPLY_NOT_FRIENDLY_LAND', 'REQUIREMENT_PLOT_ADJACENT_FRIENDLY_TERRITORY', 1),
+-- Light cavalry: in the land of a player it is at war with, and nowhere else.
+('CIVVI_SUPPLY_NOT_HORSES', 'REQUIREMENT_UNIT_TAG_MATCHES', 1),
+('CIVVI_SUPPLY_ENEMY_LAND', 'REQUIREMENT_UNIT_IN_ENEMY_TERRITORY', 0),
+('CIVVI_SUPPLY_HORSES_IN_ENEMY_LAND', 'REQUIREMENT_REQUIREMENTSET_IS_MET', 0),
 -- How far supply reaches.
 ('CIVVI_SUPPLY_WAGON_REACH', 'REQUIREMENT_PLOT_ADJACENT_TO_OWNER', 0),
 ('CIVVI_SUPPLY_BOAT_REACH', 'REQUIREMENT_PLOT_ADJACENT_TO_OWNER', 0),
@@ -66,6 +72,8 @@ INSERT INTO Requirements (RequirementId, RequirementType, Inverse) VALUES
 INSERT INTO RequirementArguments (RequirementId, Name, Value) VALUES
 ('CIVVI_SUPPLY_CLASSICAL', 'EraType', 'ERA_CLASSICAL'),
 ('CIVVI_SUPPLY_NOT_FRIENDLY_LAND', 'MinRange', '0'), ('CIVVI_SUPPLY_NOT_FRIENDLY_LAND', 'MaxRange', '0'),
+('CIVVI_SUPPLY_NOT_HORSES', 'Tag', 'CLASS_CIVVI_HORSES'),
+('CIVVI_SUPPLY_HORSES_IN_ENEMY_LAND', 'RequirementSetId', 'CIVVI_SUPPLY_HORSES_AWAY'),
 ('CIVVI_SUPPLY_WAGON_REACH', 'MinDistance', '0'), ('CIVVI_SUPPLY_WAGON_REACH', 'MaxDistance', '3'),
 ('CIVVI_SUPPLY_BOAT_REACH', 'MinDistance', '0'), ('CIVVI_SUPPLY_BOAT_REACH', 'MaxDistance', '2'),
 ('CIVVI_SUPPLY_NEXT_TO', 'MinDistance', '1'), ('CIVVI_SUPPLY_NEXT_TO', 'MaxDistance', '1'),
@@ -75,6 +83,7 @@ INSERT INTO RequirementArguments (RequirementId, Name, Value) VALUES
 ('CIVVI_SUPPLY_NOT_SUPPLIED', 'UnitAbilityType', 'ABILITY_CIVVI_SUPPLIED');
 
 INSERT INTO RequirementSets (RequirementSetId, RequirementSetType) VALUES
+('CIVVI_SUPPLY_HORSES_AWAY', 'REQUIREMENTSET_TEST_ANY'),
 ('CIVVI_SUPPLY_RULE_ACTIVE', 'REQUIREMENTSET_TEST_ALL'), ('CIVVI_SUPPLY_UNIT_AWAY', 'REQUIREMENTSET_TEST_ALL'),
 ('CIVVI_SUPPLY_COUNTS', 'REQUIREMENTSET_TEST_ALL'), ('CIVVI_SUPPLY_HALF_COUNTS', 'REQUIREMENTSET_TEST_ALL'),
 ('CIVVI_SUPPLY_NEAR_WAGON', 'REQUIREMENTSET_TEST_ALL'), ('CIVVI_SUPPLY_NEAR_BOAT', 'REQUIREMENTSET_TEST_ALL'),
@@ -82,6 +91,8 @@ INSERT INTO RequirementSets (RequirementSetId, RequirementSetType) VALUES
 INSERT INTO RequirementSetRequirements (RequirementSetId, RequirementId) VALUES
 ('CIVVI_SUPPLY_RULE_ACTIVE', 'CIVVI_SUPPLY_HUMAN'), ('CIVVI_SUPPLY_RULE_ACTIVE', 'CIVVI_SUPPLY_CLASSICAL'),
 ('CIVVI_SUPPLY_UNIT_AWAY', 'CIVVI_SUPPLY_NOT_EMBARKED'),
+('CIVVI_SUPPLY_HORSES_AWAY', 'CIVVI_SUPPLY_NOT_HORSES'), ('CIVVI_SUPPLY_HORSES_AWAY', 'CIVVI_SUPPLY_ENEMY_LAND'),
+('CIVVI_SUPPLY_UNIT_AWAY', 'CIVVI_SUPPLY_HORSES_IN_ENEMY_LAND'),
 ('CIVVI_SUPPLY_UNIT_AWAY', 'CIVVI_SUPPLY_NOT_OWN_LAND'), ('CIVVI_SUPPLY_UNIT_AWAY', 'CIVVI_SUPPLY_NOT_FRIENDLY_LAND'),
 ('CIVVI_SUPPLY_NEAR_WAGON', 'CIVVI_SUPPLY_WAGON_REACH'), ('CIVVI_SUPPLY_NEAR_BOAT', 'CIVVI_SUPPLY_BOAT_REACH'),
 ('CIVVI_SUPPLY_NEIGHBOR', 'CIVVI_SUPPLY_NEXT_TO'),
