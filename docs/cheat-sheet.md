@@ -11,19 +11,22 @@ Before each game, agree which parts are on. The [play test guide](play-test.md) 
 - Two waterways run from ocean to ocean on either side of the land, so watch your flanks.
 - Horses and iron are near home. Strategic resources get denser with distance, and the center is richest.
 
-## Healing and medics (Game 1)
+## Food and medics (Game 1)
 
-**Your land units no longer heal for free in enemy territory.** Bring a Medic, pillage, or go home. Computer players are exempt.
+**Armies need food in enemy territory.** Once the game reaches the Classical Era, your land units there go **hungry** unless they are on or next to a **Farm** or a **Supply Wagon**. A hungry unit fights at **-5** and doesn't heal for free. Your own land and unclaimed land are always fine, and computer players are exempt.
 
-| A resting unit in enemy territory heals | Health a turn |
-| --- | --- |
-| Alone | 0 |
-| Next to a Medic | 5 |
-| On the same tile as a Medic | 10 |
-| With a Medic, once you have Military Science | 10 more |
+- **Supply Wagon:** comes with The Wheel and costs 80 production and 1 population. It feeds its own tile and the 6 around it. It can't fight, and **an enemy can capture it and use it**, so escort it.
+- **Medic:** comes with the **Military Training** civic. Link one to a unit so they move together. Two Medics don't add up.
 
-- Medics unlock early, with the **Military Training** civic. Link one to a unit so they move together. Two Medics don't add up.
-- Pillaging farms, pastures, camps, plantations or fishing boats gives **health**. Any other tile improvement gives **gold**. Districts work as before.
+| A resting unit in enemy territory heals each turn | Hungry | Fed |
+| --- | --- | --- |
+| No Medic | 0 | 5 |
+| Next to a Medic | 5 | 10 |
+| On the Medic's tile | 10 | 15 |
+
+A Medic heals 10 more once you have Military Science.
+
+- **Pillaging** farms, pastures, camps, plantations or fishing boats gives **health**. Any other tile improvement gives **gold**. Districts work as before.
 
 ## Forts (Game 1)
 
@@ -51,6 +54,13 @@ A **distant city** is 10 or more tiles from your capital.
 - Every city except the capital makes 15% less production, from the Classical Era and 5 population. A route to a distant city is meant to pay back more than that.
 - Traders cost half as much, and you get 3 extra routes over the game.
 - Plundering pays 50% more, or 100% more for light cavalry and raiding ships. **Guard your caravans, and hunt your rival's.**
+
+## The Commander (Game 2)
+
+- Train one in a city with an Armory. It costs about 250 production in the Classical Era, and more later.
+- It fights like the light cavalry of your era and gets stronger with your technology. No upgrades, no horses. Spearmen beat it.
+- Your land units within 2 tiles get **+3**. That cuts hunger from -5 to -2. Two Commanders don't add up, and a Great General's +5 replaces it.
+- The first time each era that it stands next to a **barbarian camp**, a free infantry unit appears at your nearest city.
 
 ## Every game
 

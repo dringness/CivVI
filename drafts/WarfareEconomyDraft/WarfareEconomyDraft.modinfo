@@ -2,8 +2,8 @@
 <Mod id="19838545-50bd-4edd-9ae8-a2e865b6784b" version="1">
   <Properties>
     <Name>Warfare and Economy (draft)</Name>
-    <Teaser>Seventeen switchable warfare and economy mechanics</Teaser>
-    <Description>Airlift, radar, early corps and armies, supply lines, commerce raiding, war caravans, pontoon bridges, field medics, early forts, pillaging and clearer unit roles. Each has its own option in game setup. Untested draft.</Description>
+    <Teaser>Nineteen switchable warfare and economy mechanics</Teaser>
+    <Description>Airlift, radar, early corps and armies, food supply, commerce raiding, war caravans, pontoon bridges, field medics, early forts, pillaging, clearer unit roles and a Commander. Each has its own option in game setup. Untested draft.</Description>
     <Authors>CivVI contributors</Authors>
     <CompatibleVersions>2.0</CompatibleVersions>
     <AffectsSavedGames>1</AffectsSavedGames>
@@ -36,7 +36,7 @@
         <Value>1</Value>
       </ConfigurationValueMatches>
     </Criteria>
-    <Criteria id="WE_SupplyLines">
+    <Criteria id="WE_FoodSupply">
       <RuleSetInUse>RULESET_EXPANSION_2</RuleSetInUse>
       <ConfigurationValueMatches>
         <Group>Game</Group>
@@ -132,6 +132,22 @@
         <Value>1</Value>
       </ConfigurationValueMatches>
     </Criteria>
+    <Criteria id="WE_Commander">
+      <RuleSetInUse>RULESET_EXPANSION_2</RuleSetInUse>
+      <ConfigurationValueMatches>
+        <Group>Game</Group>
+        <ConfigurationId>CIVVI_WE_COMMANDER</ConfigurationId>
+        <Value>1</Value>
+      </ConfigurationValueMatches>
+    </Criteria>
+    <Criteria id="WE_SiegeWorks">
+      <RuleSetInUse>RULESET_EXPANSION_2</RuleSetInUse>
+      <ConfigurationValueMatches>
+        <Group>Game</Group>
+        <ConfigurationId>CIVVI_WE_SIEGEWORKS</ConfigurationId>
+        <Value>1</Value>
+      </ConfigurationValueMatches>
+    </Criteria>
     <Criteria id="WE_CaravanOre">
       <RuleSetInUse>RULESET_EXPANSION_2</RuleSetInUse>
       <ConfigurationValueMatches>
@@ -145,6 +161,18 @@
       <ConfigurationValueMatches>
         <Group>Game</Group>
         <ConfigurationId>CIVVI_WE_MEDIC_DAMAGE</ConfigurationId>
+        <Value>1</Value>
+      </ConfigurationValueMatches>
+    </Criteria>
+    <Criteria id="WE_NewUnits" any="1">
+      <ConfigurationValueMatches>
+        <Group>Game</Group>
+        <ConfigurationId>CIVVI_WE_SUPPLY</ConfigurationId>
+        <Value>1</Value>
+      </ConfigurationValueMatches>
+      <ConfigurationValueMatches>
+        <Group>Game</Group>
+        <ConfigurationId>CIVVI_WE_COMMANDER</ConfigurationId>
         <Value>1</Value>
       </ConfigurationValueMatches>
     </Criteria>
@@ -170,11 +198,16 @@
       <Criteria>WE_Merging</Criteria>
       <File>Data/Merging.sql</File>
     </UpdateDatabase>
-    <UpdateDatabase id="WE_SupplyLines_Data">
+    <UpdateDatabase id="WE_FoodSupply_Data">
       <Properties><LoadOrder>300000000</LoadOrder></Properties>
-      <Criteria>WE_SupplyLines</Criteria>
-      <File>Data/SupplyLines.sql</File>
+      <Criteria>WE_FoodSupply</Criteria>
+      <File>Data/FoodSupply.sql</File>
     </UpdateDatabase>
+    <UpdateIcons id="WE_FoodSupply_Icons">
+      <Properties><LoadOrder>300000000</LoadOrder></Properties>
+      <Criteria>WE_FoodSupply</Criteria>
+      <File>Data/FoodSupplyIcons.xml</File>
+    </UpdateIcons>
     <UpdateDatabase id="WE_CommerceRaiding_Data">
       <Properties><LoadOrder>300000000</LoadOrder></Properties>
       <Criteria>WE_CommerceRaiding</Criteria>
@@ -235,6 +268,31 @@
       <Criteria>WE_SiegeForts</Criteria>
       <File>Data/SiegeForts.sql</File>
     </UpdateDatabase>
+    <UpdateDatabase id="WE_Commander_Data">
+      <Properties><LoadOrder>300000000</LoadOrder></Properties>
+      <Criteria>WE_Commander</Criteria>
+      <File>Data/Commander.sql</File>
+    </UpdateDatabase>
+    <UpdateIcons id="WE_Commander_Icons">
+      <Properties><LoadOrder>300000000</LoadOrder></Properties>
+      <Criteria>WE_Commander</Criteria>
+      <File>Data/CommanderIcons.xml</File>
+    </UpdateIcons>
+    <UpdateArt id="WE_NewUnits_Art">
+      <Properties><LoadOrder>300000000</LoadOrder></Properties>
+      <Criteria>WE_NewUnits</Criteria>
+      <File>WarfareEconomyDraft.dep</File>
+    </UpdateArt>
+    <UpdateDatabase id="WE_SiegeWorks_Data">
+      <Properties><LoadOrder>300000000</LoadOrder></Properties>
+      <Criteria>WE_SiegeWorks</Criteria>
+      <File>Data/SiegeWorks.sql</File>
+    </UpdateDatabase>
+    <UpdateIcons id="WE_SiegeWorks_Icons">
+      <Properties><LoadOrder>300000000</LoadOrder></Properties>
+      <Criteria>WE_SiegeWorks</Criteria>
+      <File>Data/SiegeWorksIcons.xml</File>
+    </UpdateIcons>
     <UpdateDatabase id="WE_CaravanOre_Data">
       <Properties><LoadOrder>300000000</LoadOrder></Properties>
       <Criteria>WE_CaravanOre</Criteria>
@@ -257,7 +315,8 @@
     <File>Data/Airlift.sql</File>
     <File>Data/Radar.sql</File>
     <File>Data/Merging.sql</File>
-    <File>Data/SupplyLines.sql</File>
+    <File>Data/FoodSupply.sql</File>
+    <File>Data/FoodSupplyIcons.xml</File>
     <File>Data/CommerceRaiding.sql</File>
     <File>Data/Bridges.sql</File>
     <File>Data/Medics.sql</File>
@@ -272,6 +331,12 @@
     <File>Data/Spearmen.sql</File>
     <File>Data/Cavalry.sql</File>
     <File>Data/SiegeForts.sql</File>
+    <File>Data/Commander.sql</File>
+    <File>Data/CommanderIcons.xml</File>
+    <File>WarfareEconomyDraft.dep</File>
+    <File>ArtDefs/Units.artdef</File>
+    <File>Data/SiegeWorks.sql</File>
+    <File>Data/SiegeWorksIcons.xml</File>
     <File>Scripts/MedicDamage.lua</File>
   </Files>
 </Mod>

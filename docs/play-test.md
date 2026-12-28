@@ -9,8 +9,8 @@ Start small. If everything is on and something breaks, you won't know what cause
 | Session | Who | What is on |
 | --- | --- | --- |
 | [Solo check](#1-solo-check) | One player | The three installed mods, then the Game 1 set |
-| [Game 1](#4-game-1-the-core) | Both | The map, medics and healing, forts, unit changes |
-| [Game 2](#5-game-2-caravans) | Both | Game 1, plus War Caravans and the smarter computer players |
+| [Game 1](#4-game-1-the-core) | Both | The map, food and wagons, medics, forts, unit changes |
+| [Game 2](#5-game-2-caravans-and-the-commander) | Both | Game 1, plus War Caravans, the Commander and smarter computer players |
 | [Later](#6-later) | Both | Everything else, one or two at a time |
 
 ## 1. Solo check
@@ -20,6 +20,7 @@ One player does this first, so the other doesn't wait around. Allow about an hou
 1. Follow [First game session](testing.md#first-game-session). It checks that the game loads the three installed mods.
 2. Add our drafts, as described in the next section.
 3. Set up a single-player game with the [Game 1](#4-game-1-the-core) mods and options. Play 10 turns, save, quit to the desktop and load the save.
+4. Train a **Supply Wagon** (needs The Wheel). It should look like a Trader. If it shows as Warriors or as nothing, note it. The unit may still work.
 
 If the game doesn't start or an option is missing, stop there and [report it](#what-to-write-down).
 
@@ -64,7 +65,7 @@ To get newer drafts, paste it again. To remove them, delete those five folders f
 
 1. The host opens **Multiplayer**, picks internet play and creates a game. The setup screen opens. It is where you also pick the map and game speed.
 2. Set the ruleset to **Gathering Storm**.
-3. Scroll the main list of game options to the end, below entries like game speed and city-states. Our lines have the names in the tables below, such as **Supply Lines** or **Field Medics**. Hover over a name to read what it does.
+3. Scroll the main list of game options to the end, below entries like game speed and city-states. Our lines have the names in the tables below, such as **Food Supply** or **Field Medics**. Hover over a name to read what it does.
 4. Set them as listed for your game, then confirm the settings and invite your friend.
 5. In the lobby, both players read through **Game Summary** and check that the options match. The host can go back with **Game Setup**.
 
@@ -80,32 +81,36 @@ These steps come from reading a published copy of the lobby's code. If a button 
 
 | Leave on | Turn off |
 | --- | --- |
-| Supply Lines | War Caravans |
+| Food Supply | War Caravans |
 | Field Medics | Caravans Haul Ore |
-| Pillage for Health or Gold | Commerce Raiding |
-| Early Forts and Engineers | Pontoon Bridges |
-| Stronger Flanking | Early Corps and Armies |
-| Sharp-eyed Scouts | Radar |
-| Cheap Spearmen | Airlift with Advanced Flight |
-| Cavalry Raids | Medics Share Damage (already off) |
+| Pillage for Health or Gold | Commander |
+| Early Forts and Engineers | Commerce Raiding |
+| Stronger Flanking | Pontoon Bridges |
+| Sharp-eyed Scouts | Early Corps and Armies |
+| Cheap Spearmen | Radar |
+| Cavalry Raids | Airlift with Advanced Flight |
 | Siege Breaks Forts | |
+
+Leave Field Siege Works and Medics Share Damage off. They start that way.
 
 **Around turn 20, stop and test the connection.** Save, both leave, load the save and play on. Then one player disconnects and rejoins. If the game reports that you are out of sync, follow [If the game desyncs](testing.md#if-the-game-desyncs), then start again with only the three installed mods.
 
 **Watch for:**
 
 - Does the map feel fair, and do the three passes give you real choices?
-- Does a unit heal 0 in enemy territory alone, 5 next to a Medic and 10 on its tile?
-- Can invasions still succeed, or does the defender always win?
+- From the Classical Era, does a unit deep in enemy territory show **Hungry** and -5 in the combat preview? Does that go away next to a farm or a wagon?
+- Does a farm still feed units after it is pillaged? We expect so, but can't tell from the files.
+- Can invasions still succeed, or does hunger make defending too easy? Is a wagon worth 1 population?
+- Try to capture a wagon. Does it feed your units afterwards?
 - Are Medics worth 110 production, and do they arrive in time to matter?
 - Does anyone build forts? Does the combat preview show the cavalry and siege effects when you hover over a unit in one?
 - Are cheap Spearmen too good in the first 30 turns?
 
-## 5. Game 2: caravans
+## 5. Game 2: caravans and the Commander
 
 Play this once Game 1 has passed its save and rejoin test.
 
-**Add the mod** Sharper AI, and leave its options as they are. **Turn on** War Caravans and Caravans Haul Ore. Keep the rest as in Game 1.
+**Add the mod** Sharper AI, and leave its options as they are. **Turn on** War Caravans, Caravans Haul Ore and Commander. Keep the rest as in Game 1.
 
 **Test the ore rule first, solo.** It is the least certain part. Improve a strategic resource in a city 10 or more tiles from your capital. It should send nothing. Then send a Trader built in the capital there. It should send 6 a turn while the Trader is within 3 tiles. If nothing changes, turn **Caravans Haul Ore** off and keep War Caravans.
 
@@ -114,6 +119,8 @@ Play this once Game 1 has passed its save and rejoin test.
 - Is it worth settling far away and protecting the route?
 - Does cutting your rival's caravan hurt enough to be worth it?
 - Does the 15% production loss feel unfair before your routes are running?
+- Does the Commander look like Horsemen, and does its strength rise as you learn new technologies? Is +3 noticeable without being decisive?
+- Does reaching a barbarian camp give exactly one infantry unit per era, also after loading a save?
 - Do computer players trade sensibly, and attack when you are weak?
 - Repeat the save and rejoin test. These rules treat humans and computers differently, so a dropped player is the likeliest cause of a desync.
 
@@ -122,6 +129,7 @@ Play this once Game 1 has passed its save and rejoin test.
 Add one or two at a time, in any order:
 
 - Commerce Raiding, Pontoon Bridges, Early Corps and Armies, Radar, Airlift with Advanced Flight. **You haven't decided whether to keep these five**, so note whether each is worth having.
+- Field Siege Works, an experiment. Move a Military Engineer into woods outside your territory and choose its promotion to build a Battering Ram or a Siege Tower. Each costs one build charge.
 - The mod Policy Card Values, which shows what a policy is worth when you hover over its card.
 - Medics Share Damage, last. It is the only one that runs a script during play, so it has the highest desync risk.
 

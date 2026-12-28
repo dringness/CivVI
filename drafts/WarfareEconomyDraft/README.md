@@ -2,14 +2,14 @@
 
 Untested draft. Nobody has loaded it in the game. The players still have to choose whether to keep Airlift, Radar, Early Corps and Armies, Commerce Raiding and Pontoon Bridges. They asked for the rest. Keep it out of `mods/`, because the installer copies everything there.
 
-Each mechanic has its own on/off option in game setup. All are on by default except Medics Share Damage. To remove one for good, delete its `UpdateDatabase` block, its `File` line and its file in `Data/`, then its row in `Config/Options.sql`.
+Each mechanic has its own on/off option in game setup. All are on by default except Field Siege Works and Medics Share Damage. To remove one for good, delete its `UpdateDatabase` block, its `File` line and its files, then its row in `Config/Options.sql`.
 
 | Option | File | Change |
 | --- | --- | --- |
 | Airlift with Advanced Flight | `Data/Airlift.sql` | Airlift asks for Advanced Flight. Airports are still needed. |
 | Radar | `Data/Radar.sql` | +2 sight for major warships, carriers and anti-air units with Radio. Carriers and Missile Cruisers detect submarines. |
 | Early Corps and Armies | `Data/Merging.sql` | Corps at Exploration, armies at Scorched Earth. |
-| Supply Lines | `Data/SupplyLines.sql` | Human land units heal 5 less a turn in enemy territory. Computer players are exempt. |
+| Food Supply | `Data/FoodSupply.sql`, `Data/FoodSupplyIcons.xml`, `ArtDefs/Units.artdef` | From the Classical Era, human land units in enemy territory lose their free healing and get -5, unless a Farm or a Supply Wagon is on their tile or next to it. Adds the Supply Wagon (The Wheel, 80 production, 1 population, civilian, can be captured). Computer players are exempt. |
 | Commerce Raiding | `Data/CommerceRaiding.sql` | +3 Gold on foreign routes, +50% plunder for naval raiders and light cavalry. |
 | War Caravans | `Data/WarCaravans.sql` | Routes into a distant city (10+ tiles from the capital) pay production to both ends. Other cities than the capital lose 15% production from the Classical Era at 5 population (humans only). Half-cost traders, 3 extra routes, bigger plunder. |
 | Caravans Haul Ore | `Data/CaravanOre.sql`, `Data/CaravanOreRates.sql` | Distant mines fill the stockpile only while a trader built in the capital is within 3 tiles of their city. Traders cannot move to another city. Humans only, except that every mine gives 2 a turn for all players. |
@@ -19,6 +19,8 @@ Each mechanic has its own on/off option in game setup. All are on by default exc
 | Cheap Spearmen | `Data/Spearmen.sql` | Spearmen and Hoplites cost 50, down from 65. They also get Better Balanced Game's early -5 against cities. |
 | Cavalry Raids | `Data/Cavalry.sql` | Mounted units get -5 when attacking cities, encampments and units in forts. Tanks and helicopters are exempt. |
 | Siege Breaks Forts | `Data/SiegeForts.sql` | Siege units hit units in forts at full strength, without their usual -17 against units. |
+| Commander | `Data/Commander.sql`, `Data/CommanderIcons.xml`, `ArtDefs/Units.artdef` | A trained leader (Armory, about 250 production in the Classical Era). Fights like the light cavalry of its era, gives land units within 2 tiles +3, and recruits infantry once per era at a barbarian camp. |
+| Field Siege Works | `Data/SiegeWorks.sql`, `Data/SiegeWorksIcons.xml` | Off by default. Military Engineers build one Battering Ram and one Siege Tower from Woods outside their own territory, one charge each. |
 | Pontoon Bridges | `Data/Bridges.sql` | Military Engineers build bridges on coast and lake tiles, also outside borders. Land units nearby pay no extra movement to embark or disembark. No bridge model yet. |
 | Field Medics | `Data/Medics.sql`, `Text/Medics.xml` | Medics at Military Training. Resting units heal 5 more a turn next to one, 10 more on its tile, and 10 on top from Military Science. |
 | Medics Share Damage | `Scripts/MedicDamage.lua` | Off by default. A Medic loses as much health in combat as the unit it shares a tile with. The only gameplay script in the draft. |
@@ -28,20 +30,20 @@ Each mechanic has its own on/off option in game setup. All are on by default exc
 
 - All files parse, and the file list matches the folder.
 - The setup options load into a copy of a real setup database.
-- The sixteen data switches load into a copy of a real Rise and Fall game database: each alone, every pair in both orders, every three, all but one, and all together (834 cases).
+- The eighteen data switches load into a copy of a real Rise and Fall game database: each alone, every pair in both orders, every three, all but one, and all together (1,160 cases).
 - All data files load after Better Balanced Game 7.5.1's core SQL on that copy. 225 of its 4,563 statements failed, as some expect Gathering Storm or other content.
 - The damage-sharing script passes a stand-in test outside the game, including repeat fights, healing between fights and deaths.
 
 ## Check in the game
 
-1. The seventeen options appear in game setup, and turning one off removes its effect. In a lobby, both players see the host's choice.
+1. The nineteen options appear in game setup, and turning one off removes its effect. In a lobby, both players see the host's choice.
 2. Airlift works before Rapid Deployment. If it does not, the rule is in the game's code and needs a script. The in-game help still names Rapid Deployment.
-3. A human land unit heals 0 in enemy territory, never loses health, and still heals with a Medic.
-4. With Supply Lines on, one player drops out so the computer takes the seat, then rejoins. Check for a desync, because the rule depends on who is human.
+3. Food Supply: in the Classical Era, a human land unit deep in enemy territory shows Hungry, heals 0 and gets -5 in the combat preview. It loses Hungry on or next to a Farm, next to a Supply Wagon, and in unowned land. It still heals with a Medic. Before the Classical Era, nothing happens.
+4. With Food Supply on, one player drops out so the computer takes the seat, then rejoins. Check for a desync, because the rule depends on who is human.
 5. Radar adds 2 sight only after Radio. Note whether aircraft on a tile become visible.
 6. The 50% plunder bonus: note whether it also applies to pillaging tiles.
 7. Bridges: run the six checks in the "Pontoon bridges" section of the plan.
-8. Medics: a resting unit in enemy territory heals 5 next to a Medic and 10 on its tile with Supply Lines on. Two Medics do not add up. Rams and siege towers can still be built once Medics unlock.
+8. Medics: a resting unit in enemy territory heals 5 next to a Medic and 10 on its tile with Food Supply on and no food nearby. Two Medics do not add up. Rams and siege towers can still be built once Medics unlock.
 9. An AI attack on a walled city in the Classical or Medieval Era: count Medics against rams and siege towers.
 10. Pillage a pasture (health) and a quarry (gold), and note the amounts.
 11. Medics Share Damage, tested last: the Medic loses the same health as its unit when attacking and defending, dies at 0, and is handled when its unit advances or dies. Then save, reload and rejoin, and check for a desync.
@@ -60,3 +62,13 @@ Each mechanic has its own on/off option in game setup. All are on by default exc
 24. Hover a Horseman over a city and an encampment: -5. Let a city shoot at it: no penalty. Before the Classical Era, a Heavy Chariot should show one -5, not two.
 25. After Military Tradition, attack with two friendly units next to the target and note the flanking bonus. The in-game help may still say 2.
 26. A Scout sees 3 tiles. A Spearman costs 50 and, before the Classical Era with Better Balanced Game, shows -5 against a city.
+27. Field Siege Works: a new Military Engineer shows a promotion button. Move it into Woods in unowned land and choose the ram. A Battering Ram should appear on or next to the tile, and the engineer should drop from 3 charges to 2. If no ram appears, the engineer and the ram cannot share a tile. Plan B: `FormationClass` = `FORMATION_CLASS_CIVILIAN` for the engineer, then check what happens when an enemy captures it.
+28. Then choose the tower in enemy Woods. If the button is gone after one promotion, `InitialLevel` 3 gives only one choice.
+29. Choose a promotion outside Woods, then walk into Woods. Note whether the unit appears then. Leave the Woods and return: no second unit, and no charge given back.
+30. Save, reload and rejoin next to the Woods: no second unit. Check that an engineer with one charge left behaves after spending it this way.
+31. New units and art, first check for both: train a Commander and a Supply Wagon. The Commander should look like Horsemen, the wagon like a Trader. If either shows as Warriors or nothing, the art link failed; look for `WarfareEconomyDraft.dep` in `Modding.log`. In the Modern Era the wagon should change to the later Trader model. If only that one fails, delete `UNIT_CIVVI_SUPPLY_WAGON_MODERN` from `ArtDefs/Units.artdef`. Check the icons at every size: city list, unit flag, unit panel and Civilopedia.
+32. Supply Wagon: training it takes 1 population. It shares a tile with a combat unit and a Medic, and links with the combat unit. Let an enemy capture it, and check that it feeds the new owner.
+33. Pillage a Farm next to a hungry unit and note whether the burned farm still feeds it. Then capture a city and check that units inside its borders are fed.
+34. Commander: strength and moves match a Horseman, then rise with Castles, Military Science, Combustion and Composites. The cost is near 250 in the Classical Era.
+35. A unit within 2 tiles shows +3. Two Commanders still give 3. With a Great General it shows +5 only. The Commander itself gets no +3.
+36. Move the Commander next to a barbarian camp. Infantry should appear at the nearest city, once. Save, reload and come back: no second unit in the same era. If nothing appears, Plan B is the effect Mongolia uses, where a barbarian beaten by the Commander may join: `MODIFIER_UNIT_ADJUST_COMBAT_UNIT_CAPTURE` with an opponent-is-barbarian requirement.

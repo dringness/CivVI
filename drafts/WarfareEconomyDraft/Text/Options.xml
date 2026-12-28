@@ -9,8 +9,8 @@
     <Row Tag="LOC_CIVVI_WE_RADAR_DESC" Language="en_US"><Text>With Radio, major warships, carriers and anti-air units see 2 tiles further. Carriers and Missile Cruisers detect submarines.</Text></Row>
     <Row Tag="LOC_CIVVI_WE_MERGING_NAME" Language="en_US"><Text>Early Corps and Armies</Text></Row>
     <Row Tag="LOC_CIVVI_WE_MERGING_DESC" Language="en_US"><Text>Corps and fleets unlock at Exploration, armies and armadas at Scorched Earth.</Text></Row>
-    <Row Tag="LOC_CIVVI_WE_SUPPLY_NAME" Language="en_US"><Text>Supply Lines</Text></Row>
-    <Row Tag="LOC_CIVVI_WE_SUPPLY_DESC" Language="en_US"><Text>Land units of human players do not heal for free in enemy territory. Computer players are exempt.</Text></Row>
+    <Row Tag="LOC_CIVVI_WE_SUPPLY_NAME" Language="en_US"><Text>Food Supply</Text></Row>
+    <Row Tag="LOC_CIVVI_WE_SUPPLY_DESC" Language="en_US"><Text>From the Classical Era, land units of human players go hungry in enemy territory: no free healing and -5 Combat Strength. Units next to a Farm or a Supply Wagon are fed. Adds the Supply Wagon, which costs 1 Population and can be captured. Computer players are exempt.</Text></Row>
     <Row Tag="LOC_CIVVI_WE_RAIDING_NAME" Language="en_US"><Text>Commerce Raiding</Text></Row>
     <Row Tag="LOC_CIVVI_WE_RAIDING_DESC" Language="en_US"><Text>Foreign trade routes earn 3 more Gold. Naval raiders and light cavalry plunder 50% more.</Text></Row>
     <Row Tag="LOC_CIVVI_WE_BRIDGES_NAME" Language="en_US"><Text>Pontoon Bridges</Text></Row>
@@ -35,6 +35,10 @@
     <Row Tag="LOC_CIVVI_WE_CAVALRY_DESC" Language="en_US"><Text>Mounted units get -5 Combat Strength when they attack cities, encampments and units in forts. Tanks and helicopters are exempt.</Text></Row>
     <Row Tag="LOC_CIVVI_WE_SIEGE_NAME" Language="en_US"><Text>Siege Breaks Forts</Text></Row>
     <Row Tag="LOC_CIVVI_WE_SIEGE_DESC" Language="en_US"><Text>Siege units hit units in forts at full strength. Their usual -17 Combat Strength against units does not count there.</Text></Row>
+    <Row Tag="LOC_CIVVI_WE_COMMANDER_NAME" Language="en_US"><Text>Commander</Text></Row>
+    <Row Tag="LOC_CIVVI_WE_COMMANDER_DESC" Language="en_US"><Text>Adds the Commander, trained in a city with an Armory. It fights and moves like the light cavalry of its era, gives land units within 2 tiles +3 Combat Strength, and recruits infantry the first time it reaches a barbarian camp in each era.</Text></Row>
+    <Row Tag="LOC_CIVVI_WE_SIEGEWORKS_NAME" Language="en_US"><Text>Field Siege Works</Text></Row>
+    <Row Tag="LOC_CIVVI_WE_SIEGEWORKS_DESC" Language="en_US"><Text>Experiment. Military Engineers can build one Battering Ram and one Siege Tower from Woods outside your territory, for one build charge each. Choose them as promotions while the engineer stands in the Woods.</Text></Row>
     <Row Tag="LOC_CIVVI_WE_MEDIC_DAMAGE_NAME" Language="en_US"><Text>Medics Share Damage</Text></Row>
     <Row Tag="LOC_CIVVI_WE_MEDIC_DAMAGE_DESC" Language="en_US"><Text>A Medic loses as much health in combat as the unit it shares a tile with, and can die from it. Uses a script, so test it before an important game.</Text></Row>
   </LocalizedText>
