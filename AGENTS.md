@@ -33,7 +33,7 @@ Everything you need is in this repository and the public pages it links to. If s
 
 | Path | Contents |
 | --- | --- |
-| `README.md` | Install, update and uninstall steps for players, and notes for maintainers |
+| `README.md` | What we built, then install, update and uninstall steps for players, and notes for maintainers. Update "What we built" when a feature is added or changed |
 | `install.sh` | The installer, for Steam on Mac only. It must work with the bash 3.2 that macOS includes |
 | `mods.list` | Mods downloaded from their authors, each pinned to a commit and a fingerprint |
 | `workshop.list` | Mods that players must subscribe to on Steam. Empty, and it should stay that way if possible |
@@ -49,7 +49,7 @@ Everything you need is in this repository and the public pages it links to. If s
 | `licenses/` | Copies of the license and notice files of the mods the installer downloads, and of the guide's typeface |
 | `docs/modding-reference.md` | How Civ VI mods work, where files live, how to avoid desyncs |
 | `drafts/` | Our own mods that haven't passed testing in the game. The installer gives them to players, so every change here reaches players once it is on `main` |
-| `docs/plans/` | Designs for our own mods. A plan is a proposal until `docs/status.md` says otherwise |
+| `docs/plans/` | Designs for our own mods, and pictures of the map. A plan is a proposal until `docs/status.md` says otherwise |
 | `docs/testing.md` | How to test a mod, alone and online |
 | `docs/play-test.md` | For the players: which mods and options to use in the first games |
 | `docs/the-front.png` | The README's picture of the Rivals map, taken from the interactive guide |

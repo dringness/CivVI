@@ -22,7 +22,7 @@ Do these in order. The [play test guide](play-test.md) is written for the player
 | --- | --- | --- | --- |
 | 4 | **[First game session](testing.md#first-game-session).** Install the package and confirm that the game loads it. | 1 | We know which `Mods` folder the game reads, and one game with the three chosen mods has been saved and reloaded |
 | 5 | **Solo check of our own mods.** Follow the [play test guide](play-test.md#1-solo-check). It starts with the [Border War](play-test.md#test-the-rules-quickly-border-war) scenario. | 1 | The Game 1 mods and Border War load, their options appear, and a save loads |
-| 6 | **[Game 1](play-test.md#4-game-1-the-core), online.** The map, food and wagons, medics, forts and unit changes. | 2 | 20 turns, a save, a reload and a rejoin with no desync, and the notes are in `drafts/README.md` |
+| 6 | **[Game 1](play-test.md#4-game-1-the-core), online.** The map, food and wagons, medics, forts, weaker barbarians and unit changes. | 2 | 20 turns, a save, a reload and a rejoin with no desync, and the notes are in `drafts/README.md` |
 | 7 | **[Game 2](play-test.md#5-game-2-caravans-and-the-commander), online.** War Caravans, the Commander and Sharper AI. Then try the [later options](play-test.md#6-later) one or two at a time. | 2 | The same, for each addition |
 | 8 | **Mark it as tested.** Move the draft to `mods/`, raise `VERSION`, run `tests/run.sh --real`, and both run the install line again. | 2 | Both Macs show the same match code |
 

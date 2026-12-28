@@ -1,6 +1,6 @@
 # Improving the computer players
 
-Status: Sharper AI 0.4 built and checked against real game data, not yet run in the game. 27 December 2026.
+Status on 2026-12-28: Sharper AI 0.4 is written, in `drafts/SharperAI`, and passed checks against real game data. It has not been loaded in Civilization VI.
 
 ## The short answer
 

@@ -9,7 +9,7 @@ Start small. If everything is on and something breaks, you won't know what cause
 | Session | Who | What is on |
 | --- | --- | --- |
 | [Solo check](#1-solo-check) | One player | The three mods by other authors, then Border War, then the Game 1 set |
-| [Game 1](#4-game-1-the-core) | Both | The map, food and wagons, medics, forts, unit changes |
+| [Game 1](#4-game-1-the-core) | Both | The map, food and wagons, medics, forts, weaker barbarians, unit changes |
 | [Game 2](#5-game-2-caravans-and-the-commander) | Both | Game 1, plus War Caravans, the Commander and smarter computer players |
 | [Later](#6-later) | Both | Everything else, one or two at a time |
 
