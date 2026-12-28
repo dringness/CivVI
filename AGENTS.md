@@ -36,7 +36,7 @@ The owner's direction. When a change pulls against one of these, raise it before
 | `README.md` | What the package is and how to install it |
 | `docs/players.md` | For the players: first games, every rule, help and credits |
 | `docs/game-guide.html` | The same rules as one interactive page, in one self-contained file |
-| `docs/future.md` | Ideas for later. Nothing in it is built or decided |
+| `docs/future.md` | Ideation only. Nothing in it is due for implementation |
 | `drafts/` | Our own mods, not yet tested in the game. The installer gives them to players |
 | `mods/` | For our own mods once they have passed testing. It does not exist yet |
 | `mods.list` | The outside mods, each pinned to a commit and a fingerprint |
