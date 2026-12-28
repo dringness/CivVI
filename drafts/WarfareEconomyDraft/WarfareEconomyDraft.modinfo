@@ -179,6 +179,13 @@
       <File>Data/UniqueUnits.sql</File>
     </UpdateDatabase>
 
+    <!-- The owner's exceptions for unique units. After the file above. -->
+    <UpdateDatabase id="WE_UniqueSupply_Data">
+      <Properties><LoadOrder>300000003</LoadOrder></Properties>
+      <Criteria>WE_Logistics</Criteria>
+      <File>Data/UniqueSupply.sql</File>
+    </UpdateDatabase>
+
     <!-- Diplomacy and Late Game -->
     <UpdateDatabase id="WE_Congress_Data">
       <Properties><LoadOrder>300000000</LoadOrder></Properties>
@@ -232,6 +239,7 @@
     <File>Text/Sight.xml</File>
     <File>Data/Ambush.sql</File>
     <File>Data/UniqueUnits.sql</File>
+    <File>Data/UniqueSupply.sql</File>
     <File>Data/Cavalry.sql</File>
     <File>Text/Cavalry.xml</File>
     <File>Data/SiegeForts.sql</File>

@@ -66,12 +66,21 @@ def load_orders(mod, actions):
         yield ", ".join("%s=%s" % pair for pair in chosen), files
 
 
+# The owner's exceptions, in Data/UniqueSupply.sql: these units differ from the unit they replace on purpose.
+EXCEPTIONS = {
+    ("UNIT_KHMER_DOMREY", "CLASS_CIVVI_SUPPLY_TANK"),
+    ("UNIT_NORWEGIAN_LONGSHIP", "CLASS_CIVVI_SUPPLY_LONGSHIP"),
+    ("UNIT_NORWEGIAN_LONGSHIP", "CLASS_CIVVI_SUPPLY_BOAT"),
+}
+
+
 def unlike_their_base(db):
     """Yield (unit, class) where a unique unit and the unit it replaces do not share one of our classes."""
     tags = lambda unit: {t for t, in db.execute("SELECT Tag FROM TypeTags WHERE Type = ? AND Tag LIKE 'CLASS_CIVVI_%'", (unit,))}
     for unique, base in db.execute("SELECT CivUniqueUnitType, ReplacesUnitType FROM UnitReplaces").fetchall():
         for tag in sorted(tags(unique) ^ tags(base)):
-            yield unique, tag
+            if (unique, tag) not in EXCEPTIONS:
+                yield unique, tag
 
 
 def run_sql(database, files):

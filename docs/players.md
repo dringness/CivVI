@@ -137,6 +137,14 @@ Production costs are for Standard speed. On Online speed they are half.
 - **Light cavalry needs supply only in enemy land,** never in the neutral land between you. The Commander counts as light cavalry.
 - **Always supplied:** boats, aircraft, Scouts and other recon units, helicopters, embarked units, and computer players. The land of allies, and of city-states you are suzerain of, should count as your own.
 
+<a id="unique-supply"></a>**Five unique units bend the supply rule:**
+
+| Unit | Exception |
+| --- | --- |
+| Keshig (Mongolia), Saka Horse Archer (Scythia) | Need supply only in enemy land, like light cavalry |
+| Varu (India), Domrey (Khmer) | Elephants carry baggage: units next to them get half supply, as from a tank. They need supply themselves |
+| Viking Longship (Norway) | Supplies land units within 3 tiles, where other boats reach 2 |
+
 ### Captured cities
 
 - **A garrison keeps a city loyal:** 30 a turn in a city you captured, 10 in one you founded. The strongest pull from nearby citizens is 20, so a garrisoned conquest stays yours.
@@ -181,7 +189,7 @@ Forts are your forward bases. They come with **Masonry**, and **a Builder can ra
 | Cavalry | Light cavalry needs supply only in enemy land. All cavalry is 5 weaker when attacking cities, encampments and units in forts |
 | Spearmen, pikes and other anti-cavalry | +14 against cavalry, up from +10. Three Horsemen still beat one Spearman, at a price. A quarter of your army in spears stops an army of horses |
 | Siege units | Ignore a fort's protection, and hit the unit inside at full strength |
-| Unique units | Follow every rule of the unit they replace: a Legion sees, hides and needs supply like a Swordsman, a Cossack roams like Cavalry. One that replaces nothing follows its type, so a Keshig or Saka Horse Archer counts as an archer and a Varu as heavy cavalry |
+| Unique units | Follow every rule of the unit they replace: a Legion sees, hides and needs supply like a Swordsman, a Cossack roams like Cavalry. One that replaces nothing follows its type, so a Varu counts as heavy cavalry. Five have [a supply rule of their own](#unique-supply) |
 | Melee attackers | Flanking gives 3 strength for each other friendly unit next to the target, up from 2. Needs Military Tradition |
 
 ### Sight and hiding
