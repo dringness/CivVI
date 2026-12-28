@@ -1,6 +1,8 @@
 # CivVI for two players
 
-**A Civilization VI overhaul for two rivals playing online.** You share one continent with a mountain range between you and three ways through it. Armies need food, caravans carry the iron home, and the computer player between you can side with either of you. New map, new units, new rules of war, one line to install.
+**A Civilization VI overhaul for two rivals playing online.** You share one continent with a mountain range between you and three ways through it. New map, new units, new rules of war, one line to install.
+
+**Supply your armies. Connect your cities. Raid theirs.**
 
 ![A generated Rivals map: two capitals, three passes, inland rivers, two waterways and a buffer state between you](images/rivals-map.png)
 
@@ -9,10 +11,10 @@
 ## What we built
 
 - **Rivals, a new world every game.** Our own map type for a war between two people, measured so that neither side starts ahead. An open pass, a one-tile pass and a shore pass lead through the mountains, rivers bring ships inland, and the center is the richest land of all.
-- **Armies that need food.** From the Classical Era they go hungry outside friendly land unless a farm or a Supply Wagon is close. Wagons can be stolen.
-- **War Caravans.** Trade makes your distant cities strong, and their iron and oil reach you only by caravan. Guard yours and hunt your rival's.
-- **New ways to fight.** Train a Commander, bring Field Medics, build forts outside your borders, and pillage for health or gold.
-- **A job for every unit.** Forts stop cavalry, siege breaks forts, and cavalry runs down siege in the open. Scouts see further and can take on barbarians.
+- **Supply, the one big rule.** Outside your own land, an army fights at -10 and can't heal unless its supply is close: a Supply Wagon, a friendly boat, or a fort or airstrip your troops hold. Break your rival's supply and you break the invasion.
+- **War Caravans.** A trade route between two of your own cities pays production by distance. The further apart they are, the more it pays, and the more there is for your rival to raid.
+- **New ways to fight.** Lead with a Commander, bring Field Medics, build forts outside your borders, and pillage for health or gold.
+- **A job for every unit.** Light cavalry needs no supply, so it hunts wagons and caravans. Forts stop cavalry, siege breaks forts, and Scouts see further and can take on barbarians.
 - **Computer players worth courting.** They expand, scout and trade more, start neutral toward both of you, and strike when you leave a city open.
 - **Tools for the two of you.** Lobby settings filled in for two rivals, the worth of each policy card when you hover over it, and a small test map to try the war rules in about ten turns.
 

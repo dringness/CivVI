@@ -26,8 +26,9 @@ INSERT INTO MajorStartingUnits (Unit, Era, Quantity, NotStartTile)
 SELECT s.Unit, s.Era, s.Quantity, 1 - s.OnStartTile FROM CivviStart s JOIN Units u ON u.UnitType = s.Unit;
 DROP TABLE CivviStart;
 
--- Gold to buy what is missing. Larger cities, because Supply Wagons cost population and the production
--- loss of War Caravans starts at 5. More tiles, so borders cover the ready-made farms and mines.
+-- Gold to buy what is missing: a ship for the lake beside the capital, a second Trader, another wagon.
+-- Ships are bought, because we don't know where the game puts a starting unit that needs water.
+-- Larger cities and more tiles, so the capital can build and its borders cover the ready-made farms and mines.
 UPDATE StartEras SET Gold = 2000, Tiles = 8, StartingPopulationCapital = 7, StartingPopulationOtherCities = 5,
   StartingHousingCapital = 6, StartingAmenitiesCapital = 4, StartingHousingOtherCities = 5, StartingAmenitiesOtherCities = 3
 WHERE EraType = 'ERA_MEDIEVAL';

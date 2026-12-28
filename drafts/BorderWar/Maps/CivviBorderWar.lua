@@ -27,11 +27,11 @@ local WEST_HALF = { -- the first row is the north edge
 	"~,f.hFh..F.::.:....:FF", -- 16
 	"~,f..f.fh:.HF.:.....H.", -- 15
 	"~,M.::h:H.H.:.:w112:::", -- 14
-	"~,:f.:H...F.F.tL.1..:L", -- 13
-	"~,:F.:.::::.:.o:A.4.:L", -- 12
+	"~,:f.:H...F.F.t1LLLLL:", -- 13
+	"~,:F.:.::::.:.o:A.4.:.", -- 12
 	"~,.hMM.f.M::::o:.5h.::", -- 11
 	"~,fhMF::.fF:hha3c.h:f:", -- 10
-	"~,:HHhhH:h.:.h....:::f", -- 9
+	"~,:HHhhH:h.:.h....:T:f", -- 9
 	"~,f.:MfM::h.K:F::...HH", -- 8
 	"~,M::.:f::...f.hF:H.:M", -- 7
 	"~,Hf.F.::F.F:.....hM..", -- 6
@@ -47,7 +47,7 @@ local WEST_HALF = { -- the first row is the north edge
 local KEY = {
 	["~"] = { "OCEAN" },
 	[","] = { "COAST" },
-	["L"] = { "COAST" }, -- a lake, because the land around it is closed
+	["L"] = { "COAST" }, -- a lake, because the land around it is closed. The long one lets a capital launch a boat
 	["."] = { "GRASS" },
 	[":"] = { "PLAINS" },
 	["h"] = { "GRASS_HILLS" },
@@ -58,6 +58,7 @@ local KEY = {
 	["A"] = { "PLAINS_HILLS" }, -- the capital
 	["D"] = { "PLAINS_HILLS" }, -- the far city site, 10 tiles from the capital
 	["K"] = { "PLAINS", nil, nil, "BARBARIAN_CAMP" },
+	["T"] = { "PLAINS", nil, nil, "FORT" }, -- outside the starting borders, out of reach of the lake
 	["1"] = { "GRASS", nil, nil, "FARM" },
 	["2"] = { "PLAINS", nil, "WHEAT", "FARM" },
 	["3"] = { "GRASS_HILLS", nil, "IRON", "MINE" },
@@ -99,7 +100,7 @@ local function StampResources()
 	end)
 end
 
--- Farms, mines and pastures that nobody owns yet, so the rules about them can be tested as soon as a
+-- Forts, farms, mines and pastures that nobody owns yet, so the rules about them can be tested as soon as a
 -- border covers them. The host can switch them off, in case the game does not accept them.
 local function StampImprovements()
 	if MapConfiguration.GetValue("CivviReadyTiles") == 0 then return end
