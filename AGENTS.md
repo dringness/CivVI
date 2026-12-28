@@ -46,7 +46,7 @@ Our mods in `drafts/`:
 | Mod | What it does |
 | --- | --- |
 | `WarfareEconomyDraft` | Nineteen rules, one data file each, behind four options |
-| `Rivals1v1` | The Rivals map type, version 0.7 |
+| `Rivals1v1` | The Rivals map type, version 0.8 |
 | `SharperAI` | Six groups of changes to the computer players, each with an option, version 0.4 |
 | `TwoPlayerPreset` | Lobby defaults for two rivals |
 | `PolicyCardValues` | Interface only. Shows a policy card's worth on hover, using Better Report Screen's calculation |
@@ -110,9 +110,11 @@ Numbers for players are in `docs/players.md`. This is what the files don't tell 
 
 - Built for Small: two humans, three computer players, nine city-states. Standard works too. Duel and Tiny often miss the limits.
 - Every sort breaks ties, and all randomness comes from the game's own generator, so both computers build the same map. Keep it that way.
-- Strategic deposits per 100 land tiles rise from 2.5 at home to 4.7 at 17 or more tiles, and 7.1 around the passes.
+- Strategic deposits per 100 land tiles rise from 2.3 at home to 4.7 at 17 or more tiles, and 6.8 around the passes.
+- Four inland rivers, two per human, are mostly 1 tile wide and end in a small lake. They run beside the armies' path and never cut it.
+- Finding a fair map took about 5 seconds on average and 37 at worst outside the game. Of 120 Small maps, one missed a limit by a hair, and none was broken.
 - One computer player shares the humans' landmass, within one tile of equally far from both, as a buffer state that either can win as an ally.
-- A map outside these limits is rolled again, up to 80 times:
+- A map outside these limits is rolled again, up to 250 times:
 
 | Compared between the two humans | Limit |
 | --- | --- |
@@ -122,6 +124,8 @@ Numbers for players are in `docs/players.md`. This is what the files don't tell 
 | Room for cities | 2 cities |
 | Walk to the shared computer player and to the front | 1 tile |
 | Walk to each pass | 2 tiles |
+| Walk to each inland river, and its length | 3 tiles, and 3 or 4 |
+| Room to march, for both | At least 4 units abreast to the open pass, 2 to the shore pass |
 | Distance to a waterway, usable water, a bridge spot | 1, 2 and 3 tiles |
 
 ### Sharper AI
@@ -188,7 +192,7 @@ We know of no complete official reference. These facts come from the data of gam
 | Barbarians | A Warrior shows +5, a Scout +5 twice. Their Archers appear at some point | Lower `BARBARIAN_TECH_PERCENT` to 80 |
 | Bridges | Can be built on unowned water, and ships pass | |
 | Airlift | Works before Rapid Deployment | The rule is in the game's code. Drop it |
-| Rivals | Loads, and `Lua.log` shows `RIVALS fairness` lines ending in `ok`, the same on both Macs | |
+| Rivals | Loads in a bearable time, and `Lua.log` shows `RIVALS fairness` lines ending in `ok`, the same on both Macs | |
 | Border War | About 18 starting units fit. Tiles placed before anyone owns them work. The camp counts for the Commander | Lower the numbers in `Data/Start.sql`, or set Ready-made Tiles to Off |
 | Preset | Restore Defaults shows five players, Dynamic turns and 250 turns | |
 | Policy Card Values | The value matches the Policies tab. It assumes the game builds cards with `RealizePolicyCard` | It does nothing and writes a line to `Lua.log` |

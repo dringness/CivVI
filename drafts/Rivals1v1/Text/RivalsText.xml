@@ -2,7 +2,7 @@
 <GameData>
   <LocalizedText>
     <Replace Tag="LOC_MAP_RIVALS_NAME" Language="en_US"><Text>Rivals (1v1)</Text></Replace>
-    <Replace Tag="LOC_MAP_RIVALS_DESCRIPTION" Language="en_US"><Text>A new world every game, built for war between two human opponents. The two sides differ, but land, resources and distances are measured and kept even. A dry, open middle with mountains and three ways through, and two waterways from ocean to ocean. Strategic resources grow denser with distance from home, and the center is richest. 3 computer players on a Small map is the intended setup.</Text></Replace>
+    <Replace Tag="LOC_MAP_RIVALS_DESCRIPTION" Language="en_US"><Text>A new world every game, built for war between two human opponents. The two sides differ, but land, resources and distances are measured and kept even. A dry, open middle with mountains and three ways through, and two waterways from ocean to ocean. Small rivers full of fish lead ships inland. Strategic resources grow denser with distance from home, and the center is richest. 3 computer players on a Small map is the intended setup.</Text></Replace>
     <Replace Tag="LOC_MAP_RIVALS_LAYOUT_NAME" Language="en_US"><Text>Front Direction</Text></Replace>
     <Replace Tag="LOC_MAP_RIVALS_LAYOUT_DESCRIPTION" Language="en_US"><Text>Which way the two rivals face each other. Random keeps you both guessing.</Text></Replace>
     <Replace Tag="LOC_MAP_RIVALS_LAYOUT_RANDOM_NAME" Language="en_US"><Text>Random</Text></Replace>

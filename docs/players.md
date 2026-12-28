@@ -39,7 +39,7 @@ One player does this first. Allow about an hour.
 
 1. Enable only Better Balanced Game, Better Balanced Maps and Better Report Screen. Play 10 turns, save, quit to the desktop and load the save. If the mods don't show up at all, see [Help](#help).
 2. Play the first turns of Border War, below. The Commander should look like Horsemen and the Supply Wagon like a Trader.
-3. Set up Game 1 as a single-player game. Play 10 turns, save, quit and load.
+3. Set up Game 1 as a single-player game. Time how long the Rivals map takes to load. Finding a fair map took about 5 seconds on average outside the game, and 37 at worst. Play 10 turns, save, quit and load.
 
 **Border War** is a small fixed map with the same land for both sides. You start 12 tiles apart in the Medieval Era with an army, a Commander, Supply Wagons, a Medic, an engineer and 2,000 gold. You can try most of the war rules in about ten turns, alone or together.
 
@@ -98,8 +98,9 @@ Production costs are for Standard speed. On Online speed they are half.
 ### The map
 
 - You and your rival share one landmass, about 29 to 36 tiles apart. One computer player lives there too, equally far from you both.
-- A mountain range crosses the middle, with three ways through: a wide open pass, a one-tile pass that is easy to defend, and a shore pass that ships can reach.
+- A mountain range crosses the middle, with three ways through: an open pass 6 to 7 tiles wide, a one-tile pass that is easy to defend, and a shore pass that ships can reach.
 - Two waterways run from ocean to ocean on either side of the land, so watch your flanks.
+- Each of you has two thin inland rivers, full of fish. Ships can sail up them, and one runs towards the front beside your army's path.
 - Horses and iron are near home. Strategic resources get denser with distance, and the center is richest.
 
 ![Six example Rivals maps](../images/rivals-examples.png)
