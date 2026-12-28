@@ -1,72 +1,201 @@
-# Instructions for coding agents
+# For contributors and their coding agents
 
-This file is for any coding agent. It assumes no earlier context.
+Everything needed to work on this project, with no earlier context. Players read [README.md](README.md) and [docs/players.md](docs/players.md).
 
-## The project
+Last updated: 2026-12-28. **Nothing we built has been loaded in the game yet.** Say so plainly wherever it matters, and never call a rule tested because its files parse.
 
-We are building a Civilization VI overhaul for online games between exactly two human players, who install all of it from this GitHub repository in one step. The work has two parts:
+## Design intent
 
-1. **Our own mods, the heart of the package:** the Rivals map, new rules of war and trade, sharper computer players, a lobby preset and a test map. They are in `drafts/`. `README.md` introduces them.
-2. **The foundation:** the best existing mods, where their authors allow it, installed unmodified.
+The owner's direction. When a change pulls against one of these, raise it before building.
 
-## Start here
-
-1. Read `docs/status.md`. It separates what is decided, and by whom, from what is open. Do not treat an open item as decided.
-2. Read `docs/next-steps.md` and take the first step that nobody is working on. It marks the steps that don't need the game.
-3. Read the plan or document that the step links to.
-
-Everything you need is in this repository and the public pages it links to. If something is missing, add it here.
+- **Strategy and logistics come first.** Wars should be won by planning, supply, routes and terrain. Massing troops must not solve a logistics problem.
+- **The capital profits from distant riches only while supply routes connect them.** Connected cities gain, isolated cities are weaker. Look for loopholes and close them.
+- **No gameplay scripts.** Rules work through the game's data alone, for stable online play. If an idea needs a script, find a version in data or ask the owner.
+- **Every strong option has a cost and a counter.** Give an honest opinion and tune the numbers before building.
+- **Two human rivals and about three computer players.** Nothing helps the player who is behind, and there are no religion mechanics.
+- **Maps are built for military competition.** A new world each game, a rich center, flanking routes, useful water and a solid capital. Prefer subtle terrain to obstruction.
+- **One package, heading for one switch.** As few menu options as possible, one install line, no Steam Workshop.
+- **Reuse the game's art by reference.** Never commit the game's files.
 
 ## Requirements
 
-- **Target Gathering Storm.** Both players own Rise and Fall and Gathering Storm. Ownership of any other DLC is unconfirmed, so flag anything that needs it.
-- **Build for Steam on macOS.** Both players use it.
-- **Don't favor the player who is behind.** The players usually compete, and catch-up bonuses were rejected.
-- **Keep both players identical.** Both must have the same mod files and versions. Never design a gameplay change that only one player installs.
-- **Never put random or machine-dependent values into gameplay.** See "Avoiding desyncs" in `docs/modding-reference.md`.
-- **Build toward ONE package.** The end goal is a single package that acts as one switch: on or off. The separate mods and the few options exist for play testing. Don't add an option per rule: the players want as few menu choices as possible. Merge the rest only once they are proven in the game, and not before the players ask.
-- **Add no scripts for now.** The players want mechanics that work through the game's data alone, and no draft runs a gameplay script today. Ask them before writing any Lua that changes gameplay.
-- **Keep installation simple.** One line installs the whole package, our own mods included. Everything should come through the installer, without the Steam Workshop. Don't add a step for the player, or a dependency they must install, without raising it first.
+- **Target Gathering Storm, on Steam for macOS.** Both players own Rise and Fall and Gathering Storm. Ownership of any other DLC is unconfirmed, so flag anything that needs it.
+- **Keep both players identical.** Both must have the same mod files and versions.
 - **Don't damage a player's setup.** Tools must not delete or overwrite mods, saves or settings that this package did not create.
+- **The repository is public.** Don't commit secrets, personal data, saves, logs, or files from the game or its DLC, including its databases.
+- **Don't add another author's files without a license that allows it.** A mod without one may only be downloaded from its author's own repository through `mods.list`.
+- **Don't edit the outside mods.** Our changes go in separate mods that load after them. The Better Balanced Maps notice asks for permission before a modified version is widely distributed.
 
 ## Files
 
 | Path | Contents |
 | --- | --- |
-| `README.md` | What we built, then install, update and uninstall steps for players, and notes for maintainers. Update "What we built" when a feature is added or changed |
-| `install.sh` | The installer, for Steam on Mac only. It must work with the bash 3.2 that macOS includes |
-| `mods.list` | Mods downloaded from their authors, each pinned to a commit and a fingerprint |
-| `workshop.list` | Mods that players must subscribe to on Steam. Empty, and it should stay that way if possible |
-| `mods/` | Our own mods that have passed testing, one folder each. It does not exist until we have one |
-| `VERSION` | The package version |
-| `tests/run.sh` | Installer tests, which use throwaway folders only |
-| `tests/check_mods.py` | Checks our own mods without the game |
-| `.github/workflows/checks.yml` | Runs both of those for every pull request, the installer tests on a Mac |
-| `CONTRIBUTING.md` | Setup and workflow for the two contributors |
-| `docs/status.md` | Decisions, what is built and open questions |
-| `docs/next-steps.md` | The ordered to-do list |
-| `docs/mods.md` | The chosen mods: versions, licenses, game settings, known problems and future additions |
-| `licenses/` | Copies of the license and notice files of the mods the installer downloads, and of the guide's typeface |
-| `docs/modding-reference.md` | How Civ VI mods work, where files live, how to avoid desyncs |
-| `drafts/` | Our own mods that haven't passed testing in the game. The installer gives them to players, so every change here reaches players once it is on `main` |
-| `docs/plans/` | Designs for our own mods, and pictures of the map. A plan is a proposal until `docs/status.md` says otherwise |
-| `docs/testing.md` | How to test a mod, alone and online |
-| `docs/play-test.md` | For the players: which mods and options to use in the first games |
-| `docs/the-front.png` | The README's picture of the Rivals map, taken from the interactive guide |
-| `docs/border-war-map.png` | Picture of the play test scenario's map, used by its README and the guide |
-| `docs/cheat-sheet.md` | For the players: the new rules on one page. Update it whenever a rule or number changes |
-| `docs/game-guide.html` | For the players: the same rules as one interactive page. Update it together with the cheat sheet |
+| `README.md` | What the package is and how to install it |
+| `docs/players.md` | For the players: first games, every rule, help and credits |
+| `docs/game-guide.html` | The same rules as one interactive page, in one self-contained file |
+| `drafts/` | Our own mods, not yet tested in the game. The installer gives them to players |
+| `mods/` | For our own mods once they have passed testing. It does not exist yet |
+| `mods.list` | The outside mods, each pinned to a commit and a fingerprint |
+| `workshop.list` | Mods that players must fetch from Steam. Empty, and it should stay empty |
+| `install.sh`, `VERSION` | The installer, for the bash 3.2 that macOS includes, and the package version |
+| `tests/run.sh`, `tests/check_mods.py` | Installer tests in throwaway folders, and checks of our mods without the game |
+| `images/`, `licenses/` | Pictures for the docs, and the license files of what we install or include |
 
-After an install, players compare a short match code computed from all the mods in the package, plus any in `workshop.list`. Line endings affect the code, so leave `.gitattributes` as it is. Use plain ASCII file names in our own mods, because macOS `tar` can store accented names differently and change the code.
+Our mods in `drafts/`:
+
+| Mod | What it does |
+| --- | --- |
+| `WarfareEconomyDraft` | Nineteen rules, one data file each, behind four options |
+| `Rivals1v1` | The Rivals map type, version 0.7 |
+| `SharperAI` | Six groups of changes to the computer players, each with an option, version 0.4 |
+| `TwoPlayerPreset` | Lobby defaults for two rivals |
+| `PolicyCardValues` | Interface only. Shows a policy card's worth on hover, using Better Report Screen's calculation |
+| `BorderWar` | A small fixed map for testing the war rules quickly |
 
 ## Working rules
 
-- Work on a branch and open a pull request. Don't push to `main` directly or force-push shared branches. The installer downloads `main`, so it must always work.
-- Keep each change to one purpose. Another person and their agent are working in this repository too.
-- The repository is public. Don't commit secrets, personal data, saves, logs, or files from the game or its DLC.
-- Don't add third-party mod files without a license or permission that allows redistribution. A mod without one may only be downloaded from its author's own repository through `mods.list`, never from someone else's copy. Record the source, author, version and permission.
-- Keep a mod's `id` the same forever once it is released. Raise the mod's `version`, and the package's `VERSION`, whenever mod files change.
-- Run `python3 tests/check_mods.py` after changing a mod.
-- Run `tests/run.sh` after changing the installer, on a Mac if you can. It uses temporary folders only and needs a working `python3`. Before publishing, run `tests/run.sh --real`, which also downloads the real mods.
-- Report what you actually tested. Checking the XML and SQL is not the same as loading the game, and loading the game alone is not the same as a two-player online test.
-- Update `docs/status.md` when your change settles or opens a question, and `docs/next-steps.md` when it finishes or adds a step.
+- Take the first open item under [Next steps](#next-steps) that no pull request covers.
+- Work on a branch, one purpose per pull request, and don't push to `main`. **The installer downloads `main`, so every merge reaches players.**
+- Say in the pull request what changes in the game and what you tested. Wait for its two checks, `Installer tests` and `Mod checks`.
+- When a rule or number changes, update `docs/players.md` and `docs/game-guide.html` together, and the README when a feature is added. Record decisions here. Keep the docs to these files.
+- When mod files change, raise the mod's `version` and the package's `VERSION`. Never change a mod's `id`.
+- Run `python3 tests/check_mods.py` after changing a mod, and `tests/run.sh --real` after changing the installer or before publishing.
+- Leave `.gitattributes` alone and use plain ASCII file names in mods, because both affect the match code.
+
+**To move an outside mod to a new version,** change its commit in `mods.list` and compute the new fingerprint, on a Mac, from a folder holding only the unpacked mod, named as in `mods.list`:
+
+```
+LC_ALL=C; export LC_ALL; find FOLDER -type f ! -name .DS_Store ! -name '._*' -print0 | xargs -0 shasum -a 256 | sort -k2 | shasum -a 256
+```
+
+## Next steps
+
+| Order | Step | Needs the game |
+| --- | --- | --- |
+| 1 | See whether Better Balanced Game has released its barbarian fix ([pull request 690](https://github.com/CivilizationVIBetterBalancedGame/BetterBalancedGame/pull/690)). If so, propose the new version | No |
+| 2 | Write a test that runs the Rivals script against a stand-in for the game's map functions, with made-up terrain rules, and measures the [fairness limits](#the-rivals-map) | No |
+| 3 | [First game session](#first-game-session): confirm which `Mods` folder the game reads, and that the outside mods load | One player |
+| 4 | [Solo check](docs/players.md#1-solo-check) of our mods, starting with Border War | One player |
+| 5 | [Game 1](docs/players.md#2-game-1-online-the-core), then [Game 2](docs/players.md#3-game-2-online-caravans): 20 turns, a save, a reload and a rejoin with no desync | Two players |
+| 6 | Move what passed to `mods/`, then merge the mods and options into one switch | Two players |
+
+If step 3, 4 or 5 fails, fix that before anything else.
+
+**Open questions for the owner:**
+
+- Do airlift, radar, earlier corps and armies, and pontoon bridges stay? They are on trial.
+- Do both players own New Frontier Pass or other DLC? Better Balanced Game says it needs only the two expansions, but an earlier release failed without all DLC.
+- What license should our own work have?
+
+**Parked or dropped:** rams and siege towers built in woods (`Data/SiegeWorks.sql` stays, nothing loads it), medics sharing their unit's damage (needs a script), winning by taking the rival's capital, two combat units per tile (needs scripts, high desync risk), radar markers and naval blockades (need scripts), and Extended Policy Cards (Steam only, no license). Later ideas: City Lights (Steam 2190389813, no license found, test it alone first), a faster finish through Better Balanced Game's own victory settings, and removing the World Congress.
+
+## How the rules work
+
+Numbers for players are in `docs/players.md`. This is what the files don't tell you.
+
+### Warfare and economy
+
+- **Options:** `CIVVI_WE_LOGISTICS`, `_COMBAT`, `_TRADE` and `_LATE_GAME` decide which files load. To take out one rule, delete its `UpdateDatabase` block in the `.modinfo`. The ore rule and the medics have two blocks each.
+- **Hunger** is an ability that comes and goes with the unit's position, for human players only so that computer invasions don't weaken. In an even fight a fed unit deals about 37 damage and takes 25, so 5 fed units match about 6 hungry ones. Data can't see that a farm is pillaged, so a burned farm probably still feeds.
+- **Medics** stay support units, so they share a tile with a combat unit and a wagon. `UnitCaptures` lists them as capturable. Nobody we found has tried that on a support unit, and the game's normal rule destroys them. If early invasions feel too easy, cut the Battlefield Medicine card first.
+- **War Caravans:** the 15% loss also shows on connected cities, because data can't see whether a city has a route. The route pays back more. At 20%, a late city trading for one resource would lose out even while connected.
+- **Ore:** a trader built in the capital carries an area effect of 3 tiles. Traders can't change city, so such a trader always runs from the capital, which closes the frontier loophole. Every mine is set to 2 a turn for all players, so that a cut-off mine sends exactly 0. Known leaks: a city 9 tiles out counts as core, and the God of Craftsmen pantheon gives 1 a turn per mine.
+- **Forts:** the game has no test for an enemy standing in a fort, so those bonuses sit on the defender and count only while it defends on one.
+- **Commander:** copies the stats of its era's light cavalry through technology checks. It recruits with the effect tribal villages use, because the game's convert button belongs to religious units.
+- **Barbarian technology:** the share is 100% because a lower one may round down to one player in a two-player game, which changes nothing.
+- **Fixed by the game:** trader speed, health from plundering a caravan, pillaging a tile twice.
+- **Computer players** skip hunger, the production loss and the ore rule, and get everything else. They won't plan around forts, airlifts or bridges.
+
+### The Rivals map
+
+- Built for Small: two humans, three computer players, nine city-states. Standard works too. Duel and Tiny often miss the limits.
+- Every sort breaks ties, and all randomness comes from the game's own generator, so both computers build the same map. Keep it that way.
+- Strategic deposits per 100 land tiles rise from 2.5 at home to 4.7 at 17 or more tiles, and 7.1 around the passes.
+- One computer player shares the humans' landmass, within one tile of equally far from both, as a buffer state that either can win as an ally.
+- A map outside these limits is rolled again, up to 80 times:
+
+| Compared between the two humans | Limit |
+| --- | --- |
+| Land types around the capital, early luxuries and strategic resources | Identical mix |
+| Land closer to you than to your rival | 5%, and 6% weighted by quality |
+| Hills on that land | 15% |
+| Room for cities | 2 cities |
+| Walk to the shared computer player and to the front | 1 tile |
+| Walk to each pass | 2 tiles |
+| Distance to a waterway, usable water, a bridge spot | 1, 2 and 3 tiles |
+
+### Sharper AI
+
+- Data only, with no resource bonuses. The lobby's difficulty setting makes the computer players stronger: humans on Prince, computer players on Immortal.
+- **Nuclear weapons:** Build Only is the default, because "only after being nuked" needs a script. Retaliation is unproven, and it needs the World Congress.
+- **Diplomacy:** the random first impression and the difficulty penalty are removed. Friendship needs an opinion of 5, an alliance 15 and Civil Service.
+- **Opportunism:** a target's score falls with the strength of the units within 3 tiles. Both the base score and that penalty are raised by 40%.
+- Run only one AI mod at a time. Real Strategy is the alternative to compare against.
+
+### Two Player Preset
+
+- Leave numbers in `preset.sql` unquoted. The lobby compares defaults by type, so `'3'` does not match 3.
+- It sets a 250 turn limit, because Better Balanced Game's Custom victory setting would make it 500. Diplomatic victory is off, because computer votes would help pick the winner.
+
+## How Civ VI mods work
+
+We know of no complete official reference. These facts come from the data of game version 1.0.12.54 on a Mac, and from modders' reports.
+
+- **Mods folder on macOS:** `~/Library/Application Support/Sid Meier's Civilization VI/Sid Meier's Civilization VI/Mods`, with the name twice. Many guides show it once. The game was writing beside the inner one, so the installer prefers it when it exists. No mod has been seen loading from either.
+- **Logs and caches:** in `~/Library/Application Support/Sid Meier's Civilization VI/Firaxis Games/Sid Meier's Civilization VI/`. `Logs/Modding.log` and `Logs/Database.log` show load and SQL errors, `Logs/Lua.log` script output. `Cache/DebugGameplay.sqlite` and `Cache/DebugConfiguration.sqlite` hold the last game's rules and the lobby.
+- **`.modinfo`:** `FrontEndActions` run for the menus and setup, `InGameActions` when a game loads. List every file under `Files`, with the same upper and lower case. `version` is a whole number. Lower `LoadOrder` loads earlier. Start from one of ours.
+- **Criteria:** `RuleSetInUse` with `RULESET_EXPANSION_2` means Gathering Storm rules. `ConfigurationValueMatches` reads a lobby option. The Gathering Storm mod id is `4873eb62-8ccc-4574-b784-dda455e74e68`.
+- **New units** need art links and `UnitAiInfos` tags, or they show as Warriors and the computer players ignore them.
+- Two mods that replace the same screen conflict.
+
+**Avoiding desyncs,** when the two computers disagree about the game:
+
+- Prefer data to Lua. Never let random or machine-dependent values, the clock, the local player or interface state decide anything in gameplay.
+- In gameplay Lua, use `Game.GetRandNum`. Don't use `math.random`, or `TerrainBuilder.GetRandomNumber` during play. The desync in Better Balanced Game 7.5.1's default barbarian setting is blamed on the second.
+- Don't rely on the order of `pairs()`. Sort first, and break ties.
+- Rules that check who is human are the likeliest to fail when a player drops and the computer takes the seat.
+
+## Testing
+
+**Without the game.** `python3 tests/check_mods.py` checks that files parse, exist and are listed. To run the SQL too, add `--gameplay PATH/DebugGameplay.sqlite --config PATH/DebugConfiguration.sqlite`, taken from a computer that has run a Gathering Storm game without the mod. The files are opened read-only. Never commit them. Our checks so far used a Rise and Fall database, where `Resource_Consumption` is missing and needs a stand-in table.
+
+**A change that isn't on `main` yet:** run `./install.sh --source .` in your copy of the repository.
+
+### First game session
+
+1. Run the install line, and note the `Mods` folder and match code it prints.
+2. Under **Additional Content**, **Mods**, look for the three outside mods and our six. If they are missing, uninstall and [use the other folder](docs/players.md#help), then fix `find_mods_dir` in `install.sh`.
+3. Enable the three outside mods only. Play 10 turns with Gathering Storm rules, save, quit to the desktop and load the save.
+4. Read `Modding.log` and `Database.log` for errors, and record the result here.
+
+### What only the game can settle
+
+| Area | Check | If it fails |
+| --- | --- | --- |
+| Options | Four appear, and turning one off removes its rules | |
+| New units | The Commander looks like Horsemen, the Supply Wagon like a Trader, icons at every size | Look for `WarfareEconomyDraft.dep` in `Modding.log` |
+| Hunger | -5 and no healing in unowned and enemy land. None near a farm or wagon, at home, for Scouts or at sea | |
+| Hunger | Allied and suzerained city-state land counts as friendly | It covers only your own land. Correct the texts |
+| Supply Wagon | Costs 1 population, shares a tile with a unit and a Medic, feeds whoever captures it | |
+| Medics | 5 next to it and 10 on its tile. Two don't add up. An enemy captures one standing alone | If it is destroyed, change the texts. As a civilian it could be captured, but not share a tile with a wagon |
+| Ore, first | A mine in a distant city sends 0, coal and oil too. 6 while a capital-built Trader is within 3 tiles, also with two Traders | The area effect doesn't reach cities. Try a modifier type joining `COLLECTION_UNIT_NEAREST_OWNER_CITY` with `EFFECT_ATTACH_MODIFIER`, or take the ore files out |
+| Traders | The button to move city is gone, and Great Admirals keep theirs. Bought in the capital counts as built there | |
+| War Caravans | Both ends are paid. The loss starts at 5 population and skips the capital | The `Domestic` argument doesn't work on that effect |
+| Plunder | Whether the 50% also applies to pillaging tiles | Tune it down |
+| Forts | An engineer needs an Armory. Forts work outside borders | |
+| Fort combat | A Catapult shows -17 for the defender, a Horseman +5, and nothing on open ground | Use `UNIT_IS_OCCUPYING_DEFENSE_IMPROVEMENT` instead |
+| Commander | Stats rise at Castles, Military Science, Combustion and Composites. One recruit per era, also after a reload | Mongolia's capture effect is the fallback |
+| Barbarians | A Warrior shows +5, a Scout +5 twice. Their Archers appear at some point | Lower `BARBARIAN_TECH_PERCENT` to 80 |
+| Bridges | Can be built on unowned water, and ships pass | |
+| Airlift | Works before Rapid Deployment | The rule is in the game's code. Drop it |
+| Rivals | Loads, and `Lua.log` shows `RIVALS fairness` lines ending in `ok`, the same on both Macs | |
+| Border War | About 18 starting units fit. Tiles placed before anyone owns them work. The camp counts for the Commander | Lower the numbers in `Data/Start.sql`, or set Ready-made Tiles to Off |
+| Preset | Restore Defaults shows five players, Dynamic turns and 250 turns | |
+| Policy Card Values | The value matches the Policies tab. It assumes the game builds cards with `RealizePolicyCard` | It does nothing and writes a line to `Lua.log` |
+| Sharper AI | No first impression in the relationship panel. No launches on Build Only | |
+
+### Online
+
+Compare match codes, switched-on mods and game versions. Play at least 20 turns using the change, save, both leave, load, then have one player drop and rejoin, once with the computer holding the seat.
+
+If it desyncs, copy both `Logs` folders before restarting, retry without mods, then enable half of ours at a time until you find the cause.

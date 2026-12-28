@@ -5,7 +5,7 @@
     python3 tests/check_mods.py drafts/SharperAI    one mod
 
 Two options also run a mod's SQL against your own copy of the game's databases.
-The files are opened read-only and all changes stay in memory. docs/testing.md
+The files are opened read-only and all changes stay in memory. AGENTS.md
 says where to find them. Never commit them.
 
     --gameplay PATH/DebugGameplay.sqlite
