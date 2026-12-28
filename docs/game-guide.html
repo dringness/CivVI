@@ -79,7 +79,7 @@ label.r{display:block;margin-top:12px;font-weight:600;font-size:15px}
 .cards p{margin-top:6px;font-size:16px}
 .era{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:0 36px;max-width:none;margin-top:20px}
 .era small{color:var(--soft);font-size:15px;display:block}
-.note.ph{display:none}.tl{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8px 56px;align-items:center}.idea{font-size:clamp(19px,1.7vw,23px);line-height:1.4}h2.sm{font-size:30px}.rules{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 28px}.rules li{padding:0;border-top:1px solid var(--line)}.rules a{display:grid;grid-template-columns:46px minmax(0,1fr);gap:12px;align-items:center;padding:10px 0;color:inherit;text-decoration:none;font-size:16px;line-height:1.35}.rules a:hover b{text-decoration:underline}.rules b{display:block;font:700 22px/1.1 "Barlow Condensed","Arial Narrow",sans-serif}.rules svg{width:46px;height:48px;display:block}.hero .map{position:relative;aspect-ratio:1.32}.hero canvas,.hero .map svg{position:absolute;inset:0;width:100%;height:100%;display:block}.hero canvas{border-radius:10px}.roster{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:30px 36px;margin-top:26px}.roster>div>svg{display:block;width:100%;height:190px;margin-bottom:12px}.roster p{margin-top:6px;font-size:16px}
+.big.sup{display:grid;grid-template-columns:3fr 5fr 4fr;gap:10px}.big.sup b{font-size:clamp(28px,3vw,36px)}.trio{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:0;max-width:none}.trio li{padding:0;border-top:1px solid var(--line)}.trio a{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;align-items:center;padding:12px 0;color:inherit;text-decoration:none;font-size:17px;line-height:1.38}.trio a:hover b{text-decoration:underline}.trio b{display:block;font:700 28px/1.1 "Barlow Condensed","Arial Narrow",sans-serif;margin-bottom:2px}.trio svg{width:64px;height:66px;display:block}.also{font-size:15.5px;color:var(--soft)}.also a{color:inherit}.wide{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.src{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:20px 32px;margin-top:28px}.src p{margin-top:4px;font-size:16px}@media(max-width:860px){.wide{grid-template-columns:minmax(0,1fr)}}@media(max-width:600px){.trio a{grid-template-columns:46px minmax(0,1fr);gap:12px;padding:9px 0;font-size:15.5px;line-height:1.32}.trio b{font-size:23px}.trio svg{width:46px;height:48px}}.note.ph{display:none}.tl{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8px 56px;align-items:center}.idea{font-size:clamp(19px,1.7vw,23px);line-height:1.4}h2.sm{font-size:30px}.rules{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 28px}.rules li{padding:0;border-top:1px solid var(--line)}.rules a{display:grid;grid-template-columns:46px minmax(0,1fr);gap:12px;align-items:center;padding:10px 0;color:inherit;text-decoration:none;font-size:16px;line-height:1.35}.rules a:hover b{text-decoration:underline}.rules b{display:block;font:700 22px/1.1 "Barlow Condensed","Arial Narrow",sans-serif}.rules svg{width:46px;height:48px;display:block}.hero .map{position:relative;aspect-ratio:1.32}.hero canvas,.hero .map svg{position:absolute;inset:0;width:100%;height:100%;display:block}.hero canvas{border-radius:10px}.roster{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:30px 36px;margin-top:26px}.roster>div>svg{display:block;width:100%;height:190px;margin-bottom:12px}.roster p{margin-top:6px;font-size:16px}
 footer{font-size:15px;color:var(--soft)}
 .try{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;padding:0;margin-top:22px;max-width:none;list-style:none}
 .try li{background:var(--panel);border:0;border-radius:10px;padding:14px 16px;font-size:16px}.try b{display:block;font:700 24px/1.1 "Barlow Condensed","Arial Narrow",sans-serif;margin-bottom:4px}
@@ -96,20 +96,84 @@ footer{font-size:15px;color:var(--soft)}
 
 <header class="band sea" id="top"><div class="in tl">
 <div>
-<h1>Field guide to the new rules</h1>
-<p class="idea">Your capital is strongest when you <b>hold the frontier and keep the road to it open</b>. War is about feeding your army, and cutting your rival&rsquo;s roads.</p>
+<h1>Supply your armies. Connect your cities. Raid&nbsp;theirs.</h1>
 <p class="note"><b>Draft rules.</b> None of this has been played in the game yet. Every section says what could still fail.</p>
 </div>
 <div>
 <h2 class="sm">The short version</h2>
-<ol class="rules" id="rules"></ol>
-<p style="font-size:15.5px">You win as in normal Civ. Taking your rival&rsquo;s capital doesn&rsquo;t end the game.</p>
+<ol class="trio" id="rules"></ol>
+<p class="also">That&rsquo;s all you need to start. The rest is <a href="#also">small background changes</a>. You win as in normal Civ, and taking your rival&rsquo;s capital doesn&rsquo;t end the game.</p>
 <p class="note ph"><b>Draft rules.</b> None of this has been played in the game yet.</p>
 </div>
 </div></header>
 
-<nav aria-label="Sections"><a href="#top">Short version</a><a href="#map">Map</a><a href="#units">New units</a><a href="#food">Food</a><a href="#medics">Medics</a><a href="#pillage">Pillage</a><a href="#commander">Commander</a><a href="#engineers">Engineers</a><a href="#fight">Fights</a><a href="#caravans">Caravans</a><a href="#ai">Computers</a><a href="#later">Late</a><a href="#eras">By era</a><a href="#try">Try it fast</a><a href="#start">Before you play</a></nav>
-<section class="band hero" id="map" style="padding-block:clamp(36px,5vw,76px)"><div class="in">
+<nav aria-label="Sections"><a href="#top">Short version</a><a href="#supply">Supply</a><a href="#caravans">Caravans</a><a href="#raid">Raiding</a><a href="#map">Map</a><a href="#also">Also new</a><a href="#eras">By era</a><a href="#try">Try it fast</a><a href="#start">Before you play</a></nav>
+<section class="band sand" id="supply"><div class="in">
+<div class="two wide">
+<div class="bd"><svg class="brd" id="supB" role="group" aria-label="Supply board"></svg></div>
+<div class="tx">
+<h2>An army is only as strong as its supply</h2>
+<p>Outside your own land, a land unit must stay <b>within 3 tiles</b> of a Supply Wagon, within 2 of a boat, or in and around a Fort your troops hold. Tiles outlined in white are supplied. Pick a piece and tap a tile to move it, then raid the wagon.</p>
+<div class="read" id="supOut" aria-live="polite" style="min-height:190px"></div>
+<div class="seg" id="supSeg" role="group" aria-label="Piece to move"></div>
+<div class="seg"><button id="supX"></button><button id="supT" aria-pressed="false">Add a tank</button><button id="supR">Start again</button></div>
+</div>
+</div>
+<div class="src" id="supSrc">
+<div><h3>Supply Wagon</h3><p>Moves with the army and can&rsquo;t fight. Unlocks with The Wheel, costs about 65 production in the Classical Era, 105 in the Medieval and 160 in the Industrial. Moves 2 tiles, 4 from Combustion. An enemy who reaches it alone takes it.</p></div>
+<div><h3>Fort or airstrip</h3><p>Supplies the unit standing on it and friendly units next to it. Empty or enemy-held, it gives you nothing. Military Engineers build both.</p></div>
+<div><h3>Any boat</h3><p>Supplies land units within 2 tiles, also from an inland river. Embarked land units don&rsquo;t count as boats. Send the ship up the river on the board.</p></div>
+<div><h3>Tank</h3><p>Gives the units next to it half supply: &minus;5 where they would fight at &minus;10, still without healing. The tank needs supply itself.</p></div>
+<div><h3>Never cut off</h3><p>Units in your own land, scouts, light cavalry, boats, aircraft and computer players.</p></div>
+<div><h3>Ask before you attack</h3><p>Where is my supply? What protects it? Where is the next step forward?</p></div>
+</div>
+<p class="prove"><b>Still to prove:</b> that the game applies the range exactly as shown, that a held fort supplies the units next to it, that boats reach units on land, and that allied and suzerain land counts as home.</p>
+</div></section>
+
+<section class="band" id="caravans"><div class="in">
+<h2>The longer the road, the richer the city</h2>
+<p>Send a Trader from one of your cities to another. The city that sends it gets <b>1 production for every 2 tiles of road</b>, every turn, until the route ends or someone plunders it. From the Industrial Era it gets 1 for every tile.</p>
+<svg id="carS" style="display:block;width:100%;height:210px;margin-top:10px" role="img" aria-label="A caravan route between two of your cities"></svg>
+<div class="two">
+<div>
+<label class="r" for="carD">Length of the road: <span id="carDv"></span> tiles</label>
+<input type="range" id="carD" min="4" max="20" value="14">
+<div class="seg" id="carW" role="group" aria-label="Who sends a Trader"></div>
+<div class="seg"><button id="carGo">Pause</button><button id="carX">Plunder a caravan</button></div>
+<div class="seg" id="carE"></div>
+</div>
+<div class="read" id="carOut" style="margin-top:12px"></div>
+</div>
+<div class="cards">
+<div><h3>Either end works</h3><p>The pay is the same whether your capital sends the Trader or the distant city does. The sender gets it. Send one each way and both cities are paid.</p></div>
+<div><h3>Long roads win</h3><p>A 14-tile road pays 7, and 14 from the Industrial Era. A city can send several Traders, each to a different city.</p></div>
+<div><h3>Keep it at home</h3><p>Only routes between your own cities pay this. Foreign routes keep their other yields and carry no production.</p></div>
+<div><h3>Traders are cheap</h3><p>They start at 20 production, half the usual price. You get an extra route each at Foreign Trade, Medieval Faires and Colonialism.</p></div>
+</div>
+<p class="prove"><b>Still to prove:</b> that the game pays by the length of the road, and the same in both directions.</p>
+</div></section>
+
+<section class="band sand" id="raid"><div class="in two">
+<div class="tx">
+<h2>Win by going around</h2>
+<p>Three targets behind the front matter more than the front itself.</p>
+<ul>
+<li><b>The wagon.</b> Reach it and it&rsquo;s yours. Every unit that relied on it drops to &minus;10 at once.</li>
+<li><b>The caravan.</b> Light cavalry and raiding ships plunder double. Light cavalry never needs supply, so it can go deep.</li>
+<li><b>The land.</b> Food tiles give health, industry gives gold. Your raider has 20 health left. Tap tiles to pillage them.</li>
+</ul>
+<div class="read" aria-live="polite">
+<div class="big"><div><b id="pilH"></b>health of 100</div><div><b id="pilG"></b>gold</div></div>
+<div class="meter" style="margin-top:12px"><i id="pilBar"></i></div>
+<p id="pilMsg" style="font-size:16px"></p>
+</div>
+<button class="btn" id="pilReset" style="margin-top:12px">Repair everything</button>
+<p style="font-size:15px;color:var(--soft)">50 health and 35 gold are the base amounts. The game scales gold further. Light cavalry gets double here too. Pillaging also heals a unit that is cut off.</p>
+</div>
+<div class="bd tiles" id="pilT"></div>
+</div></section>
+
+<section class="band hero sand" id="map" style="padding-block:clamp(36px,5vw,76px)"><div class="in">
 <div>
 <h2>Three ways through the mountains</h2>
 <p>You and your rival share a continent, with a mountain range between you. This is a real map from our generator, and every game gets a new one. Tap it to look around.</p>
@@ -123,9 +187,7 @@ footer{font-size:15px;color:var(--soft)}
 </div>
 </div></section>
 
-
-
-<section class="band"><div class="in two">
+<section class="band sand" style="padding-top:0"><div class="in two">
 <div>
 <h2>Riches grow with distance from home</h2>
 <p>Your capital is solid: a river, horses, iron, two luxuries and at least four bonus resources. The best deposits lie far out, and the densest are around the passes.</p>
@@ -143,184 +205,19 @@ footer{font-size:15px;color:var(--soft)}
 </div>
 </div></section>
 
-<section class="band sea" id="units"><div class="in">
-<h2>New faces on the battlefield</h2>
-<p>What to look for on the map. The flag&rsquo;s shape tells you the kind of unit: a shield fights, a square supports, a circle is a civilian. These are our own drawings, not the game&rsquo;s art.</p>
+<section class="band sea" id="also"><div class="in">
+<h2>Small changes in the background</h2>
+<p>Nobody has to memorize these. They make the three main rules work better.</p>
 <div class="roster" id="roster"></div>
-<p class="prove"><b>Still to prove:</b> the Commander and the Supply Wagon borrow models from other units. If one shows up as Warriors or as nothing, the borrowed link failed.</p>
-</div></section>
-
-<section class="band sand" id="food"><div class="in two">
-<div class="bd"><svg class="brd" id="foodB" role="group" aria-label="Food supply board"></svg>
-<div class="seg" id="foodSeg" role="group" aria-label="Piece to move"></div></div>
-<div class="tx">
-<h2>Armies go hungry away from home</h2>
-<p>From the Classical Era, your land units need food in enemy and neutral land: a <b>Farm</b> or a <b>Supply Wagon</b> on their tile or next to it. Pick a piece, then tap a tile to move it.</p>
-<div class="read" id="foodOut" aria-live="polite" style="min-height:150px"></div>
-<ul>
-<li><b>Supply Wagon:</b> unlocks with The Wheel. 80 production and 1 population, moves 2 tiles, cannot fight. It feeds its own tile and the 6 around it.</li>
-<li><b>It can be stolen.</b> An enemy who reaches your wagon captures it and can use it.</li>
-<li><b>Cavalry raids</b> outrun wagons, but can hop from farm to farm.</li>
-<li><b>Neutral land</b> is unowned land, and the land of anyone you are at peace with. Unowned land has almost no farms, so bring a wagon. Against barbarians, every unit’s +5 cancels the −5, but a hungry unit still doesn’t heal.</li>
-<li><b>Forts outside your borders</b> need a wagon. Hunger’s −5 outweighs the fort’s +4.</li>
-<li><b>Never hungry:</b> units in your own land, Scouts, units at sea, computer players and barbarians.</li>
-</ul>
-<p class="prove"><b>Still to prove:</b> the land of allies and of city-states you are suzerain of should be safe. The wagon shows its model. A burned farm probably still feeds units, because the game's data can't tell the difference.</p>
-</div>
-</div></section>
-
-<section class="band" id="medics"><div class="in two flip">
-<div class="bd"><svg class="brd" id="medB" role="group" aria-label="Medic board"></svg>
-<div class="seg" id="medSeg" role="group" aria-label="Piece to move"></div>
-<div class="seg" id="medOpt" role="group" aria-label="Conditions"></div></div>
-<div class="tx">
-<h2>Medics arrive in the Classical Era</h2>
-<p>They unlock with <b>Military Training</b> and start weak. Link one to a unit so they travel together. Move the pieces to see what a <b>resting</b> unit heals each turn.</p>
-<div class="read" aria-live="polite"><div id="medOut"></div></div>
-<ul>
-<li><b>Cost:</b> 110 production, 15 more for each one you build, and 2 gold a turn.</li>
-<li><b>Guard them:</b> a Medic shares a tile with a fighting unit, which protects it. Leave one alone and the enemy takes it.</li>
-<li><b>Two Medics don't add up.</b> Spread them out.</li>
-<li><b>Military Science</b> adds 10 healing, and gives nearby infantry and ranged units 1 movement.</li>
-</ul>
-<p class="prove"><b>Still to prove:</b> that a Medic heals exactly these amounts in play, that two of them don&rsquo;t add up, and that an enemy captures a lone Medic. At worst, the Medic dies.</p>
-</div>
-</div></section>
-
-<section class="band sand" id="pillage"><div class="in two">
-<div class="tx">
-<h2>Burn food for health, industry for gold</h2>
-<p>Each tile type pays one kind of reward. Your raider has 20 health left. Tap tiles to pillage them.</p>
-<div class="read" aria-live="polite">
-<div class="big"><div><b id="pilH"></b>health of 100</div><div><b id="pilG"></b>gold</div></div>
-<div class="meter" style="margin-top:12px"><i id="pilBar"></i></div>
-<p id="pilMsg" style="font-size:16px"></p>
-</div>
-<button class="btn" id="pilReset" style="margin-top:12px">Repair everything</button>
-<ul>
-<li><b>Defenders:</b> guard the farms near the front. They feed and heal the invader.</li>
-<li><b>Districts</b> still give science, culture, faith or gold, as before.</li>
-<li>A tile must be repaired before anyone can pillage it again.</li>
-</ul>
-<p style="font-size:15px;color:var(--soft)">50 health and 35 gold are the base amounts. The game scales gold further.</p>
-</div>
-<div class="bd tiles" id="pilT"></div>
-</div></section>
-
-<section class="band" id="commander"><div class="in two">
-<div class="bd"><svg class="brd" id="comB" role="group" aria-label="Commander board"></svg></div>
-<div class="tx">
-<h2>The Commander leads from the front</h2>
-<p>A leader you train in a city with an <b>Armory</b>. Land units within 2 tiles get <b>+3 strength</b>. Tap a tile to move the Commander, and try the barbarian camp.</p>
-<div class="read" id="comOut" aria-live="polite" style="min-height:120px"></div>
-<div class="seg"><button id="comEra">Next era</button><button id="comReset">Start again</button></div>
-<ul>
-<li><b>It fights.</b> It matches the light cavalry of its era and grows with your technology. No upgrades, no horses.</li>
-<li><b>It recruits.</b> The first time each era that it stands next to a barbarian camp, that era's infantry joins you at your nearest city.</li>
-<li><b>Cost:</b> about 250 production in the Classical Era, 400 in the Industrial, 600 at the end.</li>
-<li><b>No adding up.</b> Two Commanders count once. Under a Great General a unit gets only the General's +5.</li>
-<li><b>Weak spots:</b> it takes a combat unit's place on the tile, it can die, and Spearmen beat it.</li>
-</ul>
-<p class="prove"><b>Still to prove:</b> its model shows up (it borrows a Horseman), and the recruit arrives just once per era.</p>
-</div>
-</div></section>
-
-<section class="band sand" id="engineers"><div class="in two flip">
-<div class="bd"><svg class="brd" id="engB" role="group" aria-label="Engineer board"></svg>
-<div class="seg" id="engSeg" role="group" aria-label="What to build"></div>
-<div class="read" id="engOut" aria-live="polite" style="min-height:112px"></div></div>
-<div class="tx">
-<h2>Engineers shape the ground early</h2>
-<p>With <b>Engineering</b>, in the Classical Era, you can already build forts. Each engineer has <b>3 charges</b>. Pick a job, and the board lights up where it works.</p>
-<ol class="chain"><li>Encampment</li><li>Barracks</li><li>Armory<small>110, was 195</small></li><li>Engineer<small>120, was 170</small></li><li>3 forts<small>40 each</small></li></ol>
-<p style="font-size:15px;color:var(--soft)">The whole chain to your first fort costs about 374 production at Standard speed.</p>
-<ul>
-<li><b>Forts</b> go on flat land or hills, inside or outside your borders. An enemy can use one they capture.</li>
-<li><b>Pontoon bridges</b> need Military Engineering. Units beside one embark and land at no extra movement. Everyone can use it, and troops on it defend poorly.</li>
-</ul>
-<p class="prove"><b>Still to prove:</b> that bridges can be built on unowned water. Bridges have no model yet, so they may be invisible.</p>
-</div>
-</div></section>
-
-<section class="band sea" id="fight"><div class="in">
-<h2>Every unit has a job</h2>
-<p>Forts stop cavalry. Siege breaks forts. Cavalry runs down siege in the open. Build a fight and see what the new rules add or take away.</p>
-<div class="two" style="margin-top:8px">
-<div><svg class="brd" id="figB" role="group" aria-label="Fight board"></svg>
-<p id="figHint" style="font-size:15px;color:var(--soft)"></p></div>
-<div>
-<fieldset class="seg" id="figA"><legend>Your attacker</legend></fieldset>
-<fieldset class="seg" id="figT"><legend>The target stands in</legend></fieldset>
-<fieldset class="seg" id="figO"><legend>Your side</legend></fieldset>
-<div class="read" id="figOut" aria-live="polite" style="min-height:220px"></div>
-</div></div>
 <div class="cards">
-<div><h3>Flanking pays 3, up from 2</h3><p>For each other friendly unit next to the target, on a melee attack. Starts with Military Tradition. The defender's support bonus stays at 2, so surrounding beats standing in line.</p></div>
-<div><h3>Spearmen cost 50, down from 65</h3><p>So do Hoplites. They are escorts, not rushers: they get -5 against cities until the Classical Era.</p></div>
-<div><h3>Scouts see 3 tiles, up from 2</h3><p>Spot the caravan, the wagon or the army one tile earlier.</p></div>
-<div><h3>Barbarians are weaker</h3><p>Every unit fights them at +5. They learn a technology only when every major civilization knows it, up from half. Their Spearmen, galleys and mounted raiders still come early.</p></div>
-<div><h3>Scouts can fight barbarians</h3><p>They get +10 against them, so a Scout is an even match for a barbarian Warrior.</p></div>
-<div><h3>Cavalry raids, siege breaks forts</h3><p>Mounted units get -5 attacking cities, encampments and forts. Tanks and helicopters don't.</p></div>
+<div><h3>Flanking pays 3, up from 2</h3><p>For each other friendly unit next to the target of a melee attack.</p></div>
+<div><h3>Barbarians are weaker</h3><p>Every unit fights them at +5, and at +10 from the Classical Era. They learn new technology later.</p></div>
+<div><h3>The neighbor between you</h3><p>A computer player shares your land, equally far from both capitals. An embassy and open borders lead to friendship, then an alliance.</p></div>
+<div><h3>Computer players attack weak cities</h3><p>Keep a garrison in border cities, even against them. They build nukes, and by default plan no launches.</p></div>
+<div><h3>Corps and armies come early</h3><p>Two units merge at Exploration, three at Scorched Earth.</p></div>
+<div><h3>Radar and airlift</h3><p>Modern ships and anti-air units see 2 tiles further with Radio. Advanced Flight moves units between Airports.</p></div>
 </div>
-<p class="prove"><b>Still to prove:</b> that the game notices a unit standing in a fort. Check the combat preview.</p>
-</div></section>
-
-<section class="band sand" id="caravans"><div class="in">
-<h2>Distant cities feed you only by road</h2>
-<p>A city <b>10 or more tiles</b> from your capital is distant. Its mines send nothing home until a Trader <b>built in your capital</b> comes within 3 tiles. Drag the city, run the caravan, then let it be plundered.</p>
-<svg id="carS" style="display:block;width:100%;height:210px;margin-top:10px" role="img" aria-label="A caravan route from the capital to another city"></svg>
-<div class="two">
-<div>
-<label class="r" for="carD">Distance from the capital: <span id="carDv"></span> tiles</label>
-<input type="range" id="carD" min="6" max="16" value="12">
-<label class="r" for="carP">Where the Trader is on its round trip</label>
-<input type="range" id="carP" min="0" max="1000" value="0">
-<div class="seg"><button id="carGo">Run the caravan</button><button id="carX">Plunder it</button></div>
-<fieldset class="seg" id="carR"><legend>Improved in the distant city</legend></fieldset>
-<div class="seg" id="carE"></div>
-</div>
-<div class="read" id="carOut" style="margin-top:12px"></div>
-</div>
-<div class="cards">
-<div><h3>Other cities are weaker alone</h3><p>Every city except your capital makes 15% less production once the game reaches the Classical Era and the city has 5 population. A good route pays back more.</p></div>
-<div><h3>Traders are cheap</h3><p>They cost 20, half the usual price. You get an extra route each at Foreign Trade, Medieval Faires and Colonialism.</p></div>
-<div><h3>Raiding pays</h3><p>Everyone plunders 50% more. Light cavalry and raiding ships get 100% more. Escort your caravans and hunt your rival's.</p></div>
-<div><h3>No shortcuts</h3><p>A route between two distant cities carries no ore. Two caravans at once still give 6. Traders can't move their base to another city.</p></div>
-</div>
-<p class="prove"><b>The biggest unknown of all:</b> whether a Trader's effect can reach a city. If it can't, distant mines stay cut off, and we switch the ore rule off. The production rules don't depend on it.</p>
-</div></section>
-
-<section class="band" id="ai"><div class="in">
-<h2>Computer players are prizes and predators</h2>
-<div class="two" style="margin-top:22px">
-<div>
-<h3>Win the neighbor between you</h3>
-<p>Every computer player starts neutral toward you both. The one on your continent is equally far from each of you. Court it before your rival does.</p>
-<div class="meter" style="margin-top:44px;--fill:light-dark(#2d8a4c,#5cb878)"><i id="aiBar"></i><u style="left:25%"><span>Friendship 5</span></u><u style="left:75%"><span>Alliance 15</span></u></div>
-<div class="seg" id="aiSeg" role="group" aria-label="What you do for the neighbor"></div>
-<div class="read" id="aiOut" aria-live="polite" style="min-height:92px"></div>
-<p style="font-size:15px;color:var(--soft)">The friendship bonus fades by 1 every 10 turns, and both of you need Civil Service to ally. These numbers come from Rise and Fall data, so check them in play.</p>
-</div>
-<div>
-<h3>Garrison your border cities</h3>
-<p>They now look harder for weak cities, and attack walled ones with 7 units on hand, down from 10. Set the total strength of units within 3 tiles of your city.</p>
-<label class="r" for="garS">Strength near the city: <span id="garV"></span></label>
-<input type="range" id="garS" min="0" max="250" step="10" value="0">
-<div class="read" id="garOut" aria-live="polite" style="min-height:92px"></div>
-<ul>
-<li><b>Nukes:</b> they build them, and by default plan no launches.</li>
-<li><b>Air:</b> they value aircraft and air defense more.</li>
-<li><b>Scouting:</b> one more land scout and one more ship out exploring.</li>
-</ul>
-</div>
-</div>
-<p class="prove"><b>What stays the same:</b> how they move units and pick fights is locked inside the game. Expect better priorities, not better tactics.</p>
-</div></section>
-
-<section class="band sand" id="later"><div class="in">
-<h2>Three late rules</h2>
-<p>Long games get longer sight, earlier merging and faster movement.</p>
-<div class="cards" id="lateC"></div>
+<p class="prove"><b>Still to prove:</b> the Commander and the Supply Wagon borrow models from other units. If one shows up as Warriors or as nothing, the borrowed link failed. Airlift may still insist on Rapid Deployment.</p>
 </div></section>
 
 <section class="band" id="eras"><div class="in">
@@ -332,31 +229,31 @@ footer{font-size:15px;color:var(--soft)}
 
 <section class="band sand" id="try"><div class="in">
 <h2>Try almost everything in ten turns</h2>
-<p><b>Border War</b> is a small fixed test map. You start in the Medieval Era, 12 tiles from your rival, with an army, a Commander, two Supply Wagons, a Medic, an engineer and 2,000 gold. Both sides have the same land.</p>
+<p><b>Border War</b> is a small fixed test map. You start in the Medieval Era, 12 tiles from your rival, with an army, a Commander, two Supply Wagons, a Medic, an engineer and 2,000 gold. Five tiles toward the front stands an empty fort, and beside your capital lies a lake. Both sides have the same land.</p>
 <p>Both quit the game, paste this into Terminal and compare the match codes it prints:</p>
 <div class="cmd"><code id="cmdT">curl -fsSL https://raw.githubusercontent.com/dringness/CivVI/main/install.sh | bash</code><button class="btn" id="cmdB">Copy</button></div>
 <p>Turn on Border War and Warfare and Economy beside the usual mods. Choose the map <b>Border War (play test)</b> with Gathering Storm rules and two players, and check that the start era says Medieval.</p>
 <ol class="try">
 <li><b>Turn 1</b>Found your capital. Send the second Settler, escorted, to the far city site 10 tiles away. Send the Commander to the barbarian camp.</li>
 <li><b>Turns 2 to 3</b>Stop next to the camp. A Swordsman should appear in your capital.</li>
-<li><b>Turns 3 to 5</b>March on the rival and declare war. Look for Hungry and -5 as soon as you leave your borders, then bring up a wagon.</li>
-<li><b>Turns 5 to 6</b>Found the far city, then send it a Trader built in the capital. Its iron should start to flow.</li>
-<li><b>Any time</b>Rest beside the Medic, pillage a pasture, and build a fort in the open middle.</li>
+<li><b>Turns 3 to 5</b>March on the rival and declare war. Leave the wagon behind and look for &minus;10, then bring it within 3 tiles. The empty fort works too, once a unit stands on it.</li>
+<li><b>Turns 5 to 6</b>Found the far city, then connect it to the capital with a Trader. The city that sends it gains 1 production for every 2 tiles.</li>
+<li><b>Any time</b>Buy a ship on the lake and see it supply the shore. Rest beside the Medic, pillage a pasture, and build a fort in the open middle and keep a unit on it to supply the ones beside it.</li>
 </ol>
-<p>For airlift, radar, corps and armies, use the second start, in the Information Era.</p>
+<p>For tanks, airstrips, airlift and radar, use the second start, in the Information Era.</p>
 <p class="prove"><b>Still to prove:</b> this map hasn't been loaded in the game either. If it fails to load, set Ready-made Tiles to Off and try again.</p>
 </div></section>
 
 <section class="band sea" id="start"><div class="in">
 <h2>Before you play</h2>
 <div class="cards">
-<div><h3>Four switches</h3><p>Game setup has four, all on. <b>Trade and Caravans</b> covers routes, ore, plunder and pillaging. <b>Army Logistics</b> covers food, Medics, engineers, bridges and the Commander. <b>Combat</b> covers unit roles and barbarians. <b>Late Game</b> covers airlift, radar, corps and armies.</p></div>
+<div><h3>Four switches</h3><p>Game setup has four, all on: <b>Supply</b>, <b>Caravans and Raids</b>, <b>Combat</b> and <b>Late Game</b>. The three main rules sit in the first two.</p></div>
 <div><h3>Match your files</h3><p>Both run the installer on the same day and compare match codes. A different code means different files. Fix that first.</p></div>
 <div><h3>Barbarian Tribes: Standard</h3><p>The other setting can knock your games out of sync after a reload.</p></div>
 <div><h3>Avoid Seondeok</h3><p>One group reported that online games would not start with her.</p></div>
 <div><h3>Two humans, three computers</h3><p>The map is built for Small size. Online speed halves every production cost in this guide.</p></div>
 <div><h3>Taking one capital isn't winning</h3><p>Conquest needs every original capital, computer players' included.</p></div>
-<div><h3>Add rules in steps</h3><p>If a full game feels like a lot, start with the map, Army Logistics and Combat. Add Trade and Caravans, Late Game and smarter computers in the second game.</p></div>
+<div><h3>Add rules in steps</h3><p>If a full game feels like a lot, start with the map and Supply. Add the other switches and smarter computers in the second game.</p></div>
 </div>
 </div></section>
 <footer class="band" style="padding-block:24px"><div class="in">Numbers are from our draft mods as of 28 December 2026, at Standard speed. A fan project, not made or endorsed by the makers of Civilization VI.</div></footer>
@@ -404,6 +301,8 @@ warcart:`<path d="M-11-9H3L6 2H-9Z" fill="#fff"/><path d="M5 1L15-3" ${L}/><circ
 medic:`<path d="M-4.5-13h9v8.500h8.500v9h-8.500V13h-9V4.500h-8.500v-9h8.500Z" fill="#fff"/>`,
 engineer:`<path d="M-10 12L7-7M10 12L-6-6" ${L}/><path d="M3-9C6-14 11-14 13-13 14-9 12-5 8-3Z" fill="#fff"/><path d="M-14-3C-13-10-8-13-1-13" ${L}/>`,
 scout:`<path d="M-13 9L-7-8H-2L0 9ZM13 9L7-8H2L0 9Z" fill="#fff"/><circle cx="-7" cy="8" r="5" fill="#fff"/><circle cx="7" cy="8" r="5" fill="#fff"/><circle cx="-7" cy="8" r="2.400" fill="#0009"/><circle cx="7" cy="8" r="2.400" fill="#0009"/>`,
+tank:`<path d="M-15 1H15L11 10H-11Z" fill="#fff"/><path d="M-7-2V-9H5V-2ZM5-8H16V-5H5Z" fill="#fff"/>`,
+ship:`<path d="M-14 3H14L9 11H-9Z" fill="#fff"/><path d="M-1 0V-14L10 0ZM-3 0V-10L-10 0Z" fill="#fff"/>`,
 fort:`<path d="M-13-11h5v4h5v-4h6v4h5v-4h5V12H3V6a3 3 0 0 0-6 0v6H-13Z" fill="#fff"/>`,
 ram:`<path d="M-13-2L0-13 13-2Z" fill="#fff"/><path d="M-13 4H9" ${L}/><path d="M8-1H15V9H8Z" fill="#fff"/><circle cx="-7" cy="11" r="3" fill="#fff"/><circle cx="4" cy="11" r="3" fill="#fff"/>`,
 tower:`<path d="M-8-14h4v3h8v-3h4V8H-8Z" fill="#fff"/><path d="M-3-5h6M-3 1h6" stroke="#0008" stroke-width="2.500"/><circle cx="-5" cy="12" r="3" fill="#fff"/><circle cx="5" cy="12" r="3" fill="#fff"/>`,
@@ -441,6 +340,8 @@ engineer:c=>sh(24)+at2(-12,-5,.88,man(c,ARM.pick(),{hat:'cloth',apron:1}))+at2(9
 scout:c=>sh(24)+`<g transform="translate(14 0)"><path d="M-9-8L-11 0H-8L-6-6 5-6 6 0H9L8-9 12-14 17-14 18-17 13-20 12-23 9-19 6-13-8-13-14-19Z" fill="#8a6a48"/></g>`+at2(-9,-2,1,man(c,'<path d="M9 0L12-42" stroke="#7a5230" stroke-width="2.600" stroke-linecap="round"/>',{hat:'cloth'})+`<path d="M-7-26C-11-20-11-14-9-9L-4-11-3-27Z" fill="#5f7a3c"/>`),
 ram:c=>sh(30)+`<path d="M-24-24V-5M20-24V-5" stroke="#6f4722" stroke-width="4"/><path d="M-32-14H30" stroke="#8a5a30" stroke-width="8" stroke-linecap="round"/><path d="M27-20H37V-8H27Z" fill="#8d979b"/><path d="M-30-22L-20-40H18L27-22Z" fill="${c}"/><path d="M18-40L27-22H8L6-40Z" fill="#0003"/>${[-18,14].map(x=>`<circle cx="${x}" cy="-4" r="6.500" fill="#5d4326"/><circle cx="${x}" cy="-4" r="2.500" fill="#b58a55"/>`).join('')}`,
 tower:c=>sh(24)+`<path d="M-15-60H13L16-6H-18Z" fill="#a97a43"/><path d="M2-60H13L16-6H3Z" fill="#7c5529"/><path d="M-16-44H14M-17-26H15" stroke="#5d4326" stroke-width="2.500"/><path d="M-18-66H-9V-60H-5V-66H4V-60H8V-66H16V-56H-18Z" fill="#8a5a30"/><path d="M13-54L27-46" stroke="#5d4326" stroke-width="4"/><path d="M-11-22H-1V-6H-11Z" fill="${c}"/>${[-11,9].map(x=>`<circle cx="${x}" cy="-3" r="6" fill="#5d4326"/>`).join('')}`,
+tank:c=>sh(34)+`<path d="M-32-12L-27-20H27L33-12 27-1H-26Z" fill="#3f4a3c"/><path d="M-28-13H29L25-4H-24Z" fill="#232a22"/>${[-20,-10,0,10,20].map(x=>`<circle cx="${x}" cy="-8" r="4.200" fill="#76806c"/>`).join('')}<path d="M-26-20L-20-27H22L28-20Z" fill="#66724f"/><path d="M-13-27L-9-38H9L14-27Z" fill="${c}"/><path d="M3-38H9L14-27H6Z" fill="#0003"/><path d="M11-34H38V-30H12Z" fill="#4f5a40"/>`,
+ship:c=>`<ellipse cx="2" cy="1" rx="36" ry="7" fill="#fff6"/><path d="M-34-16C-20-10 16-10 36-20L26 0H-22Z" fill="#7a4a2a"/><path d="M36-20L26 0H12L20-14Z" fill="#0003"/><path d="M-2-12V-58" stroke="#5d4326" stroke-width="3"/><path d="M-20-52C-12-46 10-46 18-52L16-24C8-19-10-19-18-24Z" fill="#fff6e2"/><path d="M-19-44C-11-38 9-38 17.500-44L17-34C8-29-11-29-18.500-34Z" fill="${c}"/><path d="M-2-58L12-54-2-50Z" fill="${c}"/>`,
 shield:c=>FIG.spear(c)
 };
 /* a unit on the board: its figure, with its flag floating above */
@@ -575,43 +476,46 @@ const fro=new ResizeObserver(()=>{clearTimeout(tm);tm=setTimeout(paint,60)});fro
 $('dens').innerHTML=[['Home, 0 to 5 tiles',2.3],['6 to 8',2.8],['9 to 12',3.3],['13 to 16',4.2],['17 or more',4.7],['Around the passes',6.8]].map(([t,v],i)=>`<div style="--fill:${i>4?YOU:'#c49a3c'}"><span>${t}</span><i style="width:${v/6.8*100}%"></i><span>${v}</span></div>`).join('')}
 
 /* ---------- the short version ---------- */
-$('rules').innerHTML=[['trader','c','caravans','Settle far, then trade','Routes to cities 10 or more tiles from your capital pay extra production. Their ore arrives only while a Trader from your capital is near.'],
-['horse','m','caravans','Guard your roads, raid theirs','Plundering a caravan pays more than before and stops the ore at once.'],
-['warcart','c','food','Feed your army','Away from home, units need a farm or a Supply Wagon next to them. Hungry units fight at \u22125 and don\u2019t heal for free.'],
-['medic','s','medics','Heal on the march','Rest beside a Medic, or pillage farms for health. Mines and other industry pay gold.'],
-['general','m','commander','Lead with a Commander','Units within 2 tiles get +3. Visit barbarian camps for free infantry.'],
-['fort','m','fight','Use the right unit','Forts stop cavalry. Siege breaks forts. Cavalry catches siege in the open.']].map(x=>`<li><a href="#${x[2]}"><svg viewBox="-25 -24 52 56" aria-hidden="true">${token(x[0],YOU,x[1])}</svg><span><b>${x[3]}</b>${x[4]}</span></a></li>`).join('');
+$('rules').innerHTML=[['warcart','c','supply','Supply your armies','Outside your own land, stay within 3 tiles of a Supply Wagon, 2 of a boat, or next to a held Fort. Cut off, a unit fights at \u221210 and can\u2019t heal.'],
+['trader','c','caravans','Connect your cities','A Trader between two of your cities earns the sender 1 production a turn for every 2 tiles of road. Settle far, and guard the road.'],
+['horse','m','raid','Raid theirs','Take the wagon and the whole army around it weakens. Plunder a caravan and the city behind it loses its pay.']].map(x=>`<li><a href="#${x[2]}"><svg viewBox="-25 -24 52 56" aria-hidden="true">${token(x[0],YOU,x[1])}</svg><span><b>${x[3]}</b>${x[4]}</span></a></li>`).join('');
 
 /* ---------- new units ---------- */
-$('roster').innerHTML=[['general','m','h','Commander','Rides like the Horseman, in every era, and carries the Great General\u2019s emblem.'],['warcart','c','g','Supply Wagon','Uses the Trader\u2019s cart, with a war cart as its emblem. That emblem is how you tell the two apart.'],['trader','c','d','Trader','The same cart with the Trader\u2019s own emblem. Only those built in your capital haul ore.'],['medic','s','p','Field Medic','Keeps its modern look, so it stands out among Classical spearmen.'],['engineer','s','g','Military Engineer','The usual engineer, but it now arrives with Engineering, in the Classical Era.'],['scout','m','w','Scout','Sees 3 tiles, one more than before. It never goes hungry, and it can hold its own against a barbarian Warrior.']].map(([g,k,t,n,d])=>{
+$('roster').innerHTML=[['medic','s','p','Field Medic','Heals resting units on its tile and next to it by 10, and by 20 from Military Science, even when they are cut off. Unguarded, the enemy takes it.'],['general','m','h','Commander','Trained with an Armory, about 145 production in the Classical Era and 265 in the Medieval. Units within 2 tiles get +3, or +5 when cut off. Once per era, a visit to a barbarian camp earns you free infantry.'],['engineer','s','g','Military Engineer','Arrives early, with Engineering, for 120. Has 3 charges for forts, on flat land or hills without trees.'],['scout','m','w','Scout','Sees 3 tiles, one more than before. Never needs supply, and gets another +5 against barbarians.'],['horse','m','g','Cavalry','Made for raids: \u22125 when it attacks cities and forts. Tanks have no such penalty.'],['siege','m','w','Siege','Breaks forts: a fort gives no protection against it. Keep it covered, because cavalry catches it in the open.']].map(([g,k,t,n,d])=>{
  const tile=(x,y,t)=>`<g transform="translate(${x} ${y})"><polygon points="${pts(1,0,9)}" fill="${dark(FILL[t])}"/><polygon points="${pts(1)}" fill="${FILL[t]}"/>${ART[t]()}</g>`;
  return `<div><svg viewBox="0 0 250 176" preserveAspectRatio="xMinYMid meet" aria-hidden="true">${tile(56,84,t==='w'?'w':'g')}${tile(125.300,84,'p')}${tile(194.600,84,t==='d'?'d':'w')}${tile(90.600,126,t==='h'?'p':t)}${tile(160,126,'g')}<g transform="translate(122 140) scale(1.45)">${FIG[g](YOU)}</g><g transform="translate(34 36) scale(1.150)">${token(g,YOU,k)}</g></svg><h3>${n}</h3><p>${d}</p></div>`}).join('');
 
-/* ---------- food ---------- */
-{const b=new Board('foodB',{map:['gpgwgg','ghpfgc','pgwgph','gpggpg','wgghgf'],land:['y.eeee','y.eeee','y.eeee','y.eeee','y.eeee'],cur:[3,3],sel:'u',
- pieces:{u:{g:'sword',n:'Your army',c:3,r:3,k:'m',mv:1},w:{g:'warcart',n:'Wagon',c:1,r:2,k:'c',mv:1}}});
-let sync=()=>{};
-b.over=()=>b.ring(b.pieces.w.c,b.pieces.w.r,1,'#ffffff',.28);
-b.after=()=>{const u=b.pieces.u,w=b.pieces.w,en=b.own(u.c,u.r)==='e',mine=b.own(u.c,u.r)==='y',far=dist([u.c,u.r],[w.c,w.r])<=1,farm=b.ter(u.c,u.r)==='f'||nb(u.c,u.r).some(n=>b.in(...n)&&b.ter(...n)==='f');
- const hungry=!mine&&!far&&!farm;
- const why=mine?'Your own land always feeds you.':far?'The wagon is close enough.':farm?'They live off the farm next door.':'No farm or wagon on this tile or next to it.';
- const deal=Math.round(30*Math.exp((hungry?-5:0)/25)),take=Math.round(30*Math.exp((hungry?5:0)/25));
- $('foodOut').innerHTML=`<h3 class="${hungry?'bad':'ok'}">${hungry?'Hungry':'Fed'}</h3><p style="margin-top:4px">${why}</p><div class="big"><div><b class="${hungry?'bad':''}">${hungry?'\u22125':'0'}</b>strength</div><div><b class="${hungry?'bad':''}">${mine?15:hungry?0:en?5:10}</b>health a turn at rest</div><div><b>${deal} / ${take}</b>damage dealt / taken in an even fight</div></div>`;sync()};
-b.tap=(()=>{const m=mover(b,'mc');return m})();
-sync=seg('foodSeg',[['u','Move the army'],['w','Move the wagon']],k=>b.sel===k,k=>{b.sel=k;b.draw()})||sync;b.draw()}
-
-/* ---------- medics ---------- */
-{const b=new Board('medB',{map:['pgwggp','gghpgw','gpggpg','whgpgg'],land:['yy.eee','yy.eee','yy.eee','yy.eee'],cur:[3,2],sel:'m',
- pieces:{u:{g:'sword',n:'Unit',c:4,r:2,k:'m',mv:1},m:{g:'medic',n:'Medic',c:3,r:2,k:'s',mv:1}}});
-const st={fed:false,sci:false};let sync=()=>{};
-b.over=()=>b.ring(b.pieces.m.c,b.pieces.m.r,1,'#ffffff',.28);
-b.after=()=>{const u=b.pieces.u,m=b.pieces.m,d=dist([u.c,u.r],[m.c,m.r]),o=b.own(u.c,u.r);
- const rows=[[o==='y'?'Your own land':o==='e'?(st.fed?'Enemy land, fed':'Enemy land, hungry'):(st.fed?'Unowned land, fed':'Unowned land, hungry'),o==='y'?15:st.fed?(o==='e'?5:10):0],['Medic within 1 tile',d<=1?5:0],['Medic on the same tile',d===0?5:0],['Military Science',d<=1&&st.sci?10:0]];
- const sum=rows.reduce((a,x)=>a+x[1],0);
- $('medOut').innerHTML=`<div class="big" style="margin:0"><div><b class="${sum?'ok':'bad'}">${sum}</b>health a turn</div></div><div class="bars" style="--fill:light-dark(#2d8a4c,#5cb878)">${rows.map(x=>`<div><span>${x[0]}</span><i style="width:${x[1]/15*100}%"></i><span>${x[1]}</span></div>`).join('')}</div>`;sync()};
-b.tap=mover(b,'m');
-sync=seg('medSeg',[['u','Move the unit'],['m','Move the Medic']],k=>b.sel===k,k=>{b.sel=k;b.draw()});
-seg('medOpt',[['fed','Farm or wagon nearby'],['sci','Military Science known']],k=>st[k],k=>{st[k]=!st[k];b.draw()});b.draw()}
+/* ---------- supply ---------- */
+{const MAP=['gpgwghgwg','cgpgpmwgp','gwgpgmgpc','pghgpgpgg','gpgpssgwp','wgpsgpgpg','sssssssss'],S=[2,3],RANGE=3,SHIP=2,FORT=1,CUT=-10,HALF=-5;
+let mode='w',pick='u1',fort=[3,1],tank=false,raid=null,last='';
+const P={w:{g:'warcart',n:'Wagon',c:4,r:3,k:'c'},b:{g:'ship',n:'Ship',c:1,r:6,k:'m'},u1:{g:'sword',n:'swordsmen',hide:1,c:6,r:2,k:'m'},u2:{g:'siege',n:'catapult',hide:1,c:5,r:3,k:'m'},u3:{g:'spear',n:'spearmen',hide:1,c:6,r:4,k:'m'},t:{g:'tank',n:'Tank',c:6,r:3,k:'m',off:1},x:{g:'horse',n:'Raider',col:RIV,c:0,r:0,k:'m',off:1}};
+const b=new Board('supB',{map:MAP,land:MAP.map(()=>'yy.....ee'),cur:[4,3],sel:'w',pieces:P});
+const wet=(c,r)=>b.in(c,r)&&b.ter(c,r)==='s',near=(p,c,r)=>dist([p.c,p.r],[c,r])<=RANGE;
+const held=()=>['u1','u2','u3','t'].some(k=>!P[k].off&&P[k].c===fort[0]&&P[k].r===fort[1]);
+const src=(c,r)=>!P.w.off&&near(P.w,c,r)?'wagon':held()&&dist(fort,[c,r])<=FORT?'fort':dist([P.b.c,P.b.r],[c,r])<=SHIP?'ship':b.own(c,r)==='y'?'home':'';
+const state=k=>{const p=P[k];if(src(p.c,p.r))return 0;return k!=='t'&&tank&&dist([P.t.c,P.t.r],[p.c,p.r])===1?HALF:CUT};
+b.over=()=>{let s='';for(let r=0;r<b.rows;r++)for(let c=0;c<b.cols;c++){const w=src(c,r);if(!wet(c,r)&&w&&w!=='home'){const [x,y]=at(c,r);s+=`<polygon points="${pts(.9,x,y)}" fill="#fff" fill-opacity=".14" stroke="#fff" stroke-width="4.500"/>`}}if(!held())for(const [c,r] of [fort,...nb(...fort)])if(b.in(c,r)&&!src(c,r)){const [x,y]=at(c,r);s+=`<polygon points="${pts(.86,x,y)}" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="7 8"/>`}return s};
+const show=()=>{b.map=MAP.map(r=>[...r]);if(fort)b.map[fort[1]][fort[0]]='t';P.t.off=!tank;b.sel=mode==='u'?pick:mode==='f'?null:mode;
+ const U=['u1','u2','u3',...(tank?['t']:[])];let ok=0,half=0,cut=0,by=new Set();
+ for(const k of U){const v=state(k);P[k].tag=v?`<tspan fill="#b3200c">\u2212${-v}</tspan>`:'';v===CUT?cut++:v?half++:(ok++,by.add(src(P[k].c,P[k].r)))}
+ b.draw();const worst=cut?CUT:half?HALF:0,deal=Math.round(30*Math.exp(worst/25)),take=Math.round(30*Math.exp(-worst/25));
+ const names={wagon:'the wagon',fort:'the fort',ship:'the ship',home:'your own land'},from=[...by].map(x=>names[x]).join(' and ');
+ $('supOut').innerHTML=`<h3 class="${cut?'bad':half?'':'ok'}">${cut===U.length?'The whole army is cut off':cut?`${cut} of ${U.length} units cut off`:half?'Half supplied':'The army is supplied'}</h3><p style="margin-top:4px;min-height:3em">${last?last+' ':''}${ok?`${ok===U.length?'Every unit is':ok+(ok>1?' are':' is')} supplied by ${from}.`:''}${half?` ${half} next to the tank get${half>1?'':'s'} half supply.`:''}</p><div class="big sup"><div><b class="${worst?'bad':''}">${worst?'\u2212'+-worst:'0'}</b>strength${cut&&ok+half?', worst':''}</div><div><b class="${worst?'bad':''}">${deal} / ${take}</b>damage dealt / taken</div><div><b class="${worst?'bad':'ok'}" >${cut?'None':half?'None':'Normal'}</b>healing</div></div>`;
+ $('supX').textContent=P.w.off?'Bring a new wagon':'Raid the wagon';last='';$('supT').setAttribute('aria-pressed',tank)};
+const free=(c,r,me)=>!Object.values(P).some(p=>p!==me&&!p.off&&p.c===c&&p.r===r&&p.k==='m');
+b.tap=(c,r)=>{const t=b.ter(c,r),land='gpdhwt'.includes(t);P.x.off=1;
+ const hit=Object.keys(P).find(k=>/^(u|t)/.test(k)&&!P[k].off&&P[k].c===c&&P[k].r===r);
+ if(mode==='u'&&hit)pick=hit;
+ else if(mode==='f'){if('gpdh'.includes(t)&&b.own(c,r)!=='e'){fort=[c,r];if(!held())last='An empty fort supplies nobody. Move a unit onto it, or build it under one.'}else last=t==='t'?'':b.own(c,r)==='e'?'You can\u2019t build a fort in enemy land.':'Forts need flat land or hills without trees.'}
+ else if(mode==='b'){if(t==='s'){P.b.c=c;P.b.r=r}else last='The ship stays on the water.'}
+ else if(mode==='w'){if(land&&!P.w.off){P.w.c=c;P.w.r=r}else if(P.w.off)last='The wagon is gone. Bring a new one.'}
+ else if(land&&free(c,r,P[pick])){P[pick].c=c;P[pick].r=r}
+ show()};
+const sync=seg('supSeg',[['w','Wagon'],['f','Fort'],['b','Ship'],['u','Army']],k=>mode===k,k=>{mode=k;show()});
+$('supX').onclick=()=>{if(P.w.off){P.w.off=0;P.w.c=S[0];P.w.r=S[1];P.x.off=1;mode='w'}else{P.w.off=1;P.x.off=0;let q=[P.w.c,P.w.r];if(!free(...q,P.x))q=nb(...q).find(n=>b.in(...n)&&'gpdhw'.includes(b.ter(...n))&&free(...n,P.x))||q;P.x.c=q[0];P.x.r=q[1];last='The raiders took your wagon.'}show();sync()};
+$('supT').onclick=()=>{tank=!tank;if(!tank&&pick==='t')pick='u1';if(tank&&!free(P.t.c,P.t.r,P.t)){const n=nb(P.t.c,P.t.r).find(n=>b.in(...n)&&'gpdhw'.includes(b.ter(...n))&&free(...n,P.t));if(n){P.t.c=n[0];P.t.r=n[1]}}show()};
+$('supR').onclick=()=>{Object.assign(P.w,{c:4,r:3,off:0});Object.assign(P.b,{c:1,r:6});Object.assign(P.u1,{c:6,r:2});Object.assign(P.u2,{c:5,r:3});Object.assign(P.u3,{c:6,r:4});Object.assign(P.t,{c:6,r:3});P.x.off=1;fort=[3,1];tank=false;mode='w';pick='u1';show();sync()};
+show()}
 
 /* ---------- pillage ---------- */
 {const P=[['Farm','h','g','<g>'+ART.f()+'</g>'],
@@ -623,7 +527,6 @@ seg('medOpt',[['fed','Farm or wagon nearby'],['sci','Military Science known']],k
 ['Quarry','g','p',`<path d="M-24 13V-4H-6V-14H22V13Z" fill="#d8d3c6"/><path d="M-6-4H8V13M8-4H22M-24 4H-6" fill="none" stroke="#8d8779" stroke-width="2.500"/><path d="M8-4H22V13H8Z" fill="#b9b3a4"/>`],
 ['Lumber mill','g','w',tree(-17,-6,'#2f6b3c')+[[-6,9],[8,9],[22,9],[1,-2],[15,-2]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="6.500" fill="#c89557" stroke="#6f4c26" stroke-width="2.500"/>`).join('')],
 ['Oil well','g','d',`<path d="M-12 15L0-20 12 15M-8 4H8M-4-8H4" fill="none" stroke="#33302b" stroke-width="3.500"/><path d="M0-20C10-28 12-14 18-20" fill="none" stroke="#33302b" stroke-width="5" stroke-linecap="round"/>`],
-['Fort','n','p',ART.t()],
 ['Campus','d','g',`<path d="M-20-4L0-17 20-4Z" fill="#3b8fc4"/><path d="M-17-4H17V13H-17Z" fill="#eef5f7"/><path d="M-11-2V13M-3-2V13M5-2V13M13-2V13" stroke="#9db9c4" stroke-width="3.500"/>`]];
 const done=new Set();let msg='';const fire=`<path d="M0 16C-16 12-13-4-4-10-4-4 0-3 1-6 2-14-2-18-3-23 9-18 20 6 0 16Z" fill="#f06a1d"/><path d="M0 16C-8 13-6 3 1-1 1 5 8 9 0 16Z" fill="#ffd257"/>`;
 const go=()=>{let h=20,g=0;done.forEach(i=>{if(P[i][1]==='h')h+=50;if(P[i][1]==='g')g+=35});h=Math.min(100,h);
@@ -634,135 +537,43 @@ $('pilT').innerHTML=P.map((p,i)=>`<button type="button" id="pil-${i}"><svg viewB
 [...$('pilT').children].forEach((b,i)=>b.onclick=()=>{if(done.has(i))msg='Already burned. It must be repaired first.';else{done.add(i);const k=P[i][1];msg=P[i][0]+': '+{h:'food or animals, so your unit heals.',g:'industry, so you take gold.',n:'no reward.',d:'a district. It keeps its usual science reward.'}[k]}go()});
 $('pilReset').onclick=()=>{done.clear();msg='';go()};go()}
 
-/* ---------- commander ---------- */
-{const ERA=[['Warrior','Horseman'],['Swordsman','Horseman'],['Man-at-Arms','Courser'],['Musketman','Courser'],['Line Infantry','Cavalry'],['Infantry','Tank'],['Mechanized Infantry','Modern Armor']];
-let e=1,got=new Set();
-const start={co:[2,3],a:[3,3],b:[4,2],c:[1,1]};
-const b=new Board('comB',{map:['cgwgpg','pggphg','gpggbg','hgpggw','gwggpg'],land:['yy....','y.....','......','......','......'],cur:[2,3],sel:'co',
- pieces:{co:{g:'general',n:'Commander',c:2,r:3,k:'m',mv:1},a:{g:'sword',n:'',hide:1,c:3,r:3,k:'m'},b:{g:'spear',n:'',hide:1,c:5,r:1,k:'m'},c:{g:'siege',n:'',hide:1,c:1,r:1,k:'m'},n:{g:'sword',n:'Recruit',c:0,r:0,k:'m',off:1}}});
-Object.assign(b.pieces.a,{n:'swordsman'});Object.assign(b.pieces.b,{n:'spearman'});Object.assign(b.pieces.c,{n:'catapult'});
-b.over=()=>b.ring(b.pieces.co.c,b.pieces.co.r,2,'#ffffff',.2);
-b.after=null;
-const show=()=>{const p=b.pieces,co=[p.co.c,p.co.r];let n=0;
- for(const k of ['a','b','c']){const on=dist(co,[p[k].c,p[k].r])<=2;p[k].tag=on?'+3':'';n+=on}
- const camp=dist(co,[4,2])===1;let line=camp?'':'Move next to the camp to recruit.';
- if(camp){if(got.has(e))line=`Already recruited with ${ERA[e][0]} technology. Move on to the next era.`;else{got.add(e);p.n.off=0;line=`${ERA[e][0]} recruited at your nearest city.`}}
- b.draw();
- $('comOut').innerHTML=`<div class="big" style="margin:0"><div><b>${n} of 3</b>units get +3 strength</div><div><b>${got.size}</b>recruited so far</div></div><p style="margin-top:8px"><b>${line}</b></p><p style="margin-top:4px;font-size:16px">Fights like: ${ERA[e][1]}. Recruits: ${ERA[e][0]}.</p>`;
- $('comEra').disabled=e===ERA.length-1};
-const mv=mover(b,'bmc');b.tap=(c,r)=>{mv(c,r);show()};
-$('comEra').onclick=()=>{e++;b.pieces.n.off=1;show()};
-$('comReset').onclick=()=>{e=1;got.clear();b.pieces.n.off=1;b.pieces.co.c=2;b.pieces.co.r=4;show()};
-b.pieces.co.r=4;show()}
-
-/* ---------- engineers ---------- */
-{const MAP=['cgpwssg','gwphsgp','hgrgwsg','pgwpgsw','gphgsgg'],LAND=['yy.....','yy.....','yy.....','yy.....','yy.....'];
-let job='fort',left=3,ram=0,tow=0,say='';
-const b=new Board('engB',{map:MAP,land:LAND,cur:[2,0],sel:null,pieces:{e:{g:'engineer',n:'Engineer',c:1,r:3,k:'s'},r:{g:'ram',n:'Ram',c:0,r:0,k:'x',off:1},t:{g:'tower',n:'Tower',c:0,r:0,k:'x',off:1}}});
-const ok=(c,r)=>{const t=b.ter(c,r);return job==='fort'?'gpdh'.includes(t):job==='siege'?t==='w'&&b.own(c,r)!=='y':t==='s'};
-b.over=()=>{if(!left||(job==='siege'&&ram&&tow))return '';let s='';for(let r=0;r<b.rows;r++)for(let c=0;c<b.cols;c++)if(ok(c,r)){const [x,y]=at(c,r);s+=`<polygon points="${pts(.86,x,y)}" fill="#fff" fill-opacity=".3" stroke="#fff" stroke-width="4"/>`}return s};
-b.after=()=>{$('engOut').innerHTML=`<div class="big" style="margin:0"><div><b class="${left?'':'bad'}">${left} of 3</b>charges left</div></div><p style="margin-top:8px">${say||{fort:'Forts: flat land and hills, no trees.',siege:'Siege works: Woods outside your borders.',bridge:'Bridges: coast and lake tiles, one charge each.'}[job]}</p>`};
-b.tap=(c,r)=>{const t=b.ter(c,r),e=b.pieces.e;
- if(!left)say='This engineer is used up. Train a new one.';
- else if(job==='siege'&&ram&&tow)say='One ram and one tower per engineer. Spend the last charge on a fort or a bridge.';
- else if(!ok(c,r))say=job==='fort'?({w:'No forts in woods.',r:'No forts in rainforest.',s:'Forts need land.',t:'There is a fort here already.',c:'A city stands here.',x:'Forts need land.'}[t]):job==='siege'?(t==='w'?'These Woods are inside your borders. Go further out.':'Siege works need Woods.'):(t==='x'?'Already bridged.':'Bridges go on water.');
- else{left--;e.c=c;e.r=r;
-  if(job==='fort'){b.map[r][c]='t';say='Fort built'+(b.own(c,r)==='y'?'.':', outside your borders.')+' Units inside get its defense bonus.'}
-  else if(job==='bridge'){b.map[r][c]='x';say='Bridge laid. Ships should still sail through.'}
-  else{const p=ram?b.pieces.t:b.pieces.r;p.c=c;p.r=r;p.off=0;say=ram?'A Siege Tower rolls out of the trees. The Woods stay.':'A Battering Ram appears. Tap Woods again for the tower.';ram?tow=1:ram=1}}
- b.draw()};
-const fresh=()=>{left=3;ram=tow=0;say='';b.pieces.r.off=b.pieces.t.off=1};
-seg('engSeg',[['fort','Fort'],['bridge','Bridge']],k=>k===job,k=>{job=k;say='';b.draw()});
-const add=(t,f)=>{const x=document.createElement('button');x.type='button';x.textContent=t;x.id='eng-'+t.split(' ')[0].toLowerCase();x.onclick=f;$('engSeg').append(x)};
-add('New engineer',()=>{fresh();b.draw()});add('Clear board',()=>{fresh();b.map=MAP.map(r=>[...r]);b.pieces.e.c=1;b.pieces.e.r=3;b.draw()});b.draw()}
-
-/* ---------- fights ---------- */
-{const s={a:'cav',t:'fort',hun:false,com:false,bar:false},spots=[[2,0],[3,0],[3,1],[3,2],[2,2]],fl=new Set(['3,0']);
-const pc={a:{g:'horse',n:'You',c:1,r:1,k:'m'},d:{g:'shield',n:'Target',col:RIV,c:2,r:1,k:'m'},co:{g:'general',n:'',hide:1,c:0,r:0,k:'m',off:1}};
-spots.forEach(p=>pc[p]={g:'sword',n:'',hide:1,c:p[0],r:p[1],k:'m',off:1});
-const b=new Board('figB',{map:['gpgpg','pggpg','gpgpg'],cur:[2,0],sel:null,pieces:pc});
-b.over=()=>s.a==='sie'||s.t==='city'?'':spots.filter(p=>!fl.has(p+'')).map(p=>{const [x,y]=at(...p);return `<polygon points="${pts(.8,x,y)}" fill="#fff" fill-opacity=".22" stroke="#fff" stroke-width="3" stroke-dasharray="8 7"/><path d="M${x-9} ${y}h18M${x} ${y-9}v18" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`}).join('');
-const go=()=>{const melee=s.a!=='sie',flank=melee&&s.t!=='city';
- pc.a.g={inf:'sword',cav:'horse',sie:'siege'}[s.a];pc.a.c=melee?1:0;pc.co.off=!s.com;pc.d.col=s.bar&&s.t!=='city'?BAR:RIV;
- spots.forEach(p=>{pc[p].off=!(flank&&fl.has(p+''))});b.map[1][2]={open:'g',fort:'t',city:'c'}[s.t];
- const rows=[];
- if(s.a==='cav'&&s.t!=='open')rows.push([s.t==='fort'?'Mounted unit against a fort':'Mounted unit against a city',-5]);
- if(s.a==='sie'&&s.t==='open')rows.push(['Siege unit against a unit',-17]);
- if(s.a==='sie'&&s.t==='fort')rows.push(['Siege unit against a fort (was \u221217)',0]);
- if(flank&&fl.size)rows.push([`Flanking, ${fl.size} \u00d7 3`,fl.size*3]);
- if(s.hun)rows.push(['Hungry',-5]);if(s.com)rows.push(['Commander within 2 tiles',3]);if(s.bar&&s.t!=='city')rows.push(['Any unit against barbarians',5]);
- const tot=rows.reduce((a,r)=>a+r[1],0),deal=Math.round(30*Math.exp(tot/25)),take=Math.round(30*Math.exp(-tot/25));
- b.draw();
- $('figHint').textContent=flank?'Tap a tile around the target to add or remove a flanking unit.':melee?'Flanking is counted here only against units.':'Flanking helps melee attacks, not siege fire.';
- $('figOut').innerHTML=`<div class="big" style="margin:0"><div><b class="${tot<0?'bad':tot>0?'ok':''}">${sgn(tot)}</b>strength for you</div>${s.t==='city'?'':`<div><b>${Math.min(100,deal)}</b>damage dealt</div>${melee?`<div><b>${Math.min(100,take)}</b>damage taken</div>`:''}`}</div><ul style="margin-top:12px">${rows.length?rows.map(r=>`<li style="display:flex;justify-content:space-between;gap:12px;padding:6px 0"><span>${r[0]}</span><b>${sgn(r[1])}</b></li>`).join(''):'<li>No bonus or penalty.</li>'}</ul><p style="font-size:15px;color:var(--soft)">${s.t==='city'?'Damage to a city also depends on its walls.':'Average damage between two units of equal strength, before terrain'+(s.t==='fort'?' and the fort\u2019s own defense bonus.':'.')}</p>`};
-b.tap=(c,r)=>{const k=c+','+r;if(s.a!=='sie'&&s.t!=='city'&&spots.some(p=>p+''===k)){fl.has(k)?fl.delete(k):fl.add(k);go()}};
-seg('figA',[['inf','Infantry'],['cav','Cavalry'],['sie','Siege']],k=>s.a===k,k=>{s.a=k;go()});
-seg('figT',[['open','The open'],['fort','A fort'],['city','A city']],k=>s.t===k,k=>{s.t=k;go()});
-seg('figO',[['hun','Hungry'],['com','Commander near'],['bar','Fighting barbarians']],k=>s[k],k=>{s[k]=!s[k];go()});go()}
-
 /* ---------- caravans ---------- */
-{const G={horses:['Horses',2],iron:['Iron',2],niter:['Niter',3],coal:['Coal',4],oil:['Oil',5],al:['Aluminum',5],ur:['Uranium',6]},on=new Set(['horses','iron']);
-let D=12,p=0,dead=false,late=false,raf=0,last=0;const svg=$('carS');
-const draw=()=>{const w=svg.clientWidth||340,x0=38,x1=w-46,y=112,step=(x1-x0)/16,cx=x0+step*D,q=p*2,f=q<=1?q:2-q,tile=Math.round(f*D),far=D>=10,near=far&&!dead&&D-tile<=3,lx=x0+step*10;
+{let D=14,p=.17,late=false,raf=0,last=0,say='';const T={h:1,d:0},svg=$('carS'),MAX=20,CB=[16,12],CMAX=38;
+const draw=()=>{const w=svg.clientWidth||340,x0=38,x1=w-46,y=112,step=(x1-x0)/MAX,cx=x0+step*D,pay=late?D:D/2,pc=T.h?pay:0,pd=T.d?pay:0,any=T.h||T.d;
  svg.setAttribute('viewBox',`0 0 ${w} 210`);
- const lab=(x,yy,t,c='var(--ink)',a='middle')=>`<text x="${x}" y="${yy}" text-anchor="${a}" font-size="15" font-weight="600" fill="${c}">${t}</text>`;
+ const lab=(x,yy,t,c='var(--ink)',a='middle',z=15)=>`<text x="${x}" y="${yy}" text-anchor="${a}" font-size="${z}" font-weight="600" fill="${c}">${t}</text>`;
  let h=`<path d="M0 150C${w*.2} 128 ${w*.35} 165 ${w*.55} 146S${w*.85} 136 ${w} 152V210H0Z" fill="#c99a4b" opacity=".45"/><path d="M0 170C${w*.3} 152 ${w*.6} 186 ${w} 166V210H0Z" fill="#a97a35" opacity=".4"/>`;
- h+=`<path d="M${lx} 30V166" stroke="var(--ink)" stroke-width="2" stroke-dasharray="5 6"/>`+lab(lx-6,42,'core','var(--ink)','end')+lab(lx+6,42,'distant','var(--ink)','start');
- if(far)h+=`<rect x="${cx-step*3-step*.5}" y="${y-22}" width="${step*3.5+22}" height="44" rx="22" fill="${near?'#2d8a4c':'#fff'}" fill-opacity="${near?.55:.4}"/>`;
- h+=`<path d="M${x0} ${y}H${cx}" stroke="#7b5a26" stroke-width="7" stroke-linecap="round" ${dead?'stroke-dasharray="2 13"':''}/>`;
- for(let i=1;i<D;i++)h+=`<circle cx="${x0+step*i}" cy="${y}" r="3" fill="#fff3d3"/>`;
+ h+=`<path d="M${x0} ${y}H${cx}" stroke="${any?'#2d8a4c':'#7b5a26'}" stroke-width="${any?4+Math.min(10,pay*.6):6}" stroke-linecap="round" ${any?'':'stroke-dasharray="2 13"'}/>`;
+ for(let i=1;i<D;i++)h+=`<circle cx="${x0+step*i}" cy="${y}" r="2.500" fill="#fff3d3"/>`;
  h+=`<g transform="translate(${x0} ${y-8}) scale(.95)">${ART.c(YOU)}</g><g transform="translate(${cx+4} ${y-8}) scale(.8)">${ART.c(YOU)}</g>`;
- h+=lab(8,y+42,'Capital','var(--ink)','start')+lab(Math.min(cx+4,w-34),y+42,far?'Distant city':'Core city','var(--ink)',cx>w-60?'end':'middle');
- if(!dead)h+=`<g transform="translate(${x0+step*D*f} ${y-6}) scale(${q>1?-.95:.95} .95)"><g transform="translate(0 14)">${FIG.trader(YOU)}</g></g><g transform="translate(${x0+step*D*f} ${y-46}) scale(.5)">${token('trader',YOU,'c')}</g>`;
- else h+=`<g transform="translate(${x0+(cx-x0)*.5} ${y-6}) scale(1)"><g transform="translate(0 14)">${FIG.horse(RIV)}</g></g><g transform="translate(${x0+(cx-x0)*.5-24} ${y-34}) scale(.5)">${token('horse',RIV)}</g>`+lab(x0+(cx-x0)*.5+8,y-54,'Plundered','var(--hot)');
- if(near)h+=lab(Math.min(cx-step*1.5,w-50),y+76,'Ore flowing','var(--good)');
- svg.innerHTML=h;
- $('carDv').textContent=D;$('carP').value=Math.round(p*1000);$('carP').disabled=dead;$('carGo').textContent=dead?'Send a new Trader':raf?'Pause':'Run the caravan';$('carX').disabled=dead;
- const kinds=[...on],send=far&&!dead?kinds.reduce((a,k)=>a+G[k][1],0):0,arr=far&&!dead?(late?5:3):0,A=16+send,B=12*.85+arr,avg=6*7/(2*D);
- const bar=(t,v,b0)=>`<div><span>${t}</span><i style="width:${Math.min(100,v/45*100)}%"></i><span>${+v.toFixed(1)}</span></div>`;
- const ore=!kinds.length?'No strategic resource here, so there is no ore to ship.':!far?'Core city: mines work normally and send 2 a turn. No road needed, and no route bonus.':dead?'The road is cut. Ore and route bonuses stop at once, and the raider keeps the gold.':near?'The Trader is within 3 tiles, so each mine ships.':'The Trader is too far away. The mines wait.';
- const o=!kinds.length?0:!far?2:near?6:0;
- $('carOut').innerHTML=`<div class="big" style="margin:0"><div><b class="${o?'ok':'bad'}">${o}</b>ore this turn, per mine</div><div><b>${!kinds.length||dead&&far?0:far?avg.toFixed(1):2}</b>average a turn</div></div><p style="margin-top:8px;min-height:3em">${ore}</p><h3 style="margin-top:14px">Production <small>example cities</small></h3><div class="bars">${bar('Capital, 16 alone',A)}${bar((far?'Distant':'Core')+' city, 12 before the 15% loss',B)}</div><p style="font-size:15px;color:var(--soft)">${far&&!dead?`The route pays the capital ${sgn(send)} and the distant city ${sgn(arr)}.`:'No route bonus right now.'} Normal route yields come on top.</p>`};
-const tick=t=>{if(!raf)return;if(!last)last=t;p+=(t-last)/(D*2*420);last=t;if(p>=1)p-=1;draw();raf=requestAnimationFrame(tick)};
+ const ce=cx>w-70,f1=v=>v.toFixed(1).replace('.0','');
+ h+=lab(8,y+42,'Capital','var(--ink)','start')+lab(ce?w-6:cx+4,y+42,'Second city','var(--ink)',ce?'end':'middle');
+ if(pc)h+=lab(8,y+68,'+'+f1(pc),'var(--good)','start',24);if(pd)h+=lab(ce?w-6:cx+4,y+68,'+'+f1(pd),'var(--good)',ce?'end':'middle',24);
+ for(const k of ['h','d'])if(T[k]){const q=((k==='h'?p:p+.13)%1)*2,g=q<=1?q:2-q,f=k==='h'?g:1-g,back=(q>1)===(k==='h');
+  h+=`<g transform="translate(${x0+step*D*f} ${y-6}) scale(${back?-.85:.85} .85)"><g transform="translate(0 14)">${FIG.trader(YOU)}</g></g><g transform="translate(${x0+step*D*f} ${y-46}) scale(.5)">${token('trader',YOU,'c')}</g>`}
+ if(say==='x')h+=`<g transform="translate(${x0+(cx-x0)*.5} ${y-6})"><g transform="translate(0 14)">${FIG.horse(RIV)}</g></g><g transform="translate(${x0+(cx-x0)*.5-24} ${y-34}) scale(.5)">${token('horse',RIV)}</g>`+lab(x0+(cx-x0)*.5+8,y-62,'Plundered','var(--hot)');
+ svg.innerHTML=h;$('carDv').textContent=D;$('carGo').textContent=raf?'Pause':'Run the caravan';$('carGo').disabled=$('carX').disabled=!any;
+ const bar=(t,b,e)=>`<div style="--fill:#c49a3c"><span>${t}</span><span style="display:flex"><i style="width:${b/CMAX*100}%"></i><i style="width:${e/CMAX*100}%;--fill:#2d8a4c"></i></span><span>${f1(b+e)}</span></div>`;
+ $('carOut').innerHTML=`<h3>${pc&&pd?'Both cities are paid':pc?'The capital is paid':pd?'The second city is paid':say==='x'?'The road is cut':'No route, no pay'}</h3><p style="margin:6px 0 0;min-height:3em">${say==='x'?`The raider keeps the gold, and ${any?'that city':'the city'} loses its pay at once.${any?' The other caravan still runs.':''}`:pc&&pd?'Two Traders, one each way, pay both ends.':any?`${D} tiles of road pay ${f1(pay)} a turn. Send a Trader back the other way to pay the other city too.`:'Send a Trader from either city.'}</p><h3 style="margin-top:14px">Production a turn <small>example cities</small></h3><div class="bars">${bar('Capital',CB[0],pc)}${bar('Second city',CB[1],pd)}</div><p style="font-size:15px;color:var(--soft)">Yellow is the city alone, green comes from the road. Normal route yields come on top.</p>`};
+const tick=t=>{if(!raf)return;if(!last)last=t;p=(p+(t-last)/(D*2*420))%1;last=t;draw();raf=requestAnimationFrame(tick)};
 const stop=()=>{cancelAnimationFrame(raf);raf=0;last=0};
-$('carD').oninput=e=>{D=+e.target.value;draw()};$('carP').oninput=e=>{stop();p=e.target.value/1000;draw()};
-$('carGo').onclick=()=>{if(dead){dead=false;p=0}if(raf)stop();else raf=requestAnimationFrame(tick);draw()};
-$('carX').onclick=()=>{stop();dead=true;draw()};
-seg('carR',Object.entries(G).map(([k,v])=>[k,v[0]]),k=>on.has(k),k=>{on.has(k)?on.delete(k):on.add(k);draw()});
+$('carD').oninput=e=>{D=+e.target.value;draw()};
+$('carGo').onclick=()=>{say='';if(raf)stop();else raf=requestAnimationFrame(tick);draw()};
+const sync=seg('carW',[['h','Capital sends'],['d','Second city sends']],k=>T[k],k=>{T[k]=T[k]?0:1;say='';if(!T.h&&!T.d)stop();draw()});
+$('carX').onclick=()=>{stop();T[T.h?'h':'d']=0;say='x';draw();sync()};
 seg('carE',[['late','Industrial Era or later']],()=>late,()=>{late=!late;draw()});
-p=.42;const ro=new ResizeObserver(draw);ro.observe(svg);draw()}
-
-/* ---------- computer players ---------- */
-{const V2={del:['Delegation +3',3],emb:['Embassy +5',5],bor:['Open borders +3',3],fri:['Friendship +9',9]},on=new Set();let sync;
-const sum=()=>[...on].reduce((a,k)=>a+V2[k][1],0);
-const go=()=>{const base=sum()-(on.has('fri')?9:0);if(base<5)on.delete('fri');const t=sum();$('aiBar').style.width=Math.min(100,t/20*100)+'%';
- $('aiOut').innerHTML=`<h3>Opinion ${t}</h3><p style="margin-top:4px">${t>=15?'An alliance is possible. Propose it soon after Civil Service. It lasts 30 turns, and while it does they can\u2019t declare war on you.':on.has('fri')?'Friends for 30 turns. Swap the delegation for an embassy to reach an alliance.':t>=5?'They may now accept a declaration of friendship.':'Neutral. A neutral neighbor may still attack a weak city.'}</p>`;
- sync&&sync();$('aiSeg-fri').disabled=base<5};
-sync=seg('aiSeg',Object.entries(V2).map(([k,v])=>[k,v[0]]),k=>on.has(k),k=>{if(on.has(k))on.delete(k);else{on.add(k);if(k==='emb')on.delete('del');if(k==='del')on.delete('emb')}go()});go();
-const pt=[[0,148],[60,79],[130,0],[250,-138]],gar=()=>{const x=+$('garS').value;let i=0;while(x>pt[i+1][0])i++;const [a,b]=[pt[i],pt[i+1]],y=Math.round(a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0]));$('garV').textContent=x;
- $('garOut').innerHTML=`<h3 class="${y>40?'bad':y<-20?'ok':''}">${y>40?'A tempting target':y<-20?'Not worth attacking':'About as tempting as before'}</h3><p style="margin-top:4px">Target score changes by <b>${sgn(y)}</b> compared with the normal game.</p>`};
-$('garS').oninput=gar;gar()}
-
-/* ---------- late rules ---------- */
-{const hexes=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join(''),sv=(w,s)=>`<svg viewBox="0 0 ${w} 92" preserveAspectRatio="xMinYMid meet" aria-hidden="true">${s}</svg>`,tk=(x,g,c=YOU,k=1)=>`<g transform="translate(${x} 44) scale(${k})">${token(g,c)}</g>`;
-const ship=(x)=>`<g transform="translate(${x} 48)"><path d="M-34 0H34L25 16H-25Z" fill="#4a5a60"/><path d="M-14 0V-12H12V0ZM-3-12V-26" fill="#75878d" stroke="#4a5a60" stroke-width="3"/></g>`;
-$('lateC').innerHTML=[
-[sv(240,`<circle cx="60" cy="46" r="44" fill="none" stroke="${YOU}" stroke-width="3" stroke-dasharray="6 6"/><circle cx="60" cy="46" r="27" fill="#fff" fill-opacity=".35"/>`+`<g transform="translate(23 14) scale(.62)">${ship(60)}</g>`+`<text x="118" y="42" font-size="17" font-weight="600" fill="var(--ink)">+2 tiles</text><text x="118" y="63" font-size="15" fill="var(--ink)">of sight</text>`),'Radar with Radio','Battleships, destroyers, missile cruisers, carriers and anti-air units see 2 tiles further. Carriers and missile cruisers also spot submarines.'],
-[sv(240,tk(24,'shield',YOU,.8)+tk(58,'shield',YOU,.8)+`<path d="M84 44h26m-9-8 9 8-9 8" stroke="var(--ink)" stroke-width="4" fill="none"/>`+tk(148,'shield',YOU,1.45)),'Corps and armies come early','Merge two units into a corps or fleet at Exploration, three into an army or armada at Scorched Earth. Stronger, but one tile, one attack, and all lost at once.'],
-[sv(240,`<path d="M26 70Q110-26 194 70" fill="none" stroke="var(--ink)" stroke-width="3" stroke-dasharray="6 7"/><g transform="translate(110 24) scale(1.1)"><path d="M-30 0C-24-7 20-7 32 0 20 6-24 6-30 0Z" fill="#4a5a60"/><path d="M-6-2L-18-18H-8L10-2ZM-6 3L-14 14H-6L8 3Z" fill="#75878d"/></g><path d="M8 72H48V80H8ZM174 72H214V80H174Z" fill="${YOU}"/>`),'Airlift with Advanced Flight','Move a unit between two cities that each have an Airport. The game may still insist on Rapid Deployment. We need to check.'],
-].map(c=>`<div>${c[0]}<h3>${c[1]}</h3><p>${c[2]}</p></div>`).join('')}
+const ro=new ResizeObserver(draw);ro.observe(svg);draw()}
 
 /* ---------- eras ---------- */
-{const E={Ancient:[['Scouts see 3 tiles',''],['Barbarians are weaker','+5 against them, +10 for Scouts'],['Spearmen cost 50','\u22125 against cities until the Classical Era'],['Flanking pays 3','Military Tradition'],['Supply Wagon','The Wheel'],['Half-price Traders, 1 extra route','Foreign Trade'],['Distant ore needs a caravan','From your first distant mine'],['Pillage for health or gold','']],
-Classical:[['Hunger begins','In enemy and neutral land, once the game reaches this era'],['15% less production outside the capital','Cities with 5 or more population'],['Armory, engineers, forts','Engineering'],['Commander','Engineering and an Armory'],['Field Medic','Military Training']],
-Medieval:[['1 extra trade route','Medieval Faires'],['Commander rides like a Courser','Castles'],['Alliances with computer players','Civil Service'],['Pontoon bridges','Military Engineering']],
+{const E={Ancient:[['Supply Wagon','The Wheel'],['Half-price Traders, 1 extra route','Foreign Trade'],['Pillage for health or gold',''],['Scouts see 3 tiles',''],['Barbarians are weaker','+5 against them'],['Flanking pays 3','Military Tradition']],
+Classical:[['Supply begins','Outside your own land, once the game reaches this era'],['Armory, engineers, forts','Engineering'],['Commander','Engineering and an Armory'],['Field Medic','Military Training'],['Barbarians weaker still','+10 against them']],
+Medieval:[['1 extra trade route','Medieval Faires'],['Commander rides like a Courser','Castles'],['Alliances with computer players','Civil Service']],
 Renaissance:[['Corps and fleets','Exploration']],
-Industrial:[['Medics heal 10 more','Military Science'],['Commander rides like Cavalry','Military Science'],['Distant cities get 5 per route, up from 3','Once the game reaches this era'],['1 extra trade route','Colonialism'],['Armies and armadas','Scorched Earth']],
-Modern:[['Radar','Radio'],['Commander fights like a Tank','Combustion'],['Tanks ignore the cavalry penalty','They can still break cities'],['Computer players build more aircraft','']],
-Atomic:[['Airlift','Advanced Flight and two Airports'],['Computer players build nukes','By default they plan no launches']],
+Industrial:[['Roads pay double','1 production for every tile'],['Medics heal 20 a turn','Military Science'],['1 extra trade route','Colonialism'],['Armies and armadas','Scorched Earth']],
+Modern:[['Tanks give neighbors half supply','Combustion'],['Supply Wagons move 4 tiles','Combustion'],['Airstrips supply like forts','Flight'],['Radar','Radio']],
+Atomic:[['Airlift','Advanced Flight and two Airports']],
 Information:[['Commander fights like Modern Armor','Composites']]};let cur='Classical';
 const go=()=>$('eraOut').innerHTML=E[cur].map(x=>`<li><b>${x[0]}</b><small>${x[1]||'From the start'}</small></li>`).join('');
-E.Modern[3][1]='Aircraft and air defense valued higher';
 seg('eraSeg',Object.keys(E).map(k=>[k,k]),k=>k===cur,k=>{cur=k;go()});go()}
 
 $('cmdB').onclick=async()=>{const t=$('cmdT');let ok=true;try{await navigator.clipboard.writeText(t.textContent)}catch(e){const s=getSelection(),g=document.createRange();g.selectNodeContents(t);s.removeAllRanges();s.addRange(g);ok=document.execCommand&&document.execCommand('copy')}$('cmdB').textContent=ok?'Copied':'Selected, now copy';setTimeout(()=>$('cmdB').textContent='Copy',2000)};
