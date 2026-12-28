@@ -39,7 +39,7 @@ One player does this first. Allow about an hour.
 
 1. Enable only Better Balanced Game, Better Balanced Maps and Better Report Screen. Play 10 turns, save, quit to the desktop and load the save. If the mods don't show up at all, see [Help](#help).
 2. Play the first turns of Border War, below. The Commander should look like Horsemen and the Supply Wagon like a Trader.
-3. Set up Game 1 as a single-player game. Play 10 turns, save, quit and load.
+3. Set up Game 1 as a single-player game. Time how long the Rivals map takes to load. Finding a fair map took about 5 seconds on average outside the game, and 37 at worst. Play 10 turns, save, quit and load.
 
 **Border War** is a small fixed map with the same land for both sides. You start 12 tiles apart in the Medieval Era with an army, a Commander, Supply Wagons, a Medic, an engineer and 2,000 gold. You can try most of the war rules in about ten turns, alone or together.
 
