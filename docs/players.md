@@ -22,7 +22,7 @@ Four options cover our rules of war and trade. All start on. In the end they bec
 
 | Option | What it covers |
 | --- | --- |
-| **Supply** | Supply, the Supply Wagon, Medics, forts, garrisons in captured cities, the Commander |
+| **Supply** | Supply, the Supply Column, Medics, forts, garrisons in captured cities, the Commander |
 | **Caravans and Raids** | Pay by distance, extra routes, rewards for raiding your rival, pillaging, cheap repairs, the Militia |
 | **Combat** | Corps and armies, flanking, Scouts, cavalry, siege, barbarians |
 | **Late Game** | Airlift, radar |
@@ -38,18 +38,18 @@ Start small. If everything is on and something breaks, you won't know what cause
 One player does this first. Allow about an hour.
 
 1. Enable only Better Balanced Game, Better Balanced Maps and Better Report Screen. Play 10 turns, save, quit to the desktop and load the save. If the mods don't show up at all, see [Help](#help).
-2. Play the first turns of Border War, below. The Commander should look like Horsemen, the Supply Wagon like a Trader, and the Militia like the infantry of your era with the population icon.
+2. Play the first turns of Border War, below. The Commander should look like Horsemen, the Supply Column like a Trader, and the Militia like the infantry of your era with the population icon.
 3. Set up Game 1 as a single-player game. Time how long the Rivals map takes to load. Finding a fair map took about 5 seconds on average outside the game, and 37 at worst. Play 10 turns, save, quit and load.
 
-**Border War** is a small fixed map with the same land for both sides. You start 12 tiles apart in the Medieval Era with an army, a Commander, two Supply Wagons, a Medic, an engineer and 2,000 gold. An empty fort, a lake for a ship and a far city site are close by. You can try most of the war rules in about ten turns, alone or together. Alone, choose a **Hot Seat** game with two human players and play both sides, because the raid rewards count only between humans.
+**Border War** is a small fixed map with the same land for both sides. You start 12 tiles apart in the Medieval Era with an army, a Commander, two Supply Columns, a Medic, an engineer and 2,000 gold. An empty fort, a lake for a ship and a far city site are close by. You can try most of the war rules in about ten turns, alone or together. Alone, choose a **Hot Seat** game with two human players and play both sides, because the raid rewards count only between humans.
 
 - **Enable:** the three mods above, Warfare and Economy, and Border War. Turn Two Player Preset off, because it sets up five players.
 - **Set up:** map **Border War (play test)**, two players, all four options on. The start era should say **Medieval**. Choose **Information** instead to try tanks, airlift and radar.
 - **Turn 1:** found your capital and buy a Galley there. Send the other Settler, escorted, to the far city site 10 tiles away. It is a hill beside a small lake, north for the west player and south for the east player. Send the Commander to the barbarian camp 6 tiles behind you.
 - **Turns 2 and 3:** stop the Commander next to the camp. A Swordsman should appear in your capital.
-- **Turns 2 to 5, test supply,** the most important check of all. Walk a Swordsman out of your borders alone. It should show **Far from Home** and fight at -10. Then see whether **Supplied** appears beside it, which cancels the -10. Try the fort first: next to it while another unit of yours stands in it, and again after that unit steps off, when Supplied should go. Then try 3 tiles from a wagon, and 2 tiles from the Galley on the lake.
-- **Turns 4 to 7:** declare war and march on your rival with both wagons. Merge your two Swordsmen into a corps on the way. Send a Horseman after their wagon.
-- **When you take their city, test the garrison,** the least certain rule. Leave a unit in the city without a wagon or Medic near. It should show **Resistance** and lose 20 health a turn, 5 with a wagon in reach, and gain 5 with a Medic as well. Note whether it loses any health at all, and whether the loss can kill it.
+- **Turns 2 to 5, test supply,** the most important check of all. Walk a Swordsman out of your borders alone. It should show **Far from Home** and fight at -10. Then see whether **Supplied** appears beside it, which cancels the -10. Try the fort first: next to it while another unit of yours stands in it, and again after that unit steps off, when Supplied should go. Then try 3 tiles from a column, and 2 tiles from the Galley on the lake.
+- **Turns 4 to 7:** declare war and march on your rival with both columns. Merge your two Swordsmen into a corps on the way. Send a Horseman after their column.
+- **When you take their city, test the garrison,** the least certain rule. Leave a unit in the city without a column or Medic near. It should show **Resistance** and lose 20 health a turn, 5 with a column in reach, and gain 5 with a Medic as well. Note whether it loses any health at all, and whether the loss can kill it.
 - **Any time after war is declared, test the Militia,** which uses the game's data in a way we have seen nobody try. Train one and stand it next to a farm or mine in your own land. Move an enemy Horseman onto that tile. It should show **Held by Militia** and be unable to pillage. Move the Militia away, and pillaging should work again.
 - **Turns 5 to 7:** found the far city, send it a Trader from your capital, and note what the route pays. Then send one from the far city to the capital: the pay should match.
 - If the map does not load, set **Ready-made Tiles** to Off.
@@ -67,7 +67,7 @@ One player does this first. Allow about an hour.
 Watch for:
 
 - Does the map feel fair, and do the three passes give you real choices?
-- Does supply decide battles? Does killing a wagon stop an invasion, and can a well supplied one still win?
+- Does supply decide battles? Does killing a column stop an invasion, and can a well supplied one still win?
 - Is it easy to see who is in supply? Do ships make coastal cities too easy to take?
 - Do your units stay supplied in the land of an ally, and of a city-state you are suzerain of?
 - When you walk onto an enemy Medic standing alone, does it change sides or die?
@@ -116,12 +116,12 @@ Production costs are for Standard speed. On Online speed they are half.
 
 | Where supply comes from | How close |
 | --- | --- |
-| A **Supply Wagon** | Within 3 tiles |
+| A **Supply Column** | Within 3 tiles |
 | Any friendly **boat** | Within 2 tiles. Embarked units don't count as boats |
 | A **fort or airstrip** held by your unit | On it or next to it |
 | A **tank** | Next to it, at half strength: -5, and still no healing |
 
-- **The Supply Wagon** comes with The Wheel and moves 4 tiles a turn from Combustion. It can't fight, and **an enemy can capture it and use it**. Guard yours, and go for theirs. Its price rises with the game: about 65 production in the Classical Era, 105 in the Medieval, 160 in the Industrial and 230 in the Atomic.
+- **The Supply Column** comes with The Wheel and moves 4 tiles a turn from Combustion. It can't fight, and **an enemy can capture it and use it**. Guard yours, and go for theirs. Its price rises with the game: about 65 production in the Classical Era, 105 in the Medieval, 160 in the Industrial and 230 in the Atomic.
 - **An empty or enemy-held fort gives you nothing.** Any of your land combat units can hold it, Scouts and Horsemen too.
 - **Tanks** need supply themselves. Several don't add up, and neither do a tank and a Commander.
 - **Always supplied:** boats, aircraft, Scouts and other recon units, light cavalry, helicopters, embarked units, and computer players. The land of allies, and of city-states you are suzerain of, should count as your own.
@@ -144,7 +144,7 @@ A resting unit heals each turn, on the Medic's tile and next to it:
 | No Medic | 0 | 5 | 10 |
 | With a Medic | 10 | 15 | 20 |
 
-From Military Science a Medic heals 20 instead of 10.
+From Military Science a Medic heals 20 instead of 10. Its later upgrade is called **Field Hospital**, the game's Supply Convoy under a clearer name. It heals and doesn't supply.
 
 ### The Commander
 

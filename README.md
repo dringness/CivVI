@@ -11,12 +11,12 @@
 ## What we built
 
 - **Rivals, a new world every game.** Our own map type for a war between two people, measured so that neither side starts ahead. An open pass, a one-tile pass and a shore pass lead through the mountains, rivers bring ships inland, and the center is the richest land of all.
-- **Supply, the one big rule.** Outside your own land, an army fights at -10 and can't heal unless its supply is close: a Supply Wagon, a friendly boat, or a fort or airstrip your troops hold. Break your rival's supply and you break the invasion.
+- **Supply, the one big rule.** Outside your own land, an army fights at -10 and can't heal unless its supply is close: a Supply Column, a friendly boat, or a fort or airstrip your troops hold. Break your rival's supply and you break the invasion.
 - **War Caravans.** A trade route between two of your own cities pays production by distance. The further apart they are, the more it pays, and the more there is for your rival to raid.
 - **Raids and forward bases.** Kills in the field pay science and culture, and pillaging takes less time, so riders can burn a tile and get away. One Builder charge raises a fort far from home. You can fight from early on without needing to take a city.
 - **The Militia.** Turn a citizen into a guard. It is cheap and weak, but no enemy can pillage next to it, so a quiet frontier costs you people instead of soldiers.
 - **New ways to fight.** Merge units into corps and armies early, lead with a Commander, bring Field Medics, and keep a garrison supplied in every city you capture.
-- **A job for every unit.** Light cavalry needs no supply, so it hunts wagons and caravans. Forts stop cavalry, siege breaks forts, and Scouts see further and can take on barbarians.
+- **A job for every unit.** Light cavalry needs no supply, so it hunts Supply Columns and caravans. Forts stop cavalry, siege breaks forts, and Scouts see further and can take on barbarians.
 - **Computer players worth courting.** They expand, scout and trade more, start neutral toward both of you, and strike when you leave a city open.
 - **Tools for the two of you.** Lobby settings filled in for two rivals, the worth of each policy card when you hover over it, and a small test map to try the war rules in about ten turns.
 

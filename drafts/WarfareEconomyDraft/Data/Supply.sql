@@ -1,11 +1,11 @@
 -- Supply, the headline rule. Outside its own land, a human player's army needs supply from the Classical Era on.
 -- Cut off, a unit fights at -10 and gets no free healing. Supply comes from:
---   a Supply Wagon within 3 tiles,
+--   a Supply Column within 3 tiles,
 --   any boat within 2 tiles (embarked land units are not boats),
 --   a friendly land unit holding a Fort or Airstrip, for itself and for units next to it.
 -- A Tank or Modern Armor gives the units next to it half: -5, still without healing. It needs supply itself.
 -- Recon units, light cavalry, helicopters, aircraft, boats and embarked units never need supply. Computer players are
--- exempt, because they do not know how to use wagons. Friendly land is your own and, if the game's check covers it, that
+-- exempt, because they do not know how to use Supply Columns. Friendly land is your own and, if the game's check covers it, that
 -- of allies and city-states you are suzerain of.
 INSERT INTO Types (Type, Kind) VALUES
 ('UNIT_CIVVI_SUPPLY_WAGON', 'KIND_UNIT'),
@@ -14,9 +14,10 @@ INSERT INTO Types (Type, Kind) VALUES
 ('ABILITY_CIVVI_SUPPLY_BOAT', 'KIND_ABILITY'), ('ABILITY_CIVVI_SUPPLY_BASE', 'KIND_ABILITY'),
 ('ABILITY_CIVVI_SUPPLY_TANK', 'KIND_ABILITY'), ('ABILITY_CIVVI_FORWARD_BASE', 'KIND_ABILITY');
 
--- The Supply Wagon: a civilian like the Builder. It shares a tile with a combat unit, links with it, and can be captured
+-- The Supply Column: a civilian like the Builder. Its ids still say SUPPLY_WAGON, the name it had before.
+-- It shares a tile with a combat unit, links with it, and can be captured
 -- and used by the enemy. Its price rises with the game, so it stays about half a unit: near 65 in the Classical Era, 105 in
--- the Medieval, 160 in the Industrial and 230 in the Atomic. At a flat price, spare wagons would be nearly free later on
+-- the Medieval, 160 in the Industrial and 230 in the Atomic. At a flat price, spare Supply Columns would be nearly free later on
 -- and catching one would no longer matter.
 INSERT INTO Units (UnitType, Name, Description, BaseSightRange, BaseMoves, Domain, FormationClass, Cost,
   CostProgressionModel, CostProgressionParam1, CanCapture, PurchaseYield, Maintenance, PrereqTech, AdvisorType) VALUES
@@ -149,7 +150,7 @@ INSERT INTO ModifierStrings (ModifierId, Context, Text) VALUES
 ('CIVVI_SUPPLY_FULL_STRENGTH', 'Preview', 'LOC_CIVVI_SUPPLY_FULL_PREVIEW'),
 ('CIVVI_SUPPLY_HALF_STRENGTH', 'Preview', 'LOC_CIVVI_SUPPLY_HALF_PREVIEW');
 
--- With Combustion the wagon becomes a truck: 4 moves, so it keeps up with a modern army.
+-- With Combustion the Supply Column becomes a truck: 4 moves, so it keeps up with a modern army.
 INSERT INTO Requirements (RequirementId, RequirementType) VALUES ('CIVVI_SUPPLY_HAS_TRUCKS', 'REQUIREMENT_PLAYER_HAS_TECHNOLOGY');
 INSERT INTO RequirementArguments (RequirementId, Name, Value) VALUES ('CIVVI_SUPPLY_HAS_TRUCKS', 'TechnologyType', 'TECH_COMBUSTION');
 INSERT INTO RequirementSets (RequirementSetId, RequirementSetType) VALUES ('CIVVI_SUPPLY_TRUCK_AGE', 'REQUIREMENTSET_TEST_ALL');

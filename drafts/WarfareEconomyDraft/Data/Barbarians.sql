@@ -1,5 +1,5 @@
 -- 19. Weaker Barbarians: every civilization and city-state fights them at +5, and at +10 from the Classical Era. That matches
--- the -10 of an army without supply, so clearing a camp in neutral land needs no wagon. Scouts get another +5, and barbarians
+-- the -10 of an army without supply, so clearing a camp in neutral land needs no Supply Column. Scouts get another +5, and barbarians
 -- learn technologies later.
 
 -- +5 for all units, attacking or defending: the effect of the Discipline card, which still adds its own bonus on top.

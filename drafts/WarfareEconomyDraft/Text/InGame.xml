@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <GameData>
   <LocalizedText>
-    <Row Tag="LOC_UNIT_CIVVI_SUPPLY_WAGON_NAME" Language="en_US"><Text>Supply Wagon</Text></Row>
+    <Row Tag="LOC_UNIT_CIVVI_SUPPLY_WAGON_NAME" Language="en_US"><Text>Supply Column</Text></Row>
     <Row Tag="LOC_UNIT_CIVVI_SUPPLY_WAGON_DESCRIPTION" Language="en_US"><Text>Supplies your land units within 3 tiles. Outside your own land, an army without supply fights at -10 [ICON_STRENGTH] Combat Strength and cannot heal. A civilian unit: it cannot fight, and enemies can capture and use it, so guard it. 4 [ICON_MOVEMENT] Movement once you have Combustion.</Text></Row>
     <Row Tag="LOC_ABILITY_CIVVI_SUPPLY_WAGON_DESCRIPTION" Language="en_US"><Text>Supplies your land units within 3 tiles.</Text></Row>
     <Row Tag="LOC_ABILITY_CIVVI_CUT_OFF_NAME" Language="en_US"><Text>Far from Home</Text></Row>
-    <Row Tag="LOC_ABILITY_CIVVI_CUT_OFF_DESCRIPTION" Language="en_US"><Text>Outside your own land this unit needs supply. Without it: -10 [ICON_STRENGTH] Combat Strength and no free healing. Supply comes from a Supply Wagon within 3 tiles, a boat within 2 tiles, or a Fort or Airstrip that your land unit holds, on it or next to it.</Text></Row>
+    <Row Tag="LOC_ABILITY_CIVVI_CUT_OFF_DESCRIPTION" Language="en_US"><Text>Outside your own land this unit needs supply. Without it: -10 [ICON_STRENGTH] Combat Strength and no free healing. Supply comes from a Supply Column within 3 tiles, a boat within 2 tiles, or a Fort or Airstrip that your land unit holds, on it or next to it.</Text></Row>
     <Row Tag="LOC_CIVVI_SUPPLY_CUT_OFF_PREVIEW" Language="en_US"><Text>-10 [ICON_STRENGTH] Combat Strength: far from home.</Text></Row>
     <Row Tag="LOC_ABILITY_CIVVI_SUPPLIED_NAME" Language="en_US"><Text>Supplied</Text></Row>
-    <Row Tag="LOC_ABILITY_CIVVI_SUPPLIED_DESCRIPTION" Language="en_US"><Text>A wagon, a boat, or a held Fort or Airstrip supplies this unit. Being far from home costs it nothing. As the garrison of a restless captured city it loses 5 health a turn instead of 20.</Text></Row>
+    <Row Tag="LOC_ABILITY_CIVVI_SUPPLIED_DESCRIPTION" Language="en_US"><Text>A Supply Column, a boat, or a held Fort or Airstrip supplies this unit. Being far from home costs it nothing. As the garrison of a restless captured city it loses 5 health a turn instead of 20.</Text></Row>
     <Row Tag="LOC_CIVVI_SUPPLY_FULL_PREVIEW" Language="en_US"><Text>+10 [ICON_STRENGTH] Combat Strength: supplied.</Text></Row>
     <Row Tag="LOC_ABILITY_CIVVI_HALF_SUPPLIED_NAME" Language="en_US"><Text>Half Supplied</Text></Row>
     <Row Tag="LOC_ABILITY_CIVVI_HALF_SUPPLIED_DESCRIPTION" Language="en_US"><Text>A Tank or Modern Armor next to this unit shares its stores: -5 [ICON_STRENGTH] Combat Strength instead of -10 while cut off, still without free healing. Several tanks do not add up.</Text></Row>
