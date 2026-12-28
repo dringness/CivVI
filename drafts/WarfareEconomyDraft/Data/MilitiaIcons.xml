@@ -1,11 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The game's own population icon. The large portrait is the Warrior's, because the population icon only exists in small sizes. -->
+<!-- Map icon: the game's population icon. It has no size of 38, 50, 80 or 256, which the production list and the Civilopedia use, so those
+     sizes show the Warrior's club. One icon has one index for all sizes: 20 is the Warrior in the Units sheets, and with 9 icons
+     per row it is column 2, row 2 of the Stats sheets, where the population icon is (18 at their real 8 per row). -->
 <GameInfo>
+  <IconTextureAtlases>
+    <Row Name="ICON_ATLAS_CIVVI_MILITIA" IconSize="22" IconsPerRow="9" IconsPerColumn="8" Filename="Stats22"/>
+    <Row Name="ICON_ATLAS_CIVVI_MILITIA" IconSize="32" IconsPerRow="9" IconsPerColumn="8" Filename="Stats32"/>
+    <Row Name="ICON_ATLAS_CIVVI_MILITIA" IconSize="38" IconsPerRow="16" IconsPerColumn="8" Filename="Units38.dds"/>
+    <Row Name="ICON_ATLAS_CIVVI_MILITIA" IconSize="50" IconsPerRow="16" IconsPerColumn="8" Filename="Units50.dds"/>
+    <Row Name="ICON_ATLAS_CIVVI_MILITIA" IconSize="80" IconsPerRow="16" IconsPerColumn="8" Filename="Units80.dds"/>
+    <Row Name="ICON_ATLAS_CIVVI_MILITIA" IconSize="256" IconsPerRow="16" IconsPerColumn="8" Filename="Units256.dds"/>
+  </IconTextureAtlases>
+  <IconDefinitions>
+    <Row Name="ICON_UNIT_CIVVI_MILITIA" Atlas="ICON_ATLAS_CIVVI_MILITIA" Index="20"/>
+  </IconDefinitions>
   <IconAliases>
-    <Row Name="ICON_UNIT_CIVVI_MILITIA" OtherName="ICON_CITIZEN"/>
     <Row Name="ICON_UNIT_CIVVI_MILITIA_FOW" OtherName="ICON_CITIZEN"/>
     <Row Name="ICON_UNIT_CIVVI_MILITIA_WHITE" OtherName="ICON_CITIZEN"/>
     <Row Name="ICON_UNIT_CIVVI_MILITIA_BLACK" OtherName="ICON_CITIZEN"/>
-    <Row Name="ICON_UNIT_CIVVI_MILITIA_PORTRAIT" OtherName="ICON_UNIT_WARRIOR_PORTRAIT"/>
+    <!-- The unit panel's picture. The game asks for it by civilization, never by era, so it stays the same all game. -->
+    <!-- The Builder's: a worker with a sledgehammer, a citizen in any era. -->
+    <Row Name="ICON_UNIT_CIVVI_MILITIA_PORTRAIT" OtherName="ICON_UNIT_BUILDER_PORTRAIT"/>
+    <Row Name="ICON_ETHNICITY_ASIAN_UNIT_CIVVI_MILITIA_PORTRAIT" OtherName="ICON_ETHNICITY_ASIAN_UNIT_BUILDER_PORTRAIT"/>
+    <Row Name="ICON_ETHNICITY_MEDIT_UNIT_CIVVI_MILITIA_PORTRAIT" OtherName="ICON_ETHNICITY_MEDIT_UNIT_BUILDER_PORTRAIT"/>
+    <Row Name="ICON_ETHNICITY_SOUTHAM_UNIT_CIVVI_MILITIA_PORTRAIT" OtherName="ICON_ETHNICITY_SOUTHAM_UNIT_BUILDER_PORTRAIT"/>
+    <Row Name="ICON_ETHNICITY_AFRICAN_UNIT_CIVVI_MILITIA_PORTRAIT" OtherName="ICON_ETHNICITY_AFRICAN_UNIT_BUILDER_PORTRAIT"/>
   </IconAliases>
 </GameInfo>

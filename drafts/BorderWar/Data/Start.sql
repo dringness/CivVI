@@ -26,7 +26,7 @@ INSERT INTO MajorStartingUnits (Unit, Era, Quantity, NotStartTile)
 SELECT s.Unit, s.Era, s.Quantity, 1 - s.OnStartTile FROM CivviStart s JOIN Units u ON u.UnitType = s.Unit;
 DROP TABLE CivviStart;
 
--- Gold to buy what is missing: a ship for the lake beside the capital, a second Trader, another wagon.
+-- Gold to buy what is missing: a ship for the lake beside the capital, a second Trader, another Supply Column.
 -- Ships are bought, because we don't know where the game puts a starting unit that needs water.
 -- Larger cities and more tiles, so the capital can build and its borders cover the ready-made farms and mines.
 UPDATE StartEras SET Gold = 2000, Tiles = 8, StartingPopulationCapital = 7, StartingPopulationOtherCities = 5,

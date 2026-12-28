@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<!-- New units that borrow the game's own models by name: Horseman for the Commander, Trader for the Supply Wagon, the infantry of each era for the Militia. A name that ends in an era is the look from that era on, the way the game does it for its Builder and Trader. No art files. -->
+<!-- New units that borrow the game's own models by name: Horseman for the Commander, Trader for the Supply Column, the infantry of each era for the Militia. A name that ends in an era is the look from that era on, the way the game does it for its Builder and Trader. No art files. -->
 <AssetObjects..ArtDefSet>
 	<m_Version>
 		<major>4</major>

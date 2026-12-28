@@ -1,10 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Map icon: the War-Cart's cart with a flag. Picture in the unit panel: the Trader's loaded camel, because the War-Cart's shows a
+     soldier and this unit cannot fight. -->
 <GameInfo>
   <IconAliases>
     <Row Name="ICON_UNIT_CIVVI_SUPPLY_WAGON" OtherName="ICON_UNIT_SUMERIAN_WAR_CART"/>
     <Row Name="ICON_UNIT_CIVVI_SUPPLY_WAGON_FOW" OtherName="ICON_UNIT_SUMERIAN_WAR_CART_FOW"/>
     <Row Name="ICON_UNIT_CIVVI_SUPPLY_WAGON_WHITE" OtherName="ICON_UNIT_SUMERIAN_WAR_CART_WHITE"/>
     <Row Name="ICON_UNIT_CIVVI_SUPPLY_WAGON_BLACK" OtherName="ICON_UNIT_SUMERIAN_WAR_CART_BLACK"/>
-    <Row Name="ICON_UNIT_CIVVI_SUPPLY_WAGON_PORTRAIT" OtherName="ICON_UNIT_SUMERIAN_WAR_CART_PORTRAIT"/>
+    <!-- The unit panel's picture. The game asks for it by civilization, never by era, so it stays the same all game. -->
+    <Row Name="ICON_UNIT_CIVVI_SUPPLY_WAGON_PORTRAIT" OtherName="ICON_UNIT_TRADER_PORTRAIT"/>
+    <Row Name="ICON_ETHNICITY_ASIAN_UNIT_CIVVI_SUPPLY_WAGON_PORTRAIT" OtherName="ICON_ETHNICITY_ASIAN_UNIT_TRADER_PORTRAIT"/>
+    <Row Name="ICON_ETHNICITY_MEDIT_UNIT_CIVVI_SUPPLY_WAGON_PORTRAIT" OtherName="ICON_ETHNICITY_MEDIT_UNIT_TRADER_PORTRAIT"/>
+    <Row Name="ICON_ETHNICITY_SOUTHAM_UNIT_CIVVI_SUPPLY_WAGON_PORTRAIT" OtherName="ICON_ETHNICITY_SOUTHAM_UNIT_TRADER_PORTRAIT"/>
+    <Row Name="ICON_ETHNICITY_AFRICAN_UNIT_CIVVI_SUPPLY_WAGON_PORTRAIT" OtherName="ICON_ETHNICITY_AFRICAN_UNIT_TRADER_PORTRAIT"/>
   </IconAliases>
 </GameInfo>

@@ -7,7 +7,7 @@ WHERE UnitType='UNIT_MEDIC';
 UPDATE UnitUpgrades SET UpgradeUnit='UNIT_SUPPLY_CONVOY'
 WHERE UpgradeUnit='UNIT_MEDIC' AND Unit IN ('UNIT_BATTERING_RAM', 'UNIT_SIEGE_TOWER');
 -- Healing: 10 a turn on the medic's tile and next to it, 20 from Military Science, which is the normal amount.
--- Two medics do not add up. Supply Convoys share these numbers.
+-- Two medics do not add up. The Field Hospital (UNIT_SUPPLY_CONVOY, renamed in Text/Medics.xml) shares these numbers.
 INSERT INTO Requirements (RequirementId, RequirementType) VALUES
 ('CIVVI_REQUIRES_MODERN_MEDICINE', 'REQUIREMENT_PLAYER_HAS_TECHNOLOGY');
 INSERT INTO RequirementArguments (RequirementId, Name, Value) VALUES

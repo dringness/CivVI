@@ -8,14 +8,14 @@ All four are new units meant for two people trying to outthink each other.
 
 Light infantry that the enemy can't see until they are right next to it.
 
-- **Job:** hide in woods or a mountain pass, let the army march by, then kill the Supply Wagon behind it.
+- **Job:** hide in woods or a mountain pass, let the army march by, then kill the Supply Column behind it.
 - **Strengths:** invisible from a distance, and never needs supply.
 - **Weaknesses:** loses a straight fight, can't take cities, and is slow, so it has to be in place early.
-- **Counter:** walk a Scout ahead of your army and guard your wagons.
+- **Counter:** walk a Scout ahead of your army and guard your columns.
 
 **Why it fits:** Horsemen are the fast raid you see coming. This is the slow trap you don't. If any forest might hide something, scouting and escorts matter all game.
 
-**What could go wrong:** if wagons already die too easily, this makes it worse.
+**What could go wrong:** if columns already die too easily, this makes it worse.
 
 **Unchecked: whether the hiding works on a new unit.** The game's data gives Scouts a late promotion, Camouflage, that hides them through the effect `MODIFIER_PLAYER_UNIT_ADJUST_HIDDEN_VISIBILITY`. The same effect on an ability of a new unit might work without a script. Nobody has tried it here. If it is ever picked up, test that first, along with how close an enemy must be to see it, whether the rival's screen really hides it online, and whether computer players can deal with it.
 
@@ -43,13 +43,13 @@ A safe, rich city builds it. You walk it to a frontier city and spend it there t
 
 **Unchecked:** nobody has looked at the game's data for this.
 
-## The Decoy Wagon: bluffing
+## The Decoy Column: bluffing
 
-It looks exactly like a Supply Wagon to your rival, costs very little and supplies nobody.
+It looks exactly like a Supply Column to your rival, costs very little and supplies nobody.
 
 - **Job:** fake an invasion in the north while the real one comes from the south, or bait their Horsemen into your Spearmen.
-- **Counter:** scouting. A wagon with no army around it is suspicious.
+- **Counter:** scouting. A column with no army around it is suspicious.
 
-**Why it fits:** hunting wagons is a main plan in this mod, so a false one makes the hunter think twice. It looks like the simplest of the four to make.
+**Why it fits:** hunting columns is a main plan in this mod, so a false one makes the hunter think twice. It looks like the simplest of the four to make.
 
 **Unchecked:** nobody has looked at the game's data for this, including whether the rival can tell the two apart by name, icon or ability text.
