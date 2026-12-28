@@ -1,6 +1,6 @@
 # Warfare and Economy, draft mod
 
-Untested draft. Nobody has loaded it in the game. The players still have to choose whether to keep Airlift, Radar, Early Corps and Armies, Commerce Raiding and Pontoon Bridges. They asked for the rest. Keep it out of `mods/`, because the installer copies everything there.
+Untested draft. Nobody has loaded it in the game. The players still have to choose whether to keep Airlift, Radar, Early Corps and Armies, Commerce Raiding and Pontoon Bridges. They asked for the rest. Keep it out of `mods/` until it passes the levels in [docs/testing.md](../../docs/testing.md).
 
 Each mechanic has its own on/off option in game setup. All are on by default except Field Siege Works and Medics Share Damage. To remove one for good, delete its `UpdateDatabase` block, its `File` line and its files, then its row in `Config/Options.sql`.
 

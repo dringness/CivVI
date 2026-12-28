@@ -11,6 +11,12 @@ A mod package for two people playing Civilization VI together online, on Steam f
 | Better Balanced Game 7.5.1 | Rebalances civs, units, wonders and policies | Installed for you |
 | Better Balanced Maps 1.40.1 | Fair starting positions and more map types | Installed for you |
 | Better Report Screen 7.0 | Clearer reports, with a Policies tab that shows what each policy card is worth | Installed for you |
+| Warfare and Economy | Our new rules: food for armies, medics, forts, a Commander, war caravans and clearer unit roles | Ours, installed for you |
+| Rivals 1v1 Map | A new world every game, built for a war between two players | Ours, installed for you |
+| Sharper AI | Computer players that expand, scout, trade and strike better | Ours, installed for you |
+| Two Player Preset | Fills in the right game settings for two rivals | Ours, installed for you |
+| Policy Card Values | Shows what a policy card is worth when you hover over it | Ours, installed for you |
+| Border War | A small test map for trying the new rules. It changes nothing unless you pick it | Ours, installed for you |
 
 You both need Rise and Fall and Gathering Storm.
 
@@ -35,15 +41,15 @@ It ends with a match code such as `1A2B-3C4D`.
 
 The match code does not cover which mods are switched on, or the version of the game itself.
 
-## Try our new rules
+## Play with our new rules
 
-Our own map and warfare rules are drafts, so the install line leaves them out. To install them too, both players run:
+**Our own mods have passed checks outside the game, and nobody has loaded them in the game yet.** Start with the [play test guide](docs/play-test.md). It says which mods and options to turn on and what to look for. The [cheat sheet](docs/cheat-sheet.md) explains the rules on one page.
+
+If one of our mods breaks a game, this line takes all of ours out and keeps the other three. Both players run it. The normal install line puts ours back.
 
 ```
-curl -fsSL https://raw.githubusercontent.com/dringness/CivVI/main/install.sh | bash -s -- playtest
+curl -fsSL https://raw.githubusercontent.com/dringness/CivVI/main/install.sh | bash -s -- base
 ```
-
-The normal install line takes them out again. The [play test guide](docs/play-test.md) shows which options to turn on and what to look for. The [cheat sheet](docs/cheat-sheet.md) explains the rules on one page.
 
 ### See the rules
 
@@ -87,8 +93,8 @@ Start with [CONTRIBUTING.md](CONTRIBUTING.md). Coding agents should read [AGENTS
 
 - `mods.list` names the mods downloaded from their authors, each fixed to one commit and one fingerprint. The installer refuses anything that does not match.
 - `workshop.list` names Steam Workshop mods that players must subscribe to. It is empty, because everything now comes from the authors' GitHub repositories.
-- `mods/` is for our own mods, one folder each. It does not exist until we have one.
-- `drafts/` holds our untested mods. Only the installer's `playtest` mode installs them.
+- `mods/` is for our own mods that have passed testing, one folder each. It does not exist until we have one.
+- `drafts/` holds our own mods that haven't passed testing in the game. The installer installs them too, unless it is run with `base`.
 - Raise `VERSION` with every change. Run `tests/run.sh --real` before publishing.
 - To move a mod to a new version, change its commit in `mods.list` and run the install. It stops because the fingerprint is out of date. Compute the new one from a folder holding only the unpacked mod, named as in `mods.list`. Do this on a Mac, because Linux can give a different fingerprint for a mod with accented file names, and the installer would then refuse that mod:
 

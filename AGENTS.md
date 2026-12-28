@@ -27,7 +27,7 @@ Everything you need is in this repository and the public pages it links to. If s
 - **Never put random or machine-dependent values into gameplay.** See "Avoiding desyncs" in `docs/modding-reference.md`.
 - **Build toward ONE package.** The end goal is a single package that acts as one switch: on or off. The separate mods and options exist for play testing. Merge them only once they are proven in the game, and not before the players ask.
 - **Add no scripts for now.** The players want mechanics that work through the game's data alone. Ask them before writing any Lua that changes gameplay.
-- **Keep installation simple.** Everything should come through the installer, without the Steam Workshop. Don't add a step for the player, or a dependency they must install, without raising it first.
+- **Keep installation simple.** One line installs the whole package, our own mods included. Everything should come through the installer, without the Steam Workshop. Don't add a step for the player, or a dependency they must install, without raising it first.
 - **Don't damage a player's setup.** Tools must not delete or overwrite mods, saves or settings that this package did not create.
 
 ## Files
@@ -38,7 +38,7 @@ Everything you need is in this repository and the public pages it links to. If s
 | `install.sh` | The installer, for Steam on Mac only. It must work with the bash 3.2 that macOS includes |
 | `mods.list` | Mods downloaded from their authors, each pinned to a commit and a fingerprint |
 | `workshop.list` | Mods that players must subscribe to on Steam. Empty, and it should stay that way if possible |
-| `mods/` | Our own mods, one folder each. It does not exist until we have one |
+| `mods/` | Our own mods that have passed testing, one folder each. It does not exist until we have one |
 | `VERSION` | The package version |
 | `tests/run.sh` | Installer tests, which use throwaway folders only |
 | `tests/check_mods.py` | Checks our own mods without the game |
@@ -49,10 +49,10 @@ Everything you need is in this repository and the public pages it links to. If s
 | `docs/mods.md` | The chosen mods: versions, licenses, game settings, known problems and future additions |
 | `licenses/` | Copies of the license and notice files of the mods the installer downloads, and of the guide's typeface |
 | `docs/modding-reference.md` | How Civ VI mods work, where files live, how to avoid desyncs |
-| `drafts/` | Our own mods that aren't ready for players. Only the installer's `playtest` mode installs them |
+| `drafts/` | Our own mods that haven't passed testing in the game. The installer gives them to players, so every change here reaches players once it is on `main` |
 | `docs/plans/` | Designs for our own mods. A plan is a proposal until `docs/status.md` says otherwise |
 | `docs/testing.md` | How to test a mod, alone and online |
-| `docs/play-test.md` | For the players: how to add the drafts, and which options to use in the first games |
+| `docs/play-test.md` | For the players: which mods and options to use in the first games |
 | `docs/border-war-map.png` | Picture of the play test scenario's map, used by its README and the guide |
 | `docs/cheat-sheet.md` | For the players: the new rules on one page. Update it whenever a rule or number changes |
 | `docs/game-guide.html` | For the players: the same rules as one interactive page. Update it together with the cheat sheet |
