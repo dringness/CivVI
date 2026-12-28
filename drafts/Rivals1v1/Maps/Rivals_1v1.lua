@@ -19,7 +19,7 @@ include "MapEnums"
 include "MapUtilities"
 
 local LAYOUT_RANDOM, LAYOUT_EAST_WEST, LAYOUT_DIAGONAL, LAYOUT_NORTH_SOUTH = 0, 1, 2, 3
-local MAX_ATTEMPTS, STRICT_ATTEMPTS = 80, 60 -- strict ones stop at the first problem, which is quick
+local MAX_ATTEMPTS = 250 -- all but the last 15 stop at the first problem, which is quick
 
 local W, H, N          -- grid size
 local P                -- the plan being built (plain data, no engine calls)
@@ -290,10 +290,10 @@ local function PlanSkeleton(layout, numAI)
 	-- The waterways: base distance, bends, and the swing around the computer player.
 	P.course = {}
 	for _, k in ipairs({ -1, 1 }) do
-		local base = (7.4 + Rand(1001) / 1000 * (flat and 0.9 or 2.4)) * scale
+		local base = (7.4 + Rand(1001) / 1000 * (flat and 0.9 or 2.4) + (tall and 1.9 or 1.5)) * scale
 		local knots = {}
 		for n = 0, 20 do knots[n] = Jitter(1.5 * scale) end
-		local swing = (k == P.lobe) and (6.2 + Rand(1501) / 1000) * scale or 0
+		local swing = (k == P.lobe) and ((flat and 5.0 or 6.0) + Rand(1501) / 1000) * scale or 0
 		local reach = (10 + Rand(3001) / 1000) * scale
 		P.course[k] = {
 			width = Clamp(scale, 0.8, 1.15) * (1.45 + Rand(601) / 1000),
@@ -321,7 +321,7 @@ local function PlanSkeleton(layout, numAI)
 		return n
 	end
 	local sa, sb, bestGap = Jitter(side), 0, 999
-	for _ = 1, 8 do -- of eight places for the second start, the one as far from the water as the first
+	for _ = 1, 24 do -- of these places for the second start, the one as far from the water as the first
 		local s = Jitter(side)
 		local off = math.abs(ToWater(-gap / 2, sa) - ToWater(gap / 2, s)) * 3
 			+ math.abs(WaterNear(AtTS(-gap / 2, sa, 5)) - WaterNear(AtTS(gap / 2, s, 5)))
@@ -333,7 +333,7 @@ local function PlanSkeleton(layout, numAI)
 	P.majors = { a, b }
 	P.landAI = nil
 	if numAI > 0 then
-		local spot = AtTS(0, P.lobe * (8.2 + Jitter(0.8)) * scale, 5)
+		local spot = AtTS(0, P.lobe * (9.0 + Jitter(0.6)) * scale, 5)
 		local best, bestScore
 		for _, i in ipairs(Ring(spot, 0, 4)) do
 			local x, y = XY(i)
@@ -375,13 +375,16 @@ local function PlanNarrows()
 	if not P.waterways then return end
 	for _, k in ipairs({ -1, 1 }) do
 		for _, sign in ipairs({ -1, 1 }) do
-			for n = 1, 2 do
+			local made = {}
+			for try = 1, 6 do -- two spots, with three chances each
+				local n = (try - 1) % 2 + 1
 				local t = sign * P.gap / 2 * (n == 1 and 0.72 + Rand(301) / 1000 or 1.45 + Rand(301) / 1000)
 				local c = AtTS(t, P.course[k].at(t), 0)
 				local x, y = XY(c)
 				local clear = x >= 6 and x <= W - 7 and y >= 5 and y <= H - 6 and not NearMajor(c, 6)
 				for _, q in ipairs(P.bridges) do if Distance(c, q) < 7 then clear = false end end
-				if clear then
+				if clear and not made[n] then
+					made[n] = true
 					-- The hex direction closest to the way the channel runs here.
 					local m = (P.course[k].at(t + 1) - P.course[k].at(t - 1)) / 2
 					local dx, dy = P.ax - m * P.ay, P.ay + m * P.ax
@@ -405,13 +408,17 @@ local function PlanNarrows()
 	end
 end
 
--- Rivers two or three tiles wide, with lakes along them. Those in the middle end in a lake, so
--- they squeeze the land front into passes and never cut it. Those beyond the waterways reach the
--- ocean. Each human gets the same number, in different places.
+-- Smaller rivers that ships can sail. The shared landmass has four thin ones that end in a tiny
+-- lake. They run lengthwise, along the line between the humans, so armies march beside them:
+-- each human has one that leaves the waterway and runs towards the front, and one that comes in
+-- from the end of the landmass behind the capital. Where that end is too close, the second one
+-- leaves the other waterway instead, and runs towards the computer player.
+-- Beyond the waterways, wider ones run to the ocean.
 local function PlanStreams()
-	P.stream, P.lakes = {}, 0
+	P.stream, P.lakes, P.inlets, P.inlet = {}, 0, {}, {}
 	if not P.waterways then return end
-	local rough, wide = NewNoise(4), NewNoise(3)
+	local rough, wide, bend = NewNoise(4), NewNoise(3), NewNoise(2.5)
+	local winding = P.layout == LAYOUT_NORTH_SOUTH and 8 or 14
 	local function Water(i)
 		if i and not P.bank[i] and not NearMajor(i, 3) and not P.channel[i] then P.channel[i] = 9; P.stream[i] = true end
 	end
@@ -446,22 +453,73 @@ local function PlanStreams()
 		end
 		Lake(path[1 + math.floor((#path - 1) * share + 0.5)], 2)
 	end
-	-- Between the waterways: an inlet at the front, sometimes another behind each capital.
-	local front, rear = Rand(4) > 0, Rand(3) > 0
-	if not front and not rear then front = true end
-	for _, sign in ipairs({ -1, 1 }) do
-		if front then
-			local t = sign * P.gap / 2 * (0.52 + Rand(251) / 1000)
-			local from = P.course[-P.lobe].at(t)
-			River(AtTS(t, from, 1), AtTS(t + Jitter(1), from * (0.50 + Rand(251) / 1000), 4), 1)
+	-- One tile wide, with a short stretch of two where ships can pass each other.
+	local function Inland(from, to, owner, pair, coast, bank)
+		-- A river from a waterway stays on the shared landmass and never cuts into the far shore.
+		local function Beyond(v)
+			if not bank then return 0 end
+			local t, s = ToTS(v)
+			return (s - P.course[bank].at(t)) * bank > 1 and 80 or 0
 		end
-		if rear then
-			local t = sign * P.gap / 2 * (1.45 + Rand(301) / 1000)
-			local from = P.course[(Rand(2) == 0) and -1 or 1].at(t)
-			local a, b = AtTS(t, from, 1), AtTS(t + Jitter(2), from * (0.25 + Rand(301) / 1000), 4)
-			if Distance(a, b) > 2 then River(a, b, 1) end
+		local reach = Distance(from, to) + 3
+		local path = FindPath(from, function(u)
+			local out = {}
+			for d = 1, 6 do
+				local v = Neighbour(u, d)
+				if v and Distance(v, to) <= reach and Distance(v, from) <= reach then out[#out + 1] = { v, Cost(v) + bend(v) * winding + Beyond(v) } end
+			end
+			return out
+		end, function(u) return u == to end)
+		if not path or W < 70 then return end -- maps below Small have no room for these
+		local river = { owner = owner, pair = pair, tiles = {}, path = {}, lake = to, length = 0 }
+		local function Dig(i)
+			if i and not P.channel[i] then
+				Water(i)
+				if coast and math.abs(ToTS(i)) > coast then Water(i); return false end -- the open sea, or close to it
+				if P.channel[i] then river.tiles[#river.tiles + 1] = i; P.inlet[i] = #P.inlets + 1; return true end
+			end
+			return false
 		end
+		for _, i in ipairs(path) do if Dig(i) then river.path[#river.path + 1] = i end end
+		local broad = #river.path - 3 - Rand(2)
+		local side = 1 + Rand(6)
+		for n = broad, broad + 1 do if river.path[n] then Dig(Neighbour(river.path[n], side)) end end
+		P.lakes = P.lakes + 1
+		local turn = Rand(6)
+		for d = 1, 2 do Dig(Neighbour(to, (turn + d) % 6 + 1)) end
+		P.inlets[#P.inlets + 1] = river
 	end
+	local size, runs = 9 + Rand(3), 10 + Rand(2) - (P.layout == LAYOUT_NORTH_SOUTH and 2 or 0)
+	local lean = (Rand(2) == 0) and -1 or 1
+	local ends, back = {}, 99 -- back: how far behind the capital the rivers can start
+	for k, sign in ipairs({ -1, 1 }) do
+		local ht, hs = ToTS(P.humans[k])
+		local s, edge = hs + lean * (1 + Rand(3)), 0
+		for n = 1, 60 do
+			local x, y = XY(AtTS(sign * n, s, 0))
+			if x <= 2 or y <= 2 or x >= W - 4 or y >= H - 3 then edge = n; break end
+		end
+		ends[k] = { s = s, edge = edge, home = math.abs(ht) }
+		back = math.min(back, edge - 2.5 - math.abs(ht))
+	end
+	size = math.min(size, back - 4.5)
+	-- From a waterway, slanting towards the front.
+	local function FromWaterway(bank, k, sign, start, depth, pair, runs)
+		local t = sign * P.gap / 2 * start
+		local ahead = t - sign * runs
+		local inner = P.course[bank].at(ahead) - bank * (P.course[bank].width + depth)
+		-- Where the waterway swings out around the computer player, the river simply runs straight on.
+		if bank == P.lobe then inner = P.course[bank].at(t) - bank * (P.course[bank].width + 1.6) end
+		Inland(AtTS(t, P.course[bank].at(t), 1), AtTS(ahead, inner, 4), k, pair, nil, bank)
+	end
+	local one, two = (P.layout == LAYOUT_NORTH_SOUTH and 1.05 or 1.17) + Rand(101) / 1000, 0.90 + Rand(81) / 1000
+	for k, sign in ipairs({ -1, 1 }) do
+		if size >= 5 then
+			local e = ends[k]
+			Inland(AtTS(sign * e.edge, e.s, 0), AtTS(sign * (e.home + back - size), e.s + Jitter(1), 3), k, 1, e.home + back)
+		else FromWaterway(P.lobe, k, sign, two, 3.4, 1, runs - 3) end
+	end
+	for k, sign in ipairs({ -1, 1 }) do FromWaterway(-P.lobe, k, sign, one, 3.6, 2, runs) end
 	-- Beyond them.
 	for _, k in ipairs({ -1, 1 }) do
 		local spots = {}
@@ -481,6 +539,37 @@ local function PlanStreams()
 			if Distance(from, to) >= 5 then River(from, to, 0.35 + Rand(301) / 1000) end
 		end
 	end
+end
+
+-- True if ships can sail from a waterway into the lake at the end of every inland river.
+local function RiversOpen()
+	if not P.waterways then return true end
+	if #P.inlets ~= (W < 70 and 0 or 4) then return false end
+	for _, river in ipairs(P.inlets) do
+		-- The part with land on both sides is what counts as its length.
+		river.length = 0
+		for _, i in ipairs(river.path) do
+			local dry = 0
+			for d = 1, 6 do local v = Neighbour(i, d); if v and P.land[v] then dry = dry + 1 end end
+			if dry >= 3 then river.length = river.length + 1 end
+		end
+		if river.length < 3 then return false end
+		local seen, queue, head, open = { [river.lake] = true }, { river.lake }, 1, false
+		if P.land[river.lake] or not P.channel[river.lake] then return false end
+		while head <= #queue and not open do
+			local u = queue[head]; head = head + 1
+			for d = 1, 6 do
+				local v = Neighbour(u, d)
+				if v and not P.land[v] and not seen[v] then
+					local x, y = XY(v)
+					if (P.channel[v] and P.channel[v] ~= 9) or x <= 1 or y <= 1 or x >= W - 3 or y >= H - 2 then open = true end
+					seen[v] = true; queue[#queue + 1] = v
+				end
+			end
+		end
+		if not open then return false end
+	end
+	return true
 end
 
 -- True if ships can sail each waterway from one edge of the map to the other.
@@ -532,6 +621,10 @@ local function PlanLand()
 			local d = Distance(i, m)
 			if d <= 5 then s = s + (6 - d) * 0.35 end
 		end
+		if P.waterways and P.near[i] <= 6 then s = s + 0.6 end
+		if P.waterways and P.zone[i] == 0 then -- dry banks, so that the inland rivers stay narrow
+			for d = 1, 6 do local v = Neighbour(i, d); if v and P.inlet[v] then s = s + 1.5; break end end
+		end
 		return s
 	end
 	local shared = math.floor(math.min(#pool[1], #pool[2]) * (P.waterways and 0.93 or 0.80))
@@ -551,9 +644,9 @@ end
 ------------------------------------------------------------------------------
 -- Plan step 3: the combat centre. A mountain range crosses the front from the
 -- shore to the computer player's land, with three different ways through:
---   open    four or five tiles of flat, dry ground
+--   open    six or seven tiles of flat, dry ground (five where the land is narrow)
 --   narrow  one tile, with hills and woods on both sides to defend
---   shore   two or three tiles beside the waterway, in reach of ships
+--   shore   three or four tiles beside the waterway, in reach of ships
 -- The open one lies well away from the computer player and has nothing worth
 -- settling for, so that its borders are unlikely to close it.
 ------------------------------------------------------------------------------
@@ -592,8 +685,8 @@ local function PlanFront()
 	for _, i in ipairs(path) do
 		if not P.channel[i] then chain[#chain + 1] = i elseif #chain > 0 and P.channel[i] ~= P.lobe then return false end
 	end
-	local open = (#chain >= 15) and 5 or 4
-	local shore = (#chain >= 14) and 3 or 2
+	local open = Clamp(#chain - 9, 5, 7)
+	local shore = (#chain >= 17) and 4 or 3
 	local rock = #chain - open - shore - 1
 	if rock < 5 then return false end
 	-- Three stretches of mountain between and beside the ways through.
@@ -606,6 +699,7 @@ local function PlanFront()
 		-- open lies nearer the shore
 	else order[3], order[5] = order[5], order[3] end
 	P.passes = { open = {}, narrow = {}, shore = {} }
+	P.outcrop = {}
 	local n = 0
 	for _, part in ipairs(order) do
 		for _ = 1, part[2] do
@@ -675,11 +769,11 @@ local function PlanFront()
 		end
 		local at = spots[1] and spots[1 + Rand(#spots)]
 		if at then
-			P.wall[at] = true
+			P.wall[at] = true; P.outcrop[at] = true
 			local turn = Rand(3)
 			for _, d in ipairs({ 1 + turn, 4 + turn }) do
 				local v = Neighbour(at, d)
-				if v and P.land[v] and not P.quiet[v] and not P.passOf[v] and not NearMajor(v, 4) then P.wall[v] = true end
+				if v and P.land[v] and not P.quiet[v] and not P.passOf[v] and not NearMajor(v, 4) then P.wall[v] = true; P.outcrop[v] = true end
 			end
 		end
 	end
@@ -693,7 +787,8 @@ end
 -- Plan step 4: lanes. An open land route between the humans through every pass,
 -- and one from each of them to the computer player on their landmass.
 ------------------------------------------------------------------------------
-local function CarveLane(from, goal, weight)
+-- Reach: how far the lane stretches to each side of its path. Mountains and lakes stay out of it.
+local function CarveLane(from, goal, weight, reach)
 	local path = FindPath(from, function(u)
 		local out = {}
 		for d = 1, 6 do
@@ -715,7 +810,15 @@ local function CarveLane(from, goal, weight)
 	for _, i in ipairs(path) do
 		for d = 1, 6 do
 			local v = Neighbour(i, d)
-			if v and P.land[v] then P.lane[v] = true end
+			if v and reach == 2 and P.outcrop and P.outcrop[v] then P.wall[v] = nil end
+			if v and not P.channel[v] and not P.wall[v] then
+				local x, y = XY(v)
+				if P.waterways and P.zone[v] == 0 and x >= 3 and x <= W - 5 and y >= 3 and y <= H - 4 then P.land[v] = true end
+				if P.land[v] then P.lane[v] = true end
+			end
+		end
+		if reach == 2 then
+			for _, v in ipairs(Ring(i, 2, 2)) do if P.land[v] and not P.wall[v] then P.lane[v] = true end end
 		end
 	end
 end
@@ -729,8 +832,9 @@ local function PlanLanes()
 			local middle = list[math.floor((#list + 1) / 2)]
 			-- Other passes cost extra, so each lane really uses its own.
 			for i = 0, N - 1 do if P.passOf[i] and P.passOf[i] ~= name then weight[i] = weight[i] + 200 end end
-			CarveLane(P.humans[1], middle, weight)
-			CarveLane(P.humans[2], middle, weight)
+			local reach = name ~= "narrow" and 2 or 1 -- two broad approaches and a tight one
+			CarveLane(P.humans[1], middle, weight, reach)
+			CarveLane(P.humans[2], middle, weight, reach)
 			for i = 0, N - 1 do if P.passOf[i] and P.passOf[i] ~= name then weight[i] = weight[i] - 200 end end
 		end
 	else
@@ -768,8 +872,29 @@ local function PlanRelief()
 	local landIn, openIn = { 0, 0, 0, 0 }, { {}, {}, {}, {} }
 	for _, i in ipairs(land) do landIn[P.group[i]] = landIn[P.group[i]] + 1 end
 	for _, i in ipairs(open) do local g = openIn[P.group[i]]; g[#g + 1] = i end
+	-- Within six plots of the capitals the walkable land is evened out as well: the side with
+	-- less water nearby gets a few more mountains there.
+	local homeLand, homeOpen = { 0, 0 }, { {}, {} }
+	for k = 1, 2 do
+		for _, i in ipairs(Ring(P.humans[k], 1, 6)) do
+			if P.land[i] and not P.wall[i] then homeLand[k] = homeLand[k] + 1 end
+			if P.land[i] and P.group[i] == k and not P.lane[i] and not P.wall[i] and not P.quiet[i] and Distance(i, P.humans[k]) >= 4 then
+				table.insert(homeOpen[k], i)
+			end
+		end
+	end
+	local least = math.min(homeLand[1], homeLand[2]) - 4
 	for k = 1, 4 do
-		for _, i in ipairs(TopPlots(openIn[k], Ridge, math.floor(landIn[k] * 0.125))) do P.relief[i] = 2 end
+		local count = math.floor(landIn[k] * 0.125)
+		local far = openIn[k]
+		if k <= 2 and P.waterways then
+			far = {}
+			for _, i in ipairs(openIn[k]) do if P.near[i] > 6 then far[#far + 1] = i end end
+			local near = Clamp(homeLand[k] - least, 0, math.min(count, 16))
+			for _, i in ipairs(TopPlots(homeOpen[k], Ridge, near)) do P.relief[i] = 2 end
+			count = count - near
+		end
+		for _, i in ipairs(TopPlots(far, Ridge, count)) do P.relief[i] = 2 end
 	end
 	local solid = {}
 	for _, i in ipairs(open) do
@@ -1307,6 +1432,30 @@ local function PassesWork()
 	return true
 end
 
+-- True if at least "limit" units can march abreast from each capital to a pass.
+local function RoomTo(name, limit)
+	for _, a in ipairs(P.humans) do
+		local used = {}
+		for _ = 1, limit do
+			local path = FindPath(a, function(u)
+				local out = {}
+				for d = 1, 6 do
+					local v = Neighbour(u, d)
+					if v and IsPassable(v) and not used[v] and (P.passOf[v] == nil or P.passOf[v] == name)
+						and not (P.landAI and Distance(v, P.landAI) <= 3) then
+						out[#out + 1] = { v, 1 }
+					end
+				end
+				return out
+			end, function(u) return P.passOf[u] == name end)
+			if not path then return false end
+			for _, i in ipairs(path) do if Distance(i, a) > 3 then used[i] = true end end
+		end
+	end
+	return true
+end
+
+local DETOUR = 6 -- the most a pass may add to the march between the humans
 local LIMITS = {
 	{ "land within 6 tiles", 6 },          -- of 126
 	{ "land closer by foot", 5, true },    -- percent
@@ -1322,6 +1471,10 @@ local LIMITS = {
 	{ "nearest water for ships", 2 },
 	{ "bridge spot", 3 },
 	{ "river plots at home", 8 },
+	{ "walk to the first inland river", 3 },
+	{ "walk to the second inland river", 3 },
+	{ "length of the first inland river", 3 },
+	{ "length of the second inland river", 4 },
 }
 
 -- early: before rivers and climate are planned, so only the land counts.
@@ -1365,9 +1518,30 @@ local function MeasureFairness(early)
 				for _, q in ipairs(P.passes[name]) do way[n] = math.min(way[n], my[q] or 999) end
 			end
 		end
-		m[k] = { near, mine, good, #sites, P.landAI and my[P.landAI] or 0, front, hills, way[1], way[2], way[3], big, ships, bridge, river }
+		local inlet, length = { 0, 0 }, { 0, 0 }
+		if P.inlets then
+			for _, q in ipairs(P.inlets) do
+				if q.owner == k then
+					local close = 999
+					for _, i in ipairs(q.tiles) do
+						for d = 1, 6 do local v = Neighbour(i, d); if v and my[v] then close = math.min(close, my[v]) end end
+					end
+					inlet[q.pair], length[q.pair] = close, q.length
+				end
+			end
+		end
+		m[k] = { near, mine, good, #sites, P.landAI and my[P.landAI] or 0, front, hills, way[1], way[2], way[3], big, ships, bridge, river, inlet[1], inlet[2], length[1], length[2] }
 	end
 	local penalty = 0
+	-- Marching through any pass stays close to the direct route.
+	if P.passes then
+		local direct = walk[1][P.humans[2]] or 999
+		for _, name in ipairs(PASSES) do
+			local via = 999
+			for _, q in ipairs(P.passes[name]) do via = math.min(via, (walk[1][q] or 999) + (walk[2][q] or 999)) end
+			if via > direct + DETOUR then penalty = penalty + 4 + math.min(via - direct - DETOUR, 50) end
+		end
+	end
 	P.fairness = {}
 	for n, limit in ipairs(LIMITS) do
 		local x, y = m[1][n] or 999, m[2][n] or 999
@@ -1384,14 +1558,21 @@ end
 ------------------------------------------------------------------------------
 local function BuildPlan(layout, numAI, numCities)
 	local best
-	for attempt = 1, MAX_ATTEMPTS do
+	-- Maps below Small rarely fit every limit, so they get fewer tries.
+	local tries = W < 70 and 150 or MAX_ATTEMPTS
+	for attempt = 1, tries do
 		P = { land = {}, relief = {}, base = {}, feature = {}, shallow = {}, lat = {}, lane = {}, attempt = attempt }
 		PlanSkeleton(layout, numAI)
 		PlanNarrows()
-		PlanStreams()
-		PlanLand()
-		local frontOK = PlanFront()
-		if frontOK or attempt > STRICT_ATTEMPTS then
+		-- The cheapest checks first: a map that lacks bridge spots or proper inland rivers stops here.
+		local strict, sound = attempt <= tries - 15, not P.waterways or #P.bridges >= 4
+		if sound or not strict then
+			PlanStreams()
+			PlanLand()
+			sound = sound and RiversOpen()
+		end
+		local frontOK = (sound or not strict) and PlanFront()
+		if frontOK or attempt > tries - 15 then
 			PlanLanes()
 			PlanRelief()
 			OpenPockets()
@@ -1404,14 +1585,17 @@ local function BuildPlan(layout, numAI, numCities)
 				if math.abs(Distance(P.landAI, P.humans[1]) - Distance(P.landAI, P.humans[2])) > 1 then penalty = penalty + 20 end
 			end
 			if not WaterwaysOpen() then penalty = penalty + 300 end
+			if not RiversOpen() then penalty = penalty + 100 end
 			if not frontOK then penalty = penalty + 80 end
+			if P.waterways and LandRoutes(6) < 6 then penalty = penalty + 8 end -- room to march abreast
 			if LandRoutes(2) < 2 or not PassesWork() then penalty = penalty + 60 end
 			for _, m in ipairs(P.humans) do
 				for _, i in ipairs(Ring(m, 0, 3)) do if P.channel[i] then penalty = penalty + 5 end end
 			end
 			if P.waterways and #P.bridges < 4 then penalty = penalty + 20 end
-			if penalty == 0 or attempt > STRICT_ATTEMPTS then penalty = penalty + MeasureFairness(true) end
-			if (penalty == 0 or attempt > STRICT_ATTEMPTS) and (best == nil or penalty < best.penalty) then
+			if P.passes and penalty == 0 and not (RoomTo("open", 4) and RoomTo("shore", 2)) then penalty = penalty + 8 end
+			if penalty == 0 or attempt > tries - 15 then penalty = penalty + MeasureFairness(true) end
+			if (penalty == 0 or attempt > tries - 15) and (best == nil or penalty < best.penalty) then
 				PlanSitesAcross(numAI - 1)
 				penalty = penalty + P.short * 15
 				PlanRivers()
@@ -1684,6 +1868,7 @@ end
 -- Closer in, each human has one horses and one iron, in reach of the capital.
 local EARLY = { "RESOURCE_HORSES", "RESOURCE_IRON", "RESOURCE_NITER", "RESOURCE_COAL" }
 local LATE = { "RESOURCE_HORSES", "RESOURCE_IRON", "RESOURCE_NITER", "RESOURCE_COAL", "RESOURCE_OIL", "RESOURCE_ALUMINUM", "RESOURCE_URANIUM" }
+local FISH_SHARE = 0.45 -- of the plots in an inland river
 local RICHES = {
 	{ from = 6, to = 8, density = 2.5, kinds = EARLY },
 	{ from = 9, to = 12, density = 4, kinds = EARLY },
@@ -1847,9 +2032,10 @@ local function StampResources()
 		openSide = PlotsWhere(function(i) return openSide[i] end)
 		center = PlotsWhere(function(i) return inCenter[i] end)
 	end
-	-- One earlier resource, different from game to game, so the center matters before oil does.
-	local earlier = ({ "RESOURCE_IRON", "RESOURCE_NITER", "RESOURCE_COAL" })[1 + Rand(3)]
-	for _, name in ipairs({ earlier, "RESOURCE_OIL", "RESOURCE_ALUMINUM", "RESOURCE_URANIUM" }) do
+	-- One or two earlier resources, different from game to game, so the center matters before oil
+	-- does. A larger center gets the second one, for about 7 deposits per 100 plots.
+	local earlier = Shuffle({ "RESOURCE_IRON", "RESOURCE_NITER", "RESOURCE_COAL" })
+	for _, name in ipairs({ earlier[1], #center >= 125 and earlier[2] or "none", "RESOURCE_OIL", "RESOURCE_ALUMINUM", "RESOURCE_URANIUM" }) do
 		local r = strategic[name]
 		if r then
 			local n = Deal(openSide, r, 1, 1)
@@ -1932,6 +2118,27 @@ local function StampResources()
 	for _ = 1, math.floor(#open / 28 * amount) do local k = bag[Rand(#bag) + 1]; quota[k] = quota[k] + 1 end
 	for k, r in ipairs(bonus) do if quota[k] > 0 then Deal(open, r, quota[k], 2) end end
 
+	-- Fish in the inland rivers: the same number in both rivers of a pair.
+	if P.inlets and #P.inlets > 0 then
+		local kinds = {}
+		for _, r in ipairs(seaBonus) do if r.name == "RESOURCE_FISH" then kinds[1] = r end end -- fish give food, crabs only gold
+		for pair = 1, #kinds > 0 and 2 or 0 do
+			local own, least = {}, 999
+			for _, q in ipairs(P.inlets) do
+				if q.pair == pair then own[q.owner] = Shuffle(q.tiles); least = math.min(least, #q.tiles) end
+			end
+			if own[1] and own[2] then
+				for _ = 1, math.floor(least * FISH_SHARE * amount + 0.5) do
+					local spot = {}
+					for k = 1, 2 do
+						for _, i in ipairs(own[k]) do if Can(i, kinds[1]) then spot[k] = i; break end end
+					end
+					if spot[1] and spot[2] then Put(spot[1], kinds[1]); Put(spot[2], kinds[1]) end
+				end
+			end
+		end
+	end
+
 	-- For the log: deposits on each human's side, by distance. They should match closely.
 	P.riches = {}
 	for n, reach in ipairs({ 5, 8, 12, 16, 999 }) do
@@ -1946,7 +2153,7 @@ local function StampResources()
 	end
 
 	-- The sea.
-	local sea = PlotsWhere(function(i) return P.shallow[i] end)
+	local sea = PlotsWhere(function(i) return P.shallow[i] and not P.inlet[i] end)
 	for k = 1, math.min(2, #seaLux) do Deal(sea, seaLux[k], 2, 1) end
 	local fish = 0
 	for _, r in ipairs(seaBonus) do fish = fish + r.sea end

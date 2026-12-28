@@ -98,8 +98,9 @@ Production costs are for Standard speed. On Online speed they are half.
 ### The map
 
 - You and your rival share one landmass, about 29 to 36 tiles apart. One computer player lives there too, equally far from you both.
-- A mountain range crosses the middle, with three ways through: a wide open pass, a one-tile pass that is easy to defend, and a shore pass that ships can reach.
+- A mountain range crosses the middle, with three ways through: an open pass 6 to 7 tiles wide, a one-tile pass that is easy to defend, and a shore pass that ships can reach.
 - Two waterways run from ocean to ocean on either side of the land, so watch your flanks.
+- Each of you has two thin inland rivers, full of fish. Ships can sail up them, and one runs towards the front beside your army's path.
 - Horses and iron are near home. Strategic resources get denser with distance, and the center is richest.
 
 ![Six example Rivals maps](../images/rivals-examples.png)

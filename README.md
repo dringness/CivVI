@@ -2,13 +2,13 @@
 
 **A Civilization VI overhaul for two rivals playing online.** You share one continent with a mountain range between you and three ways through it. Armies need food, caravans carry the iron home, and the computer player between you can side with either of you. New map, new units, new rules of war, one line to install.
 
-![The Rivals map in one picture: two capitals, three passes, two waterways and a buffer state between them](images/rivals-map.png)
+![A generated Rivals map: two capitals, three passes, inland rivers, two waterways and a buffer state between you](images/rivals-map.png)
 
 > **New and untested in the game.** Our mods have passed checks outside Civilization VI, and nobody has loaded them in the game yet.
 
 ## What we built
 
-- **Rivals, a new world every game.** Our own map type for a war between two people, measured so that neither side starts ahead. An open pass, a one-tile pass and a shore pass lead through the mountains, and the center is the richest land of all.
+- **Rivals, a new world every game.** Our own map type for a war between two people, measured so that neither side starts ahead. An open pass, a one-tile pass and a shore pass lead through the mountains, rivers bring ships inland, and the center is the richest land of all.
 - **Armies that need food.** From the Classical Era they go hungry outside friendly land unless a farm or a Supply Wagon is close. Wagons can be stolen.
 - **War Caravans.** Trade makes your distant cities strong, and their iron and oil reach you only by caravan. Guard yours and hunt your rival's.
 - **New ways to fight.** Train a Commander, bring Field Medics, build forts outside your borders, and pillage for health or gold.
