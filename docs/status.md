@@ -15,7 +15,7 @@ The ordered to-do list is in [next-steps.md](next-steps.md).
 - We start from the best existing mods, then tune them, then add our own.
 - The first version uses Better Balanced Game, Better Balanced Maps and Extended Policy Cards. City Lights is a future addition to test.
 - The package gets its own 1v1 map type, which makes a different world every game, is fair to both players and is built for war. The two sides look different, so fairness is measured and close, not exact. One computer player shares the humans' landmass.
-- Computer players should expand, scout and probe more, and value aircraft and air defense more. They should trade sensibly and not dislike players by default, but attack quickly when they see an opening. They should build nuclear weapons, and ideally launch them only after being nuked.
+- Computer players should expand, scout and probe more, and value aircraft and air defense more. They should trade sensibly and not dislike players by default, but attack quickly when they see an opening. The one between the two humans is a buffer state that either human can win as an ally. They should build nuclear weapons, and ideally launch them only after being nuked.
 - No new mechanics until the first game session. The ones already drafted wait for it too.
 
 **While building.** These are working choices that support the decisions above. Change them in a pull request if you find something better.
@@ -36,7 +36,7 @@ Nothing here has been tested in the game, including the chosen mods.
 | One-step installer | Version 0.2.1 installs the two Better Balanced mods and points players to the two Steam mods. Its tests pass on a real Mac, using temporary folders and the real mod downloads. It has not been tested with the game. |
 | Automatic checks | GitHub runs `tests/run.sh` and `tests/check_mods.py` on a Mac for every pull request. They don't download the real mods or load the game. |
 | Two Player Preset | [Planned](plans/two-player-preset.md). A draft mod is in `drafts/`. It passed tests outside the game and has never been loaded in the game. |
-| Stronger computer players | [Planned](plans/ai-improvements.md). A draft mod, Sharper AI 0.3, is in `drafts/`. It has six groups of changes, each with its own option in game setup. By default the AI builds nuclear weapons and plans no launches, because an exact "only after being nuked" rule needs a script. It passed checks outside the game and has never been loaded in the game. |
+| Stronger computer players | [Planned](plans/ai-improvements.md). A draft mod, Sharper AI 0.4, is in `drafts/`. It has six groups of changes, each with its own option in game setup. By default the AI builds nuclear weapons and plans no launches, because an exact "only after being nuked" rule needs a script. It passed checks outside the game and has never been loaded in the game. |
 | 1v1 map type | [Planned](plans/map-1v1.md). A draft mod, Rivals 0.3, is in `drafts/`. The players still need to review it, and it has never been loaded in the game. |
 | New warfare and economy mechanics | [Proposed](plans/warfare-economy.md), not approved. A draft mod of the first pack and pontoon bridges is in `drafts/` and has never been loaded in the game. |
 

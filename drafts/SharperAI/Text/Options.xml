@@ -10,7 +10,7 @@
     <Row Tag="LOC_CIV2P_AI_SCOUTING_NAME" Language="en_US"><Text>Sharper AI: Active Scouting</Text></Row>
     <Row Tag="LOC_CIV2P_AI_SCOUTING_DESC" Language="en_US"><Text>Computer players use more scouts and value spies more.</Text></Row>
     <Row Tag="LOC_CIV2P_AI_DIPLOMACY_NAME" Language="en_US"><Text>Sharper AI: Fair Diplomacy</Text></Row>
-    <Row Tag="LOC_CIV2P_AI_DIPLOMACY_DESC" Language="en_US"><Text>Computer players start out neutral at every difficulty and trade more often.</Text></Row>
+    <Row Tag="LOC_CIV2P_AI_DIPLOMACY_DESC" Language="en_US"><Text>Computer players start out equally neutral to everyone at every difficulty and trade more often.</Text></Row>
     <Row Tag="LOC_CIV2P_AI_ATTACK_NAME" Language="en_US"><Text>Sharper AI: Opportunistic Attacks</Text></Row>
     <Row Tag="LOC_CIV2P_AI_ATTACK_DESC" Language="en_US"><Text>Computer players go after poorly defended cities sooner and avoid well defended ones.</Text></Row>
     <Row Tag="LOC_CIV2P_AI_NUKES_NAME" Language="en_US"><Text>Sharper AI: Nuclear Weapons</Text></Row>

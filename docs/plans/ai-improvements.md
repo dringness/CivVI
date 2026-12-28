@@ -1,6 +1,6 @@
 # Improving the computer players
 
-Status: Sharper AI 0.3 built and checked against real game data, not yet run in the game. 27 December 2026.
+Status: Sharper AI 0.4 built and checked against real game data, not yet run in the game. 27 December 2026.
 
 ## The short answer
 
@@ -38,7 +38,7 @@ Figures are [measured in real games by the CIVVIS project](https://github.com/Ma
 
 On turn 1, both humans should hover over their city yields and confirm no difficulty bonus appears. A 2017 report described humans receiving AI bonuses after difficulty was changed in a multiplayer lobby.
 
-## Step 2: Sharper AI 0.3, our first mod
+## Step 2: Sharper AI 0.4, our first mod
 
 Data only: no scripts and no resource bonuses. Six groups of changes, each with its own option in game setup.
 
@@ -47,7 +47,7 @@ Data only: no scripts and no resource bonuses. Six groups of changes, each with 
 | Stronger Basics | Production valued 60 points more. A second settling party during rapid expansion. Anti-air guns no longer count as siege weapons. Up to three bombers per attack on a walled city |
 | Air Power | Aircraft valued 50% more. Flight and Advanced Flight favored from the Modern Era. Anti-air units favored. Up to two fighters may defend a city or join an attack on a walled one, up from none |
 | Active Scouting | One more land scout and one more naval scout. Scouts valued 50% more, spies 25% more |
-| Fair Diplomacy | Neutral first impressions at every difficulty. Trade, delegations, embassies and open borders favored. Trade offers every 7 turns, was 10 |
+| Fair Diplomacy | Identical neutral first impressions at every difficulty. Trade, delegations, embassies and open borders favored. Trade offers every 7 turns, was 10 |
 | Opportunistic Attacks | Poorly defended cities become more attractive targets, well defended ones less. An attack on a walled city needs 7 units on hand, was 10 |
 | Nuclear Weapons | Build Only by default. Standard and Retaliation are the other settings |
 
@@ -67,9 +67,26 @@ An exact version needs a script that watches for nuclear strikes. That adds desy
 
 ### Diplomacy: neutral by default
 
-The stock game makes AIs more hostile at each difficulty level. [Players measured](https://forums.civfanatics.com/threads/first-impression-of-you.613161) first impressions of 2 to -4 on Prince and -1 to -7 on Immortal. Sharper AI removes that slope, so every level should start between about +3 and -3.
+The stock game gives every pair of leaders a random first impression, and makes AIs more hostile at each difficulty level. [Players measured](https://forums.civfanatics.com/threads/first-impression-of-you.613161) 2 to -4 on Prince and -1 to -7 on Immortal. Sharper AI removes both parts, so both humans start at exactly zero with every AI. Luck no longer decides who the AI likes.
 
 What you do still counts: settling on their border, broken promises and denouncements cost opinion as before. Friendship and alliances get no push, because [an AI that has declared friendship almost never attacks](https://github.com/MartinHalvorson/CIVVIS/blob/main/docs/CHEAT_SCALE.md).
+
+### The buffer state: an ally to be won
+
+An AI between two humans should be a prize that either can win. The game's own numbers allow it once the first impression is zero:
+
+| Step | Opinion needed | How a player gets there |
+| --- | --- | --- |
+| Friendship | 5 | Delegation +3 and open borders +3, or an embassy +5 |
+| Alliance | 15, plus Civil Service for both | Friendship +9, embassy +5 and open borders +3 make 17 |
+
+Pleasing the AI's agenda, generous trades and keeping promises add more. The friendship bonus fades by 1 every 10 turns, so propose the alliance soon after Civil Service. Crowding its border, denouncements and wars cost opinion.
+
+- **Protection has a term.** Friendships and alliances last 30 turns and must be renewed. While they last, the AI cannot declare war on you.
+- **Sides matter.** Befriending the AI's enemy costs 6 opinion and allying with that enemy costs 8, so backing the wrong neighbor can lose it.
+- **Neglect stays risky.** A neighbor you ignore stays neutral, and a neutral AI can still attack a weakly held city.
+
+Reaching the number makes a yes possible, and the AI still decides. These values come from the Rise and Fall data, so confirm them in a Gathering Storm game.
 
 ### Opportunism: strike what is weak
 
@@ -134,7 +151,7 @@ Run only one AI mod at a time.
 2. **Stack:** add Better Balanced Game and Better Balanced Maps, with Barbarian Tribes on Standard. Play 50 turns, save, reload.
 3. **Online:** two humans and three AIs for 50 turns. Save, reload, and have one player rejoin.
 4. **Judge:** note each AI's cities, science and score at turns 50 and 100, with and without the mod. A few games can reveal breakage. Proving a strength gain takes around 20.
-5. **Diplomacy:** meet several Immortal AIs and note each first impression in the relationship panel. They should average near zero.
+5. **Diplomacy:** meet several Immortal AIs and open the relationship panel. No first impression should be listed for either human. Then court one AI and ignore another, and note the turn each friendship and alliance is accepted.
 6. **Opportunism:** leave one border city empty and garrison another. Note which one an AI attacks, and when.
 7. **Nukes:** start in the Atomic Era with three AIs at war. On Build Only, count devices built and confirm none are launched. On Retaliation, confirm no first strike, then nuke an AI and see whether it answers.
 

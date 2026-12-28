@@ -1,11 +1,12 @@
 -- Sharper AI: neutral diplomacy. Lobby switch: Fair Diplomacy.
 -- Treats every other civ alike, so neither human is favored.
 
--- 1. Neutral first impressions at every difficulty.
--- The game lowers a computer civ's first impression by 1 point per difficulty level.
--- This removes the penalty. The random part of the first impression stays.
-UPDATE ModifierArguments SET Extra = '0'
-WHERE ModifierId = 'STANDARD_DIPLOMACY_RANDOM' AND Name = 'DifficultyOffset';
+-- 1. The same neutral first impression of everyone, at every difficulty.
+-- The game gives each pair of leaders a random first impression and lowers a computer
+-- civ's by 1 point per difficulty level. This removes both, so each human starts at zero
+-- with every computer civ. Friendship is then won or lost by what a player does.
+DELETE FROM TraitModifiers
+WHERE TraitType = 'TRAIT_LEADER_MAJOR_CIV' AND ModifierId = 'STANDARD_DIPLOMACY_RANDOM';
 
 -- 2. Favor ordinary dealings. Friendship, alliances and every kind of war are left
 -- to the game, because a declared friend does not attack.
