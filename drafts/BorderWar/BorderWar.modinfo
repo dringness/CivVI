@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Mod id="03d1a9c2-ec13-4eae-9e65-850cecb8c7e3" version="1">
+  <Properties>
+    <Name>Border War (play test scenario)</Name>
+    <Teaser>A ready-made start for testing the new rules.</Teaser>
+    <Description>Adds a small fixed map where two players start with an army, gold and a rival nearby, so the new warfare and economy rules can be tested within a few turns. It changes nothing on other maps. Untested draft.</Description>
+    <Authors>CivVI contributors</Authors>
+    <CompatibleVersions>2.0</CompatibleVersions>
+    <AffectsSavedGames>1</AffectsSavedGames>
+  </Properties>
+  <Dependencies>
+    <Mod id="4873eb62-8ccc-4574-b784-dda455e74e68" title="Expansion: Gathering Storm" />
+  </Dependencies>
+  <ActionCriteria>
+    <Criteria id="BW_OnThisMap">
+      <RuleSetInUse>RULESET_EXPANSION_2</RuleSetInUse>
+      <ConfigurationValueMatches>
+        <Group>Map</Group>
+        <ConfigurationId>MAP_SCRIPT</ConfigurationId>
+        <Value>CivviBorderWar.lua</Value>
+      </ConfigurationValueMatches>
+    </Criteria>
+  </ActionCriteria>
+  <FrontEndActions>
+    <UpdateText id="BW_SetupText"><File>Text/Text.xml</File></UpdateText>
+    <UpdateDatabase id="BW_Setup"><File>Config/Setup.sql</File></UpdateDatabase>
+  </FrontEndActions>
+  <InGameActions>
+    <ImportFiles id="BW_Map"><File>Maps/CivviBorderWar.lua</File></ImportFiles>
+    <UpdateText id="BW_GameText"><File>Text/Text.xml</File></UpdateText>
+    <UpdateDatabase id="BW_Start">
+      <Properties><LoadOrder>300001000</LoadOrder></Properties>
+      <Criteria>BW_OnThisMap</Criteria>
+      <File>Data/Start.sql</File>
+    </UpdateDatabase>
+  </InGameActions>
+  <Files>
+    <File>Config/Setup.sql</File>
+    <File>Data/Start.sql</File>
+    <File>Maps/CivviBorderWar.lua</File>
+    <File>Text/Text.xml</File>
+  </Files>
+</Mod>

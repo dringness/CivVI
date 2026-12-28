@@ -8,4 +8,5 @@ Mods of our own that are written but not ready for players. The normal install i
 | `PolicyCardValues` | [Its README](PolicyCardValues/README.md) | Interface only. Passed a stand-in test outside the game. Never loaded in the game |
 | `SharperAI` | [AI improvements](../docs/plans/ai-improvements.md) | Version 0.4, with six options in game setup. Passed checks outside the game. Never loaded in the game |
 | `WarfareEconomyDraft` | [Warfare and economy](../docs/plans/warfare-economy.md) | Nineteen mechanics, each with its own option in game setup. Passed checks outside the game. Never loaded in the game. [Its README](WarfareEconomyDraft/README.md) lists them, and which five are still open |
-| `Rivals1v1` | [1v1 map type](../docs/plans/map-1v1.md) | Version 0.6. Never loaded in the game. Its generator passed tests outside the game |
+| `Rivals1v1` | [1v1 map type](../docs/plans/map-1v1.md) | Version 0.7. Never loaded in the game. Its generator passed tests outside the game |
+| `BorderWar` | [Its README](BorderWar/README.md) | A small fixed map for testing the warfare rules quickly. Passed checks outside the game. Never loaded in the game |

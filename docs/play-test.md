@@ -1,6 +1,6 @@
 # Play test guide
 
-How to play the new rules for the first time: what to install, which options to turn on, and what to watch for. Print or send the [cheat sheet](cheat-sheet.md) for the rules themselves.
+How to play the new rules for the first time: what to install, which options to turn on, and what to watch for. The rules themselves are in the [interactive guide](../README.md#see-the-rules) and, on one page, the [cheat sheet](cheat-sheet.md).
 
 **Nothing here has been run in the game yet, so expect problems.** The long list of options is only for testing. The goal is one package with a single switch.
 
@@ -8,12 +8,12 @@ Start small. If everything is on and something breaks, you won't know what cause
 
 | Session | Who | What is on |
 | --- | --- | --- |
-| [Solo check](#1-solo-check) | One player | The three installed mods, then the Game 1 set |
+| [Solo check](#1-solo-check) | One player | The three installed mods, then Border War, then the Game 1 set |
 | [Game 1](#4-game-1-the-core) | Both | The map, food and wagons, medics, forts, unit changes |
 | [Game 2](#5-game-2-caravans-and-the-commander) | Both | Game 1, plus War Caravans, the Commander and smarter computer players |
 | [Later](#6-later) | Both | Everything else, one or two at a time |
 
-To try one feature by itself, go to [Check every feature](#7-check-every-feature).
+**The quickest way to try the new rules is [Border War](#test-the-rules-quickly-border-war)**, a small map where both sides start with the new units. To look up one feature, go to [Check every feature](#7-check-every-feature).
 
 ## 1. Solo check
 
@@ -21,14 +21,14 @@ One player does this first, so the other doesn't wait around. Allow about an hou
 
 1. Follow [First game session](testing.md#first-game-session). It checks that the game loads the three installed mods.
 2. Run the play test line in the next section.
-3. Set up a single-player game with the [Game 1](#4-game-1-the-core) mods and options. Play 10 turns, save, quit to the desktop and load the save.
-4. Train a **Supply Wagon** (needs The Wheel). It should look like a Trader. If it shows as Warriors or as nothing, note it. The unit may still work.
+3. Play the first turns of [Border War](#test-the-rules-quickly-border-war) alone. Check that the Commander looks like Horsemen and the Supply Wagon like a Trader. If either shows as Warriors or as nothing, note it. The unit may still work.
+4. Set up a single-player game with the [Game 1](#4-game-1-the-core) mods and options. Play 10 turns, save, quit to the desktop and load the save.
 
 If the game doesn't start or an option is missing, stop there and [report it](#what-to-write-down).
 
 ## 2. Install the play test
 
-Our own mods are untested drafts, so the normal install line leaves them out. This line installs everything, the three outside mods and our five drafts. **Both players** run it, on the same day.
+Our own mods are untested drafts, so the normal install line leaves them out. This line installs everything, the three outside mods and our six drafts. **Both players** run it, on the same day.
 
 1. Quit the game. Press Command and Space, type `Terminal`, press Return.
 2. Paste this and press Return:
@@ -58,6 +58,21 @@ If the solo check showed that the game reads the other `Mods` folder, add ` --mo
 If the lines are missing, the mod isn't enabled or didn't load. In single-player the same lines are under **Create Game**, then **Advanced Setup**.
 
 These steps come from reading a published copy of the lobby's code. If a button has another name in your game, please correct it here.
+
+## Test the rules quickly: Border War
+
+Border War is a small fixed map, the same for both sides. You start 12 tiles apart in the Medieval Era, each with a Commander, Supply Wagons, a Medic, an engineer, a small army and 2,000 gold. You can try most of the war rules in about ten turns, alone or together.
+
+1. **Enable:** Better Balanced Game, Better Balanced Maps, Better Report Screen, Warfare and Economy (draft), and Border War (play test scenario). Turn Two Player Preset off, because it sets up five players and this map holds two.
+2. **Set up:** Gathering Storm rules, map **Border War (play test)**, two players. Check that the start era says **Medieval**.
+3. **Options:** leave the warfare options as they are, which turns nearly everything on. That suits a quick look at each rule. Turn on Field Siege Works to try it too.
+4. **Play:** the [scenario's page](../drafts/BorderWar/README.md) has a plan for the first turns and says where on the map to try each rule.
+
+For airlift, radar, corps and armies, set the start era to **Information**.
+
+It doesn't cover Sharper AI, the Rivals map or the lobby preset, and it isn't a balanced game. Use Game 1 and Game 2 to judge whether the rules are fun.
+
+![The Border War map](border-war-map.png)
 
 ## 4. Game 1: the core
 
@@ -121,7 +136,7 @@ Add one or two at a time, in any order:
 
 ## 7. Check every feature
 
-The fastest check for each thing we built, for one player alone unless it says otherwise. **For late rules, start late:** in a solo game's Advanced Setup, set the start era to the one named here.
+The fastest check for each thing we built, for one player alone unless it says otherwise. [Border War](#test-the-rules-quickly-border-war) sets up most of the warfare rules for you. **In any other game, start late for late rules:** in a solo game's Advanced Setup, set the start era to the one named here.
 
 ### Mods
 
@@ -133,6 +148,7 @@ Turn each on under **Additional Content**, then **Mods**.
 | Rivals 1v1 Map | Pick **Rivals (1v1)** as the map. It loads, and you find mountains with three passes between you and your rival. **Front Direction** picks which way you face each other |
 | Policy Card Values | Needs Better Report Screen. Hover over a policy card: the tooltip adds a line such as "Worth now: +12 Gold" |
 | Sharper AI | Adds the six options in the next table |
+| Border War (play test scenario) | Pick **Border War (play test)** as the map. It offers one size and sets the Medieval start |
 
 ### Sharper AI options
 
@@ -155,7 +171,7 @@ All are on by default. These are tendencies, so judge them over a whole game.
 | Field Medics | Classical | Medics unlock at Military Training. A resting unit heals 5 more next to one, 10 more on its tile |
 | Pillage for Health or Gold | Any | A pasture gives health, a quarry gives gold |
 | Early Forts and Engineers | Classical | With Engineering: Armory, then Military Engineer, then a fort outside your borders |
-| Stronger Flanking | Classical | After Military Tradition, the combat preview shows 3 for each friendly unit next to the target |
+| Stronger Flanking | Classical | After Military Tradition, a melee attack shows 3 in the combat preview for each other friendly unit next to the target |
 | Sharp-eyed Scouts | Ancient | A Scout sees 3 tiles |
 | Cheap Spearmen | Ancient | Spearmen cost 50 at Standard speed. Online speed halves production costs |
 | Cavalry Raids | Classical | Hover a Horseman over a city: -5 |

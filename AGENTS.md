@@ -47,13 +47,15 @@ Everything you need is in this repository and the public pages it links to. If s
 | `docs/status.md` | Decisions, what is built and open questions |
 | `docs/next-steps.md` | The ordered to-do list |
 | `docs/mods.md` | The chosen mods: versions, licenses, game settings, known problems and future additions |
-| `licenses/` | Copies of the license and notice files of the mods the installer downloads |
+| `licenses/` | Copies of the license and notice files of the mods the installer downloads, and of the guide's typeface |
 | `docs/modding-reference.md` | How Civ VI mods work, where files live, how to avoid desyncs |
 | `drafts/` | Our own mods that aren't ready for players. Only the installer's `playtest` mode installs them |
 | `docs/plans/` | Designs for our own mods. A plan is a proposal until `docs/status.md` says otherwise |
 | `docs/testing.md` | How to test a mod, alone and online |
 | `docs/play-test.md` | For the players: how to add the drafts, and which options to use in the first games |
+| `docs/border-war-map.png` | Picture of the play test scenario's map, used by its README and the guide |
 | `docs/cheat-sheet.md` | For the players: the new rules on one page. Update it whenever a rule or number changes |
+| `docs/game-guide.html` | For the players: the same rules as one interactive page. Update it together with the cheat sheet |
 
 After an install, players compare a short match code computed from all the mods in the package, plus any in `workshop.list`. Line endings affect the code, so leave `.gitattributes` as it is. Use plain ASCII file names in our own mods, because macOS `tar` can store accented names differently and change the code.
 

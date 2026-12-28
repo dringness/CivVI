@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <GameInfo>
   <Maps>
-    <Row Domain="Maps:Expansion2Maps" File="Rivals_1v1.lua" Name="LOC_MAP_RIVALS_NAME" Description="LOC_MAP_RIVALS_DESCRIPTION" Image="Map_Pangea" DisableWorldWrap="1" SortIndex="5"/>
+    <Row Domain="Maps:Expansion2Maps" File="Rivals_1v1.lua" Name="LOC_MAP_RIVALS_NAME" Description="LOC_MAP_RIVALS_DESCRIPTION" Image="Map_Pangaea" DisableWorldWrap="1" SortIndex="5"/>
   </Maps>
   <Parameters>
     <Row Key1="Map" Key2="Rivals_1v1.lua" ParameterId="RivalsLayout" Name="LOC_MAP_RIVALS_LAYOUT_NAME" Description="LOC_MAP_RIVALS_LAYOUT_DESCRIPTION" Domain="RivalsLayout" DefaultValue="0" ConfigurationGroup="Map" ConfigurationId="RivalsLayout" GroupId="MapOptions" SortIndex="225"/>
