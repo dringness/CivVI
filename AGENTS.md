@@ -36,6 +36,7 @@ The owner's direction. When a change pulls against one of these, raise it before
 | `README.md` | What the package is and how to install it |
 | `docs/players.md` | For the players: first games, every rule, help and credits |
 | `docs/game-guide.html` | The same rules as one interactive page, in one self-contained file |
+| `docs/future.md` | Ideas for later. Nothing in it is built or decided |
 | `drafts/` | Our own mods, not yet tested in the game. The installer gives them to players |
 | `mods/` | For our own mods once they have passed testing. It does not exist yet |
 | `mods.list` | The outside mods, each pinned to a commit and a fingerprint |
@@ -60,7 +61,7 @@ Our mods in `drafts/`:
 - Take the first open item under [Next steps](#next-steps) that no pull request covers.
 - Work on a branch, one purpose per pull request, and don't push to `main`. **The installer downloads `main`, so every merge reaches players.**
 - Say in the pull request what changes in the game and what you tested. Wait for its two checks, `Installer tests` and `Mod checks`.
-- When a rule or number changes, update `docs/players.md` and `docs/game-guide.html` together, and the README when a feature is added. Record decisions here. Keep the docs to these files.
+- When a rule or number changes, update `docs/players.md` and `docs/game-guide.html` together, and the README when a feature is added. Record decisions here and ideas for later in `docs/future.md`. Keep the docs to these files.
 - When mod files change, raise the mod's `version` and the package's `VERSION`. Never change a mod's `id`.
 - Run `python3 tests/check_mods.py` after changing a mod, and `tests/run.sh --real` after changing the installer or before publishing.
 - Leave `.gitattributes` alone and use plain ASCII file names in mods, because both affect the match code.
