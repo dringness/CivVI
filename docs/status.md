@@ -14,7 +14,7 @@ The ordered to-do list is in [next-steps.md](next-steps.md).
 - It is distributed from this GitHub repository, and installing it should be trivial. Everything needed should come in this one package, without the Steam Workshop where that can be avoided.
 - We start from the best existing mods, then tune them, then add our own.
 - The first version uses Better Balanced Game, Better Balanced Maps and a way to see what each policy card is worth. City Lights is a future addition to test.
-- The package gets its own 1v1 map type, which makes a different world every game, is fair to both players and is built for war. The two sides look different, so fairness is measured and close, not exact. One computer player shares the humans' landmass.
+- The package gets its own 1v1 map type, which makes a different world every game, is fair to both players and is built for war. The two sides look different, so fairness is measured and close, not exact. One computer player shares the humans' landmass. The center is a dry, open battleground with three passes, and strategic resources get denser with distance from home.
 - Computer players should expand, scout and probe more, and value aircraft and air defense more. They should trade sensibly and not dislike players by default, but attack quickly when they see an opening. The one between the two humans is a buffer state that either human can win as an ally. They should build nuclear weapons, and ideally launch them only after being nuked.
 - Supply lines stay: human land units stop healing for free in enemy territory. Field medics from the Classical Era and pillaging for health or gold go with them. All three are drafted and can still be tuned. A Medic should also take the same damage as the unit it shares a tile with. That needs the draft's only gameplay script, so its switch is off until it has been tested.
 - Capturing the rival's capital does not end the game for now.
@@ -40,7 +40,7 @@ Nothing here has been tested in the game, including the chosen mods.
 | Policy Card Values | Built. A small interface mod is in `drafts/`. Until it is tested, use the Policies tab of Better Report Screen. |
 | Two Player Preset | [Planned](plans/two-player-preset.md). A draft mod is in `drafts/`. It passed tests outside the game and has never been loaded in the game. |
 | Stronger computer players | [Planned](plans/ai-improvements.md). A draft mod, Sharper AI 0.4, is in `drafts/`. It has six groups of changes, each with its own option in game setup. By default the AI builds nuclear weapons and plans no launches, because an exact "only after being nuked" rule needs a script. It passed checks outside the game and has never been loaded in the game. |
-| 1v1 map type | [Planned](plans/map-1v1.md). A draft mod, Rivals 0.3, is in `drafts/`. It has never been loaded in the game. Version 0.4 is built and waits for the players' approval, so it is not in this repository yet. |
+| 1v1 map type | [Planned](plans/map-1v1.md). A draft mod, Rivals 0.6, is in `drafts/`. The players approved the design from images of version 0.5, and 0.6 makes the center a little less rich. It passed tests outside the game and has never been loaded in the game. |
 | New warfare and economy mechanics | [Planned](plans/warfare-economy.md). Supply lines, field medics and pillaging are approved, and the rest is still open. A draft mod with nine mechanics, each with its own switch in game setup, is in `drafts/` and has never been loaded in the game. |
 
 Before you start on one of these, look at the open pull requests, so that two people don't do the same work.
@@ -52,7 +52,6 @@ Mods to consider later, such as City Lights, are listed in [mods.md](mods.md#fut
 **For the players to decide:**
 
 - Which of the other warfare and economy mechanics do we keep? The draft also has airlift, radar, early corps and armies, commerce raiding and pontoon bridges.
-- Does version 0.4 of the map look right? The previews are with the players. The [map plan](plans/map-1v1.md) still describes version 0.3.
 - Do both players own New Frontier Pass, or any other DLC? Better Balanced Game needs only the two expansions according to its own files, but an earlier release failed without all of the DLC. BBG Expanded needs New Frontier Pass and more.
 - What license should our own work have? None has been chosen.
 
