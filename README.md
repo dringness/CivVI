@@ -28,7 +28,7 @@ It ends with a match code such as `1A2B-3C4D`.
 
 ## Before every game
 
-1. Compare match codes. The same code means all three mods are identical on both Macs. If the codes differ, both run the install line again.
+1. Compare match codes. The same code means all installed mods are identical on both Macs. If the codes differ, both run the install line again.
 2. In the game, open **Additional Content**, then **Mods**, and enable the same mods on both Macs.
 3. In game setup, set **Barbarian Tribes** to **Standard**. The default setting in Better Balanced Game 7.5.1 can knock the two games out of sync after loading a save or rejoining.
 4. Avoid the leader **Seondeok** for now.
@@ -37,7 +37,13 @@ The match code does not cover which mods are switched on, or the version of the 
 
 ## Try our new rules
 
-Our own map and warfare rules are drafts, so the install line leaves them out. The [play test guide](docs/play-test.md) shows how to add them and which options to turn on. The [cheat sheet](docs/cheat-sheet.md) explains the rules on one page.
+Our own map and warfare rules are drafts, so the install line leaves them out. To install them too, both players run:
+
+```
+curl -fsSL https://raw.githubusercontent.com/dringness/CivVI/main/install.sh | bash -s -- playtest
+```
+
+The normal install line takes them out again. The [play test guide](docs/play-test.md) shows which options to turn on and what to look for. The [cheat sheet](docs/cheat-sheet.md) explains the rules on one page.
 
 ## Check your files
 
@@ -72,6 +78,7 @@ Start with [CONTRIBUTING.md](CONTRIBUTING.md). Coding agents should read [AGENTS
 - `mods.list` names the mods downloaded from their authors, each fixed to one commit and one fingerprint. The installer refuses anything that does not match.
 - `workshop.list` names Steam Workshop mods that players must subscribe to. It is empty, because everything now comes from the authors' GitHub repositories.
 - `mods/` is for our own mods, one folder each. It does not exist until we have one.
+- `drafts/` holds our untested mods. Only the installer's `playtest` mode installs them.
 - Raise `VERSION` with every change. Run `tests/run.sh --real` before publishing.
 - To move a mod to a new version, change its commit in `mods.list` and run the install. It stops because the fingerprint is out of date. Compute the new one from a folder holding only the unpacked mod, named as in `mods.list`. Do this on a Mac, because Linux can give a different fingerprint for a mod with accented file names, and the installer would then refuse that mod:
 

@@ -41,7 +41,7 @@ Nothing here has been tested in the game, including the chosen mods.
 
 | Work | State |
 | --- | --- |
-| One-step installer | Version 0.3.0 installs all three chosen mods, with nothing left to fetch from Steam. Its tests pass, including a full install with the real downloads, using temporary folders. The real downloads were last tested on Linux, and on a Mac before Better Report Screen was added. It has not been tested with the game. |
+| One-step installer | Version 0.4.0 installs all three chosen mods, with nothing left to fetch from Steam. Its play test mode adds the five drafts, and a normal install takes them out again. Its tests pass, including a full install with the real downloads, using temporary folders. The real downloads were last tested on Linux, and on a Mac before Better Report Screen was added. It has not been tested with the game. |
 | Automatic checks | GitHub runs `tests/run.sh` on a Mac and `tests/check_mods.py` on Linux for every pull request. They don't download the real mods or load the game. |
 | Policy Card Values | Built. A small interface mod is in `drafts/`. Until it is tested, use the Policies tab of Better Report Screen. |
 | Two Player Preset | [Planned](plans/two-player-preset.md). A draft mod is in `drafts/`. It passed tests outside the game and has never been loaded in the game. |

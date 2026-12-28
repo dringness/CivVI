@@ -1,6 +1,6 @@
 # Draft mods
 
-Mods of our own that are written but not ready for players. The installer ignores this folder. Move a mod to `mods/` only after it passes the levels in [docs/testing.md](../docs/testing.md), because the installer gives everything in `mods/` to both players.
+Mods of our own that are written but not ready for players. The normal install ignores this folder, and [play test mode](../docs/play-test.md#2-install-the-play-test) installs all of it. Move a mod to `mods/` only after it passes the levels in [docs/testing.md](../docs/testing.md), because the installer gives everything in `mods/` to both players.
 
 | Draft | Plan | State |
 | --- | --- | --- |
