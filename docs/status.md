@@ -13,6 +13,7 @@ The ordered to-do list is in [next-steps.md](next-steps.md).
 - Nothing helps the player who is behind.
 - It is distributed from this GitHub repository, and installing it should be trivial. Everything needed should come in this one package, without the Steam Workshop where that can be avoided.
 - We start from the best existing mods, then tune them, then add our own.
+- In the end it should be one package that acts as a single switch. The separate mods and options are for play testing, and get merged once they are proven. This is a direction for later.
 - The first version uses Better Balanced Game, Better Balanced Maps and a way to see what each policy card is worth. City Lights is a future addition to test.
 - The package gets its own 1v1 map type, which makes a different world every game, is fair to both players and is built for war. The two sides look different, so fairness is measured and close, not exact. One computer player shares the humans' landmass. The center is a dry, open battleground with three passes, and strategic resources get denser with distance from home.
 - Computer players should expand, scout and probe more, and value aircraft and air defense more. They should trade sensibly and not dislike players by default, but attack quickly when they see an opening. The one between the two humans is a buffer state that either human can win as an ally. They should build nuclear weapons, and ideally launch them only after being nuked.

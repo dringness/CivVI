@@ -35,6 +35,10 @@ It ends with a match code such as `1A2B-3C4D`.
 
 The match code does not cover which mods are switched on, or the version of the game itself.
 
+## Try our new rules
+
+Our own map and warfare rules are drafts, so the install line leaves them out. The [play test guide](docs/play-test.md) shows how to add them and which options to turn on. The [cheat sheet](docs/cheat-sheet.md) explains the rules on one page.
+
 ## Check your files
 
 ```
