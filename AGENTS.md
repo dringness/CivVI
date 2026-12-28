@@ -2,7 +2,7 @@
 
 Everything needed to work on this project, with no earlier context. Players read [README.md](README.md) and [docs/players.md](docs/players.md).
 
-Last updated: 2026-12-28. **Our mods have loaded in the game's setup screen, on one Mac. No game with our rules has been played yet.** Say so plainly wherever it matters, and never call a rule tested because its files parse.
+Last updated: 2026-12-28. **Our mods load in the game's setup screen, and the owner reports that a game can be created with Warfare and Economy on. None of our rules has been checked in play yet.** Say so plainly wherever it matters, and never call a rule tested because its files parse.
 
 ## Design intent
 
@@ -178,7 +178,7 @@ We know of no complete official reference. These facts come from the data of gam
 - **Logs and caches:** in `~/Library/Application Support/Sid Meier's Civilization VI/Firaxis Games/Sid Meier's Civilization VI/`. `Logs/Modding.log` and `Logs/Database.log` show load and SQL errors, `Logs/Lua.log` script output. `Cache/DebugGameplay.sqlite` and `Cache/DebugConfiguration.sqlite` hold the last game's rules and the lobby.
 - **`.modinfo`:** `FrontEndActions` run for the menus and setup, `InGameActions` when a game loads. List every file under `Files`, with the same upper and lower case. `version` is a whole number. Lower `LoadOrder` loads earlier. Start from one of ours.
 - **Criteria:** `RuleSetInUse` with `RULESET_EXPANSION_2` means Gathering Storm rules. `ConfigurationValueMatches` reads a lobby option. The Gathering Storm mod id is `4873eb62-8ccc-4574-b784-dda455e74e68`.
-- **Numbers in lobby options must be unquoted** in SQL: `1`, never `'1'`. The columns have no type, so a quoted number stays text. On 2026-12-28 no game could be created while Sharper AI or Warfare and Economy was on, and both quoted theirs. Our reading is that the game stores the value as a number and then finds no matching choice. The check catches this.
+- **Numbers in lobby options must be unquoted** in SQL: `1`, never `'1'`. The columns have no type, so a quoted number stays text. On 2026-12-28 no game could be created while Sharper AI or Warfare and Economy was on, and both quoted theirs. Removing the quotes fixed Warfare and Economy in the game, by the owner's report. Sharper AI got the same change and is untested. Our reading is that the game stores the value as a number and then finds no matching choice. The check catches this.
 - **New units** need art links, or they show as Warriors, and `UnitAiInfos` tags, or the computer players ignore them.
 - Two mods that replace the same screen conflict.
 
