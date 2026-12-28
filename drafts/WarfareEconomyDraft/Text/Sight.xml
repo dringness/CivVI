@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameData>
+  <LocalizedText>
+    <!-- Better Balanced Game's text without the sight for recon units, which Data/Sight.sql takes off the card. -->
+    <Replace Tag="LOC_POLICY_DISCIPLINE_DESCRIPTION" Language="en_US"><Text>[ICON_STRENGTH] Combat Strength +10 against Barbarians.</Text></Replace>
+  </LocalizedText>
+</GameData>

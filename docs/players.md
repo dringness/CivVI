@@ -190,6 +190,7 @@ Forts are your forward bases. They come with **Masonry**, and **a Builder can ra
 | Archers, catapults, cavalry, the Commander and ships | 2 tiles |
 | Scouts | 3 tiles |
 
+- The Discipline card no longer adds sight. It still gives +10 against barbarians.
 - Musketmen and Pike and Shot see 2 tiles again.
 - A unit in a fort sees 1 tile further, so forts are watchtowers too.
 - **Infantry and spearmen hide in woods and rainforest** outside their own land, until an enemy is next to them. Only Scouts, later recon units, submarines and the warships that hunt them spot them from further away.
@@ -228,8 +229,8 @@ A citizen takes up arms to keep raiders off your land. It is a new unit, there f
 
 - **Price:** 1 population, which never comes back, and 20 production. Each one you train makes the next cost 10 more. The city needs 2 population.
 - **It blocks raids.** In your own land, enemies next to it can't pillage or raid the coast, and your Traders next to it can't be plundered.
-- **It stands up to light cavalry,** at +15 in your own land. Every enemy it kills there pays gold equal to twice that unit's strength, and half that on Online speed.
-- **It is weak otherwise:** 10 strength at first, then 15 below the infantry you know. It can't form a corps, and armies walk past it. Infantry, archers and Knights beat it, and so does a raid on two sides at once.
+- **It fights for its home:** +5 in your own land, -5 everywhere else, an ally's land included. Every enemy it kills at home pays gold equal to twice that unit's strength, and half that on Online speed.
+- **It is weak in every era:** 10 below the infantry you know at home, 20 below abroad, and it loses 10 more abroad without supply. It can't form a corps, and armies walk past it. Infantry, archers and Knights beat it, and so does a raid on two sides at once.
 - **It can work.** It has one build charge. While it keeps the charge it repairs pillaged tiles for free. Spend the charge on a fort and it can only fight.
 
 ### City-states, spies and diplomacy
