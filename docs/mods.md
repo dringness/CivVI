@@ -1,8 +1,8 @@
-# Mods in this package
+# The outside mods in this package
 
 Last updated: 2026-12-27. Nothing here has been tested in the real game yet.
 
-The package has three mods by other authors, listed here, plus our own in [`drafts/`](../drafts/README.md). The three are Better Balanced Game, Better Balanced Maps and Better Report Screen. Better Report Screen shows what each policy card is worth, in its Policies tab.
+This page covers the three mods by other authors that the package builds on. Our own mods, the bigger part of the package, are in the [README](../README.md#what-we-built) and [`drafts/`](../drafts/README.md). The three are Better Balanced Game, Better Balanced Maps and Better Report Screen. Better Report Screen shows what each policy card is worth, in its Policies tab.
 
 ## Installed by our package
 

@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-28
 
-The ordered to-do list is in [next-steps.md](next-steps.md).
+What the package adds to the game is in the [README](../README.md#what-we-built). The ordered to-do list is in [next-steps.md](next-steps.md).
 
 ## Decided
 

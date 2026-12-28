@@ -9,7 +9,7 @@ If nothing has been tested in the game yet, start with the first game session. T
 One person can do this, on a Mac with Civilization VI, Rise and Fall and Gathering Storm installed. It answers the most important open question, so write down what you see at each step.
 
 1. Follow [Install or update](../README.md#install-or-update). Note the `Mods` folder and the match code that the installer prints.
-2. Start the game and open **Additional Content**, then **Mods**. Look for the mods in the README's table.
+2. Start the game and open **Additional Content**, then **Mods**. Look for the three outside mods (Better Balanced Game, Better Balanced Maps, Better Report Screen) and our six: Rivals 1v1 Map, Warfare and Economy, Sharper AI, Two Player Preset, Policy Card Values and Border War.
 3. If they are missing, the game reads another folder. Quit the game, and run the installer's uninstall line. Then install again with `--mods-dir` and the other folder from [Where files live](modding-reference.md#where-files-live), and look again:
 
    ```bash

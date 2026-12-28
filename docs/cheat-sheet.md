@@ -1,6 +1,6 @@
 # Cheat sheet
 
-The new rules on one page, for both players. You already know Civilization VI, so this only lists what is different. The numbers come from our mods' files, and none of it has been played yet. Production costs are for Standard speed. On Online speed, the usual setting, they are half.
+Our new map, units and rules of war on one page, for both players. You already know Civilization VI, so this only lists what is different. The numbers come from our mods' files, and none of it has been played yet. Production costs are for Standard speed. On Online speed, the usual setting, they are half.
 
 Before each game, agree which parts are on. For pictures and boards to try each rule on, open the [interactive guide](../README.md#see-the-rules). The [play test guide](play-test.md) starts with the rules marked **Game 1**.
 

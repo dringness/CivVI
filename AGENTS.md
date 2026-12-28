@@ -4,11 +4,10 @@ This file is for any coding agent. It assumes no earlier context.
 
 ## The project
 
-We are building a Civilization VI mod package for online games between exactly two human players. Players should be able to install all of it from this GitHub repository in one step. The work has three parts:
+We are building a Civilization VI overhaul for online games between exactly two human players, who install all of it from this GitHub repository in one step. The work has two parts:
 
-1. Package the best existing mods, where their authors allow it.
-2. Tune them for two players.
-3. Add a few new mods of our own.
+1. **Our own mods, the heart of the package:** the Rivals map, new rules of war and trade, sharper computer players, a lobby preset and a test map. They are in `drafts/`. `README.md` introduces them.
+2. **The foundation:** the best existing mods, where their authors allow it, installed unmodified.
 
 ## Start here
 
@@ -53,6 +52,7 @@ Everything you need is in this repository and the public pages it links to. If s
 | `docs/plans/` | Designs for our own mods. A plan is a proposal until `docs/status.md` says otherwise |
 | `docs/testing.md` | How to test a mod, alone and online |
 | `docs/play-test.md` | For the players: which mods and options to use in the first games |
+| `docs/the-front.png` | The README's picture of the Rivals map, taken from the interactive guide |
 | `docs/border-war-map.png` | Picture of the play test scenario's map, used by its README and the guide |
 | `docs/cheat-sheet.md` | For the players: the new rules on one page. Update it whenever a rule or number changes |
 | `docs/game-guide.html` | For the players: the same rules as one interactive page. Update it together with the cheat sheet |
