@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Mod id="806263c1-c99c-4c14-8f31-2208d7b4d3b0" version="2">
+<Mod id="806263c1-c99c-4c14-8f31-2208d7b4d3b0" version="3">
   <Properties>
     <Name>Sharper AI</Name>
-    <Teaser>Computer players build, fly, scout and negotiate better.</Teaser>
-    <Description>Changes how computer players weigh their choices and how they regard other leaders. Five groups of changes, each with its own option in game setup. No resource bonuses, no scripts. Every player in an online game needs the same version. Do not combine with another AI mod. Untested draft.</Description>
+    <Teaser>Computer players build, fly, scout, trade and strike weak targets.</Teaser>
+    <Description>Changes how computer players weigh their choices and how they regard other leaders. Six groups of changes, each with its own option in game setup. No resource bonuses, no scripts. Every player in an online game needs the same version. Do not combine with another AI mod. Untested draft.</Description>
     <Authors>CivVI contributors</Authors>
     <CompatibleVersions>2.0</CompatibleVersions>
     <AffectsSavedGames>1</AffectsSavedGames>
@@ -28,14 +28,6 @@
         <Value>1</Value>
       </ConfigurationValueMatches>
     </Criteria>
-    <Criteria id="SharperAI_Nukes">
-      <RuleSetInUse>RULESET_EXPANSION_2</RuleSetInUse>
-      <ConfigurationValueMatches>
-        <Group>Game</Group>
-        <ConfigurationId>CIV2P_AI_NUKES</ConfigurationId>
-        <Value>1</Value>
-      </ConfigurationValueMatches>
-    </Criteria>
     <Criteria id="SharperAI_Scouting">
       <RuleSetInUse>RULESET_EXPANSION_2</RuleSetInUse>
       <ConfigurationValueMatches>
@@ -52,13 +44,36 @@
         <Value>1</Value>
       </ConfigurationValueMatches>
     </Criteria>
+    <Criteria id="SharperAI_Opportunism">
+      <RuleSetInUse>RULESET_EXPANSION_2</RuleSetInUse>
+      <ConfigurationValueMatches>
+        <Group>Game</Group>
+        <ConfigurationId>CIV2P_AI_ATTACK</ConfigurationId>
+        <Value>1</Value>
+      </ConfigurationValueMatches>
+    </Criteria>
+    <Criteria id="SharperAI_NukesDeterrent">
+      <RuleSetInUse>RULESET_EXPANSION_2</RuleSetInUse>
+      <ConfigurationValueMatches>
+        <Group>Game</Group>
+        <ConfigurationId>CIV2P_AI_NUKES</ConfigurationId>
+        <Value>1</Value>
+      </ConfigurationValueMatches>
+    </Criteria>
+    <Criteria id="SharperAI_NukesRetaliation">
+      <RuleSetInUse>RULESET_EXPANSION_2</RuleSetInUse>
+      <ConfigurationValueMatches>
+        <Group>Game</Group>
+        <ConfigurationId>CIV2P_AI_NUKES</ConfigurationId>
+        <Value>2</Value>
+      </ConfigurationValueMatches>
+    </Criteria>
   </ActionCriteria>
   <FrontEndActions>
     <UpdateText id="SharperAI_OptionsText"><File>Text/Options.xml</File></UpdateText>
     <UpdateDatabase id="SharperAI_Options"><File>Config/Options.sql</File></UpdateDatabase>
   </FrontEndActions>
   <InGameActions>
-    <UpdateText id="SharperAI_InGameText"><File>Text/InGame.xml</File></UpdateText>
     <UpdateDatabase id="SharperAI_Core_Data">
       <Properties><LoadOrder>300000100</LoadOrder></Properties>
       <Criteria>SharperAI_Core</Criteria>
@@ -68,11 +83,6 @@
       <Properties><LoadOrder>300000100</LoadOrder></Properties>
       <Criteria>SharperAI_AirPower</Criteria>
       <File>Data/AirPower.sql</File>
-    </UpdateDatabase>
-    <UpdateDatabase id="SharperAI_Nukes_Data">
-      <Properties><LoadOrder>300000100</LoadOrder></Properties>
-      <Criteria>SharperAI_Nukes</Criteria>
-      <File>Data/Nukes.sql</File>
     </UpdateDatabase>
     <UpdateDatabase id="SharperAI_Scouting_Data">
       <Properties><LoadOrder>300000100</LoadOrder></Properties>
@@ -84,15 +94,34 @@
       <Criteria>SharperAI_Diplomacy</Criteria>
       <File>Data/Diplomacy.sql</File>
     </UpdateDatabase>
+    <UpdateDatabase id="SharperAI_Opportunism_Data">
+      <Properties><LoadOrder>300000100</LoadOrder></Properties>
+      <Criteria>SharperAI_Opportunism</Criteria>
+      <File>Data/Opportunism.sql</File>
+    </UpdateDatabase>
+    <UpdateDatabase id="SharperAI_NukesDeterrent_Data">
+      <Properties><LoadOrder>300000100</LoadOrder></Properties>
+      <Criteria>SharperAI_NukesDeterrent</Criteria>
+      <File>Data/Nukes.sql</File>
+      <File>Data/NukesDeterrent.sql</File>
+    </UpdateDatabase>
+    <UpdateDatabase id="SharperAI_NukesRetaliation_Data">
+      <Properties><LoadOrder>300000100</LoadOrder></Properties>
+      <Criteria>SharperAI_NukesRetaliation</Criteria>
+      <File>Data/Nukes.sql</File>
+      <File>Data/NukesRetaliation.sql</File>
+    </UpdateDatabase>
   </InGameActions>
   <Files>
     <File>Config/Options.sql</File>
     <File>Text/Options.xml</File>
-    <File>Text/InGame.xml</File>
     <File>Data/Core.sql</File>
     <File>Data/AirPower.sql</File>
-    <File>Data/Nukes.sql</File>
     <File>Data/Scouting.sql</File>
     <File>Data/Diplomacy.sql</File>
+    <File>Data/Opportunism.sql</File>
+    <File>Data/Nukes.sql</File>
+    <File>Data/NukesDeterrent.sql</File>
+    <File>Data/NukesRetaliation.sql</File>
   </Files>
 </Mod>
