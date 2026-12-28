@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Mod id="ffadbde1-09c8-4cc5-842f-18be97d35584" version="1">
+  <Properties>
+    <Name>Start Screen Crest</Name>
+    <Teaser>Shows our gold crest on the main menu.</Teaser>
+    <Description>Puts our gold crest in place of the game's logo on the main menu, so you can see that the package is on. A picture and one line of menu data. No scripts, and nothing changes in a game. If the logo is missing instead, turn this mod off. Untested draft.</Description>
+    <Authors>CivVI contributors</Authors>
+    <CompatibleVersions>2.0</CompatibleVersions>
+    <AffectsSavedGames>0</AffectsSavedGames>
+  </Properties>
+  <Dependencies>
+    <Mod id="4873eb62-8ccc-4574-b784-dda455e74e68" title="Expansion: Gathering Storm" />
+  </Dependencies>
+  <FrontEndActions>
+    <ImportFiles id="StartScreenCrest_Picture">
+      <File>Art/CivviCrestLogo.dds</File>
+    </ImportFiles>
+    <UpdateDatabase id="StartScreenCrest_Logo">
+      <Properties><LoadOrder>1000</LoadOrder></Properties>
+      <File>Config/Logo.sql</File>
+    </UpdateDatabase>
+  </FrontEndActions>
+  <Files>
+    <File>Art/CivviCrestLogo.dds</File>
+    <File>Config/Logo.sql</File>
+  </Files>
+</Mod>
