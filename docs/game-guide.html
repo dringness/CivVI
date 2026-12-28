@@ -170,6 +170,7 @@ footer{font-size:15px;color:var(--soft)}
 </div>
 <button class="btn" id="pilReset" style="margin-top:12px">Repair everything</button>
 <p style="font-size:15px;color:var(--soft)">50 health and 35 gold are the base amounts. The game scales gold further. Pillaging also heals a unit that is cut off.</p>
+<p><b>Guard your land with Militia.</b> In your own land, enemies next to one can&rsquo;t pillage or raid the coast, and your Traders next to it can&rsquo;t be plundered. Every raider it kills pays you gold. Infantry, archers and a raid from two sides beat it.</p>
 <p><b>Getting raided hurts, but you recover.</b> Repairs in a city cost 10% of the price, down from 25%. Builders have 4 charges, up from 3, and repair tiles for free.</p>
 </div>
 <div class="bd tiles" id="pilT"></div>
@@ -228,13 +229,14 @@ footer{font-size:15px;color:var(--soft)}
 <div class="roster" id="roster"></div>
 <div class="cards">
 <div><h3>Flanking pays 3, up from 2</h3><p>For each other friendly unit next to the target of a melee attack.</p></div>
+<div><h3>Siege breaks forts</h3><p>A fort gives no protection against it. Keep it covered, because cavalry catches it in the open.</p></div>
 <div><h3>Barbarians are weaker</h3><p>Every unit fights them at +5, and at +10 from the Classical Era. They learn new technology later.</p></div>
 <div><h3>The neighbor between you</h3><p>A computer player shares your land, equally far from both capitals. An embassy and open borders lead to friendship, then an alliance.</p></div>
 <div><h3>Computer players attack weak cities</h3><p>Keep a garrison in border cities, even against them. They build nukes, and by default plan no launches.</p></div>
 <div><h3>Corps and armies come early</h3><p>Both unlock with Military Tradition. A corps gets +11 and is worth two units, an army gets +17 and is worth three. It fits a narrow pass, but it holds one tile and dies all at once.</p></div>
 <div><h3>Radar and airlift</h3><p>Modern ships and anti-air units see 2 tiles further with Radio. Advanced Flight moves units between Airports.</p></div>
 </div>
-<p class="prove"><b>Still to prove:</b> the Commander and the Supply Wagon borrow models from other units. If one shows up as Warriors or as nothing, the borrowed link failed. Airlift may still insist on Rapid Deployment.</p>
+<p class="prove"><b>Still to prove:</b> that Militia really block pillaging. The Commander and the Supply Wagon borrow models from other units. If one shows up as Warriors or as nothing, the borrowed link failed. Airlift may still insist on Rapid Deployment.</p>
 </div></section>
 
 <section class="band" id="eras"><div class="in">
@@ -320,6 +322,7 @@ engineer:`<path d="M-10 12L7-7M10 12L-6-6" ${L}/><path d="M3-9C6-14 11-14 13-13 
 scout:`<path d="M-13 9L-7-8H-2L0 9ZM13 9L7-8H2L0 9Z" fill="#fff"/><circle cx="-7" cy="8" r="5" fill="#fff"/><circle cx="7" cy="8" r="5" fill="#fff"/><circle cx="-7" cy="8" r="2.400" fill="#0009"/><circle cx="7" cy="8" r="2.400" fill="#0009"/>`,
 tank:`<path d="M-15 1H15L11 10H-11Z" fill="#fff"/><path d="M-7-2V-9H5V-2ZM5-8H16V-5H5Z" fill="#fff"/>`,
 ship:`<path d="M-14 3H14L9 11H-9Z" fill="#fff"/><path d="M-1 0V-14L10 0ZM-3 0V-10L-10 0Z" fill="#fff"/>`,
+militia:`<circle cx="0" cy="-7" r="6" fill="#fff"/><path d="M-11 12C-11 3-6 1 0 1S11 3 11 12Z" fill="#fff"/>`,
 fort:`<path d="M-13-11h5v4h5v-4h6v4h5v-4h5V12H3V6a3 3 0 0 0-6 0v6H-13Z" fill="#fff"/>`,
 ram:`<path d="M-13-2L0-13 13-2Z" fill="#fff"/><path d="M-13 4H9" ${L}/><path d="M8-1H15V9H8Z" fill="#fff"/><circle cx="-7" cy="11" r="3" fill="#fff"/><circle cx="4" cy="11" r="3" fill="#fff"/>`,
 tower:`<path d="M-8-14h4v3h8v-3h4V8H-8Z" fill="#fff"/><path d="M-3-5h6M-3 1h6" stroke="#0008" stroke-width="2.500"/><circle cx="-5" cy="12" r="3" fill="#fff"/><circle cx="5" cy="12" r="3" fill="#fff"/>`,
@@ -354,6 +357,7 @@ warcart:c=>FIG.trader(c),
 trader:c=>sh(36)+at2(21,0,.66,horse('#8b623c'))+`<path d="M2-13L22-15" stroke="#6b4a26" stroke-width="2.600"/><path d="M-32-11H7L4-6H-29Z" fill="#8a5a30"/><path d="M-32-19H8V-11H-32Z" fill="#a97a43"/><path d="M-32-15H8" stroke="#6f4722" stroke-width="1.500"/><path d="M-31-19C-33-42 7-44 6-19Z" fill="#f2e4c0"/><path d="M-8-37C3-37 6-31 6-19H-3C-3-28-4-33-8-37Z" fill="#cdb88a"/><path d="M-22-19C-24-30-22-34-19-36M-12-19C-13-30-12-35-10-37" fill="none" stroke="#b39c68" stroke-width="1.800"/><path d="M-31-22C-20-24-6-24 6-22V-18H-31Z" fill="${c}"/>${[-22,-2].map(x=>`<circle cx="${x}" cy="-6" r="7.500" fill="#5d4326"/><circle cx="${x}" cy="-6" r="5" fill="#c9a067"/><path d="M${x-5}-6h10M${x} -11v10" stroke="#5d4326" stroke-width="1.800"/>`).join('')}`,
 medic:c=>sh(22)+at2(-11,-5,.86,man('#d8d2bd','<path d="M4-20L15-16" stroke="#d8d2bd" stroke-width="4" stroke-linecap="round"/>',{hat:'tin',legs:'#6f7a55'}))+at2(8,0,1,man('#efeada',ARM.bag(),{hat:'tin',legs:'#6f7a55'})+`<path d="M-7-24H-3V-19H-7Z" fill="${c}"/>`),
 engineer:c=>sh(24)+at2(-12,-5,.88,man(c,ARM.pick(),{hat:'cloth',apron:1}))+at2(9,0,1,man(c,ARM.spade(),{hat:'cloth',apron:1})),
+militia:c=>FIG.sword(c),
 scout:c=>sh(24)+`<g transform="translate(14 0)"><path d="M-9-8L-11 0H-8L-6-6 5-6 6 0H9L8-9 12-14 17-14 18-17 13-20 12-23 9-19 6-13-8-13-14-19Z" fill="#8a6a48"/></g>`+at2(-9,-2,1,man(c,'<path d="M9 0L12-42" stroke="#7a5230" stroke-width="2.600" stroke-linecap="round"/>',{hat:'cloth'})+`<path d="M-7-26C-11-20-11-14-9-9L-4-11-3-27Z" fill="#5f7a3c"/>`),
 ram:c=>sh(30)+`<path d="M-24-24V-5M20-24V-5" stroke="#6f4722" stroke-width="4"/><path d="M-32-14H30" stroke="#8a5a30" stroke-width="8" stroke-linecap="round"/><path d="M27-20H37V-8H27Z" fill="#8d979b"/><path d="M-30-22L-20-40H18L27-22Z" fill="${c}"/><path d="M18-40L27-22H8L6-40Z" fill="#0003"/>${[-18,14].map(x=>`<circle cx="${x}" cy="-4" r="6.500" fill="#5d4326"/><circle cx="${x}" cy="-4" r="2.500" fill="#b58a55"/>`).join('')}`,
 tower:c=>sh(24)+`<path d="M-15-60H13L16-6H-18Z" fill="#a97a43"/><path d="M2-60H13L16-6H3Z" fill="#7c5529"/><path d="M-16-44H14M-17-26H15" stroke="#5d4326" stroke-width="2.500"/><path d="M-18-66H-9V-60H-5V-66H4V-60H8V-66H16V-56H-18Z" fill="#8a5a30"/><path d="M13-54L27-46" stroke="#5d4326" stroke-width="4"/><path d="M-11-22H-1V-6H-11Z" fill="${c}"/>${[-11,9].map(x=>`<circle cx="${x}" cy="-3" r="6" fill="#5d4326"/>`).join('')}`,
@@ -498,7 +502,7 @@ $('rules').innerHTML=[['warcart','c','supply','Supply your armies','Outside your
 ['horse','m','raid','Raid theirs','Take the wagon and the whole army around it weakens. Plunder a caravan and its city loses its pay. Killing your rival\u2019s units outside your own land earns science and culture.']].map(x=>`<li><a href="#${x[2]}"><svg viewBox="-25 -24 52 56" aria-hidden="true">${token(x[0],YOU,x[1])}</svg><span><b>${x[3]}</b>${x[4]}</span></a></li>`).join('');
 
 /* ---------- new units ---------- */
-$('roster').innerHTML=[['medic','s','p','Field Medic','Heals resting units on its tile and next to it by 10, and by 20 from Military Science, even when they are cut off. Unguarded, the enemy takes it.'],['general','m','h','Commander','Trained with an Armory, about 145 production in the Classical Era and 265 in the Medieval. Units within 2 tiles get +3, or +5 when cut off. Once per era, a visit to a barbarian camp earns you free infantry.'],['engineer','s','g','Military Engineer','Arrives early, with Engineering, for 120. Has 3 charges for forts, and builds airstrips from Flight.'],['scout','m','w','Scout','Sees 3 tiles, one more than before. Never needs supply, and gets another +5 against barbarians.'],['horse','m','g','Cavalry','Made for raids: \u22125 when it attacks cities and forts. Tanks have no such penalty.'],['siege','m','w','Siege','Breaks forts: a fort gives no protection against it. Keep it covered, because cavalry catches it in the open.']].map(([g,k,t,n,d])=>{
+$('roster').innerHTML=[['militia','m','g','Militia','Costs 1 citizen for good and 20 production, 10 more for each one before it. Weak, but +15 against light cavalry at home. 1 build charge: raise a Fort, or keep it and repair pillaged tiles for free. Looks like your era\u2019s infantry, with a citizen on its flag.'],['medic','s','p','Field Medic','Heals resting units on its tile and next to it by 10, and by 20 from Military Science, even when they are cut off. Unguarded, the enemy takes it.'],['general','m','h','Commander','Trained with an Armory, about 145 production in the Classical Era and 265 in the Medieval. Units within 2 tiles get +3, or +5 when cut off. Once per era, a visit to a barbarian camp earns you free infantry.'],['engineer','s','g','Military Engineer','Arrives early, with Engineering, for 120. Has 3 charges for forts, and builds airstrips from Flight.'],['scout','m','w','Scout','Sees 3 tiles, one more than before. Never needs supply, and gets another +5 against barbarians.'],['horse','m','g','Cavalry','Made for raids: \u22125 when it attacks cities and forts. Tanks have no such penalty.']].map(([g,k,t,n,d])=>{
  const tile=(x,y,t)=>`<g transform="translate(${x} ${y})"><polygon points="${pts(1,0,9)}" fill="${dark(FILL[t])}"/><polygon points="${pts(1)}" fill="${FILL[t]}"/>${ART[t]()}</g>`;
  return `<div><svg viewBox="0 0 250 176" preserveAspectRatio="xMinYMid meet" aria-hidden="true">${tile(56,84,t==='w'?'w':'g')}${tile(125.300,84,'p')}${tile(194.600,84,t==='d'?'d':'w')}${tile(90.600,126,t==='h'?'p':t)}${tile(160,126,'g')}<g transform="translate(122 140) scale(1.45)">${FIG[g](YOU)}</g><g transform="translate(34 36) scale(1.150)">${token(g,YOU,k)}</g></svg><h3>${n}</h3><p>${d}</p></div>`}).join('');
 
@@ -589,7 +593,7 @@ seg('carE',[['late','Industrial Era or later']],()=>late,()=>{late=!late;draw()}
 const ro=new ResizeObserver(draw);ro.observe(svg);draw()}
 
 /* ---------- eras ---------- */
-{const E={Ancient:[['Supply Wagon','The Wheel'],['Half-price Traders, 1 extra route','Foreign Trade'],['Pillage for health or gold',''],['Scouts see 3 tiles',''],['Barbarians are weaker','+5 against them'],['Flanking pays 3','Military Tradition'],['Corps and armies, fleets and armadas','Military Tradition'],['Forts, built by any Builder','Masonry'],['Builders have 4 charges',''],['Pillaging costs 2 movement','Down from 3, for every unit'],['Kills outside your land pay','Science and culture, against your rival']],
+{const E={Ancient:[['Militia','From the first turn, in a city of 2 or more'],['Supply Wagon','The Wheel'],['Half-price Traders, 1 extra route','Foreign Trade'],['Pillage for health or gold',''],['Scouts see 3 tiles',''],['Barbarians are weaker','+5 against them'],['Flanking pays 3','Military Tradition'],['Corps and armies, fleets and armadas','Military Tradition'],['Forts, built by any Builder','Masonry'],['Builders have 4 charges',''],['Pillaging costs 2 movement','Down from 3, for every unit'],['Kills outside your land pay','Science and culture, against your rival']],
 Classical:[['Supply begins','Outside your own land, once the game reaches this era'],['Armory, engineers','Engineering'],['Captured cities wear down garrisons','Bring supply and a Medic'],['Commander','Engineering and an Armory'],['Field Medic','Military Training'],['Barbarians weaker still','+10 against them']],
 Medieval:[['1 extra trade route','Medieval Faires'],['Commander rides like a Courser','Castles'],['Alliances with computer players','Civil Service']],
 Renaissance:[['Raiding ships plunder double','Privateers, and later submarines']],

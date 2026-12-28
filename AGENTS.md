@@ -36,6 +36,7 @@ The owner's direction. When a change pulls against one of these, raise it before
 | `README.md` | What the package is and how to install it |
 | `docs/players.md` | For the players: first games, every rule, help and credits |
 | `docs/game-guide.html` | The same rules as one interactive page, in one self-contained file |
+| `docs/future.md` | Ideation only. Nothing in it is due for implementation |
 | `drafts/` | Our own mods, not yet tested in the game. The installer gives them to players |
 | `mods/` | For our own mods once they have passed testing. It does not exist yet |
 | `mods.list` | The outside mods, each pinned to a commit and a fingerprint |
@@ -60,7 +61,7 @@ Our mods in `drafts/`:
 - Take the first open item under [Next steps](#next-steps) that no pull request covers.
 - Work on a branch, one purpose per pull request, and don't push to `main`. **The installer downloads `main`, so every merge reaches players.**
 - Say in the pull request what changes in the game and what you tested. Wait for its two checks, `Installer tests` and `Mod checks`.
-- When a rule or number changes, update `docs/players.md` and `docs/game-guide.html` together, and the README when a feature is added. Record decisions here. Keep the docs to these files.
+- When a rule or number changes, update `docs/players.md` and `docs/game-guide.html` together, and the README when a feature is added. Record decisions here and ideas for later in `docs/future.md`. Keep the docs to these files.
 - When mod files change, raise the mod's `version` and the package's `VERSION`. Never change a mod's `id`.
 - Run `python3 tests/check_mods.py` after changing a mod, and `tests/run.sh --real` after changing the installer or before publishing.
 - Leave `.gitattributes` alone and use plain ASCII file names in mods, because both affect the match code.
@@ -114,6 +115,7 @@ Numbers for players are in `docs/players.md`. This is what the files don't tell 
 - **The Supply Wagon's price** rises with the game to stay near half a unit. At a flat price, late spares would be nearly free and catching one wouldn't matter.
 - **Captured cities:** a garrison gives 30 loyalty a turn while the city is occupied, 8 of it from the game and 22 from us. Units inside a city can't be attacked, so resistance is what wears down one without supply. It takes away the 20 that resting in a city heals and 20 more, supply gives 15 back and a Medic 10. **It relies on negative healing doing damage, which only one modder's post supports.** Horsemen and Scouts can't be supplied there.
 - **Raid rewards** count only between human players, so nobody farms the computer players. The size of a pillaging payout belongs to the raider and can't depend on the victim, so it stays the same for everyone.
+- **Militia** (`Data/Militia.sql`): the owner chose that the citizen never returns to the city, and that it can build and repair in exchange. It stops small raids and nothing bigger: with the army away, 2 Militia about halve what 2 or 3 Horsemen cost you in simulations. The rising price, no zone of control and no corps keep a crowd from paying off. It has no `UnitAiInfos` on purpose, because computer players would trade growth for units they use badly. **The block takes the pillage order away from a unit, a switch that no mod we found has used on pillaging.**
 - **Corps and armies:** a merged unit has one health bar, so +11 and +17 are where it breaks even with two and three single units in simulations. Shaka and Spain get the same date as everyone and lose their head start.
 - **Forts can't touch each other,** so they never wall off the middle, and they give no yields, so they never replace a farm.
 - **Forts supply through the unit standing on them,** because data can see that a fort is near but not whose it is.
@@ -168,7 +170,7 @@ We know of no complete official reference. These facts come from the data of gam
 - **Logs and caches:** in `~/Library/Application Support/Sid Meier's Civilization VI/Firaxis Games/Sid Meier's Civilization VI/`. `Logs/Modding.log` and `Logs/Database.log` show load and SQL errors, `Logs/Lua.log` script output. `Cache/DebugGameplay.sqlite` and `Cache/DebugConfiguration.sqlite` hold the last game's rules and the lobby.
 - **`.modinfo`:** `FrontEndActions` run for the menus and setup, `InGameActions` when a game loads. List every file under `Files`, with the same upper and lower case. `version` is a whole number. Lower `LoadOrder` loads earlier. Start from one of ours.
 - **Criteria:** `RuleSetInUse` with `RULESET_EXPANSION_2` means Gathering Storm rules. `ConfigurationValueMatches` reads a lobby option. The Gathering Storm mod id is `4873eb62-8ccc-4574-b784-dda455e74e68`.
-- **New units** need art links and `UnitAiInfos` tags, or they show as Warriors and the computer players ignore them.
+- **New units** need art links, or they show as Warriors, and `UnitAiInfos` tags, or the computer players ignore them.
 - Two mods that replace the same screen conflict.
 
 **Avoiding desyncs,** when the two computers disagree about the game:
@@ -180,7 +182,7 @@ We know of no complete official reference. These facts come from the data of gam
 
 ## Testing
 
-**Without the game.** `python3 tests/check_mods.py` checks that files parse, exist and are listed. To run the SQL too, add `--gameplay PATH/DebugGameplay.sqlite --config PATH/DebugConfiguration.sqlite`, taken from a computer that has run a Gathering Storm game without the mod. The files are opened read-only. Never commit them. Our checks so far used a Rise and Fall database, where `Resource_Consumption` is missing and needs a stand-in table.
+**Without the game.** `python3 tests/check_mods.py` checks that files parse, exist and are listed. To run the SQL too, add `--gameplay PATH/DebugGameplay.sqlite --config PATH/DebugConfiguration.sqlite`, taken from a computer that has run a Gathering Storm game without the mod. The files are opened read-only. Never commit them. Our checks so far used a Rise and Fall database, where the tables `Resource_Consumption` and `Units_XP2` and the type `EFFECT_CHANGE_UNIT_OPERATION_AVAILABILITY` are missing and need stand-ins.
 
 **A change that isn't on `main` yet:** run `./install.sh --source .` in your copy of the repository.
 
@@ -209,6 +211,9 @@ We know of no complete official reference. These facts come from the data of gam
 | Plunder | A Horseman gets double from a caravan, and the same as a Swordsman from a tile | |
 | Raid rewards | Killing the other human's unit outside your borders pays science and culture. Kills at home and of computer players' units pay nothing extra | |
 | Pillaging | Costs 2 movement: a Horseman with 4 left pillages twice, with 1 left it can't. The Depredation promotion still makes it 1. Note what a ship pays for a coastal raid | |
+| Militia, early | An enemy Horseman on a mine next to a Militia shows Held by Militia and can't pillage. It can again once the Militia leaves. Also a ship raiding the coast, and a barbarian | Set `PILLAGE_ADVANCED_MOVEMENT_COST` to 99 and let the Militia hand out `MODIFIER_PLAYER_UNIT_ADJUST_ADVANCED_PILLAGING`, so a raider can't pillage on the turn it arrives |
+| Militia | Takes 1 population, also when bought. The next costs 10 more. Repairs keep its charge, a fort uses it. +15 against light cavalry and gold for kills only at home. A Trader next to it is safe. Computer players never train it | |
+| Militia's look | The infantry of the era, with the population icon on its flag and in the production list | Point `Data/MilitiaIcons.xml` at `ICON_UNIT_WARRIOR`, or delete the wrong era from `ArtDefs/Units.artdef` |
 | Repairs | A pillaged building and district both cost 10%. A new Builder has 4 charges | |
 | Corps and armies | With Military Tradition two units merge and a third joins, at +11 and +17. Ships too. Note when computer players start merging | |
 | Forts | A Builder raises one outside borders with Masonry, not in woods or next to another fort. The holder heals 10 more. An engineer needs an Armory. Note whether computer players waste Builders on them | |

@@ -23,7 +23,7 @@ Four options cover our rules of war and trade. All start on. In the end they bec
 | Option | What it covers |
 | --- | --- |
 | **Supply** | Supply, the Supply Wagon, Medics, forts, garrisons in captured cities, the Commander |
-| **Caravans and Raids** | Pay by distance, extra routes, rewards for raiding your rival, pillaging, cheap repairs |
+| **Caravans and Raids** | Pay by distance, extra routes, rewards for raiding your rival, pillaging, cheap repairs, the Militia |
 | **Combat** | Corps and armies, flanking, Scouts, cavalry, siege, barbarians |
 | **Late Game** | Airlift, radar |
 
@@ -38,10 +38,10 @@ Start small. If everything is on and something breaks, you won't know what cause
 One player does this first. Allow about an hour.
 
 1. Enable only Better Balanced Game, Better Balanced Maps and Better Report Screen. Play 10 turns, save, quit to the desktop and load the save. If the mods don't show up at all, see [Help](#help).
-2. Play the first turns of Border War, below. The Commander should look like Horsemen and the Supply Wagon like a Trader.
+2. Play the first turns of Border War, below. The Commander should look like Horsemen, the Supply Wagon like a Trader, and the Militia like the infantry of your era with the population icon.
 3. Set up Game 1 as a single-player game. Time how long the Rivals map takes to load. Finding a fair map took about 5 seconds on average outside the game, and 37 at worst. Play 10 turns, save, quit and load.
 
-**Border War** is a small fixed map with the same land for both sides. You start 12 tiles apart in the Medieval Era with an army, a Commander, two Supply Wagons, a Medic, an engineer and 2,000 gold. An empty fort, a lake for a ship and a far city site are close by. You can try most of the war rules in about ten turns, alone or together.
+**Border War** is a small fixed map with the same land for both sides. You start 12 tiles apart in the Medieval Era with an army, a Commander, two Supply Wagons, a Medic, an engineer and 2,000 gold. An empty fort, a lake for a ship and a far city site are close by. You can try most of the war rules in about ten turns, alone or together. Alone, choose a **Hot Seat** game with two human players and play both sides, because the raid rewards count only between humans.
 
 - **Enable:** the three mods above, Warfare and Economy, and Border War. Turn Two Player Preset off, because it sets up five players.
 - **Set up:** map **Border War (play test)**, two players, all four options on. The start era should say **Medieval**. Choose **Information** instead to try tanks, airlift and radar.
@@ -50,6 +50,7 @@ One player does this first. Allow about an hour.
 - **Turns 2 to 5, test supply,** the most important check of all. Walk a Swordsman out of your borders alone. It should show **Far from Home** and fight at -10. Then see whether **Supplied** appears beside it, which cancels the -10. Try the fort first: next to it while another unit of yours stands in it, and again after that unit steps off, when Supplied should go. Then try 3 tiles from a wagon, and 2 tiles from the Galley on the lake.
 - **Turns 4 to 7:** declare war and march on your rival with both wagons. Merge your two Swordsmen into a corps on the way. Send a Horseman after their wagon.
 - **When you take their city, test the garrison,** the least certain rule. Leave a unit in the city without a wagon or Medic near. It should show **Resistance** and lose 20 health a turn, 5 with a wagon in reach, and gain 5 with a Medic as well. Note whether it loses any health at all, and whether the loss can kill it.
+- **Any time after war is declared, test the Militia,** which uses the game's data in a way we have seen nobody try. Train one and stand it next to a farm or mine in your own land. Move an enemy Horseman onto that tile. It should show **Held by Militia** and be unable to pillage. Move the Militia away, and pillaging should work again.
 - **Turns 5 to 7:** found the far city, send it a Trader from your capital, and note what the route pays. Then send one from the far city to the capital: the pay should match.
 - If the map does not load, set **Ready-made Tiles** to Off.
 
@@ -83,6 +84,7 @@ Watch for:
 
 - Is it worth settling far away and guarding the route? Does the pay match the length of the road?
 - Does a small raid pay, even if it takes no city? Can the victim recover, or does the first raid decide the game?
+- Is a Militia worth a citizen? Does it slow raids without stopping them altogether?
 - Do computer players trade sensibly, and attack when you are weak?
 - Repeat the save and rejoin test.
 
@@ -194,6 +196,16 @@ You don't have to take a city to profit from your rival.
 - **Caravans:** light cavalry and raiding ships plunder trade routes for **double**.
 - **Damage heals fast.** Repairing buildings and districts costs 10% of their price instead of 25%, and Builders have one more charge.
 - **Pillaging** farms, pastures, camps, plantations or fishing boats gives **health**. Any other tile improvement gives **gold**. Districts work as before.
+
+### The Militia
+
+A citizen takes up arms to keep raiders off your land. It is a new unit, there from the first turn.
+
+- **Price:** 1 population, which never comes back, and 20 production. Each one you train makes the next cost 10 more. The city needs 2 population.
+- **It blocks raids.** In your own land, enemies next to it can't pillage or raid the coast, and your Traders next to it can't be plundered.
+- **It stands up to light cavalry,** at +15 in your own land. Every enemy it kills there pays gold equal to twice that unit's strength, and half that on Online speed.
+- **It is weak otherwise:** 10 strength at first, then 15 below the infantry you know. It can't form a corps, and armies walk past it. Infantry, archers and Knights beat it, and so does a raid on two sides at once.
+- **It can work.** It has one build charge. While it keeps the charge it repairs pillaged tiles for free. Spend the charge on a fort and it can only fight.
 
 ### Late game
 

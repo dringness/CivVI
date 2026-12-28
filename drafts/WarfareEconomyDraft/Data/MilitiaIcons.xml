@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The game's own population icon. The large portrait is the Warrior's, because the population icon only exists in small sizes. -->
+<GameInfo>
+  <IconAliases>
+    <Row Name="ICON_UNIT_CIVVI_MILITIA" OtherName="ICON_CITIZEN"/>
+    <Row Name="ICON_UNIT_CIVVI_MILITIA_FOW" OtherName="ICON_CITIZEN"/>
+    <Row Name="ICON_UNIT_CIVVI_MILITIA_WHITE" OtherName="ICON_CITIZEN"/>
+    <Row Name="ICON_UNIT_CIVVI_MILITIA_BLACK" OtherName="ICON_CITIZEN"/>
+    <Row Name="ICON_UNIT_CIVVI_MILITIA_PORTRAIT" OtherName="ICON_UNIT_WARRIOR_PORTRAIT"/>
+  </IconAliases>
+</GameInfo>
