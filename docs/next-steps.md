@@ -22,10 +22,10 @@ Do these in order. The [play test guide](play-test.md) is written for the player
 | --- | --- | --- | --- |
 | 4 | **[First game session](testing.md#first-game-session).** Install the package and confirm that the game loads it. | 1 | We know which `Mods` folder the game reads, and one game with the three chosen mods has been saved and reloaded |
 | 5 | **Solo check of our own mods.** Follow the [play test guide](play-test.md#1-solo-check). It starts with the [Border War](play-test.md#test-the-rules-quickly-border-war) scenario. | 1 | The Game 1 mods and Border War load, their options appear, and a save loads |
-| 6 | **[Game 1](play-test.md#4-game-1-the-core), online.** The map, food and wagons, medics, forts, weaker barbarians and unit changes. | 2 | 20 turns, a save, a reload and a rejoin with no desync, and the notes are in `drafts/README.md` |
-| 7 | **[Game 2](play-test.md#5-game-2-caravans-and-the-commander), online.** War Caravans, the Commander and Sharper AI. Then try the [later options](play-test.md#6-later) one or two at a time. | 2 | The same, for each addition |
+| 6 | **[Game 1](play-test.md#4-game-1-the-core), online.** The map, food and wagons, medics, forts, the Commander, weaker barbarians and unit changes. | 2 | 20 turns, a save, a reload and a rejoin with no desync, and the notes are in `drafts/README.md` |
+| 7 | **[Game 2](play-test.md#5-game-2-caravans), online.** War Caravans and Sharper AI. Then turn on the [late game rules](play-test.md#6-later). | 2 | The same, for each addition |
 | 8 | **Mark it as tested.** Move the draft to `mods/`, raise `VERSION`, run `tests/run.sh --real`, and both run the install line again. | 2 | Both Macs show the same match code |
 
-**Where this is heading:** one package that acts as a single switch. Once the options are proven in real games, merge the drafts into one mod and drop the separate options, so that players turn on one thing. Don't merge any yet, because the options are how we find out which rule caused a problem.
+**Where this is heading:** one package that acts as a single switch. Once the options are proven in real games, merge the drafts into one mod and drop the last options, so that players turn on one thing. Don't merge the four options yet, because they are how we find out which group of rules caused a problem.
 
 If step 4, 5 or 6 fails, fix that before anything else. After step 8, look at the [future additions](mods.md#future-additions-to-test) and pack 2 of the [warfare plan](plans/warfare-economy.md). Pack 2 needs scripts, so ask the players first.

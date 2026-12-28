@@ -1,6 +1,6 @@
 -- 10. Caravans Haul Ore: a distant mine fills the stockpile only while a caravan from the capital visits.
 -- "Distant" means 10 or more tiles from your capital. Human players only; computer players keep the
--- normal rule. CaravanOreRates.sql belongs to this option too.
+-- normal rule. CaravanOreRates.sql belongs to this rule too.
 -- The game's data cannot ask where a trade route starts or ends. A Trader can only start a route from the
 -- city it stands in, and it always finishes back there. So a Trader built in the capital, which cannot be
 -- moved to another city, is always on a route that starts and ends at the capital.

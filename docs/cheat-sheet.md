@@ -2,7 +2,7 @@
 
 Our new map, units and rules of war on one page, for both players. You already know Civilization VI, so this only lists what is different. The numbers come from our mods' files, and none of it has been played yet. Production costs are for Standard speed. On Online speed, the usual setting, they are half.
 
-Before each game, agree which parts are on. For pictures and boards to try each rule on, open the [interactive guide](../README.md#see-the-rules). The [play test guide](play-test.md) starts with the rules marked **Game 1**.
+Four options in game setup cover everything except the map: **Trade and Caravans**, **Army Logistics**, **Combat** and **Late Game**. All start on. Before each game, agree which are on. For pictures and boards to try each rule on, open the [interactive guide](../README.md#see-the-rules). The [play test guide](play-test.md) starts with the rules marked **Game 1**.
 
 ## The map (Game 1)
 
@@ -20,7 +20,7 @@ Before each game, agree which parts are on. For pictures and boards to try each 
 - **Barbarians:** with Weaker Barbarians on, a hungry unit gets +5 against them, which cancels hunger's -5. It still doesn't heal without food.
 
 - **Supply Wagon:** comes with The Wheel and costs 80 production and 1 population. It feeds its own tile and the 6 around it. It can't fight, and **an enemy can capture it and use it**, so escort it.
-- **Medic:** comes with the **Military Training** civic. Link one to a unit so they move together. Two Medics don't add up.
+- **Medic:** comes with the **Military Training** civic. Link one to a unit so they move together. Two Medics don't add up. **An enemy can capture a Medic that stands alone**, or at worst destroys it.
 
 | A resting unit heals each turn | Hungry | Fed, enemy land | Fed, neutral land |
 | --- | --- | --- | --- |
@@ -30,7 +30,6 @@ Before each game, agree which parts are on. For pictures and boards to try each 
 
 A Medic heals 10 more once you have Military Science.
 
-- **Pillaging** farms, pastures, camps, plantations or fishing boats gives **health**. Any other tile improvement gives **gold**. Districts work as before.
 
 ## Forts (Game 1)
 
@@ -56,7 +55,7 @@ In short: forts stop cavalry, siege breaks forts, and cavalry runs down siege in
 - They learn a technology only when **every** major civilization knows it, up from half. The slowest player sets their pace.
 - Their Spearmen, galleys and mounted raiders still come early, and they attack cities at full strength.
 
-## War Caravans (Game 2)
+## Trade and Caravans (Game 2)
 
 A **distant city** is 10 or more tiles from your capital.
 
@@ -65,8 +64,9 @@ A **distant city** is 10 or more tiles from your capital.
 - Every city except the capital makes 15% less production, from the Classical Era and 5 population. A route to a distant city is meant to pay back more than that.
 - Traders cost half as much, and you get 3 extra routes over the game.
 - Plundering pays 50% more, or 100% more for light cavalry and raiding ships. **Guard your caravans, and hunt your rival's.**
+- **Pillaging** farms, pastures, camps, plantations or fishing boats gives **health**. Any other tile improvement gives **gold**. Districts work as before.
 
-## The Commander (Game 2)
+## The Commander (Game 1)
 
 - Train one in a city with an Armory. It costs about 250 production in the Classical Era, and more later.
 - It fights like the light cavalry of your era and gets stronger with your technology. No upgrades, no horses. Spearmen beat it.

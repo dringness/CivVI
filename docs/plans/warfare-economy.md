@@ -1,10 +1,10 @@
 # New warfare and economy mechanics
 
-Design proposal, 2026-12-27. A draft mod exists and has never been loaded in the game. The players asked for food supply (first drafted as supply lines), field medics, simpler pillaging, War Caravans, early forts, the unit roles, the Commander, weaker barbarians and the siege works experiment. Pack 1's other four mechanics and the bridges are still open. Scripts are on hold: the players want only mechanics that need none for now, so pack 2 and two-unit tiles wait. The one script already in the draft, medic shared damage, stays off by default.
+Status on 2026-12-28: the draft mod is written, in `drafts/WarfareEconomyDraft`, and has never been loaded in the game. Every rule in it is data only, and four options in game setup cover them all. The players asked for food supply (first drafted as supply lines), field medics that can be captured, simpler pillaging, War Caravans, more loot for raiders, early forts, the unit roles, the Commander and weaker barbarians. Airlift, radar, earlier corps and armies, and pontoon bridges are included on trial. Pack 2 and two-unit tiles need scripts, so they wait.
 
 ## Recommendation
 
-Build pack 1 first: five data-only changes covering airlift, radar, earlier merged units, food supply and commerce raiding. They add no scripts, so they carry the lowest desync risk. True multi-unit tiles should stay a separate experiment until the tests below pass.
+Play test the draft first. Everything in it is data only, so it carries the lowest desync risk. Pack 2 and true multi-unit tiles need scripts, and should stay separate experiments until the tests below pass.
 
 | Order | Mechanic | How it is made | Risk |
 | --- | --- | --- | --- |
@@ -12,9 +12,8 @@ Build pack 1 first: five data-only changes covering airlift, radar, earlier merg
 | Pack 1 | Radar sight and submarine detection | Data | Low |
 | Pack 1 | Corps and armies earlier | Data | Low |
 | Pack 1 | Food supply: hungry armies and Supply Wagons | Data, borrowed art | Medium; new unit, human-only rule |
-| Pack 1 | Commerce raiding | Data | Low |
+| Pack 1 | Commerce raiding: more loot for raiders | Data | Low |
 | Medics | Field medics from the Classical Era | Data | Medium; changes early war balance |
-| Medics | Medics share the damage of their unit (off by default) | Gameplay script | Low to medium |
 | Pillaging | Tiles give health or gold | Data | Low |
 | War Caravans | Connected cities gain production, isolated cities lose it | Data | Medium; changes production balance |
 | War Caravans | Distant ore needs a caravan from the capital | Data | Medium; new use of a known effect |
@@ -22,13 +21,26 @@ Build pack 1 first: five data-only changes covering airlift, radar, earlier merg
 | Unit roles | Flanking, scouts, spearmen, cavalry and siege | Data | Low; the fort rules need a test |
 | Commander | A trained leader with +3 strength nearby, who recruits at barbarian camps | Data, borrowed art | Medium; new unit |
 | Barbarians | Weaker barbarians with slower technology, scouts that can fight them | Data | Low |
-| Siege works | Engineers build a ram and a siege tower from Woods (off by default) | Data | Medium; new use of known effects |
+| Parked | Engineers build a ram and a siege tower from Woods | Data | Medium; new use of known effects |
 | Bridges | Pontoon bridges by Military Engineers | Data, plus art | Medium; several engine unknowns |
 | Pack 2 | Radar blips on the map | Interface script | Medium |
 | Pack 2 | Naval blockade | Gameplay script | Medium |
 | Experiment | Two combat units per tile | Data, interface and gameplay scripts | High |
 
 Nothing here has been loaded in the game. The whole draft ran without errors against a copy of a real game database, which confirms the names and links but not the behaviour in play. That database used Rise and Fall rules without Better Balanced Game.
+
+## The four options
+
+All four are on by default. The host sets them in game setup, and they apply to every player.
+
+| Option | Rules it covers |
+| --- | --- |
+| Trade and Caravans | War Caravans, distant ore, pillaging for health or gold, commerce raiding |
+| Army Logistics | Food supply, field medics, early forts and engineers, the Commander, pontoon bridges |
+| Combat | The five unit role changes, weaker barbarians |
+| Late Game | Airlift, radar, earlier corps and armies |
+
+Each rule keeps its own data file, so a broken one can be taken out of the mod without touching the rest. The goal is a single switch once play testing is done.
 
 ## Unit stacking
 
@@ -75,7 +87,7 @@ Counterplay is to sink the picket ship, use submarines, or strike from outside r
 
 ## Food supply
 
-**From the Classical Era, your land units go hungry in enemy and neutral land unless food is near.** This replaces the earlier supply lines rule. Data only, with its own switch. Computer players are exempt, so their invasions do not weaken.
+**From the Classical Era, your land units go hungry in enemy and neutral land unless food is near.** This replaces the earlier supply lines rule. Data only. Computer players are exempt, so their invasions do not weaken.
 
 | Where the unit stands | Effect |
 | --- | --- |
@@ -119,13 +131,11 @@ Counterplay is to sink the picket ship, use submarines, or strike from outside r
 
 Rams and siege towers now upgrade into Supply Convoys instead of Medics, so an early Medic does not make them obsolete. The Medic keeps its modern model, which will look out of place on a Classical battlefield.
 
-**Optional: medics share the damage of their unit.** When the unit on a medic's tile loses health in combat, the medic loses the same amount and can die from it. Without this, players [report](https://steamcommunity.com/app/289070/discussions/0/6918175214323786911) that support units take no damage from their stack's fights.
+**An enemy can take an unguarded medic.** A combat unit on the same tile protects it. Once that unit is gone, an enemy who enters the tile captures the medic and can use it.
 
-- **Why a script:** the game's data offers no way to copy damage from one unit to another, so this is the draft's only gameplay script. It has its own switch and is off by default.
-- **Desync risk:** low to medium. It uses no randomness and stores its memory on the units, and Better Balanced Game's multiplayer script relies on the same combat, turn and pillage events. It still changes shared game state, unlike the data-only parts.
-- **Accuracy:** the combat event does not say how much damage was dealt, so the script compares health with its last note. Healing between notes, such as a promotion, can make the medic lose less than it should.
-- **If the unit dies:** the game's own rules decide what happens to the medic.
-- **Balance:** a front-line medic can now be worn down, so use this with the cheap early medic. It also applies to computer players.
+- **What the base game does:** it [destroys support units](https://civilization.fandom.com/wiki/Combat_(Civ6)) that an enemy reaches, and captures only Settlers and Builders. Our data adds the Medic and the Supply Convoy to the list of units that can be captured.
+- **What is unproven:** nobody we found has tried that list on a support unit. The worst case is the base game's rule, where the medic is destroyed. The enemy removes it either way.
+- **Why it stays a support unit:** as a civilian it would almost certainly be captured, but it could no longer share a tile with a Supply Wagon.
 
 ## Pillaging for health or gold
 
@@ -146,13 +156,13 @@ Pillaging becomes the invader's main source of health while it is hungry, so def
 
 ## Commerce raiding
 
-**Foreign trade routes earn 3 more gold, and raiders steal 50% more.** The bonus applies to Privateers, submarines and light cavalry. Rich routes become worth escorting, and a navy can hurt an economy without taking a city. The bonus may also apply to pillaging tiles, which Better Balanced Game deliberately weakened, so 50% is a starting value to tune.
+**Raiders steal more from trade routes.** Privateers, submarines and light cavalry plunder 50% more, on top of the 50% that War Caravans gives every unit. Rich routes become worth escorting, and a navy can hurt an economy without taking a city. The bonus may also apply to pillaging tiles, which Better Balanced Game deliberately weakened, so 50% is a starting value to tune.
 
 ## War Caravans
 
-**Connected cities get stronger, isolated cities get weaker, and distant ore reaches you only on a caravan from your capital.** "Distant" means a city 10 or more tiles from your capital. Everything here is data only, in two switches.
+**Connected cities get stronger, isolated cities get weaker, and distant ore reaches you only on a caravan from your capital.** "Distant" means a city 10 or more tiles from your capital. Everything here is data only, in two rules.
 
-### War Caravans switch: production
+### War Caravans: production
 
 | | Effect |
 | --- | --- |
@@ -165,7 +175,7 @@ Pillaging becomes the invader's main source of health while it is hungry, so def
 
 Data cannot see whether a city has a route, so connected cities show the 15% loss too. The route pays back more than it takes. The loss is 15% because at 20%, a late city trading for a single resource would lose out even while connected.
 
-### Caravans Haul Ore switch: the stockpile
+### Caravans Haul Ore: the stockpile
 
 - **On its own, a distant mine sends nothing home.**
 - **While a trader built in your capital is within 3 tiles of the city, each mine there sends 6 a turn.**
@@ -180,7 +190,7 @@ This closes the frontier loophole. A trader can only start a route from the city
 | 14 tiles | 1.5 | 2.6 |
 | No caravan | 0 | 0 |
 
-A normal mine sends 2, or 3 for coal and later. This option sets every mine to 2 for all players, so that a cut-off mine sends exactly 0.
+A normal mine sends 2, or 3 for coal and later. This rule sets every mine to 2 for all players, so that a cut-off mine sends exactly 0.
 
 ### Worked example
 
@@ -212,13 +222,13 @@ Plundering ends the route payments and the ore at once. The raider takes the gol
 ### What data cannot do
 
 - **Faster traders.** Their pace is [fixed at one tile a turn](https://forums.civfanatics.com/threads/i-cant-for-the-life-of-me-find-a-way-to-make-traders-be-quicker-ive-asked-in-a-bunch-of-places-but-no-answers-is-it-literally-impossible.685237/) and ignores movement points. Half cost and a shorter minimum route are the available levers.
-- **Health from plundering a caravan.** Only tiles and districts have a health reward. The nearest thing is the pillaging option: a farm beside the road gives 50 health.
+- **Health from plundering a caravan.** Only tiles and districts have a health reward. The nearest thing is the pillaging rule: a farm beside the road gives 50 health.
 - **Stop other riches.** Luxuries, gold and science still serve the whole empire.
 - **Computer players** skip the 15% loss and the ore rule, so neither can cripple them.
 
 ### What only the game can settle
 
-1. Whether a trader's area effect reaches cities. If not, distant mines stay cut off even with a caravan, so turn the ore switch off. The production switch does not depend on it.
+1. Whether a trader's area effect reaches cities. If not, distant mines stay cut off even with a caravan, so take the ore files out. The production rule does not depend on them.
 2. Whether the game accepts "2 less a turn". If not, distant mines leak their normal 2.
 3. Whether traders bought with gold in the capital count as built there.
 4. Whether hiding the move button also affects other units, such as Great Admirals.
@@ -227,9 +237,9 @@ Plundering ends the route payments and the ore at once. The raider takes the gol
 
 ## Early forts and engineers
 
-**The Armory, Military Engineers and forts all arrive with Engineering, in the Classical Era.** Data only, with its own switch.
+**The Armory, Military Engineers and forts all arrive with Engineering, in the Classical Era.** Data only.
 
-| | Better Balanced Game today | With this option |
+| | Better Balanced Game today | With this rule |
 | --- | --- | --- |
 | Armory | Military Engineering, 195 production | Engineering, 110 |
 | Military Engineer | Engineering, needs a Barracks or Stable, 170 | Engineering, needs an Armory, 120 |
@@ -245,9 +255,9 @@ Plundering ends the route payments and the ore at once. The raider takes the gol
 
 ## Unit roles
 
-**Five small changes give each unit type a clearer job.** Data only, each with its own switch.
+**Five small changes give each unit type a clearer job.** Data only.
 
-| Switch | Better Balanced Game today | With this option |
+| Change | Better Balanced Game today | With this rule |
 | --- | --- | --- |
 | Stronger Flanking | 2 strength per friendly unit next to the target | 3 |
 | Sharp-eyed Scouts | Scout sees 2 tiles; later recon units already see further | Scout sees 3 |
@@ -265,7 +275,7 @@ Plundering ends the route payments and the ore at once. The raider takes the gol
 
 ## The Commander
 
-**A leader you train in a city with an Armory. It fights like the light cavalry of its era and gives nearby land units +3 strength.** Data only, with its own switch.
+**A leader you train in a city with an Armory. It fights like the light cavalry of its era and gives nearby land units +3 strength.** Data only.
 
 | | Commander | Great General |
 | --- | --- | --- |
@@ -291,9 +301,9 @@ Four things need the game to confirm them:
 
 ## Weaker barbarians
 
-**Every unit fights barbarians at +5, recon units at +10, and barbarians learn technologies later.** Data only, with its own switch. It balances hunger, which hits armies in the neutral land where barbarians live. City-states and computer players get the same +5.
+**Every unit fights barbarians at +5, recon units at +10, and barbarians learn technologies later.** Data only. It balances hunger, which hits armies in the neutral land where barbarians live. City-states and computer players get the same +5.
 
-| Early fight against barbarians, in the open | Better Balanced Game today | With this option |
+| Early fight against barbarians, in the open | Better Balanced Game today | With this rule |
 | --- | --- | --- |
 | Warrior against a Warrior | Even: 30 damage each | Deals 37, takes 25 |
 | Warrior against a camp's Spearman | Deals 25, takes 37 | Even: 30 damage each |
@@ -308,9 +318,9 @@ Four things need the game to confirm them:
 - **Cities** get no bonus. Barbarians attack them at full strength.
 - **The Commander** reaches camps more safely, so its free infantry comes easier. Which infantry it gets depends on your technology, not theirs.
 
-## Field siege works (experiment)
+## Field siege works (parked)
 
-**A Military Engineer standing in Woods outside your borders can build a Battering Ram and a Siege Tower on the spot.** Data only, off by default. It works in unowned and enemy land, because nothing is placed on the map.
+**A Military Engineer standing in Woods outside your borders can build a Battering Ram and a Siege Tower on the spot.** Parked: the file stays in the draft, but nothing loads it and it has no option. It works in unowned and enemy land, because nothing is placed on the map.
 
 1. Move the engineer into Woods in unowned or enemy land.
 2. Click its promotion button and choose **Build a Battering Ram** or **Build a Siege Tower**.
@@ -374,7 +384,7 @@ Check these in the game before relying on bridges:
 
 - **Better Balanced Game 7.5.1:** we found no change of its own to the general merge or airlift commands, or to base healing in enemy territory. It does replace the unit panel, so a new airlift button must build on its version.
 - **Trailing player:** every rule applies equally to both human players, and none helps whoever is behind.
-- **Desyncs:** pack 1 is data only. Pack 2 gameplay scripts must avoid local randomness, clocks and interface state.
+- **Desyncs:** the draft has no gameplay scripts. Pack 2 gameplay scripts must avoid local randomness, clocks and interface state.
 
 | Mechanic | Expected effect on computer players |
 | --- | --- |
@@ -383,15 +393,14 @@ Check these in the game before relying on bridges:
 | Radar sight | Applies automatically |
 | Radar blips | No benefit, because blips are drawn only for humans |
 | Food supply | Exempt from hunger. They may capture wagons, but should rarely build them |
-| Field medics | Can use them, but two medics may take the slots of a ram or siege tower in an attack |
+| Field medics | Can use and capture them, but two medics may take the slots of a ram or siege tower in an attack |
 | Pillaging | The same rewards apply |
-| Commerce raiding | The same rules apply, but they may not seek routes out |
+| Commerce raiding | The same bonus applies, but they may not seek routes out |
 | War Caravans | The ore rule and the production loss skip them. They get the route bonus, cheaper traders and extra routes |
 | Early forts and engineers | May build Armories and engineers earlier. Whether they place forts well is unknown |
 | Unit roles | The same rules apply. They will not know to keep cavalry away from forts |
 | Commander | They can train and use it as cavalry. They will not know to keep it near other units |
 | Weaker barbarians | They get the same +5, so they lose less to camps |
-| Field siege works | They may choose the promotions at random moments, which is harmless |
 | Pontoon bridges | May build stray ones, and may not plan routes over them. Give each a likely target on its own landmass |
 | Two units per tile | Assume they cannot use it well |
 
@@ -402,18 +411,17 @@ Check these in the game before relying on bridges:
 3. Play 50 turns online with one save, one reload and one rejoin.
 4. Repeat the rejoin with the computer holding the empty seat. The food supply rule and the War Caravans penalties depend on who is human, so they are the likeliest desyncs.
 5. Check medics: healing in enemy territory matches the table, two medics do not add up, and the medic links with a combat unit. Watch a computer attack on a walled city and count medics against rams.
-6. Turn on shared medic damage only after that passes. Check attacks and defences by melee and ranged units, a medic's death, and a unit that advances after a kill. Then repeat the save, reload and rejoin test.
+6. Walk a combat unit onto an unguarded enemy medic. It should change sides. If it is destroyed instead, the capture entry does not work for support units.
 7. Pillage one tile of each kind and note the reward and whether health scales.
 8. Check War Caravans in this order. A distant mine sends nothing home. It sends 6 a turn while a trader built in the capital is within 3 tiles, and stops when that trader is plundered. A trader built elsewhere changes nothing. Then check the production paid at both ends of a route.
 9. Check the unit roles with the combat preview: a siege unit and a mounted unit against a unit in a fort, a mounted unit against a city, and an attack with two flanking units.
 10. Check that the Commander and the Supply Wagon show their models. Then check hunger next to a farm, next to a wagon and away from both, in enemy land, unowned land and an ally's land, and run the Commander's four checks.
 11. Fight a barbarian with a Warrior and a Scout, and check the +5 and +10. Note when barbarian Archers and Swordsmen first appear.
-12. Turn on field siege works only after that passes, and run its four checks.
-13. Start pack 2 only after pack 1 passes.
+12. Start pack 2 only after pack 1 passes.
 
 ## Draft data
 
-Not loaded in the game. Each part is a separate file in the draft mod, with its own on/off option in game setup.
+Not loaded in the game. Each part is a separate file in the draft mod. The four options decide which files load.
 
 ```sql
 -- 1. Airlift with Advanced Flight. Both cities still need an Airport.
@@ -527,23 +535,18 @@ INSERT INTO UnitAbilityModifiers (UnitAbilityType, ModifierId) VALUES
 ('ABILITY_CIVVI_HUNGRY', 'CIVVI_FOOD_HUNGRY_HEALING_ENEMY'), ('ABILITY_CIVVI_HUNGRY', 'CIVVI_FOOD_HUNGRY_HEALING_NEUTRAL');
 INSERT INTO TraitModifiers (TraitType, ModifierId) VALUES ('TRAIT_LEADER_MAJOR_CIV', 'CIVVI_FOOD_GRANT_HUNGRY');
 
--- 5. Commerce raiding: foreign routes earn 3 more gold, raiders plunder 50% more.
--- OR IGNORE: WarCaravans.sql adds the same raider ability.
-INSERT OR IGNORE INTO Modifiers (ModifierId, ModifierType) VALUES
-('CIVVI_FOREIGN_ROUTE_GOLD', 'MODIFIER_PLAYER_ADJUST_TRADE_ROUTE_YIELD_FOR_INTERNATIONAL'),
+-- 5. Commerce raiding: naval raiders and light cavalry plunder 50% more, on top of the 50% that
+-- WarCaravans.sql gives every unit.
+INSERT INTO Modifiers (ModifierId, ModifierType) VALUES
 ('CIVVI_RAIDER_PLUNDER', 'MODIFIER_PLAYER_UNIT_ADJUST_PLUNDER_YIELDS');
-INSERT OR IGNORE INTO ModifierArguments (ModifierId, Name, Value) VALUES
-('CIVVI_FOREIGN_ROUTE_GOLD', 'YieldType', 'YIELD_GOLD'),
-('CIVVI_FOREIGN_ROUTE_GOLD', 'Amount', '3'),
+INSERT INTO ModifierArguments (ModifierId, Name, Value) VALUES
 ('CIVVI_RAIDER_PLUNDER', 'Amount', '50');
-INSERT OR IGNORE INTO TraitModifiers (TraitType, ModifierId) VALUES
-('TRAIT_LEADER_MAJOR_CIV', 'CIVVI_FOREIGN_ROUTE_GOLD');
-INSERT OR IGNORE INTO Types (Type, Kind) VALUES ('ABILITY_CIVVI_RAIDER', 'KIND_ABILITY');
-INSERT OR IGNORE INTO TypeTags (Type, Tag) VALUES
+INSERT INTO Types (Type, Kind) VALUES ('ABILITY_CIVVI_RAIDER', 'KIND_ABILITY');
+INSERT INTO TypeTags (Type, Tag) VALUES
 ('ABILITY_CIVVI_RAIDER', 'CLASS_NAVAL_RAIDER'), ('ABILITY_CIVVI_RAIDER', 'CLASS_LIGHT_CAVALRY');
-INSERT OR IGNORE INTO UnitAbilities (UnitAbilityType, Name, Description) VALUES
+INSERT INTO UnitAbilities (UnitAbilityType, Name, Description) VALUES
 ('ABILITY_CIVVI_RAIDER', 'LOC_ABILITY_CIVVI_RAIDER_NAME', 'LOC_ABILITY_CIVVI_RAIDER_DESCRIPTION');
-INSERT OR IGNORE INTO UnitAbilityModifiers (UnitAbilityType, ModifierId) VALUES
+INSERT INTO UnitAbilityModifiers (UnitAbilityType, ModifierId) VALUES
 ('ABILITY_CIVVI_RAIDER', 'CIVVI_RAIDER_PLUNDER');
 
 -- 6. Pontoon bridges: a water improvement built by Military Engineers, one charge per tile, also outside borders.
@@ -617,6 +620,10 @@ INSERT INTO RequirementSetRequirements (RequirementSetId, RequirementId)
 SELECT DISTINCT m.SubjectRequirementSetId, 'CIVVI_REQUIRES_MODERN_MEDICINE'
 FROM UnitAbilityModifiers a JOIN Modifiers m ON m.ModifierId=a.ModifierId
 WHERE a.UnitAbilityType='BBG_MEDIC_MOVEMENT_AOE_MELEE_ANTICAV_RANGE_ABILITY' AND m.SubjectRequirementSetId IS NOT NULL;
+-- Enemies can capture a Medic that stands without a combat unit, like a Builder. Without this row the game destroys
+-- it instead. It stays a support unit, so it still shares a tile with a combat unit and links with it.
+INSERT INTO UnitCaptures (CapturedUnitType, BecomesUnitType)
+SELECT UnitType, UnitType FROM Units WHERE UnitType IN ('UNIT_MEDIC', 'UNIT_SUPPLY_CONVOY');
 
 -- 8. Tile pillaging gives health or gold only. Tiles that feed people or keep animals heal, everything else pays.
 -- Healing tiles keep their amount (50). Districts and their buildings keep science, culture, faith and gold.
@@ -735,23 +742,9 @@ INSERT INTO TraitModifiers (TraitType, ModifierId) VALUES
 UPDATE Units SET Cost = 20, CostProgressionParam1 = 200 WHERE UnitType = 'UNIT_TRADER';
 UPDATE GlobalParameters SET Value = '10' WHERE Name = 'TRADE_ROUTE_TURN_DURATION_BASE';
 
--- Raiders plunder 100% more in total: 50% above and 50% here. This is the same ability as in
--- CommerceRaiding.sql, so having both options on does not add it twice.
-INSERT OR IGNORE INTO Types (Type, Kind) VALUES ('ABILITY_CIVVI_RAIDER', 'KIND_ABILITY');
-INSERT OR IGNORE INTO TypeTags (Type, Tag) VALUES
-('ABILITY_CIVVI_RAIDER', 'CLASS_NAVAL_RAIDER'), ('ABILITY_CIVVI_RAIDER', 'CLASS_LIGHT_CAVALRY');
-INSERT OR IGNORE INTO UnitAbilities (UnitAbilityType, Name, Description) VALUES
-('ABILITY_CIVVI_RAIDER', 'LOC_ABILITY_CIVVI_RAIDER_NAME', 'LOC_ABILITY_CIVVI_RAIDER_DESCRIPTION');
-INSERT OR IGNORE INTO Modifiers (ModifierId, ModifierType) VALUES
-('CIVVI_RAIDER_PLUNDER', 'MODIFIER_PLAYER_UNIT_ADJUST_PLUNDER_YIELDS');
-INSERT OR IGNORE INTO ModifierArguments (ModifierId, Name, Value) VALUES
-('CIVVI_RAIDER_PLUNDER', 'Amount', '50');
-INSERT OR IGNORE INTO UnitAbilityModifiers (UnitAbilityType, ModifierId) VALUES
-('ABILITY_CIVVI_RAIDER', 'CIVVI_RAIDER_PLUNDER');
-
 -- 10. Caravans Haul Ore: a distant mine fills the stockpile only while a caravan from the capital visits.
 -- "Distant" means 10 or more tiles from your capital. Human players only; computer players keep the
--- normal rule. CaravanOreRates.sql belongs to this option too.
+-- normal rule. CaravanOreRates.sql belongs to this rule too.
 -- The game's data cannot ask where a trade route starts or ends. A Trader can only start a route from the
 -- city it stands in, and it always finishes back there. So a Trader built in the capital, which cannot be
 -- moved to another city, is always on a route that starts and ends at the capital.
@@ -948,60 +941,6 @@ INSERT INTO RequirementSetRequirements (RequirementSetId, RequirementId) VALUES
 ('CIVVI_FORT_VS_SIEGE', 'PLAYER_IS_DEFENDER_REQUIREMENTS'),
 ('CIVVI_FORT_VS_SIEGE', 'CIVVI_REQUIRES_IN_FORT'),
 ('CIVVI_FORT_VS_SIEGE', 'OPPONENT_SIEGE_REQUIREMENT');
-
--- 17. Field siege works (experiment, off by default): a Military Engineer builds a Battering Ram and a Siege Tower
--- from woods outside its own territory, one build charge each. Works in unowned and enemy land, because
--- nothing is placed on the map. The woods stay: data cannot remove them.
--- The button is a promotion. Like Apostles, engineers start with promotions to choose: one of each kind.
-INSERT INTO Types (Type, Kind) VALUES
-('PROMOTION_CLASS_CIVVI_ENGINEER', 'KIND_PROMOTION_CLASS'),
-('PROMOTION_CIVVI_BUILD_RAM', 'KIND_PROMOTION'), ('PROMOTION_CIVVI_BUILD_TOWER', 'KIND_PROMOTION');
-INSERT INTO UnitPromotionClasses (PromotionClassType, Name) VALUES
-('PROMOTION_CLASS_CIVVI_ENGINEER', 'LOC_PROMOTION_CLASS_CIVVI_ENGINEER_NAME');
-INSERT INTO UnitPromotions (UnitPromotionType, Name, Description, Level, PromotionClass) VALUES
-('PROMOTION_CIVVI_BUILD_RAM', 'LOC_PROMOTION_CIVVI_BUILD_RAM_NAME', 'LOC_PROMOTION_CIVVI_BUILD_RAM_DESCRIPTION', 1, 'PROMOTION_CLASS_CIVVI_ENGINEER'),
-('PROMOTION_CIVVI_BUILD_TOWER', 'LOC_PROMOTION_CIVVI_BUILD_TOWER_NAME', 'LOC_PROMOTION_CIVVI_BUILD_TOWER_DESCRIPTION', 1, 'PROMOTION_CLASS_CIVVI_ENGINEER');
-UPDATE Units SET PromotionClass = 'PROMOTION_CLASS_CIVVI_ENGINEER', InitialLevel = 3, NumRandomChoices = 2
-WHERE UnitType = 'UNIT_MILITARY_ENGINEER';
-
--- Where and when: in woods, outside the owner's territory, with the unit's own technology, before Military Science.
-INSERT INTO Requirements (RequirementId, RequirementType, Inverse) VALUES
-('CIVVI_REQUIRES_RAM_TECH', 'REQUIREMENT_PLAYER_HAS_TECHNOLOGY', 0),
-('CIVVI_REQUIRES_TOWER_TECH', 'REQUIREMENT_PLAYER_HAS_TECHNOLOGY', 0),
-('CIVVI_REQUIRES_NO_MILITARY_SCIENCE', 'REQUIREMENT_PLAYER_HAS_TECHNOLOGY', 1);
-INSERT INTO RequirementArguments (RequirementId, Name, Value) VALUES
-('CIVVI_REQUIRES_NO_MILITARY_SCIENCE', 'TechnologyType', 'TECH_MILITARY_SCIENCE');
-INSERT INTO RequirementArguments (RequirementId, Name, Value)
-SELECT 'CIVVI_REQUIRES_RAM_TECH', 'TechnologyType', PrereqTech FROM Units WHERE UnitType = 'UNIT_BATTERING_RAM'
-UNION ALL SELECT 'CIVVI_REQUIRES_TOWER_TECH', 'TechnologyType', PrereqTech FROM Units WHERE UnitType = 'UNIT_SIEGE_TOWER';
-INSERT INTO RequirementSets (RequirementSetId, RequirementSetType) VALUES
-('CIVVI_CAN_BUILD_RAM', 'REQUIREMENTSET_TEST_ALL'), ('CIVVI_CAN_BUILD_TOWER', 'REQUIREMENTSET_TEST_ALL');
-INSERT INTO RequirementSetRequirements (RequirementSetId, RequirementId) VALUES
-('CIVVI_CAN_BUILD_RAM', 'PLOT_IS_FOREST_REQUIREMENT'),
-('CIVVI_CAN_BUILD_RAM', 'REQUIRES_UNIT_NOT_IN_OWNER_TERRITORY'),
-('CIVVI_CAN_BUILD_RAM', 'CIVVI_REQUIRES_NO_MILITARY_SCIENCE'),
-('CIVVI_CAN_BUILD_RAM', 'CIVVI_REQUIRES_RAM_TECH'),
-('CIVVI_CAN_BUILD_TOWER', 'PLOT_IS_FOREST_REQUIREMENT'),
-('CIVVI_CAN_BUILD_TOWER', 'REQUIRES_UNIT_NOT_IN_OWNER_TERRITORY'),
-('CIVVI_CAN_BUILD_TOWER', 'CIVVI_REQUIRES_NO_MILITARY_SCIENCE'),
-('CIVVI_CAN_BUILD_TOWER', 'CIVVI_REQUIRES_TOWER_TECH');
-
--- The unit comes from the same effect Great Generals use to raise one. RunOnce and Permanent as they have it,
--- so each promotion pays out once and the spent charge does not come back when the engineer moves on.
-INSERT INTO Modifiers (ModifierId, ModifierType, RunOnce, Permanent, SubjectRequirementSetId) VALUES
-('CIVVI_BUILD_RAM', 'MODIFIER_PLAYER_UNIT_GRANT_UNIT_WITH_EXPERIENCE', 1, 1, 'CIVVI_CAN_BUILD_RAM'),
-('CIVVI_BUILD_RAM_CHARGE', 'MODIFIER_UNIT_ADJUST_BUILDER_CHARGES', 1, 1, 'CIVVI_CAN_BUILD_RAM'),
-('CIVVI_BUILD_TOWER', 'MODIFIER_PLAYER_UNIT_GRANT_UNIT_WITH_EXPERIENCE', 1, 1, 'CIVVI_CAN_BUILD_TOWER'),
-('CIVVI_BUILD_TOWER_CHARGE', 'MODIFIER_UNIT_ADJUST_BUILDER_CHARGES', 1, 1, 'CIVVI_CAN_BUILD_TOWER');
-INSERT INTO ModifierArguments (ModifierId, Name, Value) VALUES
-('CIVVI_BUILD_RAM', 'UnitType', 'UNIT_BATTERING_RAM'), ('CIVVI_BUILD_RAM', 'Experience', '0'),
-('CIVVI_BUILD_RAM', 'UniqueOverride', '1'),
-('CIVVI_BUILD_TOWER', 'UnitType', 'UNIT_SIEGE_TOWER'), ('CIVVI_BUILD_TOWER', 'Experience', '0'),
-('CIVVI_BUILD_TOWER', 'UniqueOverride', '1'),
-('CIVVI_BUILD_RAM_CHARGE', 'Amount', '-1'), ('CIVVI_BUILD_TOWER_CHARGE', 'Amount', '-1');
-INSERT INTO UnitPromotionModifiers (UnitPromotionType, ModifierId) VALUES
-('PROMOTION_CIVVI_BUILD_RAM', 'CIVVI_BUILD_RAM'), ('PROMOTION_CIVVI_BUILD_RAM', 'CIVVI_BUILD_RAM_CHARGE'),
-('PROMOTION_CIVVI_BUILD_TOWER', 'CIVVI_BUILD_TOWER'), ('PROMOTION_CIVVI_BUILD_TOWER', 'CIVVI_BUILD_TOWER_CHARGE');
 
 -- 18. The Commander: one trained leader who fights like the cavalry of the era, gives nearby land units +3
 -- (a Great General gives +5) and recruits at barbarian camps. Needs an Armory.

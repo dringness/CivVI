@@ -24,8 +24,8 @@ Everything you need is in this repository and the public pages it links to. If s
 - **Don't favor the player who is behind.** The players usually compete, and catch-up bonuses were rejected.
 - **Keep both players identical.** Both must have the same mod files and versions. Never design a gameplay change that only one player installs.
 - **Never put random or machine-dependent values into gameplay.** See "Avoiding desyncs" in `docs/modding-reference.md`.
-- **Build toward ONE package.** The end goal is a single package that acts as one switch: on or off. The separate mods and options exist for play testing. Merge them only once they are proven in the game, and not before the players ask.
-- **Add no scripts for now.** The players want mechanics that work through the game's data alone. Ask them before writing any Lua that changes gameplay.
+- **Build toward ONE package.** The end goal is a single package that acts as one switch: on or off. The separate mods and the few options exist for play testing. Don't add an option per rule: the players want as few menu choices as possible. Merge the rest only once they are proven in the game, and not before the players ask.
+- **Add no scripts for now.** The players want mechanics that work through the game's data alone, and no draft runs a gameplay script today. Ask them before writing any Lua that changes gameplay.
 - **Keep installation simple.** One line installs the whole package, our own mods included. Everything should come through the installer, without the Steam Workshop. Don't add a step for the player, or a dependency they must install, without raising it first.
 - **Don't damage a player's setup.** Tools must not delete or overwrite mods, saves or settings that this package did not create.
 

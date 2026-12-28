@@ -12,7 +12,7 @@ A small fixed map where two players start with an army, gold and a rival 12 tile
 2. Create a game with Gathering Storm rules and pick the map **Border War (play test)**.
 3. Check that the start era says **Medieval**. The map sets it. If it did not, set it by hand, because the armies depend on it.
 4. Two players, no city-states. Alone, you play against one computer player.
-5. Field Siege Works and Medics Share Damage are off by default. Turn them on in game setup to test them.
+5. Leave the four Warfare and Economy options on.
 
 If the map does not load, set **Ready-made Tiles** to Off and try again.
 
@@ -45,10 +45,9 @@ The west player's far city site is 10 tiles north of the capital. The east playe
 | Hunger | Leave your borders without a wagon, or enter the rival's border on the side without farms: no healing and -5. Step next to a farm: both go away. The Scout is never hungry |
 | Supply Wagon | Bring one along and the hunger ends. Let your rival capture it, and it should feed them |
 | Commander | Units within 2 tiles show +3 in the combat preview |
-| Medics | Rest a hurt unit beside the Medic, then on its tile |
+| Medics | Rest a hurt unit beside the Medic, then on its tile. Then walk onto an unguarded enemy Medic: it should change sides |
 | Pillaging | The pasture facing the rival gives health, the quarry gives gold |
 | Early forts, Siege Breaks Forts, Cavalry Raids | Build a fort in the open middle. Hover a Catapult and a Horseman over the unit inside |
-| Field Siege Works | Take the engineer into the woods north or south of the middle lake |
 | Pontoon bridges | The middle lake, after researching Military Engineering |
 | Weaker Barbarians | Hover a Swordsman, then the Scout, over a barbarian: +5, and +5 twice |
 | Stronger flanking, Scouts, Spearmen | Check the combat preview, the Scout's sight and the Spearman's cost |

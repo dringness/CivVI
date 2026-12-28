@@ -2,16 +2,16 @@
 
 How to play the new rules for the first time: what to install, which options to turn on, and what to watch for. The rules themselves are in the [interactive guide](../README.md#see-the-rules) and, on one page, the [cheat sheet](cheat-sheet.md).
 
-**Nothing here has been run in the game yet, so expect problems.** The long list of options is only for testing. The goal is one package with a single switch.
+**Nothing here has been run in the game yet, so expect problems.** The four options for our rules are only for testing. The goal is one package with a single switch.
 
 Start small. If everything is on and something breaks, you won't know what caused it.
 
 | Session | Who | What is on |
 | --- | --- | --- |
 | [Solo check](#1-solo-check) | One player | The three mods by other authors, then Border War, then the Game 1 set |
-| [Game 1](#4-game-1-the-core) | Both | The map, food and wagons, medics, forts, weaker barbarians, unit changes |
-| [Game 2](#5-game-2-caravans-and-the-commander) | Both | Game 1, plus War Caravans, the Commander and smarter computer players |
-| [Later](#6-later) | Both | Everything else, one or two at a time |
+| [Game 1](#4-game-1-the-core) | Both | The map, food and wagons, medics, forts, the Commander, weaker barbarians, unit changes |
+| [Game 2](#5-game-2-caravans) | Both | Game 1, plus Trade and Caravans and smarter computer players |
+| [Later](#6-later) | Both | The late game rules and Policy Card Values |
 
 **The quickest way to try the new rules is [Border War](#test-the-rules-quickly-border-war)**, a small map where both sides start with the new units. To look up one feature, go to [Check every feature](#7-check-every-feature).
 
@@ -47,11 +47,11 @@ If the game reads the other `Mods` folder, see [First game session](testing.md#f
 
 **Turn on the mods.** In the main menu, open **Additional Content**, then **Mods**. Enable the mods listed for your game and disable the rest, the same on both Macs.
 
-**Set the options.** Each new rule has its own line in the game's setup screen, with a menu that says **On** or **Off**. Only the host sets them.
+**Set the options.** Warfare and Economy adds four lines to the game's setup screen, each with a menu that says **On** or **Off**. Sharper AI adds six more. Only the host sets them.
 
 1. The host opens **Multiplayer**, picks internet play and creates a game. The setup screen opens. It is where you also pick the map and game speed.
 2. Set the ruleset to **Gathering Storm**.
-3. Scroll the main list of game options to the end, below entries like game speed and city-states. Our lines have the names in the tables below, such as **Food Supply** or **Field Medics**. Hover over a name to read what it does.
+3. Scroll the main list of game options to the end, below entries like game speed and city-states. Our lines have the names in the tables below, such as **Army Logistics** or **Combat**. Hover over a name to read what it does.
 4. Set them as listed for your game, then confirm the settings and invite your friend.
 5. In the lobby, both players read through **Game Summary** and check that the options match. The host can go back with **Game Setup**.
 
@@ -65,7 +65,7 @@ Border War is a small fixed map, the same for both sides. You start 12 tiles apa
 
 1. **Enable:** Better Balanced Game, Better Balanced Maps, Better Report Screen, Warfare and Economy (draft), and Border War (play test scenario). Turn Two Player Preset off, because it sets up five players and this map holds two.
 2. **Set up:** Gathering Storm rules, map **Border War (play test)**, two players. Check that the start era says **Medieval**.
-3. **Options:** leave the warfare options as they are, which turns nearly everything on. That suits a quick look at each rule. Turn on Field Siege Works to try it too.
+3. **Options:** leave the four warfare options on. That suits a quick look at each rule.
 4. **Play:** the [scenario's page](../drafts/BorderWar/README.md) has a plan for the first turns and says where on the map to try each rule.
 
 For airlift, radar, corps and armies, set the start era to **Information**.
@@ -80,20 +80,12 @@ It doesn't cover Sharper AI, the Rivals map or the lobby preset, and it isn't a 
 
 **Setup:** map **Rivals (1v1)**, size **Small**, two humans and three computer players, **Online** speed, Barbarian Tribes **Standard**, all game modes off. The preset should fill in most of this except the map.
 
-| Leave on | Turn off |
-| --- | --- |
-| Food Supply | War Caravans |
-| Field Medics | Caravans Haul Ore |
-| Pillage for Health or Gold | Commander |
-| Early Forts and Engineers | Commerce Raiding |
-| Stronger Flanking | Pontoon Bridges |
-| Sharp-eyed Scouts | Early Corps and Armies |
-| Cheap Spearmen | Radar |
-| Cavalry Raids | Airlift with Advanced Flight |
-| Siege Breaks Forts | |
-| Weaker Barbarians | |
-
-Leave Field Siege Works and Medics Share Damage off. They start that way.
+| Option | Game 1 | What it covers |
+| --- | --- | --- |
+| Army Logistics | **On** | Food and Supply Wagons, medics, forts and engineers, the Commander, pontoon bridges |
+| Combat | **On** | Flanking, Scouts, Spearmen, cavalry, siege, barbarians |
+| Trade and Caravans | **Off** | War Caravans, ore by caravan, pillaging for health or gold, plunder |
+| Late Game | **Off** | Airlift, radar, earlier corps and armies |
 
 **Around turn 20, stop and test the connection.** Save, both leave, load the save and play on. Then one player disconnects and rejoins. If the game reports that you are out of sync, follow [If the game desyncs](testing.md#if-the-game-desyncs), then start again with our own mods turned off.
 
@@ -106,36 +98,34 @@ Leave Field Siege Works and Medics Share Damage off. They start that way.
 - Can invasions still succeed, or does hunger make defending too easy? Is exploring still fun? Is a wagon worth 1 population?
 - Try to capture a wagon. Does it feed your units afterwards?
 - Are Medics worth 110 production, and do they arrive in time to matter?
+- Walk a combat unit onto an enemy Medic that stands alone. Does it change sides, or is it destroyed?
+- Does the Commander look like Horsemen, and does its strength rise as you learn new technologies? Is +3 noticeable without being decisive?
+- Does reaching a barbarian camp give exactly one infantry unit per era, also after loading a save?
 - Does anyone build forts? Does the combat preview show the cavalry and siege effects when you hover over a unit in one?
 - Are cheap Spearmen too good in the first 30 turns?
 - Are barbarians still a threat, or too easy now? Note when their Archers and Swordsmen first appear. If they never do, tell us.
 
-## 5. Game 2: caravans and the Commander
+## 5. Game 2: caravans
 
 Play this once Game 1 has passed its save and rejoin test.
 
-**Add the mod** Sharper AI, and leave its options as they are. **Turn on** War Caravans, Caravans Haul Ore and Commander. Keep the rest as in Game 1.
+**Add the mod** Sharper AI, and leave its options as they are. **Turn on** Trade and Caravans. Keep the rest as in Game 1.
 
-**Test the ore rule first, solo.** It is the least certain part. Improve a strategic resource in a city 10 or more tiles from your capital. It should send nothing. Then send a Trader built in the capital there. It should send 6 a turn while the Trader is within 3 tiles. If nothing changes, turn **Caravans Haul Ore** off and keep War Caravans.
+**Test the ore rule first, solo.** It is the least certain part. Improve a strategic resource in a city 10 or more tiles from your capital. It should send nothing. Then send a Trader built in the capital there. It should send 6 a turn while the Trader is within 3 tiles. If nothing changes, tell whoever maintains this package. That rule can be taken out while the rest of the option stays.
 
 **Watch for:**
 
 - Is it worth settling far away and protecting the route?
 - Does cutting your rival's caravan hurt enough to be worth it?
 - Does the 15% production loss feel unfair before your routes are running?
-- Does the Commander look like Horsemen, and does its strength rise as you learn new technologies? Is +3 noticeable without being decisive?
-- Does reaching a barbarian camp give exactly one infantry unit per era, also after loading a save?
+- Does pillaging pay? Farms and pastures give health, mines and quarries give gold.
 - Do computer players trade sensibly, and attack when you are weak?
 - Repeat the save and rejoin test. These rules treat humans and computers differently, so a dropped player is the likeliest cause of a desync.
 
 ## 6. Later
 
-Add one or two at a time, in any order:
-
-- Commerce Raiding, Pontoon Bridges, Early Corps and Armies, Radar, Airlift with Advanced Flight. **You haven't decided whether to keep these five**, so note whether each is worth having.
-- Field Siege Works, an experiment. Move a Military Engineer into woods outside your territory and choose its promotion to build a Battering Ram or a Siege Tower. Each costs one build charge.
-- The mod Policy Card Values, which shows what a policy is worth when you hover over its card.
-- Medics Share Damage, last. It is the only one that runs a script during play, so it has the highest desync risk.
+- Turn on **Late Game**: airlift, radar, and earlier corps and armies. **These three and the pontoon bridges are on trial**, so note whether each is worth having.
+- Enable the mod Policy Card Values, which shows what a policy is worth when you hover over its card.
 
 ## 7. Check every feature
 
@@ -166,30 +156,30 @@ All are on by default. These are tendencies, so judge them over a whole game.
 | Opportunistic Attacks | They go for a border city you left empty, and avoid a garrisoned one |
 | Nuclear Weapons | On **Build Only**, they build nuclear weapons and never launch. **Retaliation** is unproven |
 
-### Warfare and Economy options
+### Warfare and Economy rules
 
-| Option | Start era | What to look for |
-| --- | --- | --- |
-| Food Supply | Classical | A unit in unowned or enemy land shows Hungry and -5. Next to a farm or Supply Wagon it doesn't. A Scout never does |
-| Field Medics | Classical | Medics unlock at Military Training. A resting unit heals 5 more next to one, 10 more on its tile |
-| Pillage for Health or Gold | Any | A pasture gives health, a quarry gives gold |
-| Early Forts and Engineers | Classical | With Engineering: Armory, then Military Engineer, then a fort outside your borders |
-| Stronger Flanking | Classical | After Military Tradition, a melee attack shows 3 in the combat preview for each other friendly unit next to the target |
-| Sharp-eyed Scouts | Ancient | A Scout sees 3 tiles |
-| Weaker Barbarians | Ancient | The combat preview against a barbarian shows +5 for a Warrior, and +5 twice for a Scout |
-| Cheap Spearmen | Ancient | Spearmen cost 50 at Standard speed. Online speed halves production costs |
-| Cavalry Raids | Classical | Hover a Horseman over a city: -5 |
-| Siege Breaks Forts | Classical | Hover a Catapult over a unit in a fort: the preview shows -17 for the defender |
-| Commander | Classical | Train one at an Armory. Units within 2 tiles show +3. Reaching a barbarian camp gives an infantry unit at your nearest city |
-| Caravans Haul Ore | Any | A mine in a distant city sends 0. With a Trader from your capital within 3 tiles, it sends 6 a turn |
-| War Caravans | Any | A route to a distant city shows production at both ends. Traders cost half |
-| Commerce Raiding | Any | Foreign routes earn 3 more gold. Light cavalry plunders 50% more |
-| Pontoon Bridges | Medieval | After Military Engineering, an engineer builds a bridge on a coast or lake tile. Land units next to it embark without extra movement. It has no model of its own yet |
-| Early Corps and Armies | Renaissance | Corps form after Exploration, armies after Scorched Earth |
-| Radar | Modern | After Radio, warships, carriers and anti-air units see 2 tiles further |
-| Airlift with Advanced Flight | Modern | After Advanced Flight, with an Airport in two cities, a unit can airlift before you have Rapid Deployment |
-| Field Siege Works (off) | Classical | In woods outside your territory, an engineer's promotion button builds a ram or a tower |
-| Medics Share Damage (off) | Classical | When a unit is hit, the Medic on its tile loses the same health |
+The option in the first column turns its whole group on or off. All four start on.
+
+| Option | Rule | Start era | What to look for |
+| --- | --- | --- | --- |
+| Army Logistics | Food Supply | Classical | A unit in unowned or enemy land shows Hungry and -5. Next to a farm or Supply Wagon it doesn't. A Scout never does |
+| Army Logistics | Field Medics | Classical | Medics unlock at Military Training. A resting unit heals 5 more next to one, 10 more on its tile. An enemy who walks onto a Medic standing alone captures it, or at worst destroys it |
+| Army Logistics | Early Forts and Engineers | Classical | With Engineering: Armory, then Military Engineer, then a fort outside your borders |
+| Army Logistics | Commander | Classical | Train one at an Armory. Units within 2 tiles show +3. Reaching a barbarian camp gives an infantry unit at your nearest city |
+| Army Logistics | Pontoon Bridges | Medieval | After Military Engineering, an engineer builds a bridge on a coast or lake tile. Land units next to it embark without extra movement. It has no model of its own yet |
+| Combat | Stronger Flanking | Classical | After Military Tradition, a melee attack shows 3 in the combat preview for each other friendly unit next to the target |
+| Combat | Sharp-eyed Scouts | Ancient | A Scout sees 3 tiles |
+| Combat | Weaker Barbarians | Ancient | The combat preview against a barbarian shows +5 for a Warrior, and +5 twice for a Scout |
+| Combat | Cheap Spearmen | Ancient | Spearmen cost 50 at Standard speed. Online speed halves production costs |
+| Combat | Cavalry Raids | Classical | Hover a Horseman over a city: -5 |
+| Combat | Siege Breaks Forts | Classical | Hover a Catapult over a unit in a fort: the preview shows -17 for the defender |
+| Trade and Caravans | Pillage for Health or Gold | Any | A pasture gives health, a quarry gives gold |
+| Trade and Caravans | Caravans Haul Ore | Any | A mine in a distant city sends 0. With a Trader from your capital within 3 tiles, it sends 6 a turn |
+| Trade and Caravans | War Caravans | Any | A route to a distant city shows production at both ends. Traders cost half |
+| Trade and Caravans | Commerce Raiding | Any | Plundering a trade route pays 50% more, or 100% more for light cavalry and raiding ships |
+| Late Game | Early Corps and Armies | Renaissance | Corps form after Exploration, armies after Scorched Earth |
+| Late Game | Radar | Modern | After Radio, warships, carriers and anti-air units see 2 tiles further |
+| Late Game | Airlift with Advanced Flight | Modern | After Advanced Flight, with an Airport in two cities, a unit can airlift before you have Rapid Deployment |
 
 ## 8. Discussed, but not in this test
 
@@ -204,7 +194,8 @@ All are on by default. These are tendencies, so judge them over a whole game.
 | Faster caravans | The game fixes their pace. They are cheaper instead, with shorter minimum routes |
 | Health from plundering a caravan | The game's data has no such reward. Pillaging a farm gives health |
 | Converting the barbarians at a camp | The game ties that to religious units. The Commander gets a recruit at your nearest city instead |
-| Siege works that use up the woods | Needs a script. The woods stay |
+| Engineers that build rams and siege towers from the woods | Parked. The rule is written, and nothing loads it |
+| Medics that share their unit's damage | Needs a script. An enemy can capture an unguarded Medic instead |
 | Bridges that units walk across | The game ties that to one wonder. Units still embark |
 | Winning by taking the rival's capital | You decided it isn't needed yet |
 | Extended Policy Cards | Steam only, without a license. Policy Card Values replaces it |

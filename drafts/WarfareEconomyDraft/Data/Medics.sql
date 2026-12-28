@@ -35,3 +35,7 @@ INSERT INTO RequirementSetRequirements (RequirementSetId, RequirementId)
 SELECT DISTINCT m.SubjectRequirementSetId, 'CIVVI_REQUIRES_MODERN_MEDICINE'
 FROM UnitAbilityModifiers a JOIN Modifiers m ON m.ModifierId=a.ModifierId
 WHERE a.UnitAbilityType='BBG_MEDIC_MOVEMENT_AOE_MELEE_ANTICAV_RANGE_ABILITY' AND m.SubjectRequirementSetId IS NOT NULL;
+-- Enemies can capture a Medic that stands without a combat unit, like a Builder. Without this row the game destroys
+-- it instead. It stays a support unit, so it still shares a tile with a combat unit and links with it.
+INSERT INTO UnitCaptures (CapturedUnitType, BecomesUnitType)
+SELECT UnitType, UnitType FROM Units WHERE UnitType IN ('UNIT_MEDIC', 'UNIT_SUPPLY_CONVOY');

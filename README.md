@@ -20,13 +20,13 @@
 - **War Caravans:** trade with your distant cities makes both ends stronger. Their iron and oil reach you only while a caravan from your capital is near them, so guard yours and hunt your rival's.
 - **The Commander:** a new unit you train. It fights like cavalry, strengthens the troops around it, and wins you a free infantry unit the first time it reaches a barbarian camp in each era.
 - **Early forts and engineers:** build forts from the Classical Era, even outside your borders, and hold a pass with them.
-- **Field Medics:** they arrive in the Classical Era, travel with your units and heal them in the field.
+- **Field Medics:** they arrive in the Classical Era, travel with your units and heal them in the field. Guard them, because an enemy can take them.
 - **Pillaging with a purpose:** farms and pastures give health, mines and quarries give gold.
 - **A job for every unit:** forts stop cavalry, siege breaks forts, and cavalry runs down siege in the open. Flanking pays more, Scouts see further and Spearmen are cheap.
 - **Weaker barbarians, braver Scouts:** everyone fights barbarians at an advantage, Scouts most of all, and barbarians learn new technologies later.
-- **On trial:** pontoon bridges, commerce raiding, earlier corps and armies, radar and earlier airlifts. Engineers who build rams and siege towers from the woods are included too, switched off until you want them.
+- **On trial:** pontoon bridges, earlier corps and armies, radar and earlier airlifts.
 
-Each rule has its own on and off option in game setup, so you can test them one by one. In the end this becomes one switch.
+Four options in game setup cover all of these rules: **Trade and Caravans**, **Army Logistics**, **Combat** and **Late Game**. They start switched on. In the end they become one switch, and none of the rules runs a script during play.
 
 ### Computer players worth courting
 
