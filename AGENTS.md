@@ -102,7 +102,7 @@ If step 3, 4 or 5 fails, fix that before anything else.
 | Cheap Spearmen | Two of them stopped an attack that cost 1.5 times as much |
 | The Supply Column's population cost | The column is now needed for every invasion, and losing it is cost enough |
 
-**Parked or dropped:** rams and siege towers built in woods (in the history before version 0.10.0), medics sharing their unit's damage (needs a script), winning by taking the rival's capital, two combat units per tile (needs scripts, high desync risk), radar markers and naval blockades (need scripts), and Extended Policy Cards (Steam only, no license). Later ideas: City Lights (Steam 2190389813, no license found, test it alone first), a faster finish through Better Balanced Game's own victory settings.
+**Parked or dropped:** rams and siege towers built in woods (in the history before version 0.10.0), medics sharing their unit's damage (needs a script), winning by taking the rival's capital, two combat units per tile (needs scripts, high desync risk), radar markers and naval blockades (need scripts), Extended Policy Cards (Steam only, no license), and our crest on the main menu (needs a changed copy of the game's menu layout, which a game update could break). Later ideas: City Lights (Steam 2190389813, no license found, test it alone first), a faster finish through Better Balanced Game's own victory settings.
 
 ## How the rules work
 

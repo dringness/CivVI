@@ -1,3 +1,5 @@
+<p align="center"><img src="images/crest.png" width="220" alt="Our cast gold crest: a shield with two mountain peaks over crossed swords, with the words OPTIMIZED and 2026 and the initials DR and SR"></p>
+
 # CivVI for two players
 
 **A Civilization VI overhaul for two rivals playing online.** You share one continent with a mountain range between you and three ways through it. New map, new units, new rules of war, one line to install.
