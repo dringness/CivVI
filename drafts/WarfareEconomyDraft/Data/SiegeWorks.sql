@@ -1,5 +1,5 @@
--- 17. Field siege works (experiment, off by default): a Military Engineer builds a Battering Ram and a Siege Tower
--- from woods outside its own territory, one build charge each. Works in unowned and enemy land, because
+-- 17. Field siege works. PARKED: no action in the .modinfo loads this file.
+-- A Military Engineer builds a Battering Ram and a Siege Tower from woods outside its own territory, one build charge each. Works in unowned and enemy land, because
 -- nothing is placed on the map. The woods stay: data cannot remove them.
 -- The button is a promotion. Like Apostles, engineers start with promotions to choose: one of each kind.
 INSERT INTO Types (Type, Kind) VALUES

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Mod id="19838545-50bd-4edd-9ae8-a2e865b6784b" version="1">
+<Mod id="19838545-50bd-4edd-9ae8-a2e865b6784b" version="2">
   <Properties>
     <Name>Warfare and Economy (draft)</Name>
-    <Teaser>Twenty switchable warfare and economy mechanics</Teaser>
-    <Description>Airlift, radar, early corps and armies, food supply, commerce raiding, war caravans, pontoon bridges, field medics, early forts, pillaging, clearer unit roles, a Commander and weaker barbarians. Each has its own option in game setup. Untested draft.</Description>
+    <Teaser>Hungry armies, war caravans, clearer unit roles, earlier airlift and corps</Teaser>
+    <Description>Four options in game setup, all on by default: Trade and Caravans, Army Logistics, Combat and Late Game. Data only, no gameplay scripts. Untested draft.</Description>
     <Authors>CivVI contributors</Authors>
     <CompatibleVersions>2.0</CompatibleVersions>
     <AffectsSavedGames>1</AffectsSavedGames>
@@ -12,175 +12,35 @@
     <Mod id="4873eb62-8ccc-4574-b784-dda455e74e68" title="Expansion: Gathering Storm" />
   </Dependencies>
   <ActionCriteria>
-    <Criteria id="WE_Airlift">
+    <Criteria id="WE_Trade">
       <RuleSetInUse>RULESET_EXPANSION_2</RuleSetInUse>
       <ConfigurationValueMatches>
         <Group>Game</Group>
-        <ConfigurationId>CIVVI_WE_AIRLIFT</ConfigurationId>
+        <ConfigurationId>CIVVI_WE_TRADE</ConfigurationId>
         <Value>1</Value>
       </ConfigurationValueMatches>
     </Criteria>
-    <Criteria id="WE_Radar">
+    <Criteria id="WE_Logistics">
       <RuleSetInUse>RULESET_EXPANSION_2</RuleSetInUse>
       <ConfigurationValueMatches>
         <Group>Game</Group>
-        <ConfigurationId>CIVVI_WE_RADAR</ConfigurationId>
+        <ConfigurationId>CIVVI_WE_LOGISTICS</ConfigurationId>
         <Value>1</Value>
       </ConfigurationValueMatches>
     </Criteria>
-    <Criteria id="WE_Merging">
+    <Criteria id="WE_Combat">
       <RuleSetInUse>RULESET_EXPANSION_2</RuleSetInUse>
       <ConfigurationValueMatches>
         <Group>Game</Group>
-        <ConfigurationId>CIVVI_WE_MERGING</ConfigurationId>
+        <ConfigurationId>CIVVI_WE_COMBAT</ConfigurationId>
         <Value>1</Value>
       </ConfigurationValueMatches>
     </Criteria>
-    <Criteria id="WE_FoodSupply">
+    <Criteria id="WE_LateGame">
       <RuleSetInUse>RULESET_EXPANSION_2</RuleSetInUse>
       <ConfigurationValueMatches>
         <Group>Game</Group>
-        <ConfigurationId>CIVVI_WE_SUPPLY</ConfigurationId>
-        <Value>1</Value>
-      </ConfigurationValueMatches>
-    </Criteria>
-    <Criteria id="WE_CommerceRaiding">
-      <RuleSetInUse>RULESET_EXPANSION_2</RuleSetInUse>
-      <ConfigurationValueMatches>
-        <Group>Game</Group>
-        <ConfigurationId>CIVVI_WE_RAIDING</ConfigurationId>
-        <Value>1</Value>
-      </ConfigurationValueMatches>
-    </Criteria>
-    <Criteria id="WE_Bridges">
-      <RuleSetInUse>RULESET_EXPANSION_2</RuleSetInUse>
-      <ConfigurationValueMatches>
-        <Group>Game</Group>
-        <ConfigurationId>CIVVI_WE_BRIDGES</ConfigurationId>
-        <Value>1</Value>
-      </ConfigurationValueMatches>
-    </Criteria>
-    <Criteria id="WE_Medics">
-      <RuleSetInUse>RULESET_EXPANSION_2</RuleSetInUse>
-      <ConfigurationValueMatches>
-        <Group>Game</Group>
-        <ConfigurationId>CIVVI_WE_MEDICS</ConfigurationId>
-        <Value>1</Value>
-      </ConfigurationValueMatches>
-    </Criteria>
-    <Criteria id="WE_Pillage">
-      <RuleSetInUse>RULESET_EXPANSION_2</RuleSetInUse>
-      <ConfigurationValueMatches>
-        <Group>Game</Group>
-        <ConfigurationId>CIVVI_WE_PILLAGE</ConfigurationId>
-        <Value>1</Value>
-      </ConfigurationValueMatches>
-    </Criteria>
-    <Criteria id="WE_WarCaravans">
-      <RuleSetInUse>RULESET_EXPANSION_2</RuleSetInUse>
-      <ConfigurationValueMatches>
-        <Group>Game</Group>
-        <ConfigurationId>CIVVI_WE_CARAVANS</ConfigurationId>
-        <Value>1</Value>
-      </ConfigurationValueMatches>
-    </Criteria>
-    <Criteria id="WE_Forts">
-      <RuleSetInUse>RULESET_EXPANSION_2</RuleSetInUse>
-      <ConfigurationValueMatches>
-        <Group>Game</Group>
-        <ConfigurationId>CIVVI_WE_FORTS</ConfigurationId>
-        <Value>1</Value>
-      </ConfigurationValueMatches>
-    </Criteria>
-    <Criteria id="WE_Flanking">
-      <RuleSetInUse>RULESET_EXPANSION_2</RuleSetInUse>
-      <ConfigurationValueMatches>
-        <Group>Game</Group>
-        <ConfigurationId>CIVVI_WE_FLANKING</ConfigurationId>
-        <Value>1</Value>
-      </ConfigurationValueMatches>
-    </Criteria>
-    <Criteria id="WE_Scouts">
-      <RuleSetInUse>RULESET_EXPANSION_2</RuleSetInUse>
-      <ConfigurationValueMatches>
-        <Group>Game</Group>
-        <ConfigurationId>CIVVI_WE_SCOUTS</ConfigurationId>
-        <Value>1</Value>
-      </ConfigurationValueMatches>
-    </Criteria>
-    <Criteria id="WE_Spearmen">
-      <RuleSetInUse>RULESET_EXPANSION_2</RuleSetInUse>
-      <ConfigurationValueMatches>
-        <Group>Game</Group>
-        <ConfigurationId>CIVVI_WE_SPEARMEN</ConfigurationId>
-        <Value>1</Value>
-      </ConfigurationValueMatches>
-    </Criteria>
-    <Criteria id="WE_Cavalry">
-      <RuleSetInUse>RULESET_EXPANSION_2</RuleSetInUse>
-      <ConfigurationValueMatches>
-        <Group>Game</Group>
-        <ConfigurationId>CIVVI_WE_CAVALRY</ConfigurationId>
-        <Value>1</Value>
-      </ConfigurationValueMatches>
-    </Criteria>
-    <Criteria id="WE_SiegeForts">
-      <RuleSetInUse>RULESET_EXPANSION_2</RuleSetInUse>
-      <ConfigurationValueMatches>
-        <Group>Game</Group>
-        <ConfigurationId>CIVVI_WE_SIEGE</ConfigurationId>
-        <Value>1</Value>
-      </ConfigurationValueMatches>
-    </Criteria>
-    <Criteria id="WE_Commander">
-      <RuleSetInUse>RULESET_EXPANSION_2</RuleSetInUse>
-      <ConfigurationValueMatches>
-        <Group>Game</Group>
-        <ConfigurationId>CIVVI_WE_COMMANDER</ConfigurationId>
-        <Value>1</Value>
-      </ConfigurationValueMatches>
-    </Criteria>
-    <Criteria id="WE_Barbarians">
-      <RuleSetInUse>RULESET_EXPANSION_2</RuleSetInUse>
-      <ConfigurationValueMatches>
-        <Group>Game</Group>
-        <ConfigurationId>CIVVI_WE_BARBARIANS</ConfigurationId>
-        <Value>1</Value>
-      </ConfigurationValueMatches>
-    </Criteria>
-    <Criteria id="WE_SiegeWorks">
-      <RuleSetInUse>RULESET_EXPANSION_2</RuleSetInUse>
-      <ConfigurationValueMatches>
-        <Group>Game</Group>
-        <ConfigurationId>CIVVI_WE_SIEGEWORKS</ConfigurationId>
-        <Value>1</Value>
-      </ConfigurationValueMatches>
-    </Criteria>
-    <Criteria id="WE_CaravanOre">
-      <RuleSetInUse>RULESET_EXPANSION_2</RuleSetInUse>
-      <ConfigurationValueMatches>
-        <Group>Game</Group>
-        <ConfigurationId>CIVVI_WE_ORE</ConfigurationId>
-        <Value>1</Value>
-      </ConfigurationValueMatches>
-    </Criteria>
-    <Criteria id="WE_MedicDamage">
-      <RuleSetInUse>RULESET_EXPANSION_2</RuleSetInUse>
-      <ConfigurationValueMatches>
-        <Group>Game</Group>
-        <ConfigurationId>CIVVI_WE_MEDIC_DAMAGE</ConfigurationId>
-        <Value>1</Value>
-      </ConfigurationValueMatches>
-    </Criteria>
-    <Criteria id="WE_NewUnits" any="1">
-      <ConfigurationValueMatches>
-        <Group>Game</Group>
-        <ConfigurationId>CIVVI_WE_SUPPLY</ConfigurationId>
-        <Value>1</Value>
-      </ConfigurationValueMatches>
-      <ConfigurationValueMatches>
-        <Group>Game</Group>
-        <ConfigurationId>CIVVI_WE_COMMANDER</ConfigurationId>
+        <ConfigurationId>CIVVI_WE_LATE_GAME</ConfigurationId>
         <Value>1</Value>
       </ConfigurationValueMatches>
     </Criteria>
@@ -191,135 +51,129 @@
   </FrontEndActions>
   <InGameActions>
     <UpdateText id="WE_InGameText"><File>Text/InGame.xml</File></UpdateText>
-    <UpdateDatabase id="WE_Airlift_Data">
-      <Properties><LoadOrder>300000000</LoadOrder></Properties>
-      <Criteria>WE_Airlift</Criteria>
-      <File>Data/Airlift.sql</File>
-    </UpdateDatabase>
-    <UpdateDatabase id="WE_Radar_Data">
-      <Properties><LoadOrder>300000000</LoadOrder></Properties>
-      <Criteria>WE_Radar</Criteria>
-      <File>Data/Radar.sql</File>
-    </UpdateDatabase>
-    <UpdateDatabase id="WE_Merging_Data">
-      <Properties><LoadOrder>300000000</LoadOrder></Properties>
-      <Criteria>WE_Merging</Criteria>
-      <File>Data/Merging.sql</File>
-    </UpdateDatabase>
-    <UpdateDatabase id="WE_FoodSupply_Data">
-      <Properties><LoadOrder>300000000</LoadOrder></Properties>
-      <Criteria>WE_FoodSupply</Criteria>
-      <File>Data/FoodSupply.sql</File>
-    </UpdateDatabase>
-    <UpdateIcons id="WE_FoodSupply_Icons">
-      <Properties><LoadOrder>300000000</LoadOrder></Properties>
-      <Criteria>WE_FoodSupply</Criteria>
-      <File>Data/FoodSupplyIcons.xml</File>
-    </UpdateIcons>
-    <UpdateDatabase id="WE_CommerceRaiding_Data">
-      <Properties><LoadOrder>300000000</LoadOrder></Properties>
-      <Criteria>WE_CommerceRaiding</Criteria>
-      <File>Data/CommerceRaiding.sql</File>
-    </UpdateDatabase>
-    <UpdateDatabase id="WE_Bridges_Data">
-      <Properties><LoadOrder>300000000</LoadOrder></Properties>
-      <Criteria>WE_Bridges</Criteria>
-      <File>Data/Bridges.sql</File>
-    </UpdateDatabase>
-    <UpdateDatabase id="WE_Medics_Data">
-      <Properties><LoadOrder>300000000</LoadOrder></Properties>
-      <Criteria>WE_Medics</Criteria>
-      <File>Data/Medics.sql</File>
-    </UpdateDatabase>
-    <UpdateText id="WE_Medics_Text">
-      <Properties><LoadOrder>300000000</LoadOrder></Properties>
-      <Criteria>WE_Medics</Criteria>
-      <File>Text/Medics.xml</File>
-    </UpdateText>
-    <UpdateDatabase id="WE_Pillage_Data">
-      <Properties><LoadOrder>300000000</LoadOrder></Properties>
-      <Criteria>WE_Pillage</Criteria>
-      <File>Data/Pillage.sql</File>
-    </UpdateDatabase>
+
+    <!-- Trade and Caravans -->
     <UpdateDatabase id="WE_WarCaravans_Data">
       <Properties><LoadOrder>300000000</LoadOrder></Properties>
-      <Criteria>WE_WarCaravans</Criteria>
+      <Criteria>WE_Trade</Criteria>
       <File>Data/WarCaravans.sql</File>
     </UpdateDatabase>
-    <UpdateDatabase id="WE_Forts_Data">
-      <Properties><LoadOrder>300000000</LoadOrder></Properties>
-      <Criteria>WE_Forts</Criteria>
-      <File>Data/Forts.sql</File>
-    </UpdateDatabase>
-    <UpdateDatabase id="WE_Flanking_Data">
-      <Properties><LoadOrder>300000000</LoadOrder></Properties>
-      <Criteria>WE_Flanking</Criteria>
-      <File>Data/Flanking.sql</File>
-    </UpdateDatabase>
-    <UpdateDatabase id="WE_Scouts_Data">
-      <Properties><LoadOrder>300000000</LoadOrder></Properties>
-      <Criteria>WE_Scouts</Criteria>
-      <File>Data/Scouts.sql</File>
-    </UpdateDatabase>
-    <UpdateDatabase id="WE_Spearmen_Data">
-      <Properties><LoadOrder>300000000</LoadOrder></Properties>
-      <Criteria>WE_Spearmen</Criteria>
-      <File>Data/Spearmen.sql</File>
-    </UpdateDatabase>
-    <UpdateDatabase id="WE_Cavalry_Data">
-      <Properties><LoadOrder>300000000</LoadOrder></Properties>
-      <Criteria>WE_Cavalry</Criteria>
-      <File>Data/Cavalry.sql</File>
-    </UpdateDatabase>
-    <UpdateDatabase id="WE_SiegeForts_Data">
-      <Properties><LoadOrder>300000000</LoadOrder></Properties>
-      <Criteria>WE_SiegeForts</Criteria>
-      <File>Data/SiegeForts.sql</File>
-    </UpdateDatabase>
-    <UpdateDatabase id="WE_Commander_Data">
-      <Properties><LoadOrder>300000000</LoadOrder></Properties>
-      <Criteria>WE_Commander</Criteria>
-      <File>Data/Commander.sql</File>
-    </UpdateDatabase>
-    <UpdateDatabase id="WE_Barbarians_Data">
-      <Properties><LoadOrder>300000000</LoadOrder></Properties>
-      <Criteria>WE_Barbarians</Criteria>
-      <File>Data/Barbarians.sql</File>
-    </UpdateDatabase>
-    <UpdateIcons id="WE_Commander_Icons">
-      <Properties><LoadOrder>300000000</LoadOrder></Properties>
-      <Criteria>WE_Commander</Criteria>
-      <File>Data/CommanderIcons.xml</File>
-    </UpdateIcons>
-    <UpdateArt id="WE_NewUnits_Art">
-      <Properties><LoadOrder>300000000</LoadOrder></Properties>
-      <Criteria>WE_NewUnits</Criteria>
-      <File>WarfareEconomyDraft.dep</File>
-    </UpdateArt>
-    <UpdateDatabase id="WE_SiegeWorks_Data">
-      <Properties><LoadOrder>300000000</LoadOrder></Properties>
-      <Criteria>WE_SiegeWorks</Criteria>
-      <File>Data/SiegeWorks.sql</File>
-    </UpdateDatabase>
-    <UpdateIcons id="WE_SiegeWorks_Icons">
-      <Properties><LoadOrder>300000000</LoadOrder></Properties>
-      <Criteria>WE_SiegeWorks</Criteria>
-      <File>Data/SiegeWorksIcons.xml</File>
-    </UpdateIcons>
     <UpdateDatabase id="WE_CaravanOre_Data">
       <Properties><LoadOrder>300000000</LoadOrder></Properties>
-      <Criteria>WE_CaravanOre</Criteria>
+      <Criteria>WE_Trade</Criteria>
       <File>Data/CaravanOre.sql</File>
     </UpdateDatabase>
     <UpdateDatabase id="WE_CaravanOreRates_Data">
       <Properties><LoadOrder>300000000</LoadOrder></Properties>
-      <Criteria>WE_CaravanOre</Criteria>
+      <Criteria>WE_Trade</Criteria>
       <File>Data/CaravanOreRates.sql</File>
     </UpdateDatabase>
-    <AddGameplayScripts id="WE_MedicDamage_Script">
-      <Criteria>WE_MedicDamage</Criteria>
-      <File>Scripts/MedicDamage.lua</File>
-    </AddGameplayScripts>
+    <UpdateDatabase id="WE_Pillage_Data">
+      <Properties><LoadOrder>300000000</LoadOrder></Properties>
+      <Criteria>WE_Trade</Criteria>
+      <File>Data/Pillage.sql</File>
+    </UpdateDatabase>
+    <UpdateDatabase id="WE_CommerceRaiding_Data">
+      <Properties><LoadOrder>300000000</LoadOrder></Properties>
+      <Criteria>WE_Trade</Criteria>
+      <File>Data/CommerceRaiding.sql</File>
+    </UpdateDatabase>
+
+    <!-- Army Logistics -->
+    <UpdateDatabase id="WE_FoodSupply_Data">
+      <Properties><LoadOrder>300000000</LoadOrder></Properties>
+      <Criteria>WE_Logistics</Criteria>
+      <File>Data/FoodSupply.sql</File>
+    </UpdateDatabase>
+    <UpdateIcons id="WE_FoodSupply_Icons">
+      <Properties><LoadOrder>300000000</LoadOrder></Properties>
+      <Criteria>WE_Logistics</Criteria>
+      <File>Data/FoodSupplyIcons.xml</File>
+    </UpdateIcons>
+    <UpdateDatabase id="WE_Medics_Data">
+      <Properties><LoadOrder>300000000</LoadOrder></Properties>
+      <Criteria>WE_Logistics</Criteria>
+      <File>Data/Medics.sql</File>
+    </UpdateDatabase>
+    <UpdateText id="WE_Medics_Text">
+      <Properties><LoadOrder>300000000</LoadOrder></Properties>
+      <Criteria>WE_Logistics</Criteria>
+      <File>Text/Medics.xml</File>
+    </UpdateText>
+    <UpdateDatabase id="WE_Forts_Data">
+      <Properties><LoadOrder>300000000</LoadOrder></Properties>
+      <Criteria>WE_Logistics</Criteria>
+      <File>Data/Forts.sql</File>
+    </UpdateDatabase>
+    <UpdateDatabase id="WE_Commander_Data">
+      <Properties><LoadOrder>300000000</LoadOrder></Properties>
+      <Criteria>WE_Logistics</Criteria>
+      <File>Data/Commander.sql</File>
+    </UpdateDatabase>
+    <UpdateIcons id="WE_Commander_Icons">
+      <Properties><LoadOrder>300000000</LoadOrder></Properties>
+      <Criteria>WE_Logistics</Criteria>
+      <File>Data/CommanderIcons.xml</File>
+    </UpdateIcons>
+    <UpdateDatabase id="WE_Bridges_Data">
+      <Properties><LoadOrder>300000000</LoadOrder></Properties>
+      <Criteria>WE_Logistics</Criteria>
+      <File>Data/Bridges.sql</File>
+    </UpdateDatabase>
+    <UpdateArt id="WE_NewUnits_Art">
+      <Properties><LoadOrder>300000000</LoadOrder></Properties>
+      <Criteria>WE_Logistics</Criteria>
+      <File>WarfareEconomyDraft.dep</File>
+    </UpdateArt>
+
+    <!-- Combat -->
+    <UpdateDatabase id="WE_Flanking_Data">
+      <Properties><LoadOrder>300000000</LoadOrder></Properties>
+      <Criteria>WE_Combat</Criteria>
+      <File>Data/Flanking.sql</File>
+    </UpdateDatabase>
+    <UpdateDatabase id="WE_Scouts_Data">
+      <Properties><LoadOrder>300000000</LoadOrder></Properties>
+      <Criteria>WE_Combat</Criteria>
+      <File>Data/Scouts.sql</File>
+    </UpdateDatabase>
+    <UpdateDatabase id="WE_Spearmen_Data">
+      <Properties><LoadOrder>300000000</LoadOrder></Properties>
+      <Criteria>WE_Combat</Criteria>
+      <File>Data/Spearmen.sql</File>
+    </UpdateDatabase>
+    <UpdateDatabase id="WE_Cavalry_Data">
+      <Properties><LoadOrder>300000000</LoadOrder></Properties>
+      <Criteria>WE_Combat</Criteria>
+      <File>Data/Cavalry.sql</File>
+    </UpdateDatabase>
+    <UpdateDatabase id="WE_SiegeForts_Data">
+      <Properties><LoadOrder>300000000</LoadOrder></Properties>
+      <Criteria>WE_Combat</Criteria>
+      <File>Data/SiegeForts.sql</File>
+    </UpdateDatabase>
+    <UpdateDatabase id="WE_Barbarians_Data">
+      <Properties><LoadOrder>300000000</LoadOrder></Properties>
+      <Criteria>WE_Combat</Criteria>
+      <File>Data/Barbarians.sql</File>
+    </UpdateDatabase>
+
+    <!-- Late Game -->
+    <UpdateDatabase id="WE_Airlift_Data">
+      <Properties><LoadOrder>300000000</LoadOrder></Properties>
+      <Criteria>WE_LateGame</Criteria>
+      <File>Data/Airlift.sql</File>
+    </UpdateDatabase>
+    <UpdateDatabase id="WE_Radar_Data">
+      <Properties><LoadOrder>300000000</LoadOrder></Properties>
+      <Criteria>WE_LateGame</Criteria>
+      <File>Data/Radar.sql</File>
+    </UpdateDatabase>
+    <UpdateDatabase id="WE_Merging_Data">
+      <Properties><LoadOrder>300000000</LoadOrder></Properties>
+      <Criteria>WE_LateGame</Criteria>
+      <File>Data/Merging.sql</File>
+    </UpdateDatabase>
   </InGameActions>
   <Files>
     <File>Config/Options.sql</File>
@@ -349,8 +203,8 @@
     <File>Data/Barbarians.sql</File>
     <File>WarfareEconomyDraft.dep</File>
     <File>ArtDefs/Units.artdef</File>
+    <!-- Parked: no action loads these two. -->
     <File>Data/SiegeWorks.sql</File>
     <File>Data/SiegeWorksIcons.xml</File>
-    <File>Scripts/MedicDamage.lua</File>
   </Files>
 </Mod>

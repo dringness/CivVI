@@ -79,36 +79,51 @@ label.r{display:block;margin-top:12px;font-weight:600;font-size:15px}
 .cards p{margin-top:6px;font-size:16px}
 .era{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:0 36px;max-width:none;margin-top:20px}
 .era small{color:var(--soft);font-size:15px;display:block}
-.pl{font-size:26px}.pin .t{display:none}.pin.on .t{display:block}
+.note.ph{display:none}.tl{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8px 56px;align-items:center}.idea{font-size:clamp(19px,1.7vw,23px);line-height:1.4}h2.sm{font-size:30px}.rules{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 28px}.rules li{padding:0;border-top:1px solid var(--line)}.rules a{display:grid;grid-template-columns:46px minmax(0,1fr);gap:12px;align-items:center;padding:10px 0;color:inherit;text-decoration:none;font-size:16px;line-height:1.35}.rules a:hover b{text-decoration:underline}.rules b{display:block;font:700 22px/1.1 "Barlow Condensed","Arial Narrow",sans-serif}.rules svg{width:46px;height:48px;display:block}.hero .map{position:relative;aspect-ratio:1.32}.hero canvas,.hero .map svg{position:absolute;inset:0;width:100%;height:100%;display:block}.hero canvas{border-radius:10px}.roster{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:30px 36px;margin-top:26px}.roster>div>svg{display:block;width:100%;height:190px;margin-bottom:12px}.roster p{margin-top:6px;font-size:16px}
 footer{font-size:15px;color:var(--soft)}
-@media(min-width:1000px){.pin .t{display:block}}
 .try{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;padding:0;margin-top:22px;max-width:none;list-style:none}
 .try li{background:var(--panel);border:0;border-radius:10px;padding:14px 16px;font-size:16px}.try b{display:block;font:700 24px/1.1 "Barlow Condensed","Arial Narrow",sans-serif;margin-bottom:4px}
 .cmd{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}.cmd code{flex:1 1 280px;background:#10242d;color:#eaf1f0;border-radius:8px;padding:12px 14px;font:14px/1.5 ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
 @media(min-width:861px){.two>.bd{position:sticky;align-self:start;top:72px}}
-@media(max-width:860px){.two:has(>.bd){gap:0}.two>.tx{display:contents}.tx>*{order:2}.tx>h2,.tx>h2+p{order:-2}.two>.bd{order:-1;margin-top:18px}.two.flip>.bd{order:-1}.tx>.read,.tx>.read~.seg,.tx>.read+.btn{order:1}.tx>.read+.btn{justify-self:start}
-.two,.hero .in{grid-template-columns:minmax(0,1fr)}.hero .map{margin-inline:-5vw}}
-@media(max-width:600px){.pin>g{transform:scale(1.45)}.bars div{grid-template-columns:minmax(0,8.4em) minmax(0,1fr) 2.8em;gap:8px;font-size:15px}.lbl{font-size:23px}.pl{font-size:40px;transform:translateY(34px)}}
+@media(max-width:860px){.tl{grid-template-columns:minmax(0,1fr)}.two:has(>.bd){gap:0}.two>.tx{display:contents}.tx>*{order:2}.tx>h2,.tx>h2+p{order:-2}.two>.bd{order:-1;margin-top:18px}.two.flip>.bd{order:-1}.tx>.read,.tx>.read~.seg,.tx>.read+.btn{order:1}.tx>.read+.btn{justify-self:start}
+.two,.hero .in{grid-template-columns:minmax(0,1fr)}.hero .map{margin-inline:-5vw;margin-top:14px;aspect-ratio:1.08}.hero canvas{border-radius:0}}
+@media(max-width:600px){.rules a{padding:8px 0;font-size:15.5px;line-height:1.3}#top h1{font-size:36px}#top{padding-block:22px 28px}.tl{gap:16px}.idea{font-size:18px;margin-top:8px}#top .note{display:none}#top .note.ph{display:block}.roster{grid-template-columns:1fr 1fr;gap:24px 16px}.roster>div>svg{height:auto}.bars div{grid-template-columns:minmax(0,8.4em) minmax(0,1fr) 2.8em;gap:8px;font-size:15px}.lbl{font-size:23px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media print{nav{position:static}}
 </style>
 </head>
 <body>
 
-<header class="band sea hero" id="map"><div class="in">
+<header class="band sea" id="top"><div class="in tl">
 <div>
 <h1>Field guide to the new rules</h1>
-<p>One continent, two rivals, three ways through the mountains. Tap the map to see how it is built, then scroll for each new rule and a board to try it on.</p>
+<p class="idea">Your capital is strongest when you <b>hold the frontier and keep the road to it open</b>. War is about feeding your army, and cutting your rival&rsquo;s roads.</p>
 <p class="note"><b>Draft rules.</b> None of this has been played in the game yet. Every section says what could still fail.</p>
 </div>
-<div class="map"><svg class="brd" id="front" role="group" aria-label="Sketch of a Rivals map"></svg></div>
-<div style="grid-column:1/-1">
-<div class="seg" id="frontSeg" role="group" aria-label="Parts of the map"></div>
-<div class="read" id="frontOut" aria-live="polite" style="min-height:118px"></div>
+<div>
+<h2 class="sm">The short version</h2>
+<ol class="rules" id="rules"></ol>
+<p style="font-size:15.5px">You win as in normal Civ. Taking your rival&rsquo;s capital doesn&rsquo;t end the game.</p>
+<p class="note ph"><b>Draft rules.</b> None of this has been played in the game yet.</p>
 </div>
 </div></header>
 
-<nav aria-label="Sections"><a href="#map">Map</a><a href="#food">Food</a><a href="#medics">Medics</a><a href="#pillage">Pillage</a><a href="#commander">Commander</a><a href="#engineers">Engineers</a><a href="#fight">Fights</a><a href="#caravans">Caravans</a><a href="#ai">Computer players</a><a href="#later">Late game</a><a href="#eras">By era</a><a href="#try">Try it fast</a><a href="#start">Before you play</a></nav>
+<nav aria-label="Sections"><a href="#top">Short version</a><a href="#map">Map</a><a href="#units">New units</a><a href="#food">Food</a><a href="#medics">Medics</a><a href="#pillage">Pillage</a><a href="#commander">Commander</a><a href="#engineers">Engineers</a><a href="#fight">Fights</a><a href="#caravans">Caravans</a><a href="#ai">Computers</a><a href="#later">Late</a><a href="#eras">By era</a><a href="#try">Try it fast</a><a href="#start">Before you play</a></nav>
+<section class="band hero" id="map" style="padding-block:clamp(36px,5vw,76px)"><div class="in">
+<div>
+<h2>Three ways through the mountains</h2>
+<p>You and your rival share a continent, with a mountain range between you. This is a real map from our generator, and every game gets a new one. Tap it to look around.</p>
+</div>
+<div class="map"><canvas id="front"></canvas><svg id="frontPins" role="img" aria-label="A Rivals map with both capitals, the buffer state, three passes and the waterways. The buttons below describe each."></svg></div>
+<div style="grid-column:1/-1">
+<div class="seg" id="frontSeg" role="group" aria-label="Parts of the map"></div>
+<div class="seg" id="frontView" role="group" aria-label="View" style="margin-top:10px"></div>
+<div class="read" id="frontOut" aria-live="polite" style="min-height:118px"></div>
+<p id="frontCap" style="font-size:15px;color:var(--soft);max-width:none"></p>
+</div>
+</div></section>
+
+
 
 <section class="band"><div class="in two">
 <div>
@@ -126,6 +141,13 @@ footer{font-size:15px;color:var(--soft)}
 <div class="bars" id="dens"></div>
 <p style="font-size:15px;color:var(--soft)">Distance to the nearest human player. Averages from 120 simulated Small maps.</p>
 </div>
+</div></section>
+
+<section class="band sea" id="units"><div class="in">
+<h2>New faces on the battlefield</h2>
+<p>What to look for on the map. The flag&rsquo;s shape tells you the kind of unit: a shield fights, a square supports, a circle is a civilian. These are our own drawings, not the game&rsquo;s art.</p>
+<div class="roster" id="roster"></div>
+<p class="prove"><b>Still to prove:</b> the Commander and the Supply Wagon borrow models from other units. If one shows up as Warriors or as nothing, the borrowed link failed.</p>
 </div></section>
 
 <section class="band sand" id="food"><div class="in two">
@@ -157,10 +179,11 @@ footer{font-size:15px;color:var(--soft)}
 <div class="read" aria-live="polite"><div id="medOut"></div></div>
 <ul>
 <li><b>Cost:</b> 110 production, 15 more for each one you build, and 2 gold a turn.</li>
+<li><b>Guard them:</b> a Medic shares a tile with a fighting unit, which protects it. Leave one alone and the enemy takes it.</li>
 <li><b>Two Medics don't add up.</b> Spread them out.</li>
 <li><b>Military Science</b> adds 10 healing, and gives nearby infantry and ranged units 1 movement.</li>
 </ul>
-<p class="prove"><b>Off by default:</b> an option makes a Medic lose as much health as the unit it stands with. It is the only rule that runs a script, so test it last.</p>
+<p class="prove"><b>Still to prove:</b> that a Medic heals exactly these amounts in play, that two of them don&rsquo;t add up, and that an enemy captures a lone Medic. At worst, the Medic dies.</p>
 </div>
 </div></section>
 
@@ -213,10 +236,9 @@ footer{font-size:15px;color:var(--soft)}
 <p style="font-size:15px;color:var(--soft)">The whole chain to your first fort costs about 374 production at Standard speed.</p>
 <ul>
 <li><b>Forts</b> go on flat land or hills, inside or outside your borders. An enemy can use one they capture.</li>
-<li><b>Siege works (off by default):</b> in Woods in unowned or enemy land, an engineer builds one Battering Ram and one Siege Tower. The buttons are promotions. Needs Masonry and Construction, and ends with Military Science.</li>
 <li><b>Pontoon bridges</b> need Military Engineering. Units beside one embark and land at no extra movement. Everyone can use it, and troops on it defend poorly.</li>
 </ul>
-<p class="prove"><b>Still to prove:</b> that a ram can appear on the engineer's tile, and that bridges can be built on unowned water. Bridges have no model yet, so they may be invisible.</p>
+<p class="prove"><b>Still to prove:</b> that bridges can be built on unowned water. Bridges have no model yet, so they may be invisible.</p>
 </div>
 </div></section>
 
@@ -296,8 +318,8 @@ footer{font-size:15px;color:var(--soft)}
 </div></section>
 
 <section class="band sand" id="later"><div class="in">
-<h2>Five late rules are on trial</h2>
-<p>These are in the draft, but you haven't decided whether to keep them. Play them and vote. The fifth, pontoon bridges, is on the engineer's board above.</p>
+<h2>Three late rules</h2>
+<p>Long games get longer sight, earlier merging and faster movement.</p>
 <div class="cards" id="lateC"></div>
 </div></section>
 
@@ -328,12 +350,13 @@ footer{font-size:15px;color:var(--soft)}
 <section class="band sea" id="start"><div class="in">
 <h2>Before you play</h2>
 <div class="cards">
+<div><h3>Four switches</h3><p>Game setup has four, all on. <b>Trade and Caravans</b> covers routes, ore, plunder and pillaging. <b>Army Logistics</b> covers food, Medics, engineers, bridges and the Commander. <b>Combat</b> covers unit roles and barbarians. <b>Late Game</b> covers airlift, radar, corps and armies.</p></div>
 <div><h3>Match your files</h3><p>Both run the installer on the same day and compare match codes. A different code means different files. Fix that first.</p></div>
 <div><h3>Barbarian Tribes: Standard</h3><p>The other setting can knock your games out of sync after a reload.</p></div>
 <div><h3>Avoid Seondeok</h3><p>One group reported that online games would not start with her.</p></div>
 <div><h3>Two humans, three computers</h3><p>The map is built for Small size. Online speed halves every production cost in this guide.</p></div>
 <div><h3>Taking one capital isn't winning</h3><p>Conquest needs every original capital, computer players' included.</p></div>
-<div><h3>Add rules in steps</h3><p>Start with the map, food, medics, pillaging, forts and unit roles. Add caravans, the Commander and smarter computers in the second game. The play test guide lists what to switch on.</p></div>
+<div><h3>Add rules in steps</h3><p>If a full game feels like a lot, start with the map, Army Logistics and Combat. Add Trade and Caravans, Late Game and smarter computers in the second game.</p></div>
 </div>
 </div></section>
 <footer class="band" style="padding-block:24px"><div class="in">Numbers are from our draft mods as of 28 December 2026, at Standard speed. A fan project, not made or endorsed by the makers of Civilization VI.</div></footer>
@@ -362,28 +385,66 @@ s:()=>`<path d="M-18-4q5-5 10 0t10 0M-4 12q5-5 10 0t10 0" fill="none" stroke="#a
 f:()=>`<g transform="rotate(-12)"><path d="M-24-15H24V17H-24Z" fill="#d9c04f"/><path d="M-24-8H24M-24 1H24M-24 10H24" stroke="#8a8f2f" stroke-width="4"/></g>`+house(13,-9,.85,'#b4452b'),
 c:o=>`<ellipse cx="2" cy="16" rx="30" ry="8" fill="#0002"/>`+house(-14,-6,1,o||NEU)+house(12,-9,1.15,o||NEU)+house(-2,6,1.25,o||NEU),
 b:()=>`<ellipse cx="2" cy="13" rx="26" ry="7" fill="#0002"/><path d="M-20 13L-4-16 12 13Z" fill="#8a4a2c"/><path d="M-4-16L12 13H-1Z" fill="#5f2f1b"/><path d="M-8 13L-4 0 0 13Z" fill="#2a150c"/><path d="M8 13L17-5 27 13Z" fill="#a2603c"/><path d="M-4-16V-25L6-21-4-18" fill="${YOU}" stroke="#3a2015" stroke-width="2"/>`,
-t:()=>`<ellipse cx="2" cy="17" rx="30" ry="7" fill="#0002"/><path d="M-26-8h8v5h7v-5h8v5h7v-5h8v5h7v-5h7V17H-26Z" fill="#b9b3a4"/><path d="M10-3h9v-5h7V17H10Z" fill="#8d8779"/><path d="M-6 17V9a6 6 0 0 1 12 0v8Z" fill="#4c473d"/>`,
+t:()=>`<ellipse cx="2" cy="17" rx="32" ry="7" fill="#0002"/><path d="M-20-14h7v4h7v-4h12v4h7v-4h7V15H-20Z" fill="#a39d8f"/><path d="M-32-24h5v4h4v-4h6v4h3V17H-32ZM14-20h3v-4h6v4h4v-4h5V17H14Z" fill="#c2bcad"/><path d="M-20-20h6V17h-6ZM26-20h6V17h-6Z" fill="#8d8779"/><path d="M-6 17V7a6 6 0 0 1 12 0V17Z" fill="#4c473d"/><path d="M23-24V-37" stroke="#4c473d" stroke-width="2"/><path d="M23-37L34-33 23-29Z" fill="#fff"/>`,
 i:()=>`<path d="M-26 14C-22-14 18-18 26 14Z" fill="#8c8571"/><path d="M-9 14V3L0-5 9 3V14Z" fill="#2c2a26"/><path d="M-11 14V2L0-8 11 2V14" fill="none" stroke="#6d4a26" stroke-width="4"/>`,
 x:()=>`<path d="M-33-9L31-9 33 9-33 9Z" fill="#a97a43"/><path d="M-24-9V9M-12-9V9M0-9V9M12-9V9M24-9V9" stroke="#6f4c26" stroke-width="2.5"/><path d="M-33 9H33V14H-33Z" fill="#6f4c26"/>`
 };
-/* white glyphs, about 28 units wide, for the round tokens */
-const L='fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"';
+/* white emblems, about 28 units wide. The flag shape tells the class: shield = fights, square = support, circle = civilian */
+const L='fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"';
+const star=(r,x=0,y=0)=>`<path d="M${Array.from({length:10},(_,i)=>{const a=-Math.PI/2+i*Math.PI/5,q=i%2?r*.42:r;return (x+Math.cos(a)*q).toFixed(1)+' '+(y+Math.sin(a)*q).toFixed(1)}).join('L')}Z" fill="#fff"/>`;
 const GL={
 sword:`<path d="M9-11L-6 4M-10 1L-3 8M-6 4L-10 9" ${L}/><path d="M12-14L4-10 8-6Z" fill="#fff"/>`,
 spear:`<path d="M-10 11L6-6" ${L}/><path d="M13-13L2-9 9-2Z" fill="#fff"/>`,
 horse:`<path d="M-9 13C-10 3-7-2-3-6L-4-12 1-9C8-9 11-3 13 2L9 6 3 3C2 7 6 9 6 13Z" fill="#fff"/><circle cx="4" cy="-3" r="1.6" fill="#0009"/>`,
 siege:`<path d="M-13 8H10M-9 8L0-4 6 8M-11 1L9-10" ${L}/><circle cx="10" cy="-11" r="4" fill="#fff"/><circle cx="-8" cy="11" r="3.5" fill="#fff"/><circle cx="6" cy="11" r="3.5" fill="#fff"/>`,
-wagon:`<path d="M-13 2C-15-15 13-15 11 2Z" fill="#fff"/><path d="M-5 1V-10M3 1V-10" stroke="#0006" stroke-width="2"/><path d="M-14 4H15" ${L}/><circle cx="-7" cy="10" r="4" fill="none" stroke="#fff" stroke-width="3"/><circle cx="6" cy="10" r="4" fill="none" stroke="#fff" stroke-width="3"/>`,
+/* laurel and star, in the spirit of a great general */
+general:star(8,0,-3)+`<path d="M-6 12C-15 7-16-4-11-12M6 12C15 7 16-4 11-12" fill="none" stroke="#fff" stroke-width="2.400" stroke-linecap="round"/><path d="M-14-6l-3-3M-15 0l-4-1M-13 6l-4 1M14-6l3-3M15 0l4-1M13 6l4 1M-5 12H5" stroke="#fff" stroke-width="2.800" stroke-linecap="round"/>`,
+/* two-wheeled war cart */
+warcart:`<path d="M-11-9H3L6 2H-9Z" fill="#fff"/><path d="M5 1L15-3" ${L}/><circle cx="-3" cy="6" r="7.500" fill="#fff"/><circle cx="-3" cy="6" r="4.800" fill="#0009"/><path d="M-3 1V11M-8 6H2" stroke="#fff" stroke-width="2"/>`,
 medic:`<path d="M-4.5-13h9v8.500h8.500v9h-8.500V13h-9V4.500h-8.500v-9h8.500Z" fill="#fff"/>`,
-flag:`<path d="M-7 14V-13" ${L}/><path d="M-7-13C0-17 4-9 13-13V1C4 5 0-3-7 1Z" fill="#fff"/>`,
-spade:`<path d="M10-12L-2 0M6-14L13-8" ${L}/><path d="M1 3C-1 11-7 13-13 13-13 7-11 1-3-1Z" fill="#fff"/>`,
-ram:`<path d="M-12-2L0-13 12-2Z" fill="#fff"/><path d="M-13 4H9" ${L}/><path d="M8-1H15V9H8Z" fill="#fff"/><circle cx="-7" cy="11" r="3" fill="#fff"/><circle cx="4" cy="11" r="3" fill="#fff"/>`,
+engineer:`<path d="M-10 12L7-7M10 12L-6-6" ${L}/><path d="M3-9C6-14 11-14 13-13 14-9 12-5 8-3Z" fill="#fff"/><path d="M-14-3C-13-10-8-13-1-13" ${L}/>`,
+scout:`<path d="M-13 9L-7-8H-2L0 9ZM13 9L7-8H2L0 9Z" fill="#fff"/><circle cx="-7" cy="8" r="5" fill="#fff"/><circle cx="7" cy="8" r="5" fill="#fff"/><circle cx="-7" cy="8" r="2.400" fill="#0009"/><circle cx="7" cy="8" r="2.400" fill="#0009"/>`,
+fort:`<path d="M-13-11h5v4h5v-4h6v4h5v-4h5V12H3V6a3 3 0 0 0-6 0v6H-13Z" fill="#fff"/>`,
+ram:`<path d="M-13-2L0-13 13-2Z" fill="#fff"/><path d="M-13 4H9" ${L}/><path d="M8-1H15V9H8Z" fill="#fff"/><circle cx="-7" cy="11" r="3" fill="#fff"/><circle cx="4" cy="11" r="3" fill="#fff"/>`,
 tower:`<path d="M-8-14h4v3h8v-3h4V8H-8Z" fill="#fff"/><path d="M-3-5h6M-3 1h6" stroke="#0008" stroke-width="2.500"/><circle cx="-5" cy="12" r="3" fill="#fff"/><circle cx="5" cy="12" r="3" fill="#fff"/>`,
 trader:`<path d="M-4-8C-15 0-15 13-8 13H8C15 13 15 0 4-8Z" fill="#fff"/><path d="M-8-15L-3-9H3L8-15 0-12Z" fill="#fff"/><circle cy="4" r="4" fill="none" stroke="#0009" stroke-width="2.500"/>`,
-crown:`<path d="M-11 10L-14-7-6 0 0-12 6 0 14-7 11 10Z" fill="#fff"/>`,
 shield:`<path d="M0-14L11-10C11 2 8 9 0 14-8 9-11 2-11-10Z" fill="#fff"/>`
 };
-const token=(g,c)=>`<ellipse cx="2" cy="19" rx="21" ry="7" fill="#0004"/><circle cy="3" r="22" fill="${dark(c,.65)}"/><circle r="22" fill="${c}"/><circle r="18.500" fill="none" stroke="#ffffff70" stroke-width="1.500"/>${GL[g]}`;
+const SHAPE={m:q=>`M${-20*q} ${-20*q}H${20*q}V${3*q}C${20*q} ${15*q} ${8*q} ${21*q} 0 ${26*q}C${-8*q} ${21*q} ${-20*q} ${15*q} ${-20*q} ${3*q}Z`,
+s:q=>`M${-15*q} ${-20*q}H${15*q}L${21*q} ${-14*q}V${14*q}L${15*q} ${20*q}H${-15*q}L${-21*q} ${14*q}V${-14*q}Z`,
+c:q=>`M0 ${-21*q}A${21*q} ${21*q} 0 1 1 0 ${21*q}A${21*q} ${21*q} 0 1 1 0 ${-21*q}Z`};
+const token=(g,c,k='m')=>`<path d="${SHAPE[k](1)}" transform="translate(2 3)" fill="#0005"/><path d="${SHAPE[k](1)}" fill="${c}" stroke="#fff" stroke-width="2.500"/><path d="${SHAPE[k](.86)}" fill="none" stroke="#ffffff50" stroke-width="1.500"/><g transform="scale(.92)">${GL[g]}</g>`;
+
+/* figures stand on y=0 and face right */
+const sh=(w,x=0)=>`<ellipse cx="${x+3}" cy="1" rx="${w}" ry="${(w*.22+2).toFixed(1)}" fill="#0004"/>`;
+const at2=(x,y,k,s)=>`<g transform="translate(${x} ${y}) scale(${k})">${s}</g>`;
+const man=(c,arm,o={})=>`<path d="M-4-13L-5 0H-1L0-9 2 0H6L4-13Z" fill="${o.legs||'#4b3a2c'}"/><path d="M-6-27C-3-30 4-30 7-27L6-11H-6Z" fill="${c}"/><path d="M2-29C5-29 7-28 7-27L6-11H1Z" fill="#0003"/>${o.apron?'<path d="M-3-24H5V-9H-3Z" fill="#8a6238"/>':''}<circle cx="1" cy="-33" r="5" fill="#b98258"/>${o.hat==='cloth'?'<path d="M-5-34C-5-41 7-41 7-34Z" fill="#e9d9b0"/>':o.hat==='tin'?'<path d="M-7-34C-5-42 7-42 9-34Z" fill="#6f7a55"/>':'<path d="M-5-32C-6-42 8-42 7-33L3-34V-30L1-34Z" fill="#aeb6ba"/><path d="M2-40C6-40 8-37 7-33L3-34Z" fill="#7d878c"/>'}${arm||''}`;
+const ARM={sword:c=>`<path d="M7-22L18-36" stroke="#e8edef" stroke-width="3" stroke-linecap="round"/><path d="M5-23L10-20" stroke="#8a6238" stroke-width="3"/><ellipse cx="-4" cy="-19" rx="6" ry="8" fill="${dark(c,.7)}" stroke="#d9c26a" stroke-width="1.800"/>`,
+spear:c=>`<path d="M9 0V-44" stroke="#7a5230" stroke-width="2.600"/><path d="M9-52L5-42H13Z" fill="#e8edef"/><ellipse cx="-4" cy="-19" rx="6" ry="8" fill="${dark(c,.7)}" stroke="#d9c26a" stroke-width="1.800"/>`,
+spade:()=>`<path d="M8-4L11-38" stroke="#7a5230" stroke-width="3" stroke-linecap="round"/><path d="M6-37H16L15-46C13-50 9-50 8-46Z" fill="#c3cacc"/>`,
+pick:()=>`<path d="M7-12L13-38" stroke="#7a5230" stroke-width="3" stroke-linecap="round"/><path d="M4-41C11-45 19-40 22-34 15-38 9-38 4-41Z" fill="#c3cacc"/>`,
+bag:()=>`<path d="M-5-27L8-13" stroke="#6b5a3c" stroke-width="2"/><path d="M3-18H15V-7H3Z" fill="#fff"/><path d="M9-16.500V-8.500M5-12.500H13" stroke="#2d8a4c" stroke-width="2.800"/>`};
+const horse=(c='#7a4c2c',barding='')=>{const d=dark(c,.7);return `<path d="M-13-13L-17 0H-13L-7-12ZM10-13L16-6 14 0H18L20-8 14-15Z" fill="${d}"/><path d="M-17-23C-25-22-24-10-27-5-20-7-18-13-15-18Z" fill="${dark(c,.45)}"/><path d="M-18-20C-17-27-8-27 0-25 7-24 11-26 14-31 17-38 21-42 25-43L27-47 29-42C33-39 37-35 38-31L35-28 28-31C25-29 24-22 20-16 17-11 14-11 12-11L10 0H6L6-11C0-9-6-9-10-11L-10 0H-14L-15-12C-18-14-19-17-18-20Z" fill="${c}"/><path d="M14-31C17-38 21-42 25-43 21-37 19-32 15-26 13-24 11-25 10-26 12-28 13-29 14-31Z" fill="${dark(c,.45)}"/><circle cx="29" cy="-37" r="1.200" fill="#1a0f08"/>${barding}`};
+const rider=(c,o='')=>`<path d="M-4-26L3-13 7-12 5-27Z" fill="#4b3a2c"/><path d="M-6-42C-3-46 5-46 7-42L6-25H-6Z" fill="${c}"/><path d="M2-44C5-44 7-43 7-42L6-25H1Z" fill="#0003"/><circle cx="1" cy="-49" r="5" fill="#b98258"/><path d="M-5-48C-6-58 8-58 7-49L3-50V-46L1-50Z" fill="#aeb6ba"/>${o}`;
+const FIG={
+sword:c=>sh(25)+at2(-13,-7,.82,man(c,ARM.sword(c)))+at2(12,-6,.82,man(c,ARM.sword(c)))+man(c,ARM.sword(c)),
+spear:c=>sh(25)+at2(-13,-7,.82,man(c,ARM.spear(c)))+at2(12,-6,.82,man(c,ARM.spear(c)))+man(c,ARM.spear(c)),
+horse:c=>sh(32)+at2(-9,-9,.72,horse('#5b3a24')+rider(c,'<path d="M4-34L34-52" stroke="#7a5230" stroke-width="2.600"/><path d="M42-57L32-54 35-49Z" fill="#e8edef"/>'))+at2(3,0,.82,horse('#8a5a35')+rider(c,'<path d="M4-34L34-52" stroke="#7a5230" stroke-width="2.600"/><path d="M42-57L32-54 35-49Z" fill="#e8edef"/>')),
+/* the Commander: one mounted leader with a cape, a crest and a standard */
+general:(c,plain)=>sh(34)+(plain?'':`<path d="M-8-22L-12-70" stroke="#6b4a26" stroke-width="3" stroke-linecap="round"/><path d="M-12-70C-22-75-28-64-40-69L-37-60-41-49C-28-44-22-54-11-50Z" fill="${c}"/><path d="M-12-70C-15-71-18-71-21-70L-19-51C-16-51-13-51-11-50Z" fill="#0002"/><g transform="translate(-27 -60)">${star(6)}</g><circle cx="-12" cy="-73" r="3.500" fill="#f0c94a"/>`)+horse('#efe6d6',`<path d="M-15-25C-8-28 2-26 9-25L8-12C0-10-8-10-15-13Z" fill="${c}"/><path d="M-15-14C-8-11 0-11 8-13" fill="none" stroke="#f0c94a" stroke-width="2.200"/><path d="M27-32L20-24" stroke="${c}" stroke-width="2.500"/>`)+`<path d="M-5-43C-15-38-19-26-22-15-14-14-7-17-3-24Z" fill="${dark(c,.72)}"/>`+rider('#d9b64a','<path d="M7-36L19-46L30-60" fill="none" stroke="#e8edef" stroke-width="3.200" stroke-linecap="round"/><path d="M-3-56C-6-66 6-68 11-58 7-60 3-59 0-55Z" fill="'+c+'"/>'),
+siege:c=>sh(28)+`<path d="M-26-8H22V-3H-26Z" fill="#8a5a30"/><path d="M-14-8L-1-30 10-8" fill="none" stroke="#6f4722" stroke-width="5"/><path d="M-24-10L17-39" stroke="#a97a43" stroke-width="4.500" stroke-linecap="round"/><circle cx="19" cy="-41" r="6" fill="#77736b"/><circle cx="21" cy="-43" r="2.500" fill="#a8a49b"/><path d="M-3-30H4V-20L0-23-3-20Z" fill="${c}"/>${[-17,13].map(x=>`<circle cx="${x}" cy="-3" r="6.500" fill="#5d4326"/><circle cx="${x}" cy="-3" r="3" fill="#b58a55"/>`).join('')}`+at2(-26,2,.62,man(c)),
+/* one cart for the Supply Wagon and the Trader, as in the draft: both use the same model */
+warcart:c=>FIG.trader(c),
+trader:c=>sh(36)+at2(21,0,.66,horse('#8b623c'))+`<path d="M2-13L22-15" stroke="#6b4a26" stroke-width="2.600"/><path d="M-32-11H7L4-6H-29Z" fill="#8a5a30"/><path d="M-32-19H8V-11H-32Z" fill="#a97a43"/><path d="M-32-15H8" stroke="#6f4722" stroke-width="1.500"/><path d="M-31-19C-33-42 7-44 6-19Z" fill="#f2e4c0"/><path d="M-8-37C3-37 6-31 6-19H-3C-3-28-4-33-8-37Z" fill="#cdb88a"/><path d="M-22-19C-24-30-22-34-19-36M-12-19C-13-30-12-35-10-37" fill="none" stroke="#b39c68" stroke-width="1.800"/><path d="M-31-22C-20-24-6-24 6-22V-18H-31Z" fill="${c}"/>${[-22,-2].map(x=>`<circle cx="${x}" cy="-6" r="7.500" fill="#5d4326"/><circle cx="${x}" cy="-6" r="5" fill="#c9a067"/><path d="M${x-5}-6h10M${x} -11v10" stroke="#5d4326" stroke-width="1.800"/>`).join('')}`,
+medic:c=>sh(22)+at2(-11,-5,.86,man('#d8d2bd','<path d="M4-20L15-16" stroke="#d8d2bd" stroke-width="4" stroke-linecap="round"/>',{hat:'tin',legs:'#6f7a55'}))+at2(8,0,1,man('#efeada',ARM.bag(),{hat:'tin',legs:'#6f7a55'})+`<path d="M-7-24H-3V-19H-7Z" fill="${c}"/>`),
+engineer:c=>sh(24)+at2(-12,-5,.88,man(c,ARM.pick(),{hat:'cloth',apron:1}))+at2(9,0,1,man(c,ARM.spade(),{hat:'cloth',apron:1})),
+scout:c=>sh(24)+`<g transform="translate(14 0)"><path d="M-9-8L-11 0H-8L-6-6 5-6 6 0H9L8-9 12-14 17-14 18-17 13-20 12-23 9-19 6-13-8-13-14-19Z" fill="#8a6a48"/></g>`+at2(-9,-2,1,man(c,'<path d="M9 0L12-42" stroke="#7a5230" stroke-width="2.600" stroke-linecap="round"/>',{hat:'cloth'})+`<path d="M-7-26C-11-20-11-14-9-9L-4-11-3-27Z" fill="#5f7a3c"/>`),
+ram:c=>sh(30)+`<path d="M-24-24V-5M20-24V-5" stroke="#6f4722" stroke-width="4"/><path d="M-32-14H30" stroke="#8a5a30" stroke-width="8" stroke-linecap="round"/><path d="M27-20H37V-8H27Z" fill="#8d979b"/><path d="M-30-22L-20-40H18L27-22Z" fill="${c}"/><path d="M18-40L27-22H8L6-40Z" fill="#0003"/>${[-18,14].map(x=>`<circle cx="${x}" cy="-4" r="6.500" fill="#5d4326"/><circle cx="${x}" cy="-4" r="2.500" fill="#b58a55"/>`).join('')}`,
+tower:c=>sh(24)+`<path d="M-15-60H13L16-6H-18Z" fill="#a97a43"/><path d="M2-60H13L16-6H3Z" fill="#7c5529"/><path d="M-16-44H14M-17-26H15" stroke="#5d4326" stroke-width="2.500"/><path d="M-18-66H-9V-60H-5V-66H4V-60H8V-66H16V-56H-18Z" fill="#8a5a30"/><path d="M13-54L27-46" stroke="#5d4326" stroke-width="4"/><path d="M-11-22H-1V-6H-11Z" fill="${c}"/>${[-11,9].map(x=>`<circle cx="${x}" cy="-3" r="6" fill="#5d4326"/>`).join('')}`,
+shield:c=>FIG.spear(c)
+};
+/* a unit on the board: its figure, with its flag floating above */
+const unit=(g,c,k,small)=>`<g transform="translate(0 18) scale(${small?.78:1})">${FIG[g](c,1)}</g><g transform="translate(${small?-12:-19} ${small?-26:-30}) scale(${small?.5:.56})">${token(g,c,k)}</g>`;
 
 /* ---------- hex board ---------- */
 const at=(c,r)=>[S3*R*(c+.5*(r&1)+.5)+6,R*(1.5*r+1)+10];
@@ -392,7 +453,7 @@ const dist=(a,b)=>{const q=(c,r)=>c-(r-(r&1))/2,dx=q(a[0],a[1])-q(b[0],b[1]),dz=
 class Board{
  constructor(id,o){Object.assign(this,o);this.el=$(id);this.rows=this.map.length;this.cols=this.map[0].length;this.map=this.map.map(r=>[...r]);
   this.el.setAttribute('viewBox',`0 0 ${(S3*R*(this.cols+.5)+12).toFixed(0)} ${R*(1.5*this.rows+.5)+28}`);
-  this.el.innerHTML='<g></g><g pointer-events="none"></g><g></g>';[this.T,this.O,this.P]=this.el.children;this.cur=this.cur||[0,0];
+  this.el.innerHTML='<g></g><g pointer-events="none"></g><g></g><g pointer-events="none"></g>';[this.T,this.O,this.P,this.N]=this.el.children;this.cur=this.cur||[0,0];
   const hit=e=>{const t=e.target.closest('[data-c]');return t&&[+t.dataset.c,+t.dataset.r]};
   this.el.addEventListener('click',e=>{const p=hit(e);if(p){this.cur=p;this.tap(p[0],p[1])}});
   this.el.addEventListener('keydown',e=>{const p=hit(e);if(!p)return;
@@ -414,13 +475,14 @@ class Board{
     ART[t](o==='e'?RIV:o==='y'?YOU:null)+`<polygon class="foc" points="${pts(.9)}" fill="#fff0" stroke="#fff" stroke-opacity="0"/></g>`;
    if(o!=='.'){const v=V(.93);nb(c,r).forEach((n,i)=>{if(this.own(...n)!==o){const a=v[i],b=v[(i+1)%6];edge+=`<path d="M${x+a[0]} ${y+a[1]}L${x+b[0]} ${y+b[1]}" stroke="${o==='e'?RIV:YOU}" stroke-width="5" stroke-linecap="round"/>`}})}
   }
-  this.T.innerHTML=h;this.O.innerHTML=edge+(this.over?this.over():'');
+  let names='';this.T.innerHTML=h;this.O.innerHTML=edge+(this.over?this.over():'');
   for(const [k,p] of Object.entries(this.pieces)){let g=p.el;
    if(!g){g=p.el=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','pc');this.P.append(g)}
    const mates=Object.values(this.pieces).filter(q=>q.c===p.c&&q.r===p.r&&!q.off),n=mates.indexOf(p),[x,y]=at(p.c,p.r),dx=mates.length>1?(n-(mates.length-1)/2)*36:0,two=mates.length>1;
-   const s=(this.sel===k?`<circle r="27" fill="none" stroke="#fff" stroke-width="5"/>`:'')+token(p.g,p.col||YOU)+(p.tag?`<text class="lbl" x="30" y="-6">${p.tag}</text>`:'')+(p.hide?'':`<text class="lbl" y="${two&&n%2?-28:42}">${p.n}</text>`);
+   const s=(this.sel===k?`<ellipse cx="2" cy="18" rx="${two?24:31}" ry="${two?9:12}" fill="#fff" fill-opacity=".55" stroke="#fff" stroke-width="4"/>`:'')+unit(p.g,p.col||YOU,p.k==='x'?'s':p.k,two);
    if(p.h!==s){g.innerHTML=s;p.h=s}
-   g.style.transform=`translate(${(x+dx).toFixed(1)}px,${y-4}px)`;g.style.display=p.off?'none':''}
+   g.style.transform=`translate(${(x+dx).toFixed(1)}px,${y-4}px)`;g.style.display=p.off?'none':'';if(!p.off)names+=(p.tag?`<text class="lbl" x="${x+dx+22}" y="${y-34}">${p.tag}</text>`:'')+(p.hide?'':`<text class="lbl" x="${x+dx}" y="${y+(two&&n%2?-46:37)}">${p.n}</text>`)}
+  this.N.innerHTML=names;
   this.after&&this.after()}
  ring(c,r,rad,col,op=.3){let s='';for(let y=0;y<this.rows;y++)for(let x=0;x<this.cols;x++)if(dist([c,r],[x,y])<=rad){const [a,b]=at(x,y);s+=`<polygon points="${pts(.9,a,b)}" fill="${col}" fill-opacity="${op}" stroke="${col}" stroke-width="3" stroke-opacity=".8"/>`}return s}
 }
@@ -435,34 +497,97 @@ const seg=(id,items,on,click)=>{const el=$(id),lg=el.querySelector('legend');el.
  return items.map(([k,t])=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.id=id+'-'+k;b.setAttribute('aria-pressed',!!on(k));b.onclick=()=>{click(k);sync()};el.append(b);
   const sync=()=>items.forEach(([q])=>$(id+'-'+q).setAttribute('aria-pressed',!!on(q)));return sync})[0]};
 
-/* ---------- the front ---------- */
-{const M=['sssssssssssssss','ssssgwggwgsssss','sssgphcghpwssss','ssgwghgmpgwgsss','sggpwpmphwpwggs','sgwgpgdmhgwpgss','sghggpdmdpghggs','sgpcgpdddpgpcgs','sgwgpddddpgwgss','sghpgpdddpgphgs','ssgpwgdmdgwpgss','ssswgphmhpgwsss','ssssgpgggpgssss','sssssssssssssss'];
-const col=(c,r)=>at(c,r);
-const PL={
-o:{t:'Open pass',at:[7,8],h:'Open pass: 4 to 5 tiles wide',d:'Flat, dry and empty, with rich deposits on either side. The shortest way to your rival. Good for cavalry and big armies, with nowhere to hide.',via:[7,8]},
-n:{t:'Narrow pass',at:[7,4],h:'Narrow pass: 1 tile wide',d:'Hills or woods cover both ends. A few ranged units and a fort can hold it. About 2 tiles longer than the open pass.',via:[7,4]},
-s:{t:'Shore pass',at:[7,12],h:'Shore pass: 2 to 3 tiles wide',d:'A flank beside the water. Your ships can support it, and theirs can shell it. About 2 tiles longer than the open pass.',via:[7,12]},
-y:{t:'You',at:[3,7],h:'Your capital',d:'Usually 29 to 36 tiles from your rival, on the same land. You can march from turn 1. The front may run any direction, so scout first.',c:YOU},
-r:{t:'Rival',at:[12,7],h:'Your rival',d:'Same kind of start: a river, horses, iron and the same mix of terrain, arranged differently. No side is the better one.',c:RIV},
-b:{t:'Buffer',at:[6,2],h:'The buffer state',d:'One computer player shares your land, equally far from both capitals. Either of you can win it as an ally. Two more start across the water.',c:'#b8650a'},
-w:{t:'Waterway',at:[2,12],h:'Two waterways',d:'Mostly 3 to 5 tiles wide, open from ocean to ocean on both sides of the land. Ships can sail past the whole front, so watch your flanks.',c:'#0c4058'}};
-let cur='o';const el=$('front'),W=S3*R*15.5+12,H=R*21.5+20;el.setAttribute('viewBox',`20 24 ${W-60} ${H-50}`);
-let base='';M.forEach((row,r)=>[...row].forEach((t,c)=>{if(t==='s'&&nb(c,r).some(n=>M[n[1]]&&M[n[1]][n[0]]&&M[n[1]][n[0]]!=='s')){const [x,y]=at(c,r);base+=`<polygon points="${pts(1.02,x,y)}" fill="#3f8fb2"/>`}}));
-M.forEach((row,r)=>[...row].forEach((t,c)=>{if(t==='s')return;const [x,y]=at(c,r),f=FILL[t];
- const o=c===3&&r===7?YOU:c===12&&r===7?RIV:'#b8650a';
- base+=`<g transform="translate(${x.toFixed(1)} ${y})"><polygon points="${pts(1,0,12)}" fill="${dark(f,.62)}"/><polygon points="${pts(1)}" fill="${f}"/><polygon points="${pts(.97)}" fill="none" stroke="#ffffff30" stroke-width="2"/>${ART[t](o)}</g>`}));
-const line=v=>{const a=at(3,7),b=at(12,7),m=at(...v),k=[2*m[0]-(a[0]+b[0])/2,2*m[1]-(a[1]+b[1])/2];return `M${a}Q${k} ${b}`};
-const paint=()=>{const p=PL[cur];
- el.innerHTML=base+(p.via?`<path d="${line(p.via)}" fill="none" stroke="#fff" stroke-width="15" stroke-linecap="round"/><path d="${line(p.via)}" fill="none" stroke="${YOU}" stroke-width="7" stroke-linecap="round" stroke-dasharray="20 15"/>`:'')+
- Object.entries(PL).map(([k,q])=>{const [x,y]=at(...q.at),on=k===cur;return `<g class="pin ${on?'on':''}" data-k="${k}" transform="translate(${x} ${y})" style="cursor:pointer"><g><circle r="48" fill="#fff0"/><circle cx="2" cy="5" r="${on?31:25}" fill="#0005"/><circle r="${on?31:25}" fill="${q.c||'#10242d'}" stroke="#fff" stroke-width="${on?6:3.5}"/><g ${on?'transform="scale(1.2)"':''}>${{o:GL.horse,n:GL.shield,s:GL.sword,y:GL.flag,r:GL.flag,b:GL.crown,w:`<path d="M-13 3H13L8 12H-8ZM-1 0V-14L9 0Z" fill="#fff"/>`}[k]}</g></g><text class="t lbl pl" y="${on?60:52}">${q.t}</text></g>`}).join('');
- $('frontOut').innerHTML=`<h3>${p.h}</h3><p style="margin-top:6px">${p.d}</p>`};
-const sync=seg('frontSeg',Object.entries(PL).map(([k,q])=>[k,q.t]),k=>k===cur,k=>{cur=k;paint()});
-el.addEventListener('click',e=>{const g=e.target.closest('[data-k]');if(g){cur=g.dataset.k;paint();sync()}});paint();
+/* ---------- the front: maps our script really generated ---------- */
+{const DATA=[{"W":74,"H":46,"t":"IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIFFIIIIIIIIIIIFIIFIIFFFIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIFIIIIIIIaaaFFFFFFFIIIIIIIFIFFFFFFFFFIFFIIIIIIIIIIIIIIIIIIFIFFFFIIIIIIIIIFFFFFFIIIIIaaaCCCCCFFIIFIIFFFFEB9FFFDFFFFFFIFIIIIIIIIIIIIFFFFFFFFFFFIFIIIIFAA9BFFFFFFaaaaCCC99FFFFFFFEC9999AAAA9999FFFFFFFIIIIIIIIIFFF9999999FFFFIIFF44433399FFAAaa99999999BBBB9999999AAAA9999AA999FIIIIIIIIFF11199933330FIFIF14433334411aaaaaB99225BB9999933321AAA9333333333FIIIIIIIIFF001133335532FFFF114433334444aaaa92253344343333332211133333330030FIIIIIIIF00111444345322F00043444333444aaa401123311000003332111133333333330FFIIIIIFF10111111455321200033344433FFFFFF435222311100000000211103333333411FIIIIIIIF111111145230212003333000FFFFFFFFFFFFFF11111111100111113333333444FIIIIIIIFF111111114336608866666600FFFFFFFFFFFFFFFF4111111100111143333334344FIIIIIIFF61211251000000000335300FFFFFFFFFFFFFFFFFF411111000121153333335544FIIIIIFF666022550000010000033333FFFFF333FFFFFFFFFFF111766001218123333344543FIIIIFF66600000000011000300330FFFF33333330330FFFFF11766601028823333344453FFIIIIFFF6600000033330333441110FFFF4333341100003FFFF1766600FFFFF33333444123FFIIIFFFF00000033FFFFF3341110FFFF43334411110035FFFF366FFFFFFFF33333441112FIIIIIFFFFFF000033FFFFFFFFF300FFFF410004111111133FFF0660FFFFFFFFFFFFF01118FFIIIIFFFFFFFF0333FFFFFFFF3000FFF11100110000000333FFFFFFFFFFFFF3333FFFFFFFFFFFFFIIFFFFFFFFFFFFFFFFFFFFFFFFF014300100020013333F0666FFFF5FFF366FFFFFFFFFFFFFIIIFFFFF0333FF00FFFF3000FF11446300210111444000066688878FFF8FFFFFFFFFFFFFFFIIIIFFFFF333aa403335530000144336310001112110FFF666681772FF5677FFFFFFFFFFFFIIIIF1FFF333aa433354530000333666345011121110FF000605172FF234443000FIIIIIIIIIIFF000033aaa44433353366633336668688225111000033330011FFFF3344103FFFIIIIIIIFIF00003aaa444443533366663377552266141100000333330211886034111144FIIIIIIIFFFIF0000aaaaa4444300336666677456666614100003333131354866344311144FFFFIIIFF3FF00003aaa444443303006663285146666611000000033433232661111001444FFFFIIIIIFFF00003333a58441040400603444416633654100000000344020003111125555111FFIIIF11000333355775411403006001144313333653111000003041000334411533333001FFIIIFFF1110036688775114410000001110033333531111000000011033344445333333344FFIIIF1111003333687844100000000111004533554111000000003333334444533333334FFIIIIF1111003333336784444100000111022555554411000300003553a3a444455533333FIIIIFF11100FF33336874551000000111100333347777600030005443aaaa44433353335FFIIIaFF22100FIFF334777121100222222200033437776666F03302545aaaa44433333668FFIIIaaaa200FFF33347871111002142012200133466666603a0333aa53aaa44443333365FFIIIIaaaaaaaFF3333344522210035550111100aaaaaaaaaaaaaaaaaaaa1aaaF333333F35FIaaaaaaaaaaaaaa3333aaaaa00035aaaaaaaaaaaaaaaaaaaaaa3330aaaaaaaa3333aaaaaaaaaaaaFF3aaaaaaaaaaaaaaaa3003aaaaaaaaaaaaaaaaaaaaaaaa333aaaaaaaaaaaaaaaaaaaaaaaaFF42aaaaaa3333aaaaaaaaaaaaaaaaaaaaaaaaaa000125555500aaaaaa3333aaaaaaaaaaaaFF34F43330333344aaa3333aaaaa011100030000000122333FFF00aaaaa33311133333FIIIFF5FF533544444444aa33333333311100033000000FFFF443FFF0330aaa331110333FFIIIIIFFFFB555555444ABBaaa3333599A9000033FFFB99FFFFFFF930003aaaa33F30143FFIIIIIIFIIF993344BAAAAaaaa9999BB9999B9999FIIFF9FIIIIFFF9FFF999aaa3FFFFFFFIIIIIIIIIIIIFFFABAABAAAAaaaa999FB9999A999F9FFIFFFFIIIIIFFFIIFFFaaaaFIIIFFIIIIIIIIIIIIIFIFAEEFFFDDaaaaFFFFFFCCCCFFFFFFIIIIIFIIIIIIFIFIFFFFFIaaIIIIIIIIIIIIIIIIIIIIIFFFFFIFFFFaaIFFFIIIFFFFFIFIFFIIIIIIIIIIIIIIIIIIIIIIIaaIIIIIIIIIIIIIIIIIIIIFFFIFIFIFFIIIIIIIIFIIIFFIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII","f":"CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC0000000000000000000000000000000300O00000000000000000000003000000000000000000000000001000000000000300000000030000000003000000000O00000000000000000000000000000000000O0000000400010300O000004403000O000010000002000000000000000000000040044440003000050044400000000744444440000000000000000044400200000000000000020744300000004444443000300000044000003403030200000034402000000000000000203004440020000044644400004000O04000446444000000000002000400300000000000000000000000000044044440020000000444404444443030000004444474000000000000000000044000003000K440044440000O00040000044444400000K004444444400000000000000000446420000020K445470450003003010000042444302030005474444400000000000000000204440000000000000004400OO0300000000300444000000044444442004K000000000000007400040020024444044400003000000300000044000030240440444020000000000000002400000443000004444444000000030000000300000000000004040414400000000000000004444104400030444434000303000KK0400400000301002030000034442000020000000000000000444200004444002000000000000J00443000400204000000044440000000000000000000098800000088030G0000001000300098800000800000003008888988030000000000000030088800000000000000300300000000088880034000000000000000O4000000000000000000000000030000884G300000030200030K8KB800303000000O0888800000000100000000000003000030000000000000002040030000010080400000O00000800300300O30000000000000000000G800000488000000000K00503888880480000000000000000OO000000000000000003000302G88K000888888903020200408089800000000B0003000300303000000000000000000000088890008388800000KK4030030888000K1G0J04300008888808800000000000303000280OO88888K080000003000K02000003008884K00889880003000003000000000000000020803088B8880K2000000002000000080044884KK288808800003000000030000000003008888000O088880170300S0000000000000B8448003K0458080S1800000000O03000001800888880000009800308000030000300000288020308K03000800002000300000000000000008888808800088040403003000000000000080008G0000001088800000000000000000000088G8B88000008803054000G00002000000088030GG0303448888880000200304430O00000008830000000008802480100G200G0000000A40400010870203880020000000088800000008888808B882000888884000300000030000000000000088800000K00000200008880000000488888888888000888840300030000000W00000020003088800003O3000000880080000003444440044001004004430002003000300200000003000440400000000000304400000000O000034000004400340044000000001040004000K00000444004000004703004400000000000000030047440000000440000K0000050042002000204444000000044004000000000000000000OO0444440000003044000G000000O00000000000000000004003040444003000000000000000304444000000002030300000000030001003000044000000004444000000000000002000000000000000000000000001000000000000000000000000003000000O100030000000000000O0000000O30300000000000000000000444400000043030O000000000000000O00002030200300000300004000000030000J03030G444000344000G000000000000302070000000000440000000000044020200000000G0000GG030000444000G2020000000000000000000000O0000000400000000300000040003G0000300000000004444000000020300240300000000004474030000000O0400000004400000300000000000O04003000000000O000O00000000000000040000000000004400000444400000000O00000000000000000030000300000000000000300400O30000000003000200000000O000000000000O000000000O00000000000000000000000000300003000000000000O00O00000000000000000000000000300000000000000CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC","r":[2161,2763,3355,3945,3958,3967,4299,4529,4540,4555,4889,4900,5121,5132,5154,5166,5174,5183,5478,5484,5714,5771,5946,5958,5966,5974,5982,5991,6446,6454,6460,6578,7961,8563,9145,9157,9747,9755,9801,9812,10329,10342,10348,10377,10390,10396,10921,10932,11505,11516,11985,12097,12108,12579,12681,12692,13179,13283,13395,13771,13987,14371,14587,14951,14953,14964,15179,15546,15556,15778,15791,16379,16441,16452,16978,16990,17033,17044,17395,17617,17628,17985,17996,18579,18675,19073,19084,19169,19180,19265,19276,19657,19668,19753,19764,19849,19860,20249,20260,20355,24337,24348,24929,24940,25524],"h":[1974,1944],"ai":[1219,538,494],"cs":[2056,1617,2076,2855,1934,2912,670,881,2921],"p":{"o":[2107,2033,1959,1885,1811],"n":[1515],"s":[2476,2403,2328]}},{"W":74,"H":46,"t":"IIIIIIIIIIIIIIIIIIIIIIIFFIFIFIFIIIIIIFFFFFFIIIFIIIIIIIIIIIIIaaaaIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIFFFFFFFFFFIIIIIIFFFFFFFFFFFFFIIIIIIIIIaaaaIIIIIIIIIIIIIIIIIIIIIIIFFFFFIIIIFFF9999BEEFFIIIFFFFFIFDDEEBBBFFIFIIIFIaaaaFIIIIIIIIIIIIIIIIIIIIFFFFFFIIIIFFA9999999BBFIFFFFFFFFAAA999BBBFFFFFFFaaaaFFFIFIIIIIIIIIIIIIIIIIFF433AFIFFFAAA3330000BBFFFFFFFFFAAAAA9999333FFF99aaaAFIFFFIFIIIIIIIIIIIIIIF53334FFFAAA1433330002FFFFFF5FF44434333333302209a9aAAFF44FFFIIIIIIIIIIIIIIIFFFFFFFFF441443333000FFFFFa53333413343333302100a0001144444FIIIIIIIIIIIIIIFIFIFFF44443344333000FFFFaaa5333311403433300220a00000004443FIIIIIIIIIIIIIIIIIIIFF14443344433000FFFFaaa53333303114330002aaa00000000110FIIIIIIIIIIIIIIIIIIF111144444455500FFFF2aa10333001031000002aaaa20110000000FFIIIIIIIIIIFFIIIFFFF01144443354452FFFF111a1000001111020022aaaa44444000000FFFIIIIIIFFFFFFFFFFF220444433345531FFF11111000001011122225aaaa4444440000022FIIIIIIIIFF666F0000002533433353334FFF11111022001111120005aaaaaaa33341002120FFIIIIIF466666100000253333353333FFFF04122220011111100005aaaaaaa33341021204FFIIIIIF44774411000005333333533FFFFF4450225330111111000aaaa444aa3334111114FFIIIFF04444441000666533303200FFFF33355215366011111430aaaa4444aaa344121214FFIIIFFF3444417700668FFFF36686FFFF663533876660011117660aaa01434aaa444121244FFIFF33453302220068FIIF30660FFFF034383386666301115860a0a000334aaa441121444FIIFF333333021112688FIF60002FFFF113383333333330000230a000000034aaa44111544FIIaaa3333000221788FFF33002FFFF300323333333033333333a00010003344aaa1124455FIIIaaa33310000688774F33001FFFF002333333335303333633a06600100444aaa4445453FFIIaaa300000000677733000FFFFF102033333335303300633aaa770000344aaaaa444103FFIIIaaa00000000007633300FFFFF1121143335354000033633aaa770433333aaaa445445FFIIIaaa0003300000003300F0FFa1111001555553333334666aaa6774433366aaaa445445FIIIFF0aaaaaa30000000033F33Faa0000000334334344444766aaa77744336633aaaaaa54FIIIIF0aaaaaa00000000F3F00aaaa0000003334354444444F6aaa6677443666334aaaaa55FFIIIF33000aaaa000003FFF335aaa000000333334444411106aaaa66667666633FFF03aa5FFIIF333000aaa003000FFFF55aaa300000044433114441003aaaa43330000000FFIF00aaFIIIIFF33103aaaaaaaa3FFFF5445333000000447311144400Faaaa40000000000FFIFFF0aaaaaIFF333330aaaaaaaFFFF54453333333300047311143033aaaa410000000000FFIIFFFaaaaIIIFFF3330aaa001aFFFF5555333333330001033410300aaaa441000000001036FFIFFIIIIIIIIIF3330000017FFFF5444314433660007777443333aaaa44110000011100666FFIIIIIIIIIIFFF533300007FFFF4411430033360007777333888aaaa44110000000000066FFIIIIIIIIIFF3455552222FFFF441114040400603347766338aaaaa4411100000000366666FIIIIIIIIIIF244333300066FF31111143100000335a767aaaaaaa33411111000003336666FIIIIIIIIIFF54443030066F661111104002220333aaaaaaaaaaa33331410100003333666FIIIIIIIIIIIIF5444500000F00FFFF110002442333a3aaaaaaaa3333144441F000333300FFFIIIIIIIIIIIF555553FF0F001FFFF10021142233a30aaaaa11003344444F000033333300FFIIIIIIIIIIFF533444FFFF001F111F121112FFF0a00003444110034441100F000333333000FIIIIIIIIIIFFFF44FFFF00100000FF11BFFIFaa002233411134444441145522555333300FFIIIIIIIIIIFIIFFFFFFF99AA9999FFBAB99FFaaaFFBBBBA1124444444113000555F99999FIIIIIIIIIIIIIFFFFFFFFF999999FIFBB99FFaaaIIFFFBBAA9BAA444411400099FFFFB9FFIIIIIIIIIIIIIIFFFFFFIIIFFFCCCCFFFFFFFIaaaIIIIFFFB999AAAAAA9AAA999FFIFFFFFIIIIIIIIIIIIIFFFFFFFIIIFIIFFFFFFFFFFIFaaaaIIIIFFFFFFFFFFFF999A9CCFFFIIIIFIIIIIIIIIIIIIIFFFFFIIIIIIIIIFIIFIIIIIIIaaaaIIIIIIFFIFIIFIFFFFFFFFFFIIIIIIIIIIIIIIIIIIIIFFFFIIIIIIIIIIIIIIIIIIIIIaaaaIIIIIIIIIIIIIIIIFIIFIIIIFIIIIIIIIIIIIIIIII","f":"CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC0000000000000000000000000300000000000O0100003000000000000000000000000000000000000000000000000000044440000000000100000000000030000000000000000000000000000000000300000000040444444003030000300004400000O00000O00000O00000000000000000000000000000004444244447000000O0000000301000302O000000020000000000000000000000002000306444044444440O0000000000004400100040044100003000000000000000000000000000000444244444446000000030000000444000403040003000000000000000000000000000300004440002444400000030003004031444443000000003003003000000000000000000000000444400000242030300000000430340444440000003G000004000000000000000000000444444400300000000O000003444402404444300000000030304J00000000000003000000004444440200000000O03003000444200440540000303000000044003000000030000000000004044300a0000201000200034544K004000000O000000000044400O000000000000000300400004400306444O003000030044000000344000003003000643030030000000000000000443004440004400000000000000030300004440000000000344400000000000003400000203444044K44004300003400300002K00000144400005440O00K444443003000008880300000802008K8880A80000006W0030000G0000088400008880O00K8880B0400000000088800300342S0O000B0000003010003000000244440000G000888B0000888808000000008B808B00000400000088003000040400000S000843020008380888800000888308803000008888884000000000000020000O003800000200088400G088088388GH000O0888080B8000003810020300200003020000300010000000000300800008804040000K202000880880000000000030000000000000000000000000200000200300000880002000030000O088800080000303000000003000000000003000K0J0000000010884001803000300000030000888888000000O00300340005000000000O00000002000000044B88808A0030002003000O3088088000000000403K898040000000000004200G0000000078888800000000200000000000880000000030800000088JGGG10000088000403G3438802048888800103O000000200001000300000000008000000888840000004800008844008884008888B8800000000000000088200000000000008888800000344000O008000034444003824028088888000000S0020200300030000000000188B8800020844001000003000044000888B44B880KK8000003000000300O300040000000008888800000030000000000K000000208808470081KK0000080020300000300300800000000088888000300000030300K800100004K81800000000O0008430000008840O0000000000000O08888000GG000000000088K800034488K020000000000B8400430008848000000000000000034400GGG3000000300044000000440030003000003004440000020444000300000000000000044200JG000001000200410300300300010000000O00344GG344044402000000000000000300000000000O0004444030000003000S002000000440000GG4404G00000000000000000000000440000030345445003044410000000100003O24442002G4400100000000000000000000003440300000444404432000400000000003O004444000a000000000000000000000000000000030000000030004744044040000000000O044444300000000020003000000000000000000000000O0030000004044400440003O00020444440020000000000000400000000000000030402000O000000000044400004000000040004064400044004400000000400000000000000000001003002003004400000000000207400200440000000000004002G0000000000000O000000O00000040000004004000000000004000000440200240000000000000000000000000000000000000000100002430000000000044400030000004304400000000000000000000000300000000300000000000000000000000044440000444444020000000000000000000000000000000000030000000O000O3000000000000000O0200040000000000000000000000000300O00000000000000000000000000000000000000000O00000000000000000000000CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC","r":[2107,2707,3298,3311,3907,4499,5089,5100,5673,5684,6265,6279,6378,6390,6398,6849,6860,6866,6879,7257,7268,7441,7452,7475,7851,8025,8036,8185,8198,8451,8617,8628,8777,8788,9033,9044,9210,9372,10025,10036,10614,10620,11327,11923,12311,12505,12516,12650,12662,12670,12898,12910,13097,13108,13681,13692,15705,15718,15726,15735,16323,16769,16855,16922,16934,16942,17363,17443,17963,18043,18545,18556,18635,19147,19225,19236,19731,19739,19809,19820,20330,20340,21714,21727,22314,24057,24070,24076,24641,24652,25243],"h":[562,2467],"ai":[1965,1613,1564],"cs":[2149,608,244,2180,807,850,1680,2851,988],"p":{"o":[1366,1440,1515,1589],"n":[1814],"s":[1140,1215,1216]}},{"W":74,"H":46,"t":"IIIIIIIIIIIIIIIIIIIIFFFIIIIFFIFFFFFFFFIIIIIFFIFFIIIaaaaFIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIFFIFFFFFFFFFFFFFFFFFFIFFFFFFFFFIFaaaaFFIIFIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIFFFC99999BBBBEEFFFFEFFFFFEECBBFFaaaaDDFFFFFIIIIIIIIIIIIIIIIIIIIIIIIIFIFFFF9AAAA993330AAAFFFFBBFF2BBBBABBBaaaaAAAA99FFFIIIIIIIIIIIIIIIIIIIIIIIFFFF30FF1114333333000FFFFBAFF211000999aaaa41AAA99FFIFIIIIIIIIIIIIIIIIFIIIIFF300001111333333300F00F121F241000333aaaa445221000FFFFIIFFIIIIIIIIIIIIFFFFF53002FF114333333330000F0FFF533140034aaaa4452022002555FFFFFIIIIIIIIIIF1144353020FF44433333330F00F00FF003103434aaaa44500000001145333FFIIIIIIIIIFF1144422022114444333333FFF0F00FF000414004aaaa44422022102114300FFIIIIIIIIFF144432200221544433333FFFFFF0011F00010334aaaa44412221100221200FIIIIIIIIIIFF77685211114554555000FFFFFFFFFF00000034014aaa444417777101002200FIIIIIIIIF5444530011114F5540000FFFFFFFFIF10000001111aaaa344444177000002022FIIIIIIIIIF4444433330144F430000FFFFFF51FF1110000011aaa00a443331110000000001FFIIIIIIF44433303300033330000FFFFF4441F1111000000aa0a004433330000000000011FIIIIIIIIF4433303330033333300FFFFF444444111000000aa30a03433633333033300344FFIIIIIIF44433033630002033300FFFF44444F4770020001aa33a3a433666333334433444FFIIIIIIIF4443033360102200000FFFF444433FF7665200044a30aa433366633333466344FIIIIIIIFF555533366011210000FFFF1444333F36F35033335aaaaa555667433334360000FIIIIIIIIIF11335306777111000FFFF34443333333F50333555aaaa0668777444454300000FIIIIIIFF11433520411110100FFFFF13433333F3363333343aaaa36677774445554400000FIIIIIIFF444436224411171000FFFF203335435F336633322aaaa33667777444544433000FIIIIIIIF44766321444411000FFFF2203305387663383302aaaa333677777144544401FFFIIIIIIFIF44776330344112000FFFF22133014866666684002aaaa33334777aaa011101FFFIIIIIIFFF4477666330002220FFFF82113013886666624602aaaa00344777aaa002100FIIIIIIIIFF344474776000000022FFFFF7111344833366622000aaaaaaaaaaaaaaaaa00003FFIIIIIIF3344444473300000000FFFF7717777873336626000aaaaaaaaaaaaaaaaaaa0010FIIIIIIIF34344444430000033300FFFF211444033333322041aaaa3300036660a0aaaaaaaaIIIIIIFF5444400000022203330FFFFF11144302521302000aaaa333000000000203aaaaaaaIIIIIIF15113000000211233300FFFFF04433002111000035aaaa3333000000000000000aaaaIIIFF10100000000221233044FFFFF0333301111500002aaaa4333300000002000000FIaaaaIIFF2111100000030024774433FFFFF33341111110302aaaa43333300000000330000FFIaaaIIF11100FF000FFF667777050FFF033344114110020aaaa45555336660033300FFFFIIIIaaIIF411120F22FFFF666777633330F03341113411020aaaa45535347666333400FFIFFIIIIaaFaaaaa222221106666676333300F3334103334222aaaa5333333111333344000FFIIIIIIaIIFaaaaa111111106663333333330F3F43003332aaaaaaa0060000111433335111FFIIIIIIIIIF52aaa11111066633333333333FF43333335aaaaaaa00661100014433354111FFIIIIIIIIIFF22aaaa111033533333F333FFFF13133555Faaaaaa200000000114433354111FIIIIIIIIIIF222aaaa11aaa533333333FFFF114110545aaaaaa20000001110334333441FFIIIIIIIIIIIIFFFFFaaa1aaa533333333FFFF0130414542aa00aa2000000012334434344FIFIIIIIIIIIIFIFIFIIaaaaaaa33333333FFFF000133335FF00a020000003345B9BB11FFFIIIIIIIIIIIIIIIIIIIIIaaaaaaa9333399FFFFB90031435FF00a00FFFF00039BB9BFFFFFFFIIIIIIIIIIIIIIIIIIIIIIaIaaaaaaaaaFFFFFB9999999FFF9a99FIFIFF99A9B99FIFFFIIIIIIIIIIIIIIIIIIIIIIIIIIFFEaaaaaaaFFFFIFF9A9999FIIaa99FFIIIIFFAAABCFIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIFFECC999FFFFFIFFFFCCCCFIaaaaaFFIIIIIIFFFFFFIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIFFFFFFFFFFFFIIFIFFFFFIaaaaaIIIIIIIIFFFFIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIFFIFIFIIFFFFIIIIFFFFFFaaaaaIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII","f":"CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCOCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC00000000000000000030000003O0000000000000000000000000000O00000000000000000000000000000000000000002450000000000000000300000000000300000O000000000000000000000000000000300004444442044300000000000003000300000030400R000000000000000000000000000200000344444400G000000000040000000000000000040000000000000000000000000002003400004444420GG30004030044000302000R0000000000000000000000000000000000044000043444444002GG000G000044443000030O000000000000000003000000000000203402003004444444400030000G304444033000000000000300K0200K04000000000000004404000004444444444020O0000000544240010000P000000002G0003K3400000000000043402000000404444004400100000300000300040300000000000GK0000K0000000000000020000030074004000200030000000O444100502070030000000003K003000000000000000400002K00400000440030000000000041000000040000300047400K0000000000000000000440000a444300044442000300O03002040G0000403040000244400300003010300000000044400444444000044444000OR000000004000444004040000044020000004404000000000000400444443000344444000000005030104K54440O4400003000000200030444400000000000000002000I0008888000000000000003K08888000800000000S0000000888883000000000020002000200008888800000208900030K000880000000000000000030200888000000000000000000088300GG8830008000888000000002880030000000002000008083000000000000040080801030003GG30000888898880200003080000000000000000020888GG030000000000008800088888K0K000000880888040000000888800003000000003000888100000000000003088000888880020300O008888048002000KAK0000O0000200030080880800410000000008000010388888B0000000008880000000000KKK030O0000000000038088888000000000000880020088888808280000000000040000000041000000308B80000008888480O30000000000000000088880000303000302G040000000000400000888880000008803000000000000000000300030300G80000000000000100000000W0030O00PO0003030000010030000000000000300000000000G80003000030300000000000580003000000000000000030020000000000000000028401838888800O0000000002020200804O000888883020B08O000000000000000020003000030004888800000000300000000G0088003088888888800008803000030000000004B800000003008888B0000042003000301480880000088888888830388A84B4000000001008880100000000030000100000KKK200000888800O00888880880000088880000000000000008800030304203003088000000KK00444888880000088888000883880280003000000000344440000000000000000400000100030440440430004000043000002004700000000000000444070000000000003020030O0000300054030G0000200000000003003000000100000000300000000344000000K0000G0000000100K0000000000442020000000000040300000000000O0034034444400200K0K3000030300000020000000002000040302042a00000000000000000000000044400044444K00000000K00030000R0003000S02044000000003000000000000000003000034444044434000030000K20100000000000G3020000500002000044000000000003000O0004400004440203000004430430000000000400003020000000K207000000000000000030000040000447400000P007424003000004000044G444000302444K0400000000000000000000000000044440000000044403044003403404704444030000044000000000000000000000000003O00046444000000004504440004004400004444000000000300000000000000000000000000000O00000O000004444445O0040440000304400000000000000000000000000000000000000000O003000300004440040000004300000O0030000000000000000000000000000000000O00024440O0000003000000000000000000003000000000000000000000000000000000000000000P0OO00000000300000000000000000000000000000000000000000CCCCCCCCCCCCCCCCCCCCCCCOCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC","r":[4041,4625,4636,4657,5217,5228,5249,5260,5665,5679,5801,5812,5843,6257,6268,6275,6393,6404,6606,6614,6622,6630,6638,6646,6850,6867,6977,6988,7580,9185,9196,9777,9788,10305,10316,10372,10897,10908,11473,11486,11492,11753,11764,11986,11998,12006,12014,12020,12058,12070,12076,12355,12753,12766,12774,12782,12790,12937,12948,13538,13550,13558,13721,14313,14324,14897,14908,15499,16091,16691,17273,17284,17865,17876,17998,18006,18014,18020,19233,19681,19827,20282,20295,20427,20882,20895,21018,21554,21567,21803,22154,22167,22169,22182,22385,22396,22762,22772,22987,23497,23510,23516,24089,24100,24673,24684],"h":[635,2845],"ai":[1435,1862,1544],"cs":[2173,2760,496,1499,849,1980,2933,619,1133],"p":{"o":[1741,1740,1739,1738,1737],"n":[1587],"s":[1893,1819,1818]}}];
+const A='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_';
+const CO=['#7aa650','#c6b45c','#e8cf92','#a3a48d','#eef1f4','#5ba6c8','#2c5f8c'],DK=CO.map(c=>dark(c,.68));
+const cv=$('front'),ov=$('frontPins');let mi=0,whole=false,cur='o',m,V0,tm;
+const xy=i=>[(i%m.W+.5+.5*((i/m.W|0)&1))*S3,(m.H-1-(i/m.W|0))*1.5+1];
+const around=i=>{const x=i%m.W,y=i/m.W|0,o=y&1;return [[x+o,y+1],[x+1,y],[x+o,y-1],[x+o-1,y-1],[x-1,y],[x+o-1,y+1]].filter(p=>p[0]>=0&&p[1]>=0&&p[0]<m.W&&p[1]<m.H).map(p=>p[0]+p[1]*m.W)};
+const load=()=>{const d=DATA[mi];m={...d,b:[],rel:[],ch:[],ft:[],rs:[]};
+ for(let i=0;i<d.W*d.H;i++){let v=A.indexOf(d.t[i]);const c=v>=21+15;m.ch[i]=c;if(c)v-=21;m.b[i]=v/3|0;m.rel[i]=v%3;const w=A.indexOf(d.f[i]);m.ft[i]=w>>2;m.rs[i]=w&3}
+ m.go=i=>m.b[i]<5&&m.rel[i]<2&&m.ft[i]!==3&&m.ft[i]!==8&&m.ft[i]!==9;
+ m.path={};for(const k of 'ons'){const v=d.p[k][d.p[k].length>>1];m.path[k]=walk(d.h[0],v).concat(walk(v,d.h[1]).slice(1))}};
+const walk=(a,z)=>{const P={[a]:a},q=[a];for(let n=0;n<q.length&&!(z in P);n++)for(const v of around(q[n]))if(!(v in P)&&m.go(v)){P[v]=q[n];q.push(v)}
+ const o=[];if(!(z in P))return o;for(let i=z;;i=P[i]){o.unshift(i);if(i===a)return o}};
+const mid=k=>m.p[k][m.p[k].length>>1];
+const water=()=>{/* the waterway tile nearest the middle of the front, but well clear of the land */
+ const [cx,cy]=xy(mid('s'));let best=0,bd=1e9;const pins=['y','r','b','o','n','s'].map(k=>xy(spot(k)));m.ch.forEach((c,i)=>{if(!c||!around(i).every(j=>m.b[j]>4))return;const [x,y]=xy(i),d=(x-cx)**2+(y-cy)**2;if(pins.some(p=>(p[0]-x)**2+(p[1]-y)**2<64))return;if(d<bd)bd=d,best=i});return best};
+const PL={o:['Open pass','Open pass: 4 to 5 tiles wide','Flat, dry and empty, with rich deposits on either side. Good for cavalry and big armies, with nowhere to hide.','#10242d'],
+n:['Narrow pass','Narrow pass: 1 tile wide','Hills or woods cover both ends. A few ranged units and a fort can hold it.','#10242d'],
+s:['Shore pass','Shore pass: 2 to 3 tiles wide','A flank beside the water. Your ships can support it, and theirs can shell it.','#10242d'],
+y:['You','Your capital','Usually 29 to 36 tiles from your rival, on the same land. You can march from turn 1. The front may run any direction, so scout first.',YOU],
+r:['Rival','Your rival','The same kind of start: a river, horses, iron and the same mix of terrain, arranged differently. No side is the better one.',RIV],
+b:['Buffer','The buffer state','One computer player shares your land, equally far from both capitals. Either of you can win it as an ally. The other two start across the water.','#b8650a'],
+w:['Waterways','Two waterways','Mostly 3 to 5 tiles wide, open from ocean to ocean on both sides of the land. Ships can sail past the whole front, so watch your flanks.','#0c4058']};
+const spot=k=>k==='y'?m.h[0]:k==='r'?m.h[1]:k==='b'?m.ai[0]:k==='w'?water():mid(k);
+const view=()=>{const w=cv.clientWidth,h=cv.clientHeight,full=[0,-.2,m.W*S3+1,m.H*1.5+1];let b=full;
+ if(!whole){const p=[...m.h,m.ai[0],...'ons'].map(k=>typeof k==='string'?mid(k):k).map(xy),X=p.map(q=>q[0]),Y=p.map(q=>q[1]),pad=6.5;b=[Math.min(...X)-pad,Math.min(...Y)-pad,Math.max(...X)+pad,Math.max(...Y)+pad]}
+ const R=Math.min(w/(b[2]-b[0]),h/(b[3]-b[1])),cw=w/R,ch=h/R;let x=(b[0]+b[2]-cw)/2,y=(b[1]+b[3]-ch)/2;
+ if(!whole){x=cw<full[2]?Math.max(0,Math.min(x,full[2]-cw)):(full[2]-cw)/2;y=ch<full[3]?Math.max(0,Math.min(y,full[3]-ch)):(full[3]-ch)/2}
+ return {R,x,y,w,h}};
+const paint=()=>{const v=V0=view(),R=v.R,q=Math.min(3,devicePixelRatio||1),W=Math.round(v.w*q),H=Math.round(v.h*q);if(!v.w)return;cv.width=W;cv.height=H;
+ const g=cv.getContext('2d');g.scale(q,q);const P=i=>{const p=xy(i);return [(p[0]-v.x)*R,(p[1]-v.y)*R]};
+ const hex=(x,y,k)=>{g.beginPath();for(let j=0;j<6;j++){const a=Math.PI/3*j-Math.PI/2;g.lineTo(x+Math.cos(a)*R*k,y+Math.sin(a)*R*k)}g.closePath()};
+ const poly=(x,y,c,...z)=>{g.fillStyle=c;g.beginPath();for(let j=0;j<z.length;j+=2)g.lineTo(x+z[j]*R,y+z[j+1]*R);g.fill()};
+ const dot=(x,y,rx,ry,c)=>{g.fillStyle=c;g.beginPath();g.ellipse(x,y,rx*R,ry*R,0,0,7);g.fill()};
+ const N=m.W*m.H,vis=i=>{const p=P(i);return p[0]>-2*R&&p[1]>-2*R&&p[0]<v.w+2*R&&p[1]<v.h+2*R};
+ const order=[];for(let r=m.H-1;r>=0;r--)for(let c=0;c<m.W;c++){const i=r*m.W+c;if(vis(i))order.push(i)}
+ g.fillStyle='#24507a';g.fillRect(0,0,v.w,v.h);
+ for(const i of order){const [x,y]=P(i),b=m.b[i];if(b<5)continue;hex(x,y,1.02);g.fillStyle=m.ft[i]===3?'#dbe9f2':cur==='w'&&m.ch[i]?'#8fd0e8':CO[b];g.fill()}
+ for(const i of order){const [x,y]=P(i),b=m.b[i];if(b>4)continue;hex(x,y+R*.24,1.02);g.fillStyle=DK[b];g.fill()}
+ for(const i of order){const [x,y]=P(i),b=m.b[i],f=m.ft[i];if(b>4){if(f===6){dot(x-.3*R,y,.18,.13,'#e98f6b');dot(x+.25*R,y+.15*R,.2,.14,'#f0b27e')}continue}
+  hex(x,y,1.02);g.fillStyle=m.rel[i]===1?dark(CO[b],.9):CO[b];g.fill();
+  if(R>6){hex(x,y,.97);g.strokeStyle='#ffffff22';g.lineWidth=1;g.stroke()}
+  if(f===5){g.strokeStyle='#5f9f8c';g.lineWidth=R*.12;g.beginPath();g.moveTo(x-.6*R,y+.2*R);g.quadraticCurveTo(x,y-.1*R,x+.6*R,y+.2*R);g.stroke()}
+  if(f===4){dot(x-.2*R,y+.1*R,.4,.2,'#4f8f78');dot(x+.35*R,y-.15*R,.25,.13,'#4f8f78')}
+  if(f===7){dot(x,y+.1*R,.42,.22,'#4aa3c0')}}
+ /* rivers run along the tile edges */
+ g.strokeStyle='#2f7fd0';g.lineCap='round';g.lineWidth=Math.max(1.6,R*.27);g.beginPath();
+ for(const z of m.r){const i=z>>3,[x,y]=P(i),h=S3/2*R;if(!vis(i))continue;if(z&1){g.moveTo(x+h,y-R/2);g.lineTo(x+h,y+R/2)}if(z&2){g.moveTo(x+h,y+R/2);g.lineTo(x,y+R)}if(z&4){g.moveTo(x,y+R);g.lineTo(x-h,y+R/2)}}g.stroke();
+ for(const i of order){const [x,y]=P(i),b=m.b[i],f=m.ft[i];if(b>4)continue;const d=DK[b];
+  if(m.rel[i]===1){g.fillStyle=dark(CO[b],.72);g.beginPath();g.ellipse(x-.28*R,y+.28*R,.5*R,.42*R,0,Math.PI,0);g.fill();g.fillStyle=dark(CO[b],.8);g.beginPath();g.ellipse(x+.25*R,y+.38*R,.55*R,.55*R,0,Math.PI,0);g.fill()}
+  if(m.rel[i]===2){poly(x,y,'#7d776c',-.95,.62,-.35,-.5,-.1,-.1,.2,-1,.95,.62);poly(x,y,'#57514b',.2,-1,.95,.62,.25,.62);f===8?poly(x,y,'#e0452a',-.02,-.45,.2,-1,.45,-.45,.2,-.6):poly(x,y,'#fff',-.03,-.4,.2,-1,.47,-.4,.3,-.52,.18,-.35)}
+  if(f===1||f===2){const c=f===1?['#2f6b3c','#3b7d49']:['#17613f','#22774f'];for(const [a,e] of [[-.42,.1],[.42,.05],[0,-.3],[.02,.42]]){dot(x+(a+.08)*R,y+(e+.2)*R,.27,.12,'#0003');if(f===1)poly(x,y,a?c[0]:c[1],a-.27,e+.16,a,e-.48,a+.27,e+.16);else dot(x+a*R,y+(e-.1)*R,.28,.28,a?c[0]:c[1])}}
+  if(f===9){g.fillStyle='#f3a6d8';g.strokeStyle='#7a1f5c';g.lineWidth=1.5;g.beginPath();for(let j=0;j<10;j++){const a=j*Math.PI/5-Math.PI/2,k=(j%2?.4:.95)*R;g.lineTo(x+Math.cos(a)*k,y+Math.sin(a)*k)}g.closePath();g.fill();g.stroke()}
+ }
+ for(const i of order){const k=m.rs[i];if(!k||k===3)continue;const [x,y]=P(i),s=Math.max(1.8,R*.27);g.fillStyle='#fff';g.fillRect(x-s-1,y-s-1,2*s+2,2*s+2);g.fillStyle=k===2?'#d02a1c':'#9a3cc0';g.fillRect(x-s,y-s,2*s,2*s)}
+ for(const i of m.cs){const [x,y]=P(i);if(!vis(i))continue;dot(x,y,Math.max(.62,4/R),Math.max(.62,4/R),'#10242d');dot(x,y,Math.max(.44,2.8/R),Math.max(.44,2.8/R),'#fff')}
+ /* overlay: route and pins */
+ const px=i=>P(i).map(n=>n.toFixed(1)),small=v.w<560;let h='';
+ if('ons'.includes(cur)&&m.path[cur].length){const d='M'+m.path[cur].map(i=>px(i).join(' ')).join('L');h+=`<path d="${d}" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${YOU}" stroke-width="3.500" stroke-linecap="round" stroke-dasharray="8 6"/>`}
+ for(const i of m.ai.slice(1)){if(!vis(i))continue;const [x,y]=px(i);h+=`<g transform="translate(${x} ${y}) scale(${small?.42:.5})"><circle r="21" fill="#b8650a" stroke="#fff" stroke-width="4"/>${CROWN}</g>`}
+ for(const [k,p] of Object.entries(PL)){const [x,y]=px(spot(k)),on=k===cur,s=(small?.6:.68)*(on?1.2:1),up=+y>v.h-46;
+  h+=`<g data-k="${k}" transform="translate(${x} ${y})" style="cursor:pointer"><circle r="22" fill="#fff0"/><g transform="scale(${s})"><circle cx="2" cy="4" r="22" fill="#0006"/><circle r="22" fill="${p[3]}" stroke="#fff" stroke-width="${on?5:3}"/>${'ons'.includes(k)?`<text y="9" text-anchor="middle" style="font:700 27px 'Barlow Condensed',sans-serif" fill="#fff">${k.toUpperCase()}</text>`:k==='b'?CROWN:k==='w'?'<path d="M-13 3H13L8 12H-8ZM-1 0V-14L9 0Z" fill="#fff"/>':HOUSE}</g>${on||!small&&!whole?`<text class="lbl" y="${up?-22:32}" style="font-size:15px;stroke-width:4">${p[0]}</text>`:''}</g>`}
+ ov.setAttribute('viewBox',`0 0 ${v.w} ${v.h}`);ov.innerHTML=h;
+ const p=PL[cur],n=m.path[cur]&&m.path[cur].length-1,best=Math.min(...'ons'.split('').map(k=>m.path[k].length-1).filter(z=>z>0));
+ $('frontOut').innerHTML=`<h3>${p[1]}</h3><p style="margin-top:6px">${p[2]}${n>0?` On this map the walk to your rival is <b>${n} tiles</b>${n>best?`, ${n-best} more than the shortest route`:', the shortest route'}.`:''}</p>`;
+ $('frontCap').textContent=`Map ${mi+1} of ${DATA.length}. Generated by our map script in a test outside the game. Red squares are strategic resources, purple ones luxuries, white dots city-states, stars natural wonders.`};
+const CROWN='<path d="M-11 10L-14-7-6 0 0-12 6 0 14-7 11 10Z" fill="#fff"/>',HOUSE='<path d="M-10 0V11H10V0L0-11ZM-14 1L0-14 14 1" fill="#fff" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>';
+load();
+const sync=seg('frontSeg',Object.entries(PL).map(([k,q])=>[k,q[0]]),k=>k===cur,k=>{cur=k;paint()});
+seg('frontView',[['front','The front'],['whole','Whole map']],k=>(k==='whole')===whole,k=>{whole=k==='whole';paint()});
+{const b=document.createElement('button');b.type='button';b.id='frontNext';b.textContent='Another map';b.onclick=()=>{mi=(mi+1)%DATA.length;load();paint()};$('frontView').append(b)}
+const pick=e=>{const g=e.target.closest('[data-k]');if(g){cur=g.dataset.k;paint();sync()}};ov.addEventListener('click',pick);
+const fro=new ResizeObserver(()=>{clearTimeout(tm);tm=setTimeout(paint,60)});fro.observe(cv);paint();
 $('dens').innerHTML=[['Home, 0 to 5 tiles',2.5],['6 to 8',2.9],['9 to 12',3.1],['13 to 16',4.3],['17 or more',4.7],['Around the passes',7.1]].map(([t,v],i)=>`<div style="--fill:${i>4?YOU:'#c49a3c'}"><span>${t}</span><i style="width:${v/7.1*100}%"></i><span>${v}</span></div>`).join('')}
+
+/* ---------- the short version ---------- */
+$('rules').innerHTML=[['trader','c','caravans','Settle far, then trade','Routes to cities 10 or more tiles from your capital pay extra production. Their ore arrives only while a Trader from your capital is near.'],
+['horse','m','caravans','Guard your roads, raid theirs','Plundering a caravan pays more than before and stops the ore at once.'],
+['warcart','c','food','Feed your army','Away from home, units need a farm or a Supply Wagon next to them. Hungry units fight at \u22125 and don\u2019t heal for free.'],
+['medic','s','medics','Heal on the march','Rest beside a Medic, or pillage farms for health. Mines and other industry pay gold.'],
+['general','m','commander','Lead with a Commander','Units within 2 tiles get +3. Visit barbarian camps for free infantry.'],
+['fort','m','fight','Use the right unit','Forts stop cavalry. Siege breaks forts. Cavalry catches siege in the open.']].map(x=>`<li><a href="#${x[2]}"><svg viewBox="-25 -24 52 56" aria-hidden="true">${token(x[0],YOU,x[1])}</svg><span><b>${x[3]}</b>${x[4]}</span></a></li>`).join('');
+
+/* ---------- new units ---------- */
+$('roster').innerHTML=[['general','m','h','Commander','Rides like the Horseman, in every era, and carries the Great General\u2019s emblem.'],['warcart','c','g','Supply Wagon','Uses the Trader\u2019s cart, with a war cart as its emblem. That emblem is how you tell the two apart.'],['trader','c','d','Trader','The same cart with the Trader\u2019s own emblem. Only those built in your capital haul ore.'],['medic','s','p','Field Medic','Keeps its modern look, so it stands out among Classical spearmen.'],['engineer','s','g','Military Engineer','The usual engineer, but it now arrives with Engineering, in the Classical Era.'],['scout','m','w','Scout','Sees 3 tiles, one more than before. It never goes hungry, and it can hold its own against a barbarian Warrior.']].map(([g,k,t,n,d])=>{
+ const tile=(x,y,t)=>`<g transform="translate(${x} ${y})"><polygon points="${pts(1,0,9)}" fill="${dark(FILL[t])}"/><polygon points="${pts(1)}" fill="${FILL[t]}"/>${ART[t]()}</g>`;
+ return `<div><svg viewBox="0 0 250 176" preserveAspectRatio="xMinYMid meet" aria-hidden="true">${tile(56,84,t==='w'?'w':'g')}${tile(125.300,84,'p')}${tile(194.600,84,t==='d'?'d':'w')}${tile(90.600,126,t==='h'?'p':t)}${tile(160,126,'g')}<g transform="translate(122 140) scale(1.45)">${FIG[g](YOU)}</g><g transform="translate(34 36) scale(1.150)">${token(g,YOU,k)}</g></svg><h3>${n}</h3><p>${d}</p></div>`}).join('');
 
 /* ---------- food ---------- */
 {const b=new Board('foodB',{map:['gpgwgg','ghpfgc','pgwgph','gpggpg','wgghgf'],land:['y.eeee','y.eeee','y.eeee','y.eeee','y.eeee'],cur:[3,3],sel:'u',
- pieces:{u:{g:'sword',n:'Your army',c:3,r:3,k:'m',mv:1},w:{g:'wagon',n:'Wagon',c:1,r:2,k:'c',mv:1}}});
+ pieces:{u:{g:'sword',n:'Your army',c:3,r:3,k:'m',mv:1},w:{g:'warcart',n:'Wagon',c:1,r:2,k:'c',mv:1}}});
 let sync=()=>{};
 b.over=()=>b.ring(b.pieces.w.c,b.pieces.w.r,1,'#ffffff',.28);
 b.after=()=>{const u=b.pieces.u,w=b.pieces.w,en=b.own(u.c,u.r)==='e',mine=b.own(u.c,u.r)==='y',far=dist([u.c,u.r],[w.c,w.r])<=1,farm=b.ter(u.c,u.r)==='f'||nb(u.c,u.r).some(n=>b.in(...n)&&b.ter(...n)==='f');
@@ -512,7 +637,7 @@ $('pilReset').onclick=()=>{done.clear();msg='';go()};go()}
 let e=1,got=new Set();
 const start={co:[2,3],a:[3,3],b:[4,2],c:[1,1]};
 const b=new Board('comB',{map:['cgwgpg','pggphg','gpggbg','hgpggw','gwggpg'],land:['yy....','y.....','......','......','......'],cur:[2,3],sel:'co',
- pieces:{co:{g:'flag',n:'Commander',c:2,r:3,k:'m',mv:1},a:{g:'sword',n:'',hide:1,c:3,r:3,k:'m'},b:{g:'spear',n:'',hide:1,c:5,r:1,k:'m'},c:{g:'siege',n:'',hide:1,c:1,r:1,k:'m'},n:{g:'sword',n:'Recruit',c:0,r:0,k:'m',off:1}}});
+ pieces:{co:{g:'general',n:'Commander',c:2,r:3,k:'m',mv:1},a:{g:'sword',n:'',hide:1,c:3,r:3,k:'m'},b:{g:'spear',n:'',hide:1,c:5,r:1,k:'m'},c:{g:'siege',n:'',hide:1,c:1,r:1,k:'m'},n:{g:'sword',n:'Recruit',c:0,r:0,k:'m',off:1}}});
 Object.assign(b.pieces.a,{n:'swordsman'});Object.assign(b.pieces.b,{n:'spearman'});Object.assign(b.pieces.c,{n:'catapult'});
 b.over=()=>b.ring(b.pieces.co.c,b.pieces.co.r,2,'#ffffff',.2);
 b.after=null;
@@ -531,7 +656,7 @@ b.pieces.co.r=4;show()}
 /* ---------- engineers ---------- */
 {const MAP=['cgpwssg','gwphsgp','hgrgwsg','pgwpgsw','gphgsgg'],LAND=['yy.....','yy.....','yy.....','yy.....','yy.....'];
 let job='fort',left=3,ram=0,tow=0,say='';
-const b=new Board('engB',{map:MAP,land:LAND,cur:[2,0],sel:null,pieces:{e:{g:'spade',n:'Engineer',c:1,r:3,k:'s'},r:{g:'ram',n:'Ram',c:0,r:0,k:'x',off:1},t:{g:'tower',n:'Tower',c:0,r:0,k:'x',off:1}}});
+const b=new Board('engB',{map:MAP,land:LAND,cur:[2,0],sel:null,pieces:{e:{g:'engineer',n:'Engineer',c:1,r:3,k:'s'},r:{g:'ram',n:'Ram',c:0,r:0,k:'x',off:1},t:{g:'tower',n:'Tower',c:0,r:0,k:'x',off:1}}});
 const ok=(c,r)=>{const t=b.ter(c,r);return job==='fort'?'gpdh'.includes(t):job==='siege'?t==='w'&&b.own(c,r)!=='y':t==='s'};
 b.over=()=>{if(!left||(job==='siege'&&ram&&tow))return '';let s='';for(let r=0;r<b.rows;r++)for(let c=0;c<b.cols;c++)if(ok(c,r)){const [x,y]=at(c,r);s+=`<polygon points="${pts(.86,x,y)}" fill="#fff" fill-opacity=".3" stroke="#fff" stroke-width="4"/>`}return s};
 b.after=()=>{$('engOut').innerHTML=`<div class="big" style="margin:0"><div><b class="${left?'':'bad'}">${left} of 3</b>charges left</div></div><p style="margin-top:8px">${say||{fort:'Forts: flat land and hills, no trees.',siege:'Siege works: Woods outside your borders.',bridge:'Bridges: coast and lake tiles, one charge each.'}[job]}</p>`};
@@ -545,25 +670,25 @@ b.tap=(c,r)=>{const t=b.ter(c,r),e=b.pieces.e;
   else{const p=ram?b.pieces.t:b.pieces.r;p.c=c;p.r=r;p.off=0;say=ram?'A Siege Tower rolls out of the trees. The Woods stay.':'A Battering Ram appears. Tap Woods again for the tower.';ram?tow=1:ram=1}}
  b.draw()};
 const fresh=()=>{left=3;ram=tow=0;say='';b.pieces.r.off=b.pieces.t.off=1};
-seg('engSeg',[['fort','Fort'],['siege','Siege works'],['bridge','Bridge']],k=>k===job,k=>{job=k;say='';b.draw()});
+seg('engSeg',[['fort','Fort'],['bridge','Bridge']],k=>k===job,k=>{job=k;say='';b.draw()});
 const add=(t,f)=>{const x=document.createElement('button');x.type='button';x.textContent=t;x.id='eng-'+t.split(' ')[0].toLowerCase();x.onclick=f;$('engSeg').append(x)};
 add('New engineer',()=>{fresh();b.draw()});add('Clear board',()=>{fresh();b.map=MAP.map(r=>[...r]);b.pieces.e.c=1;b.pieces.e.r=3;b.draw()});b.draw()}
 
 /* ---------- fights ---------- */
-{const s={a:'cav',t:'fort',hun:false,com:false},spots=[[2,0],[3,0],[3,1],[3,2],[2,2]],fl=new Set(['3,0']);
-const pc={a:{g:'horse',n:'You',c:1,r:1,k:'m'},d:{g:'shield',n:'Target',col:RIV,c:2,r:1,k:'m'},co:{g:'flag',n:'',hide:1,c:0,r:0,k:'m',off:1}};
+{const s={a:'cav',t:'fort',hun:false,com:false,bar:false},spots=[[2,0],[3,0],[3,1],[3,2],[2,2]],fl=new Set(['3,0']);
+const pc={a:{g:'horse',n:'You',c:1,r:1,k:'m'},d:{g:'shield',n:'Target',col:RIV,c:2,r:1,k:'m'},co:{g:'general',n:'',hide:1,c:0,r:0,k:'m',off:1}};
 spots.forEach(p=>pc[p]={g:'sword',n:'',hide:1,c:p[0],r:p[1],k:'m',off:1});
 const b=new Board('figB',{map:['gpgpg','pggpg','gpgpg'],cur:[2,0],sel:null,pieces:pc});
 b.over=()=>s.a==='sie'||s.t==='city'?'':spots.filter(p=>!fl.has(p+'')).map(p=>{const [x,y]=at(...p);return `<polygon points="${pts(.8,x,y)}" fill="#fff" fill-opacity=".22" stroke="#fff" stroke-width="3" stroke-dasharray="8 7"/><path d="M${x-9} ${y}h18M${x} ${y-9}v18" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`}).join('');
 const go=()=>{const melee=s.a!=='sie',flank=melee&&s.t!=='city';
- pc.a.g={inf:'sword',cav:'horse',sie:'siege'}[s.a];pc.a.c=melee?1:0;pc.co.off=!s.com;
+ pc.a.g={inf:'sword',cav:'horse',sie:'siege'}[s.a];pc.a.c=melee?1:0;pc.co.off=!s.com;pc.d.col=s.bar&&s.t!=='city'?BAR:RIV;
  spots.forEach(p=>{pc[p].off=!(flank&&fl.has(p+''))});b.map[1][2]={open:'g',fort:'t',city:'c'}[s.t];
  const rows=[];
  if(s.a==='cav'&&s.t!=='open')rows.push([s.t==='fort'?'Mounted unit against a fort':'Mounted unit against a city',-5]);
  if(s.a==='sie'&&s.t==='open')rows.push(['Siege unit against a unit',-17]);
  if(s.a==='sie'&&s.t==='fort')rows.push(['Siege unit against a fort (was \u221217)',0]);
  if(flank&&fl.size)rows.push([`Flanking, ${fl.size} \u00d7 3`,fl.size*3]);
- if(s.hun)rows.push(['Hungry',-5]);if(s.com)rows.push(['Commander within 2 tiles',3]);
+ if(s.hun)rows.push(['Hungry',-5]);if(s.com)rows.push(['Commander within 2 tiles',3]);if(s.bar&&s.t!=='city')rows.push(['Any unit against barbarians',5]);
  const tot=rows.reduce((a,r)=>a+r[1],0),deal=Math.round(30*Math.exp(tot/25)),take=Math.round(30*Math.exp(-tot/25));
  b.draw();
  $('figHint').textContent=flank?'Tap a tile around the target to add or remove a flanking unit.':melee?'Flanking is counted here only against units.':'Flanking helps melee attacks, not siege fire.';
@@ -571,7 +696,7 @@ const go=()=>{const melee=s.a!=='sie',flank=melee&&s.t!=='city';
 b.tap=(c,r)=>{const k=c+','+r;if(s.a!=='sie'&&s.t!=='city'&&spots.some(p=>p+''===k)){fl.has(k)?fl.delete(k):fl.add(k);go()}};
 seg('figA',[['inf','Infantry'],['cav','Cavalry'],['sie','Siege']],k=>s.a===k,k=>{s.a=k;go()});
 seg('figT',[['open','The open'],['fort','A fort'],['city','A city']],k=>s.t===k,k=>{s.t=k;go()});
-seg('figO',[['hun','Hungry'],['com','Commander near']],k=>s[k],k=>{s[k]=!s[k];go()});go()}
+seg('figO',[['hun','Hungry'],['com','Commander near'],['bar','Fighting barbarians']],k=>s[k],k=>{s[k]=!s[k];go()});go()}
 
 /* ---------- caravans ---------- */
 {const G={horses:['Horses',2],iron:['Iron',2],niter:['Niter',3],coal:['Coal',4],oil:['Oil',5],al:['Aluminum',5],ur:['Uranium',6]},on=new Set(['horses','iron']);
@@ -580,15 +705,15 @@ const draw=()=>{const w=svg.clientWidth||340,x0=38,x1=w-46,y=112,step=(x1-x0)/16
  svg.setAttribute('viewBox',`0 0 ${w} 210`);
  const lab=(x,yy,t,c='var(--ink)',a='middle')=>`<text x="${x}" y="${yy}" text-anchor="${a}" font-size="15" font-weight="600" fill="${c}">${t}</text>`;
  let h=`<path d="M0 150C${w*.2} 128 ${w*.35} 165 ${w*.55} 146S${w*.85} 136 ${w} 152V210H0Z" fill="#c99a4b" opacity=".45"/><path d="M0 170C${w*.3} 152 ${w*.6} 186 ${w} 166V210H0Z" fill="#a97a35" opacity=".4"/>`;
- h+=`<path d="M${lx} 30V178" stroke="var(--ink)" stroke-width="2" stroke-dasharray="5 6"/>`+lab(lx-6,42,'core','var(--ink)','end')+lab(lx+6,42,'distant','var(--ink)','start');
+ h+=`<path d="M${lx} 30V166" stroke="var(--ink)" stroke-width="2" stroke-dasharray="5 6"/>`+lab(lx-6,42,'core','var(--ink)','end')+lab(lx+6,42,'distant','var(--ink)','start');
  if(far)h+=`<rect x="${cx-step*3-step*.5}" y="${y-22}" width="${step*3.5+22}" height="44" rx="22" fill="${near?'#2d8a4c':'#fff'}" fill-opacity="${near?.55:.4}"/>`;
  h+=`<path d="M${x0} ${y}H${cx}" stroke="#7b5a26" stroke-width="7" stroke-linecap="round" ${dead?'stroke-dasharray="2 13"':''}/>`;
  for(let i=1;i<D;i++)h+=`<circle cx="${x0+step*i}" cy="${y}" r="3" fill="#fff3d3"/>`;
  h+=`<g transform="translate(${x0} ${y-8}) scale(.95)">${ART.c(YOU)}</g><g transform="translate(${cx+4} ${y-8}) scale(.8)">${ART.c(YOU)}</g>`;
  h+=lab(8,y+42,'Capital','var(--ink)','start')+lab(Math.min(cx+4,w-34),y+42,far?'Distant city':'Core city','var(--ink)',cx>w-60?'end':'middle');
- if(!dead)h+=`<g transform="translate(${x0+step*D*f} ${y-6}) scale(.8)">${token('trader','#10242d')}</g>`;
- else h+=`<g transform="translate(${x0+(cx-x0)*.5} ${y-6}) scale(.85)">${token('horse',RIV)}</g>`+lab(x0+(cx-x0)*.5,y-32,'Plundered','var(--hot)');
- if(near)h+=lab(cx-step*1.5,y-30,'Ore flowing','var(--good)');
+ if(!dead)h+=`<g transform="translate(${x0+step*D*f} ${y-6}) scale(${q>1?-.95:.95} .95)"><g transform="translate(0 14)">${FIG.trader(YOU)}</g></g><g transform="translate(${x0+step*D*f} ${y-46}) scale(.5)">${token('trader',YOU,'c')}</g>`;
+ else h+=`<g transform="translate(${x0+(cx-x0)*.5} ${y-6}) scale(1)"><g transform="translate(0 14)">${FIG.horse(RIV)}</g></g><g transform="translate(${x0+(cx-x0)*.5-24} ${y-34}) scale(.5)">${token('horse',RIV)}</g>`+lab(x0+(cx-x0)*.5+8,y-54,'Plundered','var(--hot)');
+ if(near)h+=lab(Math.min(cx-step*1.5,w-50),y+76,'Ore flowing','var(--good)');
  svg.innerHTML=h;
  $('carDv').textContent=D;$('carP').value=Math.round(p*1000);$('carP').disabled=dead;$('carGo').textContent=dead?'Send a new Trader':raf?'Pause':'Run the caravan';$('carX').disabled=dead;
  const kinds=[...on],send=far&&!dead?kinds.reduce((a,k)=>a+G[k][1],0):0,arr=far&&!dead?(late?5:3):0,A=16+send,B=12*.85+arr,avg=6*7/(2*D);
@@ -623,17 +748,16 @@ $('lateC').innerHTML=[
 [sv(240,`<circle cx="60" cy="46" r="44" fill="none" stroke="${YOU}" stroke-width="3" stroke-dasharray="6 6"/><circle cx="60" cy="46" r="27" fill="#fff" fill-opacity=".35"/>`+`<g transform="translate(23 14) scale(.62)">${ship(60)}</g>`+`<text x="118" y="42" font-size="17" font-weight="600" fill="var(--ink)">+2 tiles</text><text x="118" y="63" font-size="15" fill="var(--ink)">of sight</text>`),'Radar with Radio','Battleships, destroyers, missile cruisers, carriers and anti-air units see 2 tiles further. Carriers and missile cruisers also spot submarines.'],
 [sv(240,tk(24,'shield',YOU,.8)+tk(58,'shield',YOU,.8)+`<path d="M84 44h26m-9-8 9 8-9 8" stroke="var(--ink)" stroke-width="4" fill="none"/>`+tk(148,'shield',YOU,1.45)),'Corps and armies come early','Merge two units into a corps or fleet at Exploration, three into an army or armada at Scorched Earth. Stronger, but one tile, one attack, and all lost at once.'],
 [sv(240,`<path d="M26 70Q110-26 194 70" fill="none" stroke="var(--ink)" stroke-width="3" stroke-dasharray="6 7"/><g transform="translate(110 24) scale(1.1)"><path d="M-30 0C-24-7 20-7 32 0 20 6-24 6-30 0Z" fill="#4a5a60"/><path d="M-6-2L-18-18H-8L10-2ZM-6 3L-14 14H-6L8 3Z" fill="#75878d"/></g><path d="M8 72H48V80H8ZM174 72H214V80H174Z" fill="${YOU}"/>`),'Airlift with Advanced Flight','Move a unit between two cities that each have an Airport. The game may still insist on Rapid Deployment. We need to check.'],
-[sv(240,tk(30,'horse')+tk(112,'trader',RIV)+`<path d="M58 44h26m-9-8 9 8-9 8" stroke="var(--ink)" stroke-width="4" fill="none"/><text x="146" y="50" font-size="17" font-weight="600" fill="var(--ink)">+50%</text>`),'Commerce raiding','Foreign routes earn 3 more gold. Light cavalry and raiding ships plunder 50% more. It is the same bonus the caravan rules include, so it never counts twice.']
 ].map(c=>`<div>${c[0]}<h3>${c[1]}</h3><p>${c[2]}</p></div>`).join('')}
 
 /* ---------- eras ---------- */
 {const E={Ancient:[['Scouts see 3 tiles',''],['Barbarians are weaker','+5 against them, +10 for Scouts'],['Spearmen cost 50','\u22125 against cities until the Classical Era'],['Flanking pays 3','Military Tradition'],['Supply Wagon','The Wheel'],['Half-price Traders, 1 extra route','Foreign Trade'],['Distant ore needs a caravan','From your first distant mine'],['Pillage for health or gold','']],
-Classical:[['Hunger begins','In enemy and neutral land, once the game reaches this era'],['15% less production outside the capital','Cities with 5 or more population'],['Armory, engineers, forts','Engineering'],['Commander','Engineering and an Armory'],['Field Medic','Military Training'],['Siege works in Woods','Masonry and Construction. Off by default']],
-Medieval:[['1 extra trade route','Medieval Faires'],['Commander rides like a Courser','Castles'],['Alliances with computer players','Civil Service'],['Pontoon bridges','Military Engineering. On trial']],
-Renaissance:[['Corps and fleets','Exploration. On trial']],
-Industrial:[['Medics heal 10 more','Military Science'],['Commander rides like Cavalry','Military Science'],['Siege works end','Military Science'],['Distant cities get 5 per route, up from 3','Once the game reaches this era'],['1 extra trade route','Colonialism'],['Armies and armadas','Scorched Earth. On trial']],
-Modern:[['Radar','Radio. On trial'],['Commander fights like a Tank','Combustion'],['Tanks ignore the cavalry penalty','They can still break cities'],['Computer players build more aircraft','']],
-Atomic:[['Airlift','Advanced Flight and two Airports. On trial'],['Computer players build nukes','By default they plan no launches']],
+Classical:[['Hunger begins','In enemy and neutral land, once the game reaches this era'],['15% less production outside the capital','Cities with 5 or more population'],['Armory, engineers, forts','Engineering'],['Commander','Engineering and an Armory'],['Field Medic','Military Training']],
+Medieval:[['1 extra trade route','Medieval Faires'],['Commander rides like a Courser','Castles'],['Alliances with computer players','Civil Service'],['Pontoon bridges','Military Engineering']],
+Renaissance:[['Corps and fleets','Exploration']],
+Industrial:[['Medics heal 10 more','Military Science'],['Commander rides like Cavalry','Military Science'],['Distant cities get 5 per route, up from 3','Once the game reaches this era'],['1 extra trade route','Colonialism'],['Armies and armadas','Scorched Earth']],
+Modern:[['Radar','Radio'],['Commander fights like a Tank','Combustion'],['Tanks ignore the cavalry penalty','They can still break cities'],['Computer players build more aircraft','']],
+Atomic:[['Airlift','Advanced Flight and two Airports'],['Computer players build nukes','By default they plan no launches']],
 Information:[['Commander fights like Modern Armor','Composites']]};let cur='Classical';
 const go=()=>$('eraOut').innerHTML=E[cur].map(x=>`<li><b>${x[0]}</b><small>${x[1]||'From the start'}</small></li>`).join('');
 E.Modern[3][1]='Aircraft and air defense valued higher';
@@ -642,7 +766,7 @@ seg('eraSeg',Object.keys(E).map(k=>[k,k]),k=>k===cur,k=>{cur=k;go()});go()}
 $('cmdB').onclick=async()=>{const t=$('cmdT');let ok=true;try{await navigator.clipboard.writeText(t.textContent)}catch(e){const s=getSelection(),g=document.createRange();g.selectNodeContents(t);s.removeAllRanges();s.addRange(g);ok=document.execCommand&&document.execCommand('copy')}$('cmdB').textContent=ok?'Copied':'Selected, now copy';setTimeout(()=>$('cmdB').textContent='Copy',2000)};
 /* ---------- nav ---------- */
 {const links=[...document.querySelectorAll('nav a')],nav=document.querySelector('nav');let now='';
-const upd=()=>{let id='map';for(const a of links){const s=document.querySelector(a.getAttribute('href'));if(s.getBoundingClientRect().top<=120)id=s.id}
+const upd=()=>{let id='top';for(const a of links){const s=document.querySelector(a.getAttribute('href'));if(s.getBoundingClientRect().top<=120)id=s.id}
  if(innerHeight+scrollY>=document.body.scrollHeight-4)id='start';
  if(id!==now){now=id;links.forEach(a=>{const on=a.getAttribute('href')==='#'+id;a.classList.toggle('on',on);on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current');if(on)nav.scrollTo({left:a.offsetLeft-nav.clientWidth/2+a.offsetWidth/2,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})})}};
 addEventListener('scroll',upd,{passive:true});upd()}
