@@ -1,5 +1,5 @@
--- 5. Commerce raiding: light cavalry and naval raiders plunder double, from trade routes and tiles alike.
--- This is the counter to long caravans.
+-- 5. Commerce raiding: light cavalry and naval raiders plunder trade routes for double.
+-- This is the counter to long caravans. The effect covers trade routes only; pillaged tiles pay everyone the same.
 INSERT INTO Modifiers (ModifierId, ModifierType) VALUES
 ('CIVVI_RAIDER_PLUNDER', 'MODIFIER_PLAYER_UNIT_ADJUST_PLUNDER_YIELDS');
 INSERT INTO ModifierArguments (ModifierId, Name, Value) VALUES

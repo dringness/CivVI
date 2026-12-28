@@ -22,10 +22,10 @@ Four options cover our rules of war and trade. All start on. In the end they bec
 
 | Option | What it covers |
 | --- | --- |
-| **Supply** | Supply, the Supply Wagon, Medics, forts and engineers, the Commander |
-| **Caravans and Raids** | Pay by distance, extra routes, double plunder for raiders, pillaging |
-| **Combat** | Flanking, Scouts, cavalry, siege, barbarians |
-| **Late Game** | Airlift, radar, earlier corps and armies |
+| **Supply** | Supply, the Supply Wagon, Medics, forts, garrisons in captured cities, the Commander |
+| **Caravans and Raids** | Pay by distance, extra routes, rewards for raiding your rival, pillaging, cheap repairs |
+| **Combat** | Corps and armies, flanking, Scouts, cavalry, siege, barbarians |
+| **Late Game** | Airlift, radar |
 
 Sharper AI adds six more for the computer players. Leave them as they are.
 
@@ -44,11 +44,12 @@ One player does this first. Allow about an hour.
 **Border War** is a small fixed map with the same land for both sides. You start 12 tiles apart in the Medieval Era with an army, a Commander, two Supply Wagons, a Medic, an engineer and 2,000 gold. An empty fort, a lake for a ship and a far city site are close by. You can try most of the war rules in about ten turns, alone or together.
 
 - **Enable:** the three mods above, Warfare and Economy, and Border War. Turn Two Player Preset off, because it sets up five players.
-- **Set up:** map **Border War (play test)**, two players, all four options on. The start era should say **Medieval**. Choose **Information** instead to try airlift, radar, corps and armies.
+- **Set up:** map **Border War (play test)**, two players, all four options on. The start era should say **Medieval**. Choose **Information** instead to try tanks, airlift and radar.
 - **Turn 1:** found your capital and buy a Galley there. Send the other Settler, escorted, to the far city site 10 tiles away. It is a hill beside a small lake, north for the west player and south for the east player. Send the Commander to the barbarian camp 6 tiles behind you.
 - **Turns 2 and 3:** stop the Commander next to the camp. A Swordsman should appear in your capital.
 - **Turns 2 to 5, test supply,** the most important check of all. Walk a Swordsman out of your borders alone. It should show **Far from Home** and fight at -10. Then see whether **Supplied** appears beside it, which cancels the -10. Try the fort first: next to it while another unit of yours stands in it, and again after that unit steps off, when Supplied should go. Then try 3 tiles from a wagon, and 2 tiles from the Galley on the lake.
-- **Turns 4 to 7:** declare war and march on your rival with both wagons. Send a Horseman after theirs.
+- **Turns 4 to 7:** declare war and march on your rival with both wagons. Merge your two Swordsmen into a corps on the way. Send a Horseman after their wagon.
+- **When you take their city, test the garrison,** the least certain rule. Leave a unit in the city without a wagon or Medic near. It should show **Resistance** and lose 20 health a turn, 5 with a wagon in reach, and gain 5 with a Medic as well. Note whether it loses any health at all, and whether the loss can kill it.
 - **Turns 5 to 7:** found the far city, send it a Trader from your capital, and note what the route pays. Then send one from the far city to the capital: the pay should match.
 - If the map does not load, set **Ready-made Tiles** to Off.
 
@@ -69,6 +70,8 @@ Watch for:
 - Is it easy to see who is in supply? Do ships make coastal cities too easy to take?
 - Do your units stay supplied in the land of an ally, and of a city-state you are suzerain of?
 - When you walk onto an enemy Medic standing alone, does it change sides or die?
+- Is there fighting before anyone is ready to conquer: probes, raids, forts in the middle?
+- Do garrisons hold captured cities, and is keeping them supplied a fair price? Do corps and armies come too soon?
 - Is the Commander worth building?
 - Are barbarians still a threat?
 
@@ -79,13 +82,13 @@ Play this once Game 1 has passed its save and rejoin test. Add the mod Sharper A
 Watch for:
 
 - Is it worth settling far away and guarding the route? Does the pay match the length of the road?
-- Does plundering your rival's caravan hurt enough, and does it happen?
+- Does a small raid pay, even if it takes no city? Can the victim recover, or does the first raid decide the game?
 - Do computer players trade sensibly, and attack when you are weak?
 - Repeat the save and rejoin test.
 
 ### 4. Later
 
-Turn on **Late Game**, and enable the mod Policy Card Values. Airlift, radar, and earlier corps and armies are on trial, so note whether each is worth having.
+Turn on **Late Game**, and enable the mod Policy Card Values. Airlift and radar are on trial, so note whether each is worth having.
 
 ### What to write down
 
@@ -121,6 +124,13 @@ Production costs are for Standard speed. On Online speed they are half.
 - **Tanks** need supply themselves. Several don't add up, and neither do a tank and a Commander.
 - **Always supplied:** boats, aircraft, Scouts and other recon units, light cavalry, helicopters, embarked units, and computer players. The land of allies, and of city-states you are suzerain of, should count as your own.
 
+### Captured cities
+
+- **A garrison keeps a city loyal:** 30 a turn in a city you captured, 10 in one you founded. The strongest pull from nearby citizens is 20, so a garrisoned conquest stays yours.
+- **The people fight back until the city is fully loyal.** The unit in the city center loses 20 health a turn, 5 when supplied. With supply and a Medic it gains 5, so it holds.
+- Horsemen and Scouts can't be supplied there, so use them only for a few turns.
+- This covers human players only.
+
 ### Medics
 
 They come with the **Military Training** civic and cost 110 production. Link one to a unit so they move together. Two don't add up. **An enemy can capture a Medic that stands alone**, or at worst destroys it.
@@ -143,13 +153,18 @@ From Military Science a Medic heals 20 instead of 10.
 
 ### Forts
 
-- With **Engineering** you can build an Armory, then Military Engineers, then forts. An engineer builds three.
-- Forts can stand outside your borders, on flat land or hills, but not in woods or rainforest. A held one supplies the units around it, so forts make a supply line for as long as you hold them.
+Forts are your forward bases. They come with **Masonry**, and **a Builder can raise one for a single charge**, also far outside your borders.
+
+- A unit holding one is supplied, defends better and **heals 10 more a turn** outside friendly land. The units next to it are supplied too.
+- They go on flat land or hills, not in woods or rainforest, and never next to another fort. They give no production or gold.
+- An enemy who takes the tile gets all of it, so don't leave one empty.
+- With **Engineering** you can build an Armory, then Military Engineers, who also build forts. Airstrips come with Flight and need an engineer.
 
 ### Units
 
 | Unit | What changed |
 | --- | --- |
+| Corps and armies | Both come with Military Tradition, for ships too. A corps gets +11 and an army +17, about what two or three single units are worth |
 | Scouts | See 3 tiles, up from 2 |
 | Cavalry | Light cavalry needs no supply. All cavalry is 5 weaker when attacking cities, encampments and units in forts |
 | Siege units | Ignore a fort's protection, and hit the unit inside at full strength |
@@ -161,7 +176,7 @@ From Military Science a Medic heals 20 instead of 10.
 - They learn a technology only when **every** major civilization knows it. The slowest player sets their pace.
 - Their Spearmen, galleys and mounted raiders still come early, and they attack cities at full strength.
 
-### Trade and caravans
+### Caravans
 
 **A trade route between two of your own cities pays the city that sends it 1 production for every 2 tiles of road.** From the Industrial Era it pays 1 for every tile. A 14-tile road pays 7, then 14.
 
@@ -169,12 +184,19 @@ From Military Science a Medic heals 20 instead of 10.
 - **The longer the road, the more it pays,** and the more of it your rival can reach. Guard it.
 - Routes to other players pay no production. Their other yields stay.
 - Traders cost half as much, and you get 3 extra routes over the game.
-- Light cavalry and raiding ships **plunder double**, from caravans and tiles alike.
+
+### Raids
+
+You don't have to take a city to profit from your rival.
+
+- **Kills pay.** Each unit of the other human that you kill outside your own borders gives science and culture, each equal to its strength, and half that on Online speed. Kills at home pay nothing extra.
+- **Hit and run.** Within 3 tiles of the other human's cities, light cavalry pillages for 1 movement instead of 3.
+- **Caravans:** light cavalry and raiding ships plunder trade routes for **double**.
+- **Damage heals fast.** Repairing buildings and districts costs 10% of their price instead of 25%, and Builders have one more charge.
 - **Pillaging** farms, pastures, camps, plantations or fishing boats gives **health**. Any other tile improvement gives **gold**. Districts work as before.
 
 ### Late game
 
-- Corps and fleets come with Exploration, armies and armadas with Scorched Earth.
 - With Radio, large warships, carriers and anti-air units see 2 tiles further.
 - With Advanced Flight, units can airlift between two cities that each have an Airport.
 
