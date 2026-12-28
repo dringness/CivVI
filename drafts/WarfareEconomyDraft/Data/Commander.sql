@@ -7,12 +7,14 @@ INSERT INTO Types (Type, Kind) VALUES
 INSERT INTO Tags (Tag, Vocabulary) VALUES ('CLASS_CIVVI_COMMANDER', 'ABILITY_CLASS');
 
 -- Starts as a Horseman without the horses, and arrives with the Armory's technology.
--- The price rises with the game: about 200 in the Classical Era, 330 in the Industrial Era and 500 at the end.
+-- The price rises with the game and stays above the cavalry of the era: about 145 in the Classical Era, 265 in the Medieval,
+-- 425 in the Industrial and 520 in the Modern. It needs no horses, no oil, no upgrades and no supply, so at a lower price
+-- an army of nothing but Commanders would be the best buy.
 INSERT INTO Units (UnitType, Name, Description, BaseSightRange, BaseMoves, Combat, Domain, FormationClass, PromotionClass,
   ZoneOfControl, Cost, CostProgressionModel, CostProgressionParam1, PurchaseYield, Maintenance, PrereqTech, AdvisorType)
 SELECT 'UNIT_CIVVI_COMMANDER', 'LOC_UNIT_CIVVI_COMMANDER_NAME', 'LOC_UNIT_CIVVI_COMMANDER_DESCRIPTION',
   h.BaseSightRange, h.BaseMoves, h.Combat, h.Domain, h.FormationClass, h.PromotionClass,
-  1, 150, 'COST_PROGRESSION_GAME_PROGRESS', 250, 'YIELD_GOLD', 4,
+  1, 40, 'COST_PROGRESSION_GAME_PROGRESS', 2000, 'YIELD_GOLD', 4,
   (SELECT PrereqTech FROM Buildings WHERE BuildingType = 'BUILDING_ARMORY'), 'ADVISOR_CONQUEST'
 FROM Units h WHERE h.UnitType = 'UNIT_HORSEMAN';
 INSERT INTO Unit_BuildingPrereqs (Unit, PrereqBuilding) VALUES ('UNIT_CIVVI_COMMANDER', 'BUILDING_ARMORY');

@@ -116,7 +116,7 @@ Production costs are for Standard speed. On Online speed they are half.
 | A **fort or airstrip** held by your unit | On it or next to it |
 | A **tank** | Next to it, at half strength: -5, and still no healing |
 
-- **The Supply Wagon** comes with The Wheel and costs 60 production. It moves 4 tiles a turn from Combustion. It can't fight, and **an enemy can capture it and use it**. Guard yours, and go for theirs.
+- **The Supply Wagon** comes with The Wheel and moves 4 tiles a turn from Combustion. It can't fight, and **an enemy can capture it and use it**. Guard yours, and go for theirs. Its price rises with the game: about 65 production in the Classical Era, 105 in the Medieval, 160 in the Industrial and 230 in the Atomic.
 - **An empty or enemy-held fort gives you nothing.** Any of your land combat units can hold it, Scouts and Horsemen too.
 - **Tanks** need supply themselves. Several don't add up, and neither do a tank and a Commander.
 - **Always supplied:** boats, aircraft, Scouts and other recon units, light cavalry, helicopters, embarked units, and computer players. The land of allies, and of city-states you are suzerain of, should count as your own.
@@ -136,7 +136,7 @@ From Military Science a Medic heals 20 instead of 10.
 
 ### The Commander
 
-- Train one in a city with an Armory. It costs about 200 production in the Classical Era, and more later.
+- Train one in a city with an Armory. Its price rises with the game: about 145 production in the Classical Era, 265 in the Medieval, 425 in the Industrial and 520 in the Modern.
 - It fights like the light cavalry of your era and grows with your technology. It needs no upgrades and no horses. Spearmen beat it.
 - Your land units within 2 tiles get **+3**. A unit cut off from supply gets **+5**, half of what it lost. The Commander gets no bonus itself, two don't add up, and a Great General's +5 replaces the +3.
 - The first time each era that it stands next to a **barbarian camp**, a free infantry unit appears at your nearest city.

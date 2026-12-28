@@ -110,11 +110,12 @@ Numbers for players are in `docs/players.md`. This is what the files don't tell 
 
 - **Options:** `CIVVI_WE_LOGISTICS`, `_COMBAT`, `_TRADE` and `_LATE_GAME` decide which files load. To take out one rule, delete its `UpdateDatabase` block in the `.modinfo`. The medics have two blocks.
 - **Supply** (`Data/Supply.sql`) is two abilities that come and go with the unit's position. Far from Home takes 10 strength and the free healing. Supplied gives exactly that back, so the order in which the game works them out doesn't matter. It covers human players only, so that computer invasions don't weaken. In rough simulations of a walled Classical city, with an attacker spending 1.5 times the defender, the city fell in about 8 turns with a wagon and never without one. At -5 it still fell without one, in 12 turns, which is why the number is -10.
+- **The Supply Wagon's price** rises with the game to stay near half a unit. At a flat price, late spares would be nearly free and catching one wouldn't matter.
 - **Forts supply through the unit standing on them,** because data can see that a fort is near but not whose it is.
 - **Medics** stay support units, so they share a tile with a combat unit and a wagon. `UnitCaptures` lists them as capturable. Nobody we found has tried that on a support unit, and the game's normal rule destroys them. If early invasions feel too easy, cut the Battlefield Medicine card first.
 - **War Caravans** use the game's own pay by the tile, as in Hunza's gold. Its modifier type exists only with the Gran Colombia and Maya pack, so ours has a name of its own. The effect counts foreign routes too, so their production is set to zero.
 - **Fort combat:** the game has no test for an enemy standing in a fort, so those bonuses sit on the defender and count only while it defends on one.
-- **Commander:** copies the stats of its era's light cavalry through technology checks. It recruits with the effect tribal villages use, because the game's convert button belongs to religious units.
+- **Commander:** copies the stats of its era's light cavalry through technology checks. It recruits with the effect tribal villages use, because the game's convert button belongs to religious units. It costs more than the cavalry of its era, because it needs no horses, oil, upgrades or supply. Any cheaper, an army of Commanders would be the best buy.
 - **Barbarian technology:** the share is 100% because a lower one may round down to one player in a two-player game, which changes nothing.
 - **Fixed by the game:** trader speed, health from plundering a caravan, pillaging a tile twice.
 - **Computer players** skip supply and get everything else. They won't plan around forts or airlifts.
@@ -195,6 +196,7 @@ We know of no complete official reference. These facts come from the data of gam
 | Supply sources | A wagon at 3 tiles, a boat at 2, a fort or airstrip only while a friendly unit stands on it, and it ends when that unit leaves. An embarked unit gives nothing. Test the fort first | The game doesn't update the check as units move. Change that source |
 | Half help | A cut-off unit next to a tank, or near a Commander, fights at -5. Two tanks, or a tank and a Commander, don't add up | |
 | Allied land | Allied and suzerained city-state land counts as friendly | It covers only your own land. Correct the texts |
+| Prices | The Supply Wagon costs about 65 in the Classical Era and 105 in the Medieval, the Commander about 145 and 265, at Standard speed | Tune the base cost and the progression number |
 | Supply Wagon | Moves 4 from Combustion, shares a tile with a unit and a Medic, and supplies whoever captures it | |
 | Medics | 10 on its tile and next to it. Two don't add up. An enemy captures one standing alone | If it is destroyed, change the texts. As a civilian it could be captured, but not share a tile with a wagon |
 | War Caravans | A route between two of your cities pays the sender 1 production per 2 tiles of road, 1 per tile from the Industrial Era, the same from either end. A foreign route pays none | The per-tile effect needs its content pack. Pay a flat amount instead |

@@ -15,11 +15,14 @@ INSERT INTO Types (Type, Kind) VALUES
 ('ABILITY_CIVVI_SUPPLY_TANK', 'KIND_ABILITY');
 
 -- The Supply Wagon: a civilian like the Builder. It shares a tile with a combat unit, links with it, and can be captured
--- and used by the enemy.
+-- and used by the enemy. Its price rises with the game, so it stays about half a unit: near 65 in the Classical Era, 105 in
+-- the Medieval, 160 in the Industrial and 230 in the Atomic. At a flat price, spare wagons would be nearly free later on
+-- and catching one would no longer matter.
 INSERT INTO Units (UnitType, Name, Description, BaseSightRange, BaseMoves, Domain, FormationClass, Cost,
-  CanCapture, PurchaseYield, Maintenance, PrereqTech, AdvisorType) VALUES
+  CostProgressionModel, CostProgressionParam1, CanCapture, PurchaseYield, Maintenance, PrereqTech, AdvisorType) VALUES
 ('UNIT_CIVVI_SUPPLY_WAGON', 'LOC_UNIT_CIVVI_SUPPLY_WAGON_NAME', 'LOC_UNIT_CIVVI_SUPPLY_WAGON_DESCRIPTION',
-  2, 2, 'DOMAIN_LAND', 'FORMATION_CLASS_CIVILIAN', 60, 0, 'YIELD_GOLD', 1, 'TECH_THE_WHEEL', 'ADVISOR_CONQUEST');
+  2, 2, 'DOMAIN_LAND', 'FORMATION_CLASS_CIVILIAN', 30,
+  'COST_PROGRESSION_GAME_PROGRESS', 900, 0, 'YIELD_GOLD', 1, 'TECH_THE_WHEEL', 'ADVISOR_CONQUEST');
 INSERT INTO UnitCaptures (CapturedUnitType, BecomesUnitType) VALUES ('UNIT_CIVVI_SUPPLY_WAGON', 'UNIT_CIVVI_SUPPLY_WAGON');
 
 -- Who is who. The lists are read from the units, so units added by other mods are included. An ability only ever goes to
