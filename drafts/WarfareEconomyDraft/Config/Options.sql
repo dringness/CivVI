@@ -8,4 +8,6 @@ INSERT INTO Parameters (ParameterId, Name, Description, Domain, DefaultValue, Co
 ('CIVVI_WE_MERGING', 'LOC_CIVVI_WE_MERGING_NAME', 'LOC_CIVVI_WE_MERGING_DESC', 'CivviWarfareSwitch', '1', 'Game', 'CIVVI_WE_MERGING', 'GameOptions', 902),
 ('CIVVI_WE_SUPPLY', 'LOC_CIVVI_WE_SUPPLY_NAME', 'LOC_CIVVI_WE_SUPPLY_DESC', 'CivviWarfareSwitch', '1', 'Game', 'CIVVI_WE_SUPPLY', 'GameOptions', 903),
 ('CIVVI_WE_RAIDING', 'LOC_CIVVI_WE_RAIDING_NAME', 'LOC_CIVVI_WE_RAIDING_DESC', 'CivviWarfareSwitch', '1', 'Game', 'CIVVI_WE_RAIDING', 'GameOptions', 904),
-('CIVVI_WE_BRIDGES', 'LOC_CIVVI_WE_BRIDGES_NAME', 'LOC_CIVVI_WE_BRIDGES_DESC', 'CivviWarfareSwitch', '1', 'Game', 'CIVVI_WE_BRIDGES', 'GameOptions', 905);
+('CIVVI_WE_BRIDGES', 'LOC_CIVVI_WE_BRIDGES_NAME', 'LOC_CIVVI_WE_BRIDGES_DESC', 'CivviWarfareSwitch', '1', 'Game', 'CIVVI_WE_BRIDGES', 'GameOptions', 905),
+('CIVVI_WE_MEDICS', 'LOC_CIVVI_WE_MEDICS_NAME', 'LOC_CIVVI_WE_MEDICS_DESC', 'CivviWarfareSwitch', '1', 'Game', 'CIVVI_WE_MEDICS', 'GameOptions', 906),
+('CIVVI_WE_PILLAGE', 'LOC_CIVVI_WE_PILLAGE_NAME', 'LOC_CIVVI_WE_PILLAGE_DESC', 'CivviWarfareSwitch', '1', 'Game', 'CIVVI_WE_PILLAGE', 'GameOptions', 907);

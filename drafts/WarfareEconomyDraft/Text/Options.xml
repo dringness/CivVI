@@ -15,5 +15,9 @@
     <Row Tag="LOC_CIVVI_WE_RAIDING_DESC" Language="en_US"><Text>Foreign trade routes earn 3 more Gold. Naval raiders and light cavalry plunder 50% more.</Text></Row>
     <Row Tag="LOC_CIVVI_WE_BRIDGES_NAME" Language="en_US"><Text>Pontoon Bridges</Text></Row>
     <Row Tag="LOC_CIVVI_WE_BRIDGES_DESC" Language="en_US"><Text>Military Engineers can build pontoon bridges on coast and lake tiles, also outside your borders. Land units next to a bridge embark and disembark at no extra movement cost.</Text></Row>
+    <Row Tag="LOC_CIVVI_WE_MEDICS_NAME" Language="en_US"><Text>Field Medics</Text></Row>
+    <Row Tag="LOC_CIVVI_WE_MEDICS_DESC" Language="en_US"><Text>Medics unlock at Military Training. Resting units heal 5 more a turn next to one and 10 more on its tile, and 10 on top of that with Military Science.</Text></Row>
+    <Row Tag="LOC_CIVVI_WE_PILLAGE_NAME" Language="en_US"><Text>Pillage for Health or Gold</Text></Row>
+    <Row Tag="LOC_CIVVI_WE_PILLAGE_DESC" Language="en_US"><Text>Pillaged tiles give health (farms, pastures, camps, plantations, fishing boats) or gold (everything else). Districts are unchanged.</Text></Row>
   </LocalizedText>
 </GameData>
