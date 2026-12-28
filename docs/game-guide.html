@@ -156,12 +156,12 @@ footer{font-size:15px;color:var(--soft)}
 <section class="band sand" id="raid"><div class="in two">
 <div class="tx">
 <h2>Win by going around</h2>
-<p>Small raids on your rival pay well, and two Horsemen earn almost as much as five. Look for a way past the front.</p>
+<p>Small raids on your rival pay well, and two Horsemen earn most of what five would. Look for a way past the front.</p>
 <ul>
 <li><b>Kills.</b> Beat a rival&rsquo;s unit outside your own land and you gain science and culture, each equal to its strength. Half of that on Online speed. Kills at home pay nothing.</li>
 <li><b>The wagon.</b> Reach it and it&rsquo;s yours. Every unit that relied on it drops to &minus;10 at once.</li>
 <li><b>The caravan.</b> Light cavalry and raiding ships plunder trade routes for double.</li>
-<li><b>The land.</b> Food tiles give health, industry gives gold. Within 3 tiles of a rival&rsquo;s city, light cavalry pillages for 1 movement, so it can hit and run.</li>
+<li><b>The land.</b> Food tiles give health, industry gives gold. Pillaging costs 2 movement, down from 3, so a Horseman can ride 2 tiles and pillage, or pillage twice on the spot.</li>
 </ul>
 <div class="read" aria-live="polite">
 <div class="big"><div><b id="pilH"></b>health of 100</div><div><b id="pilG"></b>gold</div></div>
@@ -589,7 +589,7 @@ seg('carE',[['late','Industrial Era or later']],()=>late,()=>{late=!late;draw()}
 const ro=new ResizeObserver(draw);ro.observe(svg);draw()}
 
 /* ---------- eras ---------- */
-{const E={Ancient:[['Supply Wagon','The Wheel'],['Half-price Traders, 1 extra route','Foreign Trade'],['Pillage for health or gold',''],['Scouts see 3 tiles',''],['Barbarians are weaker','+5 against them'],['Flanking pays 3','Military Tradition'],['Corps and armies, fleets and armadas','Military Tradition'],['Forts, built by any Builder','Masonry'],['Builders have 4 charges',''],['Kills outside your land pay','Science and culture, against your rival']],
+{const E={Ancient:[['Supply Wagon','The Wheel'],['Half-price Traders, 1 extra route','Foreign Trade'],['Pillage for health or gold',''],['Scouts see 3 tiles',''],['Barbarians are weaker','+5 against them'],['Flanking pays 3','Military Tradition'],['Corps and armies, fleets and armadas','Military Tradition'],['Forts, built by any Builder','Masonry'],['Builders have 4 charges',''],['Pillaging costs 2 movement','Down from 3, for every unit'],['Kills outside your land pay','Science and culture, against your rival']],
 Classical:[['Supply begins','Outside your own land, once the game reaches this era'],['Armory, engineers','Engineering'],['Captured cities wear down garrisons','Bring supply and a Medic'],['Commander','Engineering and an Armory'],['Field Medic','Military Training'],['Barbarians weaker still','+10 against them']],
 Medieval:[['1 extra trade route','Medieval Faires'],['Commander rides like a Courser','Castles'],['Alliances with computer players','Civil Service']],
 Renaissance:[['Raiding ships plunder double','Privateers, and later submarines']],

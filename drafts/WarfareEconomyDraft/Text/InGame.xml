@@ -22,8 +22,6 @@
     <Row Tag="LOC_ABILITY_CIVVI_RADAR_DESCRIPTION" Language="en_US"><Text>+2 sight once you have Radio.</Text></Row>
     <Row Tag="LOC_ABILITY_CIVVI_RAIDER_NAME" Language="en_US"><Text>Commerce Raider</Text></Row>
     <Row Tag="LOC_ABILITY_CIVVI_RAIDER_DESCRIPTION" Language="en_US"><Text>Plunders trade routes for double.</Text></Row>
-    <Row Tag="LOC_ABILITY_CIVVI_HIT_AND_RUN_NAME" Language="en_US"><Text>Hit and Run</Text></Row>
-    <Row Tag="LOC_ABILITY_CIVVI_HIT_AND_RUN_DESCRIPTION" Language="en_US"><Text>Near a human player's city: pillaging costs 1 [ICON_MOVEMENT] Movement instead of 3.</Text></Row>
     <Row Tag="LOC_ABILITY_CIVVI_FORWARD_BASE_NAME" Language="en_US"><Text>Forward Base</Text></Row>
     <Row Tag="LOC_ABILITY_CIVVI_FORWARD_BASE_DESCRIPTION" Language="en_US"><Text>Holding a Fort or Airstrip: heals 10 more a turn outside friendly land.</Text></Row>
     <Row Tag="LOC_ABILITY_CIVVI_RESISTANCE_NAME" Language="en_US"><Text>Resistance</Text></Row>

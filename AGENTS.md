@@ -208,7 +208,7 @@ We know of no complete official reference. These facts come from the data of gam
 | War Caravans | A route between two of your cities pays the sender 1 production per 2 tiles of road, 1 per tile from the Industrial Era, the same from either end. A foreign route pays none | The per-tile effect needs its content pack. Pay a flat amount instead |
 | Plunder | A Horseman gets double from a caravan, and the same as a Swordsman from a tile | |
 | Raid rewards | Killing the other human's unit outside your borders pays science and culture. Kills at home and of computer players' units pay nothing extra | |
-| Hit and run | A Horseman pillages for 1 movement near a human's city, not near a computer player's | Put `CIVVI_RAIDS_FAST_PILLAGE` on `ABILITY_CIVVI_RAIDER`, which makes it work everywhere |
+| Pillaging | Costs 2 movement: a Horseman with 4 left pillages twice, with 1 left it can't. The Depredation promotion still makes it 1. Note what a ship pays for a coastal raid | |
 | Repairs | A pillaged building and district both cost 10%. A new Builder has 4 charges | |
 | Corps and armies | With Military Tradition two units merge and a third joins, at +11 and +17. Ships too. Note when computer players start merging | |
 | Forts | A Builder raises one outside borders with Masonry, not in woods or next to another fort. The holder heals 10 more. An engineer needs an Armory. Note whether computer players waste Builders on them | |
