@@ -66,8 +66,25 @@ def load_orders(mod, actions):
         yield ", ".join("%s=%s" % pair for pair in chosen), files
 
 
+# The owner's exceptions, in Data/UniqueSupply.sql: these units differ from the unit they replace on purpose.
+EXCEPTIONS = {
+    ("UNIT_KHMER_DOMREY", "CLASS_CIVVI_SUPPLY_TANK"),
+    ("UNIT_NORWEGIAN_LONGSHIP", "CLASS_CIVVI_SUPPLY_LONGSHIP"),
+    ("UNIT_NORWEGIAN_LONGSHIP", "CLASS_CIVVI_SUPPLY_BOAT"),
+}
+
+
+def unlike_their_base(db):
+    """Yield (unit, class) where a unique unit and the unit it replaces do not share one of our classes."""
+    tags = lambda unit: {t for t, in db.execute("SELECT Tag FROM TypeTags WHERE Type = ? AND Tag LIKE 'CLASS_CIVVI_%'", (unit,))}
+    for unique, base in db.execute("SELECT CivUniqueUnitType, ReplacesUnitType FROM UnitReplaces").fetchall():
+        for tag in sorted(tags(unique) ^ tags(base)):
+            if (unique, tag) not in EXCEPTIONS:
+                yield unique, tag
+
+
 def run_sql(database, files):
-    """Run the files on an in-memory copy. Returns (rows changed, new broken links)."""
+    """Run the files on an in-memory copy. Returns (rows changed, new broken links, unique units our rules missed)."""
     source = sqlite3.connect(pathlib.Path(database).resolve().as_uri() + "?mode=ro", uri=True)
     db = sqlite3.connect(":memory:")
     source.backup(db)
@@ -78,7 +95,9 @@ def run_sql(database, files):
     before, changes = broken(), db.total_changes
     for path in files:
         db.executescript(path.read_text(encoding="utf-8"))
-    return db.total_changes - changes, broken() - before
+    rows, links = db.total_changes - changes, broken() - before
+    has_units = db.execute("SELECT 1 FROM sqlite_master WHERE name = 'UnitReplaces'").fetchone()
+    return rows, links, list(unlike_their_base(db)) if has_units else []
 
 
 def check(folder, options):
@@ -130,10 +149,12 @@ def check(folder, options):
         for setup, names in load_orders(mod, actions):
             title = "%s SQL%s" % (label, " with " + setup if setup else "")
             try:
-                rows, broken = run_sql(database, [folder / n for n in names if n.endswith(".sql") and n in present])
+                rows, broken, missed = run_sql(database, [folder / n for n in names if n.endswith(".sql") and n in present])
                 notes.append("%s ran, %d row changes" % (title, rows))
                 if broken > 0:
                     problems.append("%s adds %d broken links" % (title, broken))
+                for unit, tag in missed:
+                    problems.append("%s: %s and the unit it replaces differ in %s" % (title, unit, tag))
                 if rows == 0:
                     problems.append("%s changed nothing" % title)
             except (sqlite3.Error, OSError) as error:
