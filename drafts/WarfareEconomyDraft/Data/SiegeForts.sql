@@ -1,6 +1,7 @@
--- 16. Siege breaks forts: siege units hit units in forts at full strength.
--- They normally lose 17 strength against any unit, which makes them weaker than archers against a fort.
--- Here the defender loses 17 instead, which cancels that. The fort's own defence still counts.
+-- 16. Siege breaks forts: against siege units a fort gives no protection.
+-- Siege units normally lose 17 strength against any unit, and a fort gives its garrison 10 (4 from its walls and 6 from
+-- instant fortification). Here the defender loses 27 instead, which cancels both. Without it a fort in a pass, where
+-- nobody can flank it, holds almost forever against an equal army.
 INSERT INTO Types (Type, Kind) VALUES
 ('ABILITY_CIVVI_FORT_BREAKER', 'KIND_ABILITY'), ('ABILITY_CIVVI_FORT_VS_SIEGE', 'KIND_ABILITY');
 INSERT INTO TypeTags (Type, Tag) VALUES
@@ -11,7 +12,7 @@ INSERT INTO UnitAbilities (UnitAbilityType, Name, Description) VALUES
 ('ABILITY_CIVVI_FORT_VS_SIEGE', NULL, NULL);
 INSERT INTO Modifiers (ModifierId, ModifierType, SubjectRequirementSetId) VALUES
 ('CIVVI_FORT_VS_SIEGE', 'MODIFIER_UNIT_ADJUST_COMBAT_STRENGTH', 'CIVVI_FORT_VS_SIEGE');
-INSERT INTO ModifierArguments (ModifierId, Name, Value) VALUES ('CIVVI_FORT_VS_SIEGE', 'Amount', '-17');
+INSERT INTO ModifierArguments (ModifierId, Name, Value) VALUES ('CIVVI_FORT_VS_SIEGE', 'Amount', '-27');
 INSERT INTO ModifierStrings (ModifierId, Context, Text) VALUES
 ('CIVVI_FORT_VS_SIEGE', 'Preview', 'LOC_CIVVI_FORT_VS_SIEGE_PREVIEW');
 INSERT INTO UnitAbilityModifiers (UnitAbilityType, ModifierId) VALUES ('ABILITY_CIVVI_FORT_VS_SIEGE', 'CIVVI_FORT_VS_SIEGE');

@@ -8,8 +8,10 @@ Last updated: 2026-12-28. **Nothing we built has been loaded in the game yet.** 
 
 The owner's direction. When a change pulls against one of these, raise it before building.
 
+- **One big simple rule over many small ones.** The headline is **supply**: outside its own land an army needs a wagon, a boat or a held fort close by, or it fights at -10 and can't heal. A new rule must serve the headline, or be something a player can ignore. When in doubt, cut.
+- **Three lines say it all to a player:** supply your armies, connect your cities, raid theirs. Texts lead with them.
 - **Strategy and logistics come first.** Wars should be won by planning, supply, routes and terrain. Massing troops must not solve a logistics problem.
-- **The capital profits from distant riches only while supply routes connect them.** Connected cities gain, isolated cities are weaker. Look for loopholes and close them.
+- **Distance pays, and distance is exposed.** A route between a player's own cities earns more the longer it is, from either end, and gives the rival more to raid.
 - **No gameplay scripts.** Rules work through the game's data alone, for stable online play. If an idea needs a script, find a version in data or ask the owner.
 - **Every strong option has a cost and a counter.** Give an honest opinion and tune the numbers before building.
 - **Two human rivals and about three computer players.** Nothing helps the player who is behind, and there are no religion mechanics.
@@ -45,7 +47,7 @@ Our mods in `drafts/`:
 
 | Mod | What it does |
 | --- | --- |
-| `WarfareEconomyDraft` | Nineteen rules, one data file each, behind four options |
+| `WarfareEconomyDraft` | Supply and the rules around it, one data file each, behind four options |
 | `Rivals1v1` | The Rivals map type, version 0.8 |
 | `SharperAI` | Six groups of changes to the computer players, each with an option, version 0.4 |
 | `TwoPlayerPreset` | Lobby defaults for two rivals |
@@ -83,11 +85,22 @@ If step 3, 4 or 5 fails, fix that before anything else.
 
 **Open questions for the owner:**
 
-- Do airlift, radar, earlier corps and armies, and pontoon bridges stay? They are on trial.
+- Do airlift, radar, and earlier corps and armies stay? They are on trial.
 - Do both players own New Frontier Pass or other DLC? Better Balanced Game says it needs only the two expansions, but an earlier release failed without all DLC.
 - What license should our own work have?
 
-**Parked or dropped:** rams and siege towers built in woods (`Data/SiegeWorks.sql` stays, nothing loads it), medics sharing their unit's damage (needs a script), winning by taking the rival's capital, two combat units per tile (needs scripts, high desync risk), radar markers and naval blockades (need scripts), and Extended Policy Cards (Steam only, no license). Later ideas: City Lights (Steam 2190389813, no license found, test it alone first), a faster finish through Better Balanced Game's own victory settings, and removing the World Congress.
+**Cut on 2026-12-28, because there were too many small rules and no big simple one.** Don't bring them back without asking:
+
+| Cut | Why |
+| --- | --- |
+| Farms feeding armies | Farms ring most cities, so a besieger was never short of food |
+| Distant mines sending ore only by caravan | Hard to explain and to see, and it rested on an unproven effect. Distance pay does the same job in one line |
+| 15% less production outside the capital | A punishment for having cities. Routes now only reward |
+| Pontoon bridges | A small extra with no model. Boats matter through supply instead |
+| Cheap Spearmen | Two of them stopped an attack that cost 1.5 times as much |
+| The Supply Wagon's population cost | The wagon is now needed for every invasion, and losing it is cost enough |
+
+**Parked or dropped:** rams and siege towers built in woods (in the history before version 0.10.0), medics sharing their unit's damage (needs a script), winning by taking the rival's capital, two combat units per tile (needs scripts, high desync risk), radar markers and naval blockades (need scripts), and Extended Policy Cards (Steam only, no license). Later ideas: City Lights (Steam 2190389813, no license found, test it alone first), a faster finish through Better Balanced Game's own victory settings, and removing the World Congress.
 
 ## How the rules work
 
@@ -95,16 +108,17 @@ Numbers for players are in `docs/players.md`. This is what the files don't tell 
 
 ### Warfare and economy
 
-- **Options:** `CIVVI_WE_LOGISTICS`, `_COMBAT`, `_TRADE` and `_LATE_GAME` decide which files load. To take out one rule, delete its `UpdateDatabase` block in the `.modinfo`. The ore rule and the medics have two blocks each.
-- **Hunger** is an ability that comes and goes with the unit's position, for human players only so that computer invasions don't weaken. In an even fight a fed unit deals about 37 damage and takes 25, so 5 fed units match about 6 hungry ones. Data can't see that a farm is pillaged, so a burned farm probably still feeds.
+- **Options:** `CIVVI_WE_LOGISTICS`, `_COMBAT`, `_TRADE` and `_LATE_GAME` decide which files load. To take out one rule, delete its `UpdateDatabase` block in the `.modinfo`. The medics have two blocks.
+- **Supply** (`Data/Supply.sql`) is two abilities that come and go with the unit's position. Far from Home takes 10 strength and the free healing. Supplied gives exactly that back, so the order in which the game works them out doesn't matter. It covers human players only, so that computer invasions don't weaken. In rough simulations of a walled Classical city, with an attacker spending 1.5 times the defender, the city fell in about 8 turns with a wagon and never without one. At -5 it still fell without one, in 12 turns, which is why the number is -10.
+- **The Supply Wagon's price** rises with the game to stay near half a unit. At a flat price, late spares would be nearly free and catching one wouldn't matter.
+- **Forts supply through the unit standing on them,** because data can see that a fort is near but not whose it is.
 - **Medics** stay support units, so they share a tile with a combat unit and a wagon. `UnitCaptures` lists them as capturable. Nobody we found has tried that on a support unit, and the game's normal rule destroys them. If early invasions feel too easy, cut the Battlefield Medicine card first.
-- **War Caravans:** the 15% loss also shows on connected cities, because data can't see whether a city has a route. The route pays back more. At 20%, a late city trading for one resource would lose out even while connected.
-- **Ore:** a trader built in the capital carries an area effect of 3 tiles. Traders can't change city, so such a trader always runs from the capital, which closes the frontier loophole. Every mine is set to 2 a turn for all players, so that a cut-off mine sends exactly 0. Known leaks: a city 9 tiles out counts as core, and the God of Craftsmen pantheon gives 1 a turn per mine.
-- **Forts:** the game has no test for an enemy standing in a fort, so those bonuses sit on the defender and count only while it defends on one.
-- **Commander:** copies the stats of its era's light cavalry through technology checks. It recruits with the effect tribal villages use, because the game's convert button belongs to religious units.
+- **War Caravans** use the game's own pay by the tile, as in Hunza's gold. Its modifier type exists only with the Gran Colombia and Maya pack, so ours has a name of its own. The effect counts foreign routes too, so their production is set to zero.
+- **Fort combat:** the game has no test for an enemy standing in a fort, so those bonuses sit on the defender and count only while it defends on one.
+- **Commander:** copies the stats of its era's light cavalry through technology checks. It recruits with the effect tribal villages use, because the game's convert button belongs to religious units. It costs more than the cavalry of its era, because it needs no horses, oil, upgrades or supply. Any cheaper, an army of Commanders would be the best buy.
 - **Barbarian technology:** the share is 100% because a lower one may round down to one player in a two-player game, which changes nothing.
 - **Fixed by the game:** trader speed, health from plundering a caravan, pillaging a tile twice.
-- **Computer players** skip hunger, the production loss and the ore rule, and get everything else. They won't plan around forts, airlifts or bridges.
+- **Computer players** skip supply and get everything else. They won't plan around forts or airlifts.
 
 ### The Rivals map
 
@@ -126,7 +140,7 @@ Numbers for players are in `docs/players.md`. This is what the files don't tell 
 | Walk to each pass | 2 tiles |
 | Walk to each inland river, and its length | 3 tiles, and 3 or 4 |
 | Room to march, for both | At least 4 units abreast to the open pass, 2 to the shore pass |
-| Distance to a waterway, usable water, a bridge spot | 1, 2 and 3 tiles |
+| Distance to a waterway, usable water, a narrow crossing | 1, 2 and 3 tiles |
 
 ### Sharper AI
 
@@ -178,22 +192,22 @@ We know of no complete official reference. These facts come from the data of gam
 | --- | --- | --- |
 | Options | Four appear, and turning one off removes its rules | |
 | New units | The Commander looks like Horsemen, the Supply Wagon like a Trader, icons at every size | Look for `WarfareEconomyDraft.dep` in `Modding.log` |
-| Hunger | -5 and no healing in unowned and enemy land. None near a farm or wagon, at home, for Scouts or at sea | |
-| Hunger | Allied and suzerained city-state land counts as friendly | It covers only your own land. Correct the texts |
-| Supply Wagon | Costs 1 population, shares a tile with a unit and a Medic, feeds whoever captures it | |
-| Medics | 5 next to it and 10 on its tile. Two don't add up. An enemy captures one standing alone | If it is destroyed, change the texts. As a civilian it could be captured, but not share a tile with a wagon |
-| Ore, first | A mine in a distant city sends 0, coal and oil too. 6 while a capital-built Trader is within 3 tiles, also with two Traders | The area effect doesn't reach cities. Try a modifier type joining `COLLECTION_UNIT_NEAREST_OWNER_CITY` with `EFFECT_ATTACH_MODIFIER`, or take the ore files out |
-| Traders | The button to move city is gone, and Great Admirals keep theirs. Bought in the capital counts as built there | |
-| War Caravans | Both ends are paid. The loss starts at 5 population and skips the capital | The `Domestic` argument doesn't work on that effect |
-| Plunder | Whether the 50% also applies to pillaging tiles | Tune it down |
+| Supply | -10 and no healing in unowned and enemy land. None at home, for Scouts, light cavalry, aircraft, boats or embarked units | |
+| Supply sources | A wagon at 3 tiles, a boat at 2, a fort or airstrip only while a friendly unit stands on it, and it ends when that unit leaves. An embarked unit gives nothing. Test the fort first | The game doesn't update the check as units move. Change that source |
+| Half help | A cut-off unit next to a tank, or near a Commander, fights at -5. Two tanks, or a tank and a Commander, don't add up | |
+| Allied land | Allied and suzerained city-state land counts as friendly | It covers only your own land. Correct the texts |
+| Prices | The Supply Wagon costs about 65 in the Classical Era and 105 in the Medieval, the Commander about 145 and 265, at Standard speed | Tune the base cost and the progression number |
+| Supply Wagon | Moves 4 from Combustion, shares a tile with a unit and a Medic, and supplies whoever captures it | |
+| Medics | 10 on its tile and next to it. Two don't add up. An enemy captures one standing alone | If it is destroyed, change the texts. As a civilian it could be captured, but not share a tile with a wagon |
+| War Caravans | A route between two of your cities pays the sender 1 production per 2 tiles of road, 1 per tile from the Industrial Era, the same from either end. A foreign route pays none | The per-tile effect needs its content pack. Pay a flat amount instead |
+| Plunder | A Horseman gets double from a caravan and from a tile, a Swordsman the normal amount | |
 | Forts | An engineer needs an Armory. Forts work outside borders | |
 | Fort combat | A Catapult shows -17 for the defender, a Horseman +5, and nothing on open ground | Use `UNIT_IS_OCCUPYING_DEFENSE_IMPROVEMENT` instead |
 | Commander | Stats rise at Castles, Military Science, Combustion and Composites. One recruit per era, also after a reload | Mongolia's capture effect is the fallback |
-| Barbarians | A Warrior shows +5, a Scout +5 twice. Their Archers appear at some point | Lower `BARBARIAN_TECH_PERCENT` to 80 |
-| Bridges | Can be built on unowned water, and ships pass | |
+| Barbarians | A Warrior shows +5, and 5 more from the Classical Era. A Scout shows another +5. Their Archers appear at some point | Lower `BARBARIAN_TECH_PERCENT` to 80 |
 | Airlift | Works before Rapid Deployment | The rule is in the game's code. Drop it |
 | Rivals | Loads in a bearable time, and `Lua.log` shows `RIVALS fairness` lines ending in `ok`, the same on both Macs | |
-| Border War | About 18 starting units fit. Tiles placed before anyone owns them work. The camp counts for the Commander | Lower the numbers in `Data/Start.sql`, or set Ready-made Tiles to Off |
+| Border War | About 18 starting units fit. Tiles placed before anyone owns them work, the fort too. The capital can buy a ship on its lake. The camp counts for the Commander | Lower the numbers in `Data/Start.sql`, or set Ready-made Tiles to Off |
 | Preset | Restore Defaults shows five players, Dynamic turns and 250 turns | |
 | Policy Card Values | The value matches the Policies tab. It assumes the game builds cards with `RealizePolicyCard` | It does nothing and writes a line to `Lua.log` |
 | Sharper AI | No first impression in the relationship panel. No launches on Build Only | |
