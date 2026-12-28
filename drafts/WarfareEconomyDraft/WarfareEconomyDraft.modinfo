@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Mod id="19838545-50bd-4edd-9ae8-a2e865b6784b" version="5">
+<Mod id="19838545-50bd-4edd-9ae8-a2e865b6784b" version="6">
   <Properties>
     <Name>Warfare and Economy (draft)</Name>
     <Teaser>Supply your armies, connect your cities, raid theirs</Teaser>
@@ -90,7 +90,6 @@
     </UpdateIcons>
     <UpdateArt id="WE_NewUnits_Art">
       <Properties><LoadOrder>300000000</LoadOrder></Properties>
-      <Criteria>WE_Logistics</Criteria>
       <File>WarfareEconomyDraft.dep</File>
     </UpdateArt>
 
@@ -115,6 +114,16 @@
       <Criteria>WE_Trade</Criteria>
       <File>Data/Raids.sql</File>
     </UpdateDatabase>
+    <UpdateDatabase id="WE_Militia_Data">
+      <Properties><LoadOrder>300000000</LoadOrder></Properties>
+      <Criteria>WE_Trade</Criteria>
+      <File>Data/Militia.sql</File>
+    </UpdateDatabase>
+    <UpdateIcons id="WE_Militia_Icons">
+      <Properties><LoadOrder>300000000</LoadOrder></Properties>
+      <Criteria>WE_Trade</Criteria>
+      <File>Data/MilitiaIcons.xml</File>
+    </UpdateIcons>
 
     <!-- Combat -->
     <UpdateDatabase id="WE_Merging_Data">
@@ -171,6 +180,8 @@
     <File>Data/SupplyIcons.xml</File>
     <File>Data/CommerceRaiding.sql</File>
     <File>Data/Raids.sql</File>
+    <File>Data/Militia.sql</File>
+    <File>Data/MilitiaIcons.xml</File>
     <File>Data/Medics.sql</File>
     <File>Text/Medics.xml</File>
     <File>Data/Pillage.sql</File>

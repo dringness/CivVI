@@ -42,5 +42,14 @@
     <Row Tag="LOC_ABILITY_CIVVI_SCOUT_VS_BARBARIANS_NAME" Language="en_US"><Text>Outpost Hunter</Text></Row>
     <Row Tag="LOC_ABILITY_CIVVI_SCOUT_VS_BARBARIANS_DESCRIPTION" Language="en_US"><Text>+5 [ICON_STRENGTH] Combat Strength against Barbarians, on top of what every unit gets.</Text></Row>
     <Row Tag="LOC_CIVVI_SCOUT_VS_BARBARIANS_PREVIEW" Language="en_US"><Text>+5 [ICON_STRENGTH] Combat Strength: recon unit against Barbarians.</Text></Row>
+    <Row Tag="LOC_UNIT_CIVVI_MILITIA_NAME" Language="en_US"><Text>Militia</Text></Row>
+    <Row Tag="LOC_UNIT_CIVVI_MILITIA_DESCRIPTION" Language="en_US"><Text>A citizen takes up arms. Costs 1 [ICON_Citizen] Population, never to return, and is quick to train, though each one makes the next more expensive. In your own land, enemies next to it cannot pillage or raid the coast, your Traders next to it cannot be plundered, it fights light cavalry at +15 [ICON_STRENGTH] Combat Strength, and every enemy it kills pays [ICON_Gold] Gold. Repairs pillaged tiles as long as it keeps its one build charge, which can also build a Fort. Weak in a fight: 15 below the infantry of your era, growing with your technology. Cannot form a corps.</Text></Row>
+    <Row Tag="LOC_ABILITY_CIVVI_MILITIA_NAME" Language="en_US"><Text>Home Guard</Text></Row>
+    <Row Tag="LOC_ABILITY_CIVVI_MILITIA_DESCRIPTION" Language="en_US"><Text>In your own land: enemies next to it cannot pillage, your Traders next to it cannot be plundered, +15 [ICON_STRENGTH] Combat Strength against light cavalry, and [ICON_Gold] Gold for every enemy it kills.</Text></Row>
+    <Row Tag="LOC_ABILITY_CIVVI_RAID_BLOCKED_NAME" Language="en_US"><Text>Held by Militia</Text></Row>
+    <Row Tag="LOC_ABILITY_CIVVI_RAID_BLOCKED_DESCRIPTION" Language="en_US"><Text>Next to an enemy Militia in its own land: cannot pillage or raid the coast. Kill the Militia or move away from it.</Text></Row>
+    <Row Tag="LOC_ABILITY_CIVVI_CARAVAN_GUARDED_NAME" Language="en_US"><Text>Guarded</Text></Row>
+    <Row Tag="LOC_ABILITY_CIVVI_CARAVAN_GUARDED_DESCRIPTION" Language="en_US"><Text>Next to a Militia in your own land: cannot be plundered.</Text></Row>
+    <Row Tag="LOC_CIVVI_MILITIA_STANDS_PREVIEW" Language="en_US"><Text>+15 [ICON_STRENGTH] Combat Strength: Militia against light cavalry in its own land.</Text></Row>
   </LocalizedText>
 </GameData>
