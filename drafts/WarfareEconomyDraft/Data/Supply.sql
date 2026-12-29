@@ -107,31 +107,37 @@ INSERT INTO RequirementSetRequirements (RequirementSetId, RequirementId) VALUES
 INSERT INTO RequirementSetRequirements (RequirementSetId, RequirementId)
 SELECT 'CIVVI_SUPPLY_ON_LAND', 'CIVVI_SUPPLY_ON_' || TerrainType FROM Terrains WHERE Water = 0;
 
--- How it is built, and why. Two versions failed in real games.
--- The first handed out the penalty by whose land a unit stood on: nearly every unit had it, at home too. The second gave it to
--- every unit and asked four things in the fight (not at home, not in a friend's land, not embarked, and for riders the enemy's
--- land): the -10 never came. The Militia's penalty, which asks only "not at home", worked in the same game. So now:
--- 1. A human player's land units carry Needs Supply all the time, from the Classical Era on.
--- 2. EVERY STRENGTH BONUS ASKS ONE QUESTION, where the fight is. Never add a second one to it: a question the game cannot
---    answer in a fight switches the bonus off without a word. All other conditions go where an ability is handed out.
--- 3. A source hands out Supplied to the units in reach, like a Great General. Supplied gives +10 under the same question as the
---    -10, so a supplied unit ends at 0. The fight preview shows both lines.
--- 4. Riders have a copy of the three abilities, with the other question: is this enemy land? The game asks it for the Berserker's
+-- How it is built, and why. Three versions failed in real games.
+-- First the penalty was handed out by whose land a unit stood on: nearly every unit had it, at home too. Then every unit had it
+-- and the -10 asked four things in the fight: it never came. Then it asked one thing, like the Militia's penalty, and still never
+-- came, while the Militia's did. What was left was the Permanent setting of our abilities. So now:
+-- 1. EVERY ABILITY THAT IS HANDED OUT (Inactive 1) HAS Permanent 1, the game's default. All 19 abilities in the game and in
+--    Better Balanced Game that are handed out with a condition on their strength have it. Permanent 0 belongs to the Great General
+--    and the Great Admiral alone, and their bonuses have no conditions. With 0, ours showed up on the unit and did nothing.
+--    Permanent 1 does not make an ability stick: the Byzantine Tagma and the Comandante General hand out such abilities by
+--    distance, and they end when the source leaves. What would stick is Permanent 1 on the MODIFIER that hands it out.
+-- 2. A human player's land units carry Needs Supply all the time, from the Classical Era on.
+-- 3. EVERY STRENGTH BONUS ASKS ONE QUESTION, where the fight is. A question the game cannot answer in a fight switches the bonus
+--    off without a word, so all other conditions go where an ability is handed out.
+-- 4. A source hands out Supplied to the units in reach. Supplied gives +10 under the same question as the -10, so a supplied
+--    unit ends at 0, and at home it gets nothing. The fight preview shows both lines.
+-- 5. Riders have a copy of the three abilities, with the other question: is this enemy land? The game asks it for the Berserker's
 --    speed. In a fight nobody has been seen asking it. If it fails, riders never need supply, and nothing else changes.
 -- "Not at home" in a fight looks at the tile being attacked: an attack from home across the border counts as abroad.
+-- The Border War test map adds eight test lines to the fight preview, for the questions this file leaves open.
 
 INSERT INTO UnitAbilities (UnitAbilityType, Name, Description, Inactive, Permanent) VALUES
-('ABILITY_CIVVI_CUT_OFF', 'LOC_ABILITY_CIVVI_CUT_OFF_NAME', 'LOC_ABILITY_CIVVI_CUT_OFF_DESCRIPTION', 1, 0),
-('ABILITY_CIVVI_SUPPLIED', 'LOC_ABILITY_CIVVI_SUPPLIED_NAME', 'LOC_ABILITY_CIVVI_SUPPLIED_DESCRIPTION', 1, 0),
-('ABILITY_CIVVI_HALF_SUPPLIED', 'LOC_ABILITY_CIVVI_HALF_SUPPLIED_NAME', 'LOC_ABILITY_CIVVI_HALF_SUPPLIED_DESCRIPTION', 1, 0),
-('ABILITY_CIVVI_CUT_OFF_RIDERS', 'LOC_ABILITY_CIVVI_CUT_OFF_RIDERS_NAME', 'LOC_ABILITY_CIVVI_CUT_OFF_RIDERS_DESCRIPTION', 1, 0),
-('ABILITY_CIVVI_SUPPLIED_RIDERS', 'LOC_ABILITY_CIVVI_SUPPLIED_RIDERS_NAME', 'LOC_ABILITY_CIVVI_SUPPLIED_DESCRIPTION', 1, 0),
-('ABILITY_CIVVI_HALF_SUPPLIED_RIDERS', 'LOC_ABILITY_CIVVI_HALF_SUPPLIED_RIDERS_NAME', 'LOC_ABILITY_CIVVI_HALF_SUPPLIED_DESCRIPTION', 1, 0),
-('ABILITY_CIVVI_SUPPLY_WAGON', 'LOC_UNIT_CIVVI_SUPPLY_WAGON_NAME', 'LOC_ABILITY_CIVVI_SUPPLY_WAGON_DESCRIPTION', 1, 0),
-('ABILITY_CIVVI_SUPPLY_BOAT', 'LOC_ABILITY_CIVVI_SUPPLY_BOAT_NAME', 'LOC_ABILITY_CIVVI_SUPPLY_BOAT_DESCRIPTION', 1, 0),
-('ABILITY_CIVVI_SUPPLY_TANK', 'LOC_ABILITY_CIVVI_SUPPLY_TANK_NAME', 'LOC_ABILITY_CIVVI_SUPPLY_TANK_DESCRIPTION', 1, 0);
+('ABILITY_CIVVI_CUT_OFF', 'LOC_ABILITY_CIVVI_CUT_OFF_NAME', 'LOC_ABILITY_CIVVI_CUT_OFF_DESCRIPTION', 1, 1),
+('ABILITY_CIVVI_SUPPLIED', 'LOC_ABILITY_CIVVI_SUPPLIED_NAME', 'LOC_ABILITY_CIVVI_SUPPLIED_DESCRIPTION', 1, 1),
+('ABILITY_CIVVI_HALF_SUPPLIED', 'LOC_ABILITY_CIVVI_HALF_SUPPLIED_NAME', 'LOC_ABILITY_CIVVI_HALF_SUPPLIED_DESCRIPTION', 1, 1),
+('ABILITY_CIVVI_CUT_OFF_RIDERS', 'LOC_ABILITY_CIVVI_CUT_OFF_RIDERS_NAME', 'LOC_ABILITY_CIVVI_CUT_OFF_RIDERS_DESCRIPTION', 1, 1),
+('ABILITY_CIVVI_SUPPLIED_RIDERS', 'LOC_ABILITY_CIVVI_SUPPLIED_RIDERS_NAME', 'LOC_ABILITY_CIVVI_SUPPLIED_DESCRIPTION', 1, 1),
+('ABILITY_CIVVI_HALF_SUPPLIED_RIDERS', 'LOC_ABILITY_CIVVI_HALF_SUPPLIED_RIDERS_NAME', 'LOC_ABILITY_CIVVI_HALF_SUPPLIED_DESCRIPTION', 1, 1),
+('ABILITY_CIVVI_SUPPLY_WAGON', 'LOC_UNIT_CIVVI_SUPPLY_WAGON_NAME', 'LOC_ABILITY_CIVVI_SUPPLY_WAGON_DESCRIPTION', 1, 1),
+('ABILITY_CIVVI_SUPPLY_BOAT', 'LOC_ABILITY_CIVVI_SUPPLY_BOAT_NAME', 'LOC_ABILITY_CIVVI_SUPPLY_BOAT_DESCRIPTION', 1, 1),
+('ABILITY_CIVVI_SUPPLY_TANK', 'LOC_ABILITY_CIVVI_SUPPLY_TANK_NAME', 'LOC_ABILITY_CIVVI_SUPPLY_TANK_DESCRIPTION', 1, 1);
 -- No name and no text, so it stays out of the unit panel: every land unit has it.
-INSERT INTO UnitAbilities (UnitAbilityType, Inactive, Permanent) VALUES ('ABILITY_CIVVI_SUPPLY_BASE', 1, 0);
+INSERT INTO UnitAbilities (UnitAbilityType, Inactive, Permanent) VALUES ('ABILITY_CIVVI_SUPPLY_BASE', 1, 1);
 
 INSERT INTO Modifiers (ModifierId, ModifierType, OwnerRequirementSetId, SubjectRequirementSetId) VALUES
 -- One switch for the whole rule: a human player, from the Classical Era on.
@@ -140,7 +146,7 @@ INSERT INTO Modifiers (ModifierId, ModifierType, OwnerRequirementSetId, SubjectR
 ('CIVVI_SUPPLY_GRANT_BOAT', 'MODIFIER_PLAYER_UNITS_GRANT_ABILITY', 'CIVVI_SUPPLY_RULE_ACTIVE', NULL),
 ('CIVVI_SUPPLY_GRANT_TANK', 'MODIFIER_PLAYER_UNITS_GRANT_ABILITY', 'CIVVI_SUPPLY_RULE_ACTIVE', NULL),
 ('CIVVI_SUPPLY_GRANT_BASE', 'MODIFIER_PLAYER_UNITS_GRANT_ABILITY', 'CIVVI_SUPPLY_RULE_ACTIVE', NULL),
--- The sources. No stack limit, as with Great Generals: a unit has Supplied or it does not, so two sources do not add up, and
+-- The sources. No stack limit, as with the Comandante General: a unit has Supplied or it does not, so two sources do not add up, and
 -- it keeps Supplied when one of them leaves.
 ('CIVVI_SUPPLY_FROM_WAGON', 'MODIFIER_PLAYER_UNITS_GRANT_ABILITY', NULL, 'CIVVI_SUPPLY_NEAR_WAGON'),
 ('CIVVI_SUPPLY_FROM_BOAT', 'MODIFIER_PLAYER_UNITS_GRANT_ABILITY', NULL, 'CIVVI_SUPPLY_NEAR_BOAT'),
@@ -210,7 +216,7 @@ INSERT INTO ModifierArguments (ModifierId, Name, Value) VALUES ('CIVVI_SUPPLY_TR
 -- Forward base: the unit holding a Fort or Airstrip heals 10 more a turn outside friendly land. A good unit in a fort then
 -- outlasts a probing party, and still falls in two turns to a real assault. For every player, in every era.
 INSERT INTO UnitAbilities (UnitAbilityType, Name, Description, Inactive, Permanent) VALUES
-('ABILITY_CIVVI_FORWARD_BASE', 'LOC_ABILITY_CIVVI_FORWARD_BASE_NAME', 'LOC_ABILITY_CIVVI_FORWARD_BASE_DESCRIPTION', 1, 0);
+('ABILITY_CIVVI_FORWARD_BASE', 'LOC_ABILITY_CIVVI_FORWARD_BASE_NAME', 'LOC_ABILITY_CIVVI_FORWARD_BASE_DESCRIPTION', 1, 1);
 INSERT INTO Modifiers (ModifierId, ModifierType, SubjectRequirementSetId) VALUES
 ('CIVVI_SUPPLY_GRANT_FORWARD_BASE', 'MODIFIER_PLAYER_UNITS_GRANT_ABILITY', 'CIVVI_SUPPLY_ON_BASE'),
 ('CIVVI_SUPPLY_FORWARD_HEAL_ENEMY', 'MODIFIER_PLAYER_UNIT_ADJUST_HEAL_PER_TURN', NULL),
@@ -266,9 +272,9 @@ WHERE ModifierId LIKE 'CIVVI_SUPPLY_%' AND ModifierId || '_RIDERS' IN
 INSERT INTO Types (Type, Kind) VALUES ('ABILITY_CIVVI_RESISTANCE', 'KIND_ABILITY');
 INSERT INTO TypeTags (Type, Tag) VALUES ('ABILITY_CIVVI_RESISTANCE', 'CLASS_CIVVI_FORT_HOLDER');
 INSERT INTO UnitAbilities (UnitAbilityType, Name, Description, Inactive, Permanent) VALUES
-('ABILITY_CIVVI_RESISTANCE', 'LOC_ABILITY_CIVVI_RESISTANCE_NAME', 'LOC_ABILITY_CIVVI_RESISTANCE_DESCRIPTION', 1, 0);
+('ABILITY_CIVVI_RESISTANCE', 'LOC_ABILITY_CIVVI_RESISTANCE_NAME', 'LOC_ABILITY_CIVVI_RESISTANCE_DESCRIPTION', 1, 1);
 -- No name: Supplied already says it.
-INSERT INTO UnitAbilities (UnitAbilityType, Inactive, Permanent) VALUES ('ABILITY_CIVVI_RELIEVED', 1, 0);
+INSERT INTO UnitAbilities (UnitAbilityType, Inactive, Permanent) VALUES ('ABILITY_CIVVI_RELIEVED', 1, 1);
 INSERT INTO Requirements (RequirementId, RequirementType, Inverse) VALUES
 ('CIVVI_SUPPLY_CITY_FOUNDED', 'REQUIREMENT_CITY_IS_ORIGINAL_OWNER', 0),
 ('CIVVI_SUPPLY_CITY_CAPTURED', 'REQUIREMENT_CITY_IS_ORIGINAL_OWNER', 1),
