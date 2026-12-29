@@ -8,13 +8,15 @@ INSERT INTO Types (Type, Kind) VALUES
 ('MODIFIER_CIVVI_UNIT_CHANGE_OPERATION', 'KIND_MODIFIER');
 INSERT INTO Tags (Tag, Vocabulary) VALUES ('CLASS_CIVVI_MILITIA', 'ABILITY_CLASS');
 
--- The Settler's rules for population: the city needs 2 and loses 1. Production starts at 20, half a Warrior, and rises by 10
--- for every Militia trained before, so a few are quick in any era and a crowd is not. No zone of control: armies march past it.
+-- The Settler's rules for population: the city needs 2 and loses 1. The price rises with the game, so an average city needs 2 to 3
+-- turns for one in any era: 20 at the start (a Warrior is 40), near 50 in the Classical Era, 85 in the Medieval, 135 in the
+-- Industrial, 165 in the Modern and 200 in the Atomic. So a guard has to be planned: called after the raiders arrive, it saves
+-- one tile in seven. It is not a cheap wall either, because each one costs a citizen. No zone of control: armies march past it.
 INSERT INTO Units (UnitType, Name, Description, BaseSightRange, BaseMoves, Combat, Domain, FormationClass, PromotionClass,
   ZoneOfControl, Cost, CostProgressionModel, CostProgressionParam1, PopulationCost, PrereqPopulation, PurchaseYield, Maintenance, BuildCharges, AdvisorType)
 VALUES ('UNIT_CIVVI_MILITIA', 'LOC_UNIT_CIVVI_MILITIA_NAME', 'LOC_UNIT_CIVVI_MILITIA_DESCRIPTION',
   2, 2, 10, 'DOMAIN_LAND', 'FORMATION_CLASS_LAND_COMBAT', 'PROMOTION_CLASS_MELEE',
-  0, 20, 'COST_PROGRESSION_PREVIOUS_COPIES', 10, 1, 2, 'YIELD_GOLD', 1, 1, 'ADVISOR_CONQUEST');
+  0, 20, 'COST_PROGRESSION_GAME_PROGRESS', 1200, 1, 2, 'YIELD_GOLD', 1, 1, 'ADVISOR_CONQUEST');
 -- One build charge, like the Roman Legion. The game lets any unit that still has a charge repair pillaged tiles without using
 -- it, so the charge is a choice: keep it and go on repairing, or spend it on a Fort (or on clearing a forest) and only fight.
 INSERT INTO Improvement_ValidBuildUnits (ImprovementType, UnitType) VALUES ('IMPROVEMENT_FORT', 'UNIT_CIVVI_MILITIA');

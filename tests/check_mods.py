@@ -83,7 +83,6 @@ def load_orders(mod, actions):
 
 # The owner's exceptions, in Data/UniqueSupply.sql: these units differ from the unit they replace on purpose.
 EXCEPTIONS = {
-    ("UNIT_KHMER_DOMREY", "CLASS_CIVVI_SUPPLY_TANK"),
     ("UNIT_NORWEGIAN_LONGSHIP", "CLASS_CIVVI_SUPPLY_LONGSHIP"),
     ("UNIT_NORWEGIAN_LONGSHIP", "CLASS_CIVVI_SUPPLY_BOAT"),
 }
