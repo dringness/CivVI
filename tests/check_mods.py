@@ -40,6 +40,10 @@ def quoted_numbers(sql):
             yield number, line.strip()
 
 
+# These two work in the game with Permanent 0: nothing they do has a condition.
+WORKS_WITH_0 = {"ABILITY_CIVVI_COMMANDER_STRENGTH", "ABILITY_CIVVI_WIN_BARBARIANS"}
+
+
 def dead_abilities(sql):
     """Yield (line number, ability) for abilities that are handed out (Inactive 1) with Permanent 0.
 
@@ -47,7 +51,8 @@ def dead_abilities(sql):
     """
     for number, line in enumerate(sql.splitlines(), 1):
         for ability in re.findall(r"\('(ABILITY_\w+)'(?:, *'\w*')*, *1, *0\)", line.split("--")[0]):
-            yield number, ability
+            if ability not in WORKS_WITH_0:
+                yield number, ability
 
 
 def load_orders(mod, actions):

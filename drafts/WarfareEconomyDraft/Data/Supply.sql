@@ -111,7 +111,7 @@ SELECT 'CIVVI_SUPPLY_ON_LAND', 'CIVVI_SUPPLY_ON_' || TerrainType FROM Terrains W
 -- First the penalty was handed out by whose land a unit stood on: nearly every unit had it, at home too. Then every unit had it
 -- and the -10 asked four things in the fight: it never came. Then it asked one thing, like the Militia's penalty, and still never
 -- came, while the Militia's did. What was left was the Permanent setting of our abilities. So now:
--- 1. EVERY ABILITY THAT IS HANDED OUT (Inactive 1) HAS Permanent 1, the game's default. All 19 abilities in the game and in
+-- 1. AN ABILITY THAT IS HANDED OUT (Inactive 1) HAS Permanent 1, the game's default. All 19 abilities in the game and in
 --    Better Balanced Game that are handed out with a condition on their strength have it. Permanent 0 belongs to the Great General
 --    and the Great Admiral alone, and their bonuses have no conditions. With 0, ours showed up on the unit and did nothing.
 --    Permanent 1 does not make an ability stick: the Byzantine Tagma and the Comandante General hand out such abilities by
