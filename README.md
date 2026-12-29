@@ -13,11 +13,11 @@
 ## What we built
 
 - **Rivals, a new world every game.** Our own map type for a war between two people, measured so that neither side starts ahead. An open pass, a one-tile pass and a shore pass lead through the mountains, rivers bring ships inland, and the center is the richest land of all.
-- **Supply, the one big rule.** Outside your own land, an army fights at -10 and can't heal unless its supply is close: a Supply Column, a friendly boat, or a fort or airstrip your troops hold. Break your rival's supply and you break the invasion.
+- **Supply, the one big rule.** Outside your own land, a supplied army fights at +3. Cut off, it fights at -10 and can't heal. Supply comes from something close by: a Supply Column, a friendly boat, or a fort or airstrip your troops hold. Break your rival's supply and you break the invasion.
 - **War Caravans.** A trade route between two of your own cities pays production by distance. The further apart they are, the more it pays, and the more there is for your rival to raid.
 - **Ambushes.** Foot soldiers from before gunpowder see only 1 tile, and infantry in the woods stays hidden until an enemy is next to it. Send Scouts ahead, or walk into a trap.
 - **Raids and forward bases.** Kills in the field pay science and culture, and pillaging takes less time, so riders can burn a tile and get away. One Builder charge raises a fort far from home. You can fight from early on without needing to take a city.
-- **The Militia.** Turn a citizen into a guard. It is cheap and weak, but no enemy can pillage next to it, so a quiet frontier costs you people instead of soldiers.
+- **The Militia.** Turn a citizen into a guard. It takes 2 to 3 turns to train and is weak, but no enemy can pillage next to it, so a quiet frontier costs you people instead of soldiers.
 - **New ways to fight.** Merge units into corps and armies early, lead with a Commander who can win over barbarians, bring Field Medics, and keep a garrison supplied in every city you capture.
 - **A job for every unit.** Light cavalry needs supply only in enemy land, so it roams the middle and hunts Supply Columns and caravans. Spears hit cavalry harder than before, forts slow it down, siege breaks forts, and Scouts see the furthest, spot hidden troops and can take on barbarians.
 - **Spies and hired armies.** Spies arrive in the Medieval Era, and a skilled one is far more likely to succeed, though a capital is a hard target. The suzerain of a city-state hires its army for about half the gold. The World Congress is gone, so no votes interrupt the war.

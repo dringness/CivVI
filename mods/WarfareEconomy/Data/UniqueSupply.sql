@@ -1,4 +1,4 @@
--- Three exceptions for unique units, picked by the owner. Everything else about these units follows the normal rules.
+-- Two exceptions for unique units, picked by the owner. Everything else about these units follows the normal rules.
 -- It loads after UniqueUnits.sql, which would take them away again. A unit from content a player doesn't own is skipped.
 
 -- 1. Horse archers live off the land: the Keshig and the Saka Horse Archer need supply in enemy land only, like light cavalry.
@@ -7,12 +7,7 @@ SELECT UnitType, 'CLASS_CIVVI_HORSES' FROM Units WHERE UnitType IN ('UNIT_MONGOL
 -- A unit has one of the two classes, never both, or it would pay twice.
 DELETE FROM TypeTags WHERE Tag = 'CLASS_CIVVI_NEEDS_SUPPLY' AND Type IN ('UNIT_MONGOLIAN_KESHIG', 'UNIT_SCYTHIAN_HORSE_ARCHER');
 
--- 2. Elephants carry the baggage: the Varu and the Domrey give the units next to them half supply, as a Tank does.
--- They need supply themselves, and several do not add up.
-INSERT OR IGNORE INTO TypeTags (Type, Tag)
-SELECT UnitType, 'CLASS_CIVVI_SUPPLY_TANK' FROM Units WHERE UnitType IN ('UNIT_INDIAN_VARU', 'UNIT_KHMER_DOMREY');
-
--- 3. The Viking Longship supplies land units within 3 tiles, where other boats reach 2. This replaces the ability of other boats.
+-- 2. The Viking Longship supplies land units within 3 tiles, where other boats reach 2. This replaces the ability of other boats.
 INSERT INTO Types (Type, Kind) VALUES ('ABILITY_CIVVI_SUPPLY_LONGSHIP', 'KIND_ABILITY');
 INSERT INTO Tags (Tag, Vocabulary) VALUES ('CLASS_CIVVI_SUPPLY_LONGSHIP', 'ABILITY_CLASS');
 INSERT INTO TypeTags (Type, Tag) VALUES ('ABILITY_CIVVI_SUPPLY_LONGSHIP', 'CLASS_CIVVI_SUPPLY_LONGSHIP');

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Mod id="19838545-50bd-4edd-9ae8-a2e865b6784b" version="18">
+<Mod id="19838545-50bd-4edd-9ae8-a2e865b6784b" version="19">
   <Properties>
     <Name>Warfare and Economy</Name>
     <Teaser>Supply your armies, connect your cities, raid theirs</Teaser>
-    <Description>Outside your own land, an army needs supply: a Supply Column, a boat, or a Fort or Airstrip you hold. Cut off, it fights at -10 and cannot heal. Trade routes between your own cities pay the sender by distance. Raids on the other player pay, repairs are cheap, and Builders raise forts in the middle of the map. On foot you see only 1 tile until gunpowder, and infantry hides in the trees, so bring Scouts, archers or cavalry. Spies arrive in the Medieval Era, city-state armies cost half, and there is no World Congress. Four options in game setup, all on by default: Supply, Caravans and Raids, Combat, and Diplomacy and Late Game. Data only, no gameplay scripts.</Description>
+    <Description>Outside your own land, an army needs supply: a Supply Column, a boat, or a Fort or Airstrip you hold. Supplied, it fights at +3. Cut off, it fights at -10 and cannot heal. Trade routes between your own cities pay the sender by distance. Raids on the other player pay, repairs are cheap, and Builders raise forts in the middle of the map. On foot you see only 1 tile until gunpowder, and infantry hides in the trees, so bring Scouts, archers or cavalry. Spies arrive in the Medieval Era, city-state armies cost half, and there is no World Congress. Four options in game setup, all on by default: Supply, Caravans and Raids, Combat, and Diplomacy and Late Game. Data only, no gameplay scripts.</Description>
     <Authors>CivVI contributors</Authors>
     <CompatibleVersions>2.0</CompatibleVersions>
     <AffectsSavedGames>1</AffectsSavedGames>
