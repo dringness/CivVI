@@ -14,6 +14,8 @@
 6. Leave other map mods off.
 7. In the lobby, both read through **Game Summary** and check that the options match.
 
+**After an update, start a new game.** A saved game shows the new texts, but its units keep the rules they were made with.
+
 If our options are missing, the mod isn't enabled or didn't load.
 
 ## The options
