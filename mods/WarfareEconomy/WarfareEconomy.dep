@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <AssetObjects..GameDependencyData>
   <ID>
-    <name text="WarfareEconomyDraft"/>
+    <name text="WarfareEconomy"/>
     <id text="19838545-50bd-4edd-9ae8-a2e865b6784b"/>
   </ID>
   <RequiredGameArtIDs>

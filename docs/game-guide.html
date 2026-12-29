@@ -98,13 +98,13 @@ footer{font-size:15px;color:var(--soft)}
 <header class="band sea" id="top"><div class="in tl">
 <div>
 <h1>Supply your armies. Connect your cities. Raid&nbsp;theirs.</h1>
-<p class="note"><b>Draft rules.</b> None of this has been played in the game yet. Every section says what could still fail.</p>
+<p class="note"><b>Played so far:</b> supply, the Commander, forts and the new units work in the game. Sections say what is still to be proven.</p>
 </div>
 <div>
 <h2 class="sm">The short version</h2>
 <ol class="trio" id="rules"></ol>
 <p class="also">That&rsquo;s all you need to start. The rest is <a href="#also">small background changes</a>, with one exception: infantry sees only 1 tile, so <a href="#ambush">bring a Scout</a>. You win as in normal Civ, and taking your rival&rsquo;s capital doesn&rsquo;t end the game.</p>
-<p class="note ph"><b>Draft rules.</b> None of this has been played in the game yet.</p>
+<p class="note ph"><b>Played so far:</b> supply, the Commander, forts and the new units work in the game.</p>
 </div>
 </div></header>
 
@@ -129,7 +129,7 @@ footer{font-size:15px;color:var(--soft)}
 <div><h3>Never cut off</h3><p>Units in your own land, even when they attack across the border, scouts, boats, aircraft and computer players. Light cavalry and the Commander need supply only in enemy land. The land of an ally or a city-state isn&rsquo;t your own, and neither is the sea: escort a landing force with a ship.</p></div>
 <div><h3>Build a forward base</h3><p>From Masonry, any Builder can raise a fort in unowned land for 1 charge. Flat land or hills, no trees, and two forts can&rsquo;t touch. A fort stops a probe and slows an army.</p></div>
 </div>
-<p class="prove"><b>Still to prove:</b> that the game applies the range exactly as shown, that a held fort supplies the units next to it, that boats reach units on land, and that light cavalry is cut off in enemy land.</p>
+<p class="prove"><b>Still to prove:</b> supply itself works in the game. Not yet confirmed: the exact ranges, that a held fort supplies the units next to it, that boats reach units on land, and that light cavalry is cut off in enemy land.</p>
 </div></section>
 
 <section class="band" id="caravans"><div class="in">
@@ -240,7 +240,7 @@ footer{font-size:15px;color:var(--soft)}
 <li><b>Oil, aluminum and uranium</b> lie toward the front or across the water, never safe at home.</li>
 <li><b>Every map is new.</b> The sides look different, but the map script measures both and rolls again if one is ahead.</li>
 </ul>
-<p class="prove"><b>Still to prove:</b> that the map loads in the game, how long that takes, and whether holding the center snowballs.</p>
+<p class="prove"><b>Still to prove:</b> that the map loads in the game since its last fix, how long that takes, and whether holding the center snowballs.</p>
 </div>
 <div>
 <h3>Strategic deposits per 100 land tiles</h3>
@@ -283,7 +283,7 @@ footer{font-size:15px;color:var(--soft)}
 <div><h3>Corps and armies come early</h3><p>Both unlock with Military Tradition. A corps gets +11 and is worth two units, an army gets +17 and is worth three. It fits a narrow pass, but it holds one tile and dies all at once.</p></div>
 <div><h3>Radar and airlift</h3><p>Modern ships and anti-air units see 2 tiles further with Radio. Advanced Flight moves units between Airports.</p></div>
 </div>
-<p class="prove"><b>Still to prove:</b> that Militia really block pillaging. The Commander and the Supply Column borrow models from other units. If one shows up as Warriors or as nothing, the borrowed link failed. Airlift may still insist on Rapid Deployment.</p>
+<p class="prove"><b>Still to prove:</b> that Militia really block pillaging. Airlift may still insist on Rapid Deployment.</p>
 </div></section>
 
 <section class="band" id="eras"><div class="in">
@@ -298,7 +298,7 @@ footer{font-size:15px;color:var(--soft)}
 <p><b>Border War</b> is a small fixed test map. You start in the Medieval Era, 12 tiles from your rival, with an army, a Commander, two Supply Columns, a Medic, an engineer and 2,000 gold. Beside your capital lies a lake. Both sides have the same land.</p>
 <p>Both quit the game, paste this into Terminal and compare the match codes it prints:</p>
 <div class="cmd"><code id="cmdT">curl -fsSL https://raw.githubusercontent.com/dringness/CivVI/main/install.sh | bash</code><button class="btn" id="cmdB">Copy</button></div>
-<p>Turn on Border War and Warfare and Economy beside the usual mods. Choose the map <b>Border War (play test)</b> with Gathering Storm rules and two players, and check that the start era says Medieval.</p>
+<p>Turn on Border War and Warfare and Economy beside Better Balanced Game and Better Report Screen. Leave Better Balanced Maps and Two Player Preset off. Choose the map <b>Border War (test map)</b> with Gathering Storm rules and two players, and check that the start era says Medieval.</p>
 <ol class="try">
 <li><b>Turn 1</b>Found your capital. Send the second Settler, escorted, to the far city site 10 tiles away. Send the Scout to look for a barbarian camp.</li>
 <li><b>When you meet barbarians</b>Stop the Commander next to one and press Convert Barbarians. It should join you, and the Commander should stay.</li>
@@ -307,7 +307,7 @@ footer{font-size:15px;color:var(--soft)}
 <li><b>Any time</b>Buy a ship on the lake and see it supply the shore. If you capture a city, watch its garrison lose health with and without supply. Rest beside the Medic, pillage a pasture, and build a fort in the open middle. Keep a unit on it to supply the ones beside it.</li>
 </ol>
 <p>For tanks, airstrips, airlift and radar, use the second start, in the Information Era.</p>
-<p class="prove"><b>Still to prove:</b> this map has loaded in the game once, but none of its tests have been played. Leave Ready-made Tiles off, because an earlier version of them crashed the game.</p>
+<p class="prove"><b>Good to know:</b> this map works in the game. Leave Ready-made Tiles off, because an earlier version of them crashed the game.</p>
 </div></section>
 
 <section class="band sea" id="start"><div class="in">
@@ -322,7 +322,7 @@ footer{font-size:15px;color:var(--soft)}
 <div><h3>Add rules in steps</h3><p>If a full game feels like a lot, start with the map and Supply. Add the other switches and smarter computers in the second game.</p></div>
 </div>
 </div></section>
-<footer class="band" style="padding-block:24px"><div class="in">Numbers are from our draft mods as of 28 December 2026, at Standard speed. A fan project, not made or endorsed by the makers of Civilization VI.</div></footer>
+<footer class="band" style="padding-block:24px"><div class="in">Numbers are from version 0.18.0 of our mods, 29 December 2026, at Standard speed. A fan project, not made or endorsed by the makers of Civilization VI.</div></footer>
 
 <script>
 {
@@ -399,7 +399,7 @@ horse:c=>sh(32)+at2(-9,-9,.72,horse('#5b3a24')+rider(c,'<path d="M4-34L34-52" st
 /* the Commander: one mounted leader with a cape, a crest and a standard */
 general:(c,plain)=>sh(34)+(plain?'':`<path d="M-8-22L-12-70" stroke="#6b4a26" stroke-width="3" stroke-linecap="round"/><path d="M-12-70C-22-75-28-64-40-69L-37-60-41-49C-28-44-22-54-11-50Z" fill="${c}"/><path d="M-12-70C-15-71-18-71-21-70L-19-51C-16-51-13-51-11-50Z" fill="#0002"/><g transform="translate(-27 -60)">${star(6)}</g><circle cx="-12" cy="-73" r="3.500" fill="#f0c94a"/>`)+horse('#efe6d6',`<path d="M-15-25C-8-28 2-26 9-25L8-12C0-10-8-10-15-13Z" fill="${c}"/><path d="M-15-14C-8-11 0-11 8-13" fill="none" stroke="#f0c94a" stroke-width="2.200"/><path d="M27-32L20-24" stroke="${c}" stroke-width="2.500"/>`)+`<path d="M-5-43C-15-38-19-26-22-15-14-14-7-17-3-24Z" fill="${dark(c,.72)}"/>`+rider('#d9b64a','<path d="M7-36L19-46L30-60" fill="none" stroke="#e8edef" stroke-width="3.200" stroke-linecap="round"/><path d="M-3-56C-6-66 6-68 11-58 7-60 3-59 0-55Z" fill="'+c+'"/>'),
 siege:c=>sh(28)+`<path d="M-26-8H22V-3H-26Z" fill="#8a5a30"/><path d="M-14-8L-1-30 10-8" fill="none" stroke="#6f4722" stroke-width="5"/><path d="M-24-10L17-39" stroke="#a97a43" stroke-width="4.500" stroke-linecap="round"/><circle cx="19" cy="-41" r="6" fill="#77736b"/><circle cx="21" cy="-43" r="2.500" fill="#a8a49b"/><path d="M-3-30H4V-20L0-23-3-20Z" fill="${c}"/>${[-17,13].map(x=>`<circle cx="${x}" cy="-3" r="6.500" fill="#5d4326"/><circle cx="${x}" cy="-3" r="3" fill="#b58a55"/>`).join('')}`+at2(-26,2,.62,man(c)),
-/* one cart for the Supply Column and the Trader, as in the draft: both use the same model */
+/* one cart for the Supply Column and the Trader, as in the game: both use the same model */
 warcart:c=>FIG.trader(c),
 trader:c=>sh(36)+at2(21,0,.66,horse('#8b623c'))+`<path d="M2-13L22-15" stroke="#6b4a26" stroke-width="2.600"/><path d="M-32-11H7L4-6H-29Z" fill="#8a5a30"/><path d="M-32-19H8V-11H-32Z" fill="#a97a43"/><path d="M-32-15H8" stroke="#6f4722" stroke-width="1.500"/><path d="M-31-19C-33-42 7-44 6-19Z" fill="#f2e4c0"/><path d="M-8-37C3-37 6-31 6-19H-3C-3-28-4-33-8-37Z" fill="#cdb88a"/><path d="M-22-19C-24-30-22-34-19-36M-12-19C-13-30-12-35-10-37" fill="none" stroke="#b39c68" stroke-width="1.800"/><path d="M-31-22C-20-24-6-24 6-22V-18H-31Z" fill="${c}"/>${[-22,-2].map(x=>`<circle cx="${x}" cy="-6" r="7.500" fill="#5d4326"/><circle cx="${x}" cy="-6" r="5" fill="#c9a067"/><path d="M${x-5}-6h10M${x} -11v10" stroke="#5d4326" stroke-width="1.800"/>`).join('')}`,
 medic:c=>sh(22)+at2(-11,-5,.86,man('#d8d2bd','<path d="M4-20L15-16" stroke="#d8d2bd" stroke-width="4" stroke-linecap="round"/>',{hat:'tin',legs:'#6f7a55'}))+at2(8,0,1,man('#efeada',ARM.bag(),{hat:'tin',legs:'#6f7a55'})+`<path d="M-7-24H-3V-19H-7Z" fill="${c}"/>`),

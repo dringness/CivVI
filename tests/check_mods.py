@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Check our own mods without the game. Needs only Python 3.
 
-    python3 tests/check_mods.py                     every mod in drafts/ and mods/
-    python3 tests/check_mods.py drafts/SharperAI    one mod
+    python3 tests/check_mods.py                     every mod in mods/
+    python3 tests/check_mods.py mods/SharperAI      one mod
 
 Two options also run a mod's SQL against your own copy of the game's databases.
 The files are opened read-only and all changes stay in memory. AGENTS.md
@@ -188,7 +188,7 @@ def main():
     parser.add_argument("--config")
     options = parser.parse_args()
     folders = options.mods or sorted(
-        p for top in ("drafts", "mods") for p in (ROOT / top).glob("*") if p.is_dir()
+        p for p in (ROOT / "mods").glob("*") if p.is_dir()
     )
     failed, ids = False, {}
     for folder in folders:

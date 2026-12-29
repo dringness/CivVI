@@ -1,5 +1,5 @@
 ------------------------------------------------------------------------------
--- Border War: a fixed map for play testing the warfare and economy rules.
+-- Border War: a fixed map for trying the warfare and economy rules.
 --
 -- The west half is drawn below, one letter per tile. The east half is the same
 -- picture turned by 180 degrees, so both players get identical land.

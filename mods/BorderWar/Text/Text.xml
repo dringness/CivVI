@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <GameData>
   <LocalizedText>
-    <Replace Tag="LOC_CIVVI_BW_NAME" Language="en_US"><Text>Border War (play test)</Text></Replace>
-    <Replace Tag="LOC_CIVVI_BW_DESCRIPTION" Language="en_US"><Text>A small fixed map for testing the new warfare and economy rules with two players. Both sides get the same land, the same army and gold. Your rival is 12 tiles away, with an open field between you. Supply is the first thing to try: you start with two Supply Columns, a Builder can raise a fort towards the front, and a ship bought in your capital can sail up a lake into the field. A far city site lies 10 tiles from your capital, for a trade route that pays by distance. Picking this map also picks the Medieval start. Change the start era to Information for the late army, with airlift and radar.</Text></Replace>
+    <Replace Tag="LOC_CIVVI_BW_NAME" Language="en_US"><Text>Border War (test map)</Text></Replace>
+    <Replace Tag="LOC_CIVVI_BW_DESCRIPTION" Language="en_US"><Text>A small fixed map for trying the warfare and economy rules with two players. Both sides get the same land, the same army and gold. Your rival is 12 tiles away, with an open field between you. Supply is the first thing to try: you start with two Supply Columns, a Builder can raise a fort towards the front, and a ship bought in your capital can sail up a lake into the field. A far city site lies 10 tiles from your capital, for a trade route that pays by distance. Picking this map also picks the Medieval start. Change the start era to Information for the late army, with airlift and radar.</Text></Replace>
     <Replace Tag="LOC_CIVVI_BW_TILES_NAME" Language="en_US"><Text>Ready-made Tiles</Text></Replace>
     <Replace Tag="LOC_CIVVI_BW_TILES_DESC" Language="en_US"><Text>Places forts, farms, mines, pastures and quarries when the map is created. Not tested yet, and an earlier version crashed the game while loading. Leave it off unless you are testing it.</Text></Replace>
     <Replace Tag="LOC_CIVVI_BW_TILES_ON" Language="en_US"><Text>On</Text></Replace>
