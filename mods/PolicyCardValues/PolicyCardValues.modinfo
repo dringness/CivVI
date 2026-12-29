@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Mod id="eface4ff-6167-4cf1-ba85-f145951b73c4" version="1">
+<Mod id="eface4ff-6167-4cf1-ba85-f145951b73c4" version="2">
   <Properties>
     <Name>Policy Card Values</Name>
     <Teaser>Hover over a policy card to see what it is worth now.</Teaser>
-    <Description>Shows what each policy card would give you right now when you hover over it. Needs Better Report Screen, which does the calculation. Interface only. Do not combine with Extended Policy Cards. Untested draft.</Description>
+    <Description>Shows what each policy card would give you right now when you hover over it. Needs Better Report Screen, which does the calculation. Interface only. Do not combine with Extended Policy Cards.</Description>
     <Authors>CivVI contributors</Authors>
     <CompatibleVersions>2.0</CompatibleVersions>
     <AffectsSavedGames>0</AffectsSavedGames>

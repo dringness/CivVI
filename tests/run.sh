@@ -22,9 +22,9 @@ pkg() { # NAME VERSION COMMIT
   mkdir -p "$T/$1/mods"; cp -R "$REPO/tests/fixture/$F" "$T/$1/mods/"; echo "$2" > "$T/$1/VERSION"
   printf '# c\n\nRemote me/mod %s 1 %s\n' "$3" "$(fp "$T/r/$3" Remote)" > "$T/$1/mods.list"; printf '# c\n111 Needed Mod\n' > "$T/$1/workshop.list"
 }
-drafts() { mkdir -p "$T/$1/drafts/Draft"; echo notes > "$T/$1/drafts/README.md"; echo "$2" > "$T/$1/drafts/Draft/a.sql"; }
-pkg v1 1.0 c1; drafts v1 d1; mkdir "$T/v1/mods/dropped mod"; echo x > "$T/v1/mods/dropped mod/a.sql"
-pkg v2 2.0 c2; drafts v2 d2; echo '<!-- v2 -->' >> "$T/v2/mods/$F/text.xml"
+own() { mkdir -p "$T/$1/mods/$2"; echo notes > "$T/$1/mods/README.md"; echo "$3" > "$T/$1/mods/$2/a.sql"; echo '<Mod id="own-guid" version="1">' > "$T/$1/mods/$2/$2.modinfo"; }
+pkg v1 1.0 c1; own v1 "Old Name" d1; mkdir "$T/v1/mods/dropped mod"; echo x > "$T/v1/mods/dropped mod/a.sql"
+pkg v2 2.0 c2; own v2 NewName d2; echo '<!-- v2 -->' >> "$T/v2/mods/$F/text.xml"
 pkg bad 3.0 c1; sed -i.bak 's/ 1 .*/ 1 0000/' "$T/bad/mods.list"
 cp -R "$T/v2" "$T/www/CivVI-main"; (cd "$T/www" && tar -czf p.tgz CivVI-main)
 PORT=$((20000 + RANDOM % 20000)); python3 -m http.server "$PORT" --bind 127.0.0.1 --directory "$T/www" >"$T/web" 2>&1 & SRV=$!; sleep 1
@@ -38,7 +38,7 @@ suite() { # NAME USER_FOLDER
   ok "refuses clearly when the game is not found" '! run install --source "$T/v1" && grep -q "Start the game once" "$T/out"'
   mkdir -p "$M/friend_mod" "$M/$F" "$civ/Saves"; echo f > "$M/friend_mod/f"; echo mine > "$M/$F/mine"; echo save > "$civ/Saves/old.Civ6Save"
   ok "check before install says not installed" '! run check && grep -q "not installed" "$T/out"'
-  ok "fresh install, own and downloaded mods" 'run install --source "$T/v1" && diff -r "$T/v1/mods/$F" "$M/$F" && diff -r "$T/r/c1/Remote" "$M/Remote" && [ -f "$M/dropped mod/a.sql" ] && diff -r "$T/v1/drafts/Draft" "$M/Draft" && [ ! -e "$M/README.md" ]'; c1=$(code)
+  ok "fresh install, own and downloaded mods" 'run install --source "$T/v1" && diff -r "$T/v1/mods/$F" "$M/$F" && diff -r "$T/r/c1/Remote" "$M/Remote" && [ -f "$M/dropped mod/a.sql" ] && diff -r "$T/v1/mods/Old Name" "$M/Old Name" && [ ! -e "$M/README.md" ]'; c1=$(code)
   ok "says the game is not installed" 'grep -q "does not seem to be installed" "$T/out"'
   ok "asks for the missing Workshop mod" 'grep -q "Needed Mod: https.*id=111" "$T/out"'
   ok "existing same named mod is backed up outside Mods" '[ -f "$D/backups/original/$F/mine" ]'
@@ -54,7 +54,7 @@ suite() { # NAME USER_FOLDER
   : > "$T/web"; ok "reinstall skips downloads that are current" 'run install --source "$T/v1" && [ "$(code)" = "$c2" ] && ! grep -q mod/tar.gz "$T/web"'
   rm "$M/Remote/.DS_Store"; cp -R "$M" "$T/before"
   ok "the older playtest line does the same as install" 'run playtest --source "$T/v1" && [ "$(code)" = "$c2" ] && diff -r "$T/before" "$M"'
-  ok "base takes our own mods out and keeps the rest" 'run base --source "$T/v1" && [ ! -e "$M/Draft" ] && [ ! -e "$M/dropped mod" ] && [ -f "$M/Remote/a.sql" ] && [ -f "$M/friend_mod/f" ] && [ "$(cat "$M/$F/mine")" = mine ] && grep -q "Version 1.0 base" "$T/out"'; c4=$(code)
+  ok "base takes our own mods out and keeps the rest" 'run base --source "$T/v1" && [ ! -e "$M/Old Name" ] && [ ! -e "$M/dropped mod" ] && [ -f "$M/Remote/a.sql" ] && [ -f "$M/friend_mod/f" ] && [ "$(cat "$M/$F/mine")" = mine ] && grep -q "Version 1.0 base" "$T/out"'; c4=$(code)
   ok "base has its own code, and check agrees" '[ -n "$c4" ] && [ "$c4" != "$c2" ] && run check && [ "$(code)" = "$c4" ]'
   ok "install puts our own mods back" 'run install --source "$T/v1" && [ "$(code)" = "$c2" ] && diff -r "$T/before" "$M"'
   ok "wrong download changes nothing" '! run install --source "$T/bad" && grep -q "not the exact version" "$T/out" && diff -r "$T/before" "$M"'
@@ -62,14 +62,15 @@ suite() { # NAME USER_FOLDER
   ok "broken package changes nothing" '! run install --source "$T/www" && diff -r "$T/before" "$M"'; rm -rf "$T/before"
   echo tamper >> "$M/Remote/a.sql"
   ok "check catches a changed file" '! run check && grep -q "changed or is missing" "$T/out"'
-  ok "update, piped from a download like the real command" 'HOME="$h" CIVVI_PACKAGE_URL="http://127.0.0.1:$PORT/p.tgz" bash < "$REPO/install.sh" > "$T/out" 2>&1 && diff -r "$T/r/c2/Remote" "$M/Remote" && diff -r "$T/v2/mods/$F" "$M/$F" && [ ! -e "$M/dropped mod" ] && grep -q d2 "$M/Draft/a.sql"'; c3=$(code)
+  ok "update, piped from a download like the real command" 'HOME="$h" CIVVI_PACKAGE_URL="http://127.0.0.1:$PORT/p.tgz" bash < "$REPO/install.sh" > "$T/out" 2>&1 && diff -r "$T/r/c2/Remote" "$M/Remote" && diff -r "$T/v2/mods/$F" "$M/$F" && [ ! -e "$M/dropped mod" ] && grep -q d2 "$M/NewName/a.sql"'; c3=$(code)
+  ok "a renamed mod replaces its old folder" '[ ! -e "$M/Old Name" ] && [ ! -e "$D/installed/Old Name" ] && [ "$(cat "$M"/*/*.modinfo | grep -c own-guid)" = 1 ]'
   ok "update keeps the edited copy" 'grep -q tamper "$D"/backups/edited-*/Remote/a.sql'
   ok "update changes the code" '[ -n "$c3" ] && [ "$c2" != "$c3" ]'
   ok "uninstall restores the original, leaves other mods and saves" 'run uninstall && [ "$(ls "$M" | tr "\n" ,)" = "$F,friend_mod," ] && [ "$(cat "$M/$F/mine")" = mine ] && [ "$(cat "$civ/Saves/old.Civ6Save")" = save ]'
   ok "second uninstall is harmless" 'run uninstall && grep -q "not installed" "$T/out"'
   rm -rf "$civ"; mkdir -p "$civ"
   ok "clean Mac gives the same code" 'run install --source "$T/v2" && [ "$(code)" = "$c3" ]'
-  ok "uninstall leaves no trace on a clean Mac, also after base" 'run base --source "$T/v2" && [ ! -e "$M/Draft" ] && run uninstall && [ -z "$(ls -A "$M")" ] && [ ! -e "$D" ]'
+  ok "uninstall leaves no trace on a clean Mac, also after base" 'run base --source "$T/v2" && [ ! -e "$M/NewName" ] && run uninstall && [ -z "$(ls -A "$M")" ] && [ ! -e "$D" ]'
 }
 suite "outer folder" "$S/$G"
 suite "inner folder" "$S/$G/$G"
@@ -81,7 +82,7 @@ if [ "${1:-}" = --real ]; then
   ok "licenses are included" '[ -f "$M/BetterBalancedGame/LICENSE" ] && [ -f "$M/BetterBalancedMaps/license.txt" ] && [ -f "$M/BetterBalancedMaps/notice.txt" ]'
   sed -n '/Done/,$p' "$T/out" | sed 's/^/      /'
   ok "check" 'run check'
-  ok "all of our own mods are installed" 'for d in "$REPO"/drafts/*/; do diff -r "$d" "$M/$(basename "$d")" || return 1; done && run check'
+  ok "all of our own mods are installed" 'for d in "$REPO"/mods/*/; do diff -r "$d" "$M/$(basename "$d")" || return 1; done && run check'
   ok "update repairs only the damaged mod" 'echo x >> "$M/BetterBalancedGame/LICENSE"; run install --source "$REPO" && grep -q "BetterBalancedMaps is already" "$T/out" && run check'
   ok "uninstall" 'run uninstall && [ -z "$(ls -A "$M")" ]'
 fi

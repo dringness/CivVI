@@ -2,7 +2,7 @@
 
 Everything needed to work on this project, with no earlier context. Players read [README.md](README.md) and [docs/players.md](docs/players.md).
 
-Last updated: 2026-12-28. **Our mods load in the game's setup screen, and setup accepts the options with Warfare and Economy on. Games start on Pangaea and on Border War, with our rules on, Better Balanced Maps off and Ready-made Tiles off. Rivals has not loaded yet. None of our rules has been checked in play yet.** Say so plainly wherever it matters, and never call a rule tested because its files parse.
+Last updated: 2026-12-29, version 0.18.0. **Seen in the game on one Mac: setup accepts the options, games start on Pangaea and Border War with Better Balanced Maps and Ready-made Tiles off, and supply, the Commander, Builder forts, technologies and the looks of the new units work. On 2026-12-29 the owner said of version 0.17.3 that "everything seems to be working ok", without going through the rules one by one. Not seen yet: Rivals since its last fix, any online game, and a game with Better Balanced Maps on.** [What only the game can settle](#what-only-the-game-can-settle) lists the rest. Say so plainly wherever it matters, and never call a rule tested because its files parse.
 
 ## Design intent
 
@@ -37,24 +37,23 @@ The owner's direction. When a change pulls against one of these, raise it before
 | `docs/players.md` | For the players: first games, every rule, help and credits |
 | `docs/game-guide.html` | The same rules as one interactive page, in one self-contained file |
 | `docs/future.md` | Ideation only. Nothing in it is due for implementation |
-| `drafts/` | Our own mods, not yet tested in the game. The installer gives them to players |
-| `mods/` | For our own mods once they have passed testing. It does not exist yet |
+| `mods/` | Our own mods, one folder each. The installer gives every one of them to players |
 | `mods.list` | The outside mods, each pinned to a commit and a fingerprint |
 | `workshop.list` | Mods that players must fetch from Steam. Empty, and it should stay empty |
 | `install.sh`, `VERSION` | The installer, for the bash 3.2 that macOS includes, and the package version |
 | `tests/run.sh`, `tests/check_mods.py` | Installer tests in throwaway folders, and checks of our mods without the game |
 | `images/`, `licenses/` | Pictures for the docs, and the license files of what we install or include |
 
-Our mods in `drafts/`:
+Our mods in `mods/`. Until version 0.18.0 the folder was `drafts/`, and `WarfareEconomy` was `WarfareEconomyDraft`:
 
 | Mod | What it does |
 | --- | --- |
-| `WarfareEconomyDraft` | Supply and the rules around it, one data file each, behind four options |
+| `WarfareEconomy` | Supply and the rules around it, one data file each, behind four options |
 | `Rivals1v1` | The Rivals map type, version 0.8 |
 | `SharperAI` | Six groups of changes to the computer players, each with an option, version 0.6 |
 | `TwoPlayerPreset` | Lobby defaults for two rivals |
 | `PolicyCardValues` | Interface only. Shows a policy card's worth on hover, using Better Report Screen's calculation |
-| `BorderWar` | A small fixed map for testing the war rules quickly |
+| `BorderWar` | The test map: small and fixed, for trying the war rules quickly |
 
 ## Working rules
 
@@ -62,7 +61,8 @@ Our mods in `drafts/`:
 - Work on a branch, one purpose per pull request, and don't push to `main`. **The installer downloads `main`, so every merge reaches players.**
 - Say in the pull request what changes in the game and what you tested. Wait for its two checks, `Installer tests` and `Mod checks`.
 - When a rule or number changes, update `docs/players.md` and `docs/game-guide.html` together, and the README when a feature is added. Record decisions here and ideas for later in `docs/future.md`. Keep the docs to these files.
-- When mod files change, raise the mod's `version` and the package's `VERSION`. Never change a mod's `id`.
+- When mod files change, raise the mod's `version` and the package's `VERSION`. Never change a mod's `id`. The installer removes a mod's old folder when you rename it, but the game may then treat the mod as new and switched off.
+- **Test content stays in Border War.** Texts, test lines and lobby options that exist only for testing don't belong in the other mods.
 - Run `python3 tests/check_mods.py` after changing a mod, and `tests/run.sh --real` after changing the installer or before publishing.
 - Leave `.gitattributes` alone and use plain ASCII file names in mods, because both affect the match code.
 
@@ -78,10 +78,10 @@ LC_ALL=C; export LC_ALL; find FOLDER -type f ! -name .DS_Store ! -name '._*' -pr
 | --- | --- | --- |
 | 1 | See whether Better Balanced Game has released its barbarian fix ([pull request 690](https://github.com/CivilizationVIBetterBalancedGame/BetterBalancedGame/pull/690)). If so, propose the new version | No |
 | 2 | Write a test that runs the Rivals script against a stand-in for the game's map functions, with made-up terrain rules, and measures the [fairness limits](#the-rivals-map) | No |
-| 3 | [First game session](#first-game-session): confirm which `Mods` folder the game reads, and that the outside mods load | One player |
-| 4 | [Solo check](docs/players.md#1-solo-check) of our mods, starting with Border War | One player |
-| 5 | [Game 1](docs/players.md#2-game-1-online-the-core), then [Game 2](docs/players.md#3-game-2-online-caravans): 20 turns, a save, a reload and a rejoin with no desync | Two players |
-| 6 | Move what passed to `mods/`, then merge the mods and options into one switch | Two players |
+| 3 | Start a single-player game on Rivals, then one on Pangaea with [Better Balanced Maps](#better-balanced-maps) on | One player |
+| 4 | [Solo check](docs/players.md#1-try-it-alone) of the rules not seen yet, on Border War | One player |
+| 5 | [First online game](docs/players.md#2-your-first-online-game), then [the second](docs/players.md#3-your-second-online-game): 20 turns, a save, a reload and a rejoin with no desync | Two players |
+| 6 | Merge the mods and options into one switch, and call it version 1.0.0 | Two players |
 
 If step 3, 4 or 5 fails, fix that before anything else.
 
@@ -171,8 +171,15 @@ Numbers for players are in `docs/players.md`. This is what the files don't tell 
 
 ### Two Player Preset
 
-- **Watch for:** on 2026-12-28 the owner reported that this mod too made the setup screen call an option invalid. Its numbers were already unquoted. Once the other two mods were fixed, setup accepted the options with this mod on, so those two were probably the cause.
+- **The setup error is settled as far as it can be without the game.** On 2026-12-28 the owner reported that this mod too made the setup screen call an option invalid. The cause was the quoted numbers in the other two mods: once those were fixed, setup accepted the options with this one on. On 2026-12-29 we ran the setup files of the game, Better Balanced Game, Better Balanced Maps and all our mods together outside the game: every default this mod sets is one of the choices its option offers, with the same type. Nobody has tried it since.
+- Keep it off on Border War, because it sets up five players and that map takes two.
 - It sets a 250 turn limit, because Better Balanced Game's Custom victory setting would make it 500. Diplomatic victory is off and must stay off: without the World Congress nobody can reach it.
+
+### Better Balanced Maps
+
+- Its `.modinfo` tells the game to run `Data/BBS_D.lua`, a file that isn't there. **The author deleted it on 2024-04-15 and left the line in, so every version tagged since then, 0.9 to 1.40.1, has the same gap.** No other version fixes it, and we don't edit outside mods.
+- We found no report of it stopping a game, and it didn't cause the startup error on Border War, which stayed with this mod off. So it is probably harmless, but nobody has started a game with it and our mods together since the real cause was fixed.
+- Rivals and Border War don't need it, so the player guide says to leave it off. If a Pangaea game with it on gives the startup error, take it out of `mods.list`, which also saves 173 MB of download.
 
 ## How Civ VI mods work
 
@@ -184,7 +191,7 @@ We know of no complete official reference. These facts come from the data of gam
 - **Criteria:** `RuleSetInUse` with `RULESET_EXPANSION_2` means Gathering Storm rules. `ConfigurationValueMatches` reads a lobby option. The Gathering Storm mod id is `4873eb62-8ccc-4574-b784-dda455e74e68`.
 - **Numbers in lobby options must be unquoted** in SQL: `1`, never `'1'`. The columns have no type, so a quoted number stays text. On 2026-12-28 no game could be created while Sharper AI or Warfare and Economy was on, and both quoted theirs. With the quotes gone, setup accepted both, and the log of the next game shows their options stored as whole numbers. Our reading is that the game stores the value as a number and then finds no matching choice. The check catches this.
 - **Never place an improvement without an owner from a map script,** other than tribal villages. On 2026-12-28 Border War crashed twice while loading, both times at the same place in `GameCore_XP2`, reading address 0xe0. Both look like the game creating a unit: first a barbarian at a camp our script placed (tile 364), then the first unit at the west capital (tile 544). Farms, mines, forts and the camp all had owner -1. With Ready-made Tiles off, the same setup loads. Our reading is that a new unit looks around and the game asks for the owner of what it sees. The option is now off by default, and its tiles belong to the player on their side, which nobody has loaded yet. The camps are gone, because the game places its own.
-- **"One or more of the startup scripts has an error"** came up on Border War on 2026-12-28, after the camps were gone, and again with Better Balanced Maps off. A game on Pangaea started with the same mods, while Rivals gave the same message. Cause: both our map scripts asked `PlayerConfigurations[id]:IsHuman()`, which works in the menus and which we found in no other map script. They now survive if it is missing, and Border War's script then ran to the end. Separately, Better Balanced Maps registers `Data/BBS_D.lua`, a file missing from its GitHub copy, which may cause the same message. The Mac game writes no `Lua.log`.
+- **"One or more of the startup scripts has an error"** came up on Border War on 2026-12-28, after the camps were gone, and again with Better Balanced Maps off. A game on Pangaea started with the same mods, while Rivals gave the same message. Cause: both our map scripts asked `PlayerConfigurations[id]:IsHuman()`, which works in the menus and which we found in no other map script. They now survive if it is missing, and Border War's script then ran to the end. Better Balanced Maps was a suspect too, see [below](#better-balanced-maps). The Mac game writes no `Lua.log`.
 - **New units** need art links, or they show as Warriors, and `UnitAiInfos` tags, or the computer players ignore them.
 - **Put "whose land is it" on the bonus, not on the grant of an ability.** The game's own examples (Digger, Cossack, Vietnam, the Fascism legacy) all do that. We granted one by territory until version 0.16.1, and nearly every unit had it, at home too. In combat, two modders found that `REQUIREMENT_UNIT_IN_OWNER_TERRITORY` looks at the tile being attacked ([test](https://forums.civfanatics.com/threads/solved-custom-requirement-does-not-trigger.641173), [bug report](https://forums.civfanatics.com/threads/1-0-0-341-owner-territory-bug-cossack-e-g.649739)). The owner saw the same on 2026-12-29: a Swordsman at home got the -10 for attacking just outside. **To ask about the unit's own tile, put the condition in `OwnerRequirementSetId`; in `SubjectRequirementSetId` it asks about the tile under attack.** Better Balanced Game cured the Cossack of this fault by moving its condition there (`Russia.sql`, "corner case where Cossacks don't work on borders"). `REQUIREMENT_UNIT_ADJACENT_TO_OWNER_TERRITORY` as a second condition on the subject doesn't help: the bug report describes the Cossack, which had exactly that, without its bonus in this position. We ask in both places. Whether the owner's answer follows a unit as it walks is not yet seen in our game.
 - **An ability that is handed out (`Inactive` 1) has `Permanent` 1, the default.** All 19 handed-out abilities with a condition on their strength, in the game and in Better Balanced Game, have it, and so do ours that work in the game. Only the Great General's and Great Admiral's have 0. It doesn't make an ability stick: the Tagma's and the Comandante General's auras hand out such abilities by distance. An ability sticks when the modifier that hands it out has `Permanent` 1. Whether 0 does harm is unknown, because our test of it was probably an old save. `tests/check_mods.py` catches a 0, except on two of the Commander's abilities, its +3 and Convert Barbarians, which the owner saw working that way.
@@ -213,19 +220,12 @@ We know of no complete official reference. These facts come from the data of gam
 
 **A change that isn't on `main` yet:** run `./install.sh --source .` in your copy of the repository.
 
-### First game session
-
-1. Run the install line, and note the `Mods` folder and match code it prints.
-2. Under **Additional Content**, **Mods**, look for the three outside mods and our six. If they are missing, uninstall and [use the other folder](docs/players.md#help), then fix `find_mods_dir` in `install.sh`.
-3. Enable the three outside mods only. Play 10 turns with Gathering Storm rules, save, quit to the desktop and load the save.
-4. Read `Modding.log` and `Database.log` for errors, and record the result here.
-
 ### What only the game can settle
 
 | Area | Check | If it fails |
 | --- | --- | --- |
 | Options | Four appear, and turning one off removes its rules | |
-| New units | The Commander looks like Horsemen, the Supply Column like a Trader, icons at every size | Look for `WarfareEconomyDraft.dep` in `Modding.log` |
+| New units | The Commander looks like Horsemen, the Supply Column like a Trader, icons at every size | Look for `WarfareEconomy.dep` in `Modding.log` |
 | Unit pictures | In the unit panel: a loaded camel for the Supply Column, an officer on horseback for the Commander, a worker with a sledgehammer for the Militia. They change with the civilization, never with the era | |
 | Field Hospital | The Medic's upgrade has this name in the production list, upgrade button, technology tree and Civilopedia | |
 | Supply | -10 everywhere outside its own land, nothing at home, and nothing when it attacks across the border from home, although every land unit lists Needs Supply (-10 abroad). No healing in unowned and enemy land. Scouts, aircraft and boats don't list it. Next to a column the preview shows -10 and +10 | The -10 and the +10 work, seen on 2026-12-29. No -10 anywhere in a new game, or one that comes and goes at the wrong place: the condition in `OwnerRequirementSetId` doesn't follow the unit. Set it back to NULL on the strength bonuses in `Supply.sql`, `Commander.sql` and `Militia.sql`, which restores version 0.17.2. If +10 never shows, Supplied isn't handed out: see the note at the top of `Data/Supply.sql` |

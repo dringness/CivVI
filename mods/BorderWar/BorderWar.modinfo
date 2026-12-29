@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Mod id="03d1a9c2-ec13-4eae-9e65-850cecb8c7e3" version="6">
+<Mod id="03d1a9c2-ec13-4eae-9e65-850cecb8c7e3" version="7">
   <Properties>
-    <Name>Border War (play test scenario)</Name>
-    <Teaser>A ready-made start for testing the new rules.</Teaser>
-    <Description>Adds a small fixed map where two players start with an army, gold and a rival nearby, so the new warfare and economy rules can be tested within a few turns. It changes nothing on other maps. Untested draft.</Description>
+    <Name>Border War (test map)</Name>
+    <Teaser>A ready-made start for trying the war rules.</Teaser>
+    <Description>Adds a small fixed map where two players start with an army, gold and a rival nearby, so you can try the warfare and economy rules within a few turns. It changes nothing on other maps.</Description>
     <Authors>CivVI contributors</Authors>
     <CompatibleVersions>2.0</CompatibleVersions>
     <AffectsSavedGames>1</AffectsSavedGames>

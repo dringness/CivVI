@@ -2,12 +2,16 @@
 
 **Supply your armies. Connect your cities. Raid theirs.** That is the whole plan. The rest of this page is getting ready, your first games, every rule in brief, and help. For the same rules with pictures and boards to try them on, open the [interactive guide](../README.md#learn-the-rules).
 
-**Nobody has loaded our mods in the game yet, so expect problems.** The numbers come from the mods' files.
+**What has been played so far:** supply, the Commander, forts, the new units and the Border War map work in games on one Mac. The Rivals map hasn't loaded in the game since its last fix, and nobody has played online with these mods yet. The other rules load without errors, but we haven't checked each one in play. The numbers come from the mods' files.
 
 ## Before every game
 
 1. Both run the [install line](../README.md#install-or-update) and compare match codes. If they differ, both run it again. The code doesn't cover which mods are switched on, or the version of the game itself.
-2. In the main menu, open **Additional Content**, then **Mods**. Enable the same mods on both Macs and disable the rest.
+2. In the main menu, open **Additional Content**, then **Mods**. Enable the same mods on both Macs and disable the rest:
+   - **Always:** Better Balanced Game, Better Report Screen, Warfare and Economy.
+   - **For a normal game:** also Two Player Preset, Rivals 1v1 Map, Sharper AI and Policy Card Values.
+   - **For the test map:** also Border War. Turn Two Player Preset off, because it sets up five players.
+   - **Leave off:** Better Balanced Maps. Rivals and Border War don't need it, and we haven't started a game with it and our mods together. Turn it on only for the game's other map types.
 3. Create the game with **Gathering Storm** rules. Our options are at the end of the main list on the setup screen, below game speed and city-states. Only the host sets them. In single-player they are under **Create Game**, then **Advanced Setup**.
 4. Set **Barbarian Tribes** to **Standard**. The default in Better Balanced Game 7.5.1 can knock the two games out of sync after you load a save or rejoin.
 5. Don't pick **Seondeok**. One group reported that online games would not start with her.
@@ -15,6 +19,8 @@
 7. In the lobby, both read through **Game Summary** and check that the options match.
 
 **After an update, start a new game.** A saved game shows the new texts, but its units keep the rules they were made with.
+
+**After updating to version 0.18.0, check that Warfare and Economy is still enabled.** Its folder has a new name, so the game may treat it as a new mod.
 
 If our options are missing, the mod isn't enabled or didn't load.
 
@@ -33,23 +39,22 @@ Sharper AI adds six more for the computer players. Leave them as they are.
 
 ## Your first games
 
-Start small. If everything is on and something breaks, you won't know what caused it.
-
-### 1. Solo check
+### 1. Try it alone
 
 One player does this first. Allow about an hour.
 
-1. Enable only Better Balanced Game, Better Balanced Maps and Better Report Screen. Play 10 turns, save, quit to the desktop and load the save. If the mods don't show up at all, see [Help](#help).
-2. Play the first turns of Border War, below. The Commander should look like Horsemen, the Supply Column like a Trader, and the Militia like the infantry of your era with the population icon.
-3. Set up Game 1 as a single-player game. Time how long the Rivals map takes to load. Finding a fair map took about 5 seconds on average outside the game, and 37 at worst. Play 10 turns, save, quit and load.
+1. Play the first turns of Border War, below.
+2. Set up a normal game as single-player, on Rivals. If Rivals doesn't start, use Pangaea and tell us. Time how long the map takes to load. Finding a fair map took about 5 seconds on average outside the game, and 37 at worst. Play 10 turns, save, quit and load.
+
+If the mods don't show up at all, see [Help](#help).
 
 **Border War** is a small fixed map with the same land for both sides. You start 12 tiles apart in the Medieval Era with an army, a Commander, two Supply Columns, a Medic, an engineer and 2,000 gold. A lake for a ship and a far city site are close by. You can try most of the war rules in about ten turns, alone or together. Alone, choose a **Hot Seat** game with two human players and play both sides, because the raid rewards count only between humans.
 
-- **Enable:** the three mods above, Warfare and Economy, and Border War. Turn Two Player Preset off, because it sets up five players.
-- **Set up:** map **Border War (play test)**, two players, all four options on. The start era should say **Medieval**. Choose **Information** instead to try tanks, airlift and radar.
+- **Enable:** the mods listed for the test map under [Before every game](#before-every-game).
+- **Set up:** map **Border War (test map)**, two players, all four options on. The start era should say **Medieval**. Choose **Information** instead to try tanks, airlift and radar.
 - **Turn 1:** found your capital and buy a Galley there. Send the other Settler, escorted, to the far city site 10 tiles away. It is a hill beside a small lake, north for the west player and south for the east player. Send the Scout to look for a barbarian camp in the back land. The game places camps by itself, so where and when they appear varies.
 - **When you meet barbarians:** stop the Commander next to one of their units and press **Convert Barbarians**. The unit should join you, and the Commander should stay. A second time uses it up.
-- **Turns 2 to 5, test supply,** the most important check of all. Every land unit lists **Needs Supply (-10 abroad)**, at home too, where it should cost nothing. Walk a Swordsman out of your borders alone: the fight preview should say **-10 Far from home**. Then attack a unit just outside your borders from inside them: no -10. Then see whether **Supplied (+10 abroad)** appears on it, and **+10 Supplied** in the preview, which cancels the -10. Try a fort first. Have a Builder raise one on open ground toward your rival on turn 1 or 2. Stand next to it while another unit of yours stands in it, then again after that unit steps off, when Supplied should go. Then try 3 tiles from a column, and 2 tiles from the Galley on the lake.
+- **Turns 2 to 5, try supply,** the rule everything else rests on. Every land unit lists **Needs Supply (-10 abroad)**, at home too, where it should cost nothing. Walk a Swordsman out of your borders alone: the fight preview should say **-10 Far from home**. Then attack a unit just outside your borders from inside them: no -10. Then see whether **Supplied (+10 abroad)** appears on it, and **+10 Supplied** in the preview, which cancels the -10. Try a fort first. Have a Builder raise one on open ground toward your rival on turn 1 or 2. Stand next to it while another unit of yours stands in it, then again after that unit steps off, when Supplied should go. Then try 3 tiles from a column, and 2 tiles from the Galley on the lake.
 - **Turns 2 to 5, test hiding in the trees,** which nobody has tried. With two people, put a Swordsman in woods outside anyone's borders and an enemy archer or Horseman 2 tiles away with a clear view. The other player should not see it until a unit steps next to it, but a Scout should spot it from 2 or 3 tiles away. Out of the woods, everyone sees it from 2 tiles. In Hot Seat, check from the other player's turn.
 - **Turns 4 to 7:** declare war and march on your rival with both columns. Merge your two Swordsmen into a corps on the way. Send a Horseman after their column.
 - **After war is declared, test cavalry supply.** A Horseman in unowned land should fight without the -10 and heal. In enemy land it should fight at -10, until a column within 3 tiles cancels that. A Swordsman needs supply in both places.
@@ -60,9 +65,11 @@ One player does this first. Allow about an hour.
 
 ![The Border War map. West and east are the same land turned around](../images/border-war.png)
 
-### 2. Game 1, online: the core
+### 2. Your first online game
 
-- **Mods:** the three above, Two Player Preset, Rivals 1v1 Map, Warfare and Economy.
+Nobody has done this yet, so start small. If everything is on and something breaks, you won't know what caused it.
+
+- **Mods:** the ones for a normal game, without Sharper AI and Policy Card Values.
 - **Setup:** map **Rivals (1v1)**, size **Small**, two humans and three computer players, **Online** speed, all game modes off. **Restore Defaults** fills in most of this.
 - **Options:** Supply and Combat **on**. Caravans and Raids, and Diplomacy and Late Game, **off**.
 
@@ -81,9 +88,9 @@ Watch for:
 - Do ambushes happen, and are they fun? Do Supply Columns die too easily? Is exploring too slow with a first Warrior that sees 1 tile?
 - Are barbarians still a threat?
 
-### 3. Game 2, online: caravans
+### 3. Your second online game
 
-Play this once Game 1 has passed its save and rejoin test. Add the mod Sharper AI and turn **Caravans and Raids** on.
+Play this once the first has passed its save and rejoin test. Add the mod Sharper AI and turn **Caravans and Raids** on.
 
 Watch for:
 

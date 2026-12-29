@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Mod id="806263c1-c99c-4c14-8f31-2208d7b4d3b0" version="6">
+<Mod id="806263c1-c99c-4c14-8f31-2208d7b4d3b0" version="7">
   <Properties>
     <Name>Sharper AI</Name>
     <Teaser>Computer players build, fly, scout, trade and strike weak targets.</Teaser>
-    <Description>Changes how computer players weigh their choices and how they regard other leaders. Six groups of changes, each with its own option in game setup. No resource bonuses, no scripts. Every player in an online game needs the same version. Do not combine with another AI mod. Untested draft.</Description>
+    <Description>Changes how computer players weigh their choices and how they regard other leaders. Six groups of changes, each with its own option in game setup. No resource bonuses, no scripts. Every player in an online game needs the same version. Do not combine with another AI mod.</Description>
     <Authors>CivVI contributors</Authors>
     <CompatibleVersions>2.0</CompatibleVersions>
     <AffectsSavedGames>1</AffectsSavedGames>

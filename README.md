@@ -8,7 +8,7 @@
 
 ![A generated Rivals map: two capitals, three passes, inland rivers, two waterways and a buffer state between you](images/rivals-map.png)
 
-> **New and untested in the game.** Our mods have passed checks outside Civilization VI, and nobody has loaded them in the game yet.
+> **What has been played so far.** Supply, the Commander, forts and the new units work in games on one Mac. The Rivals map hasn't loaded in the game since its last fix, and nobody has played online with these mods yet. For your first online game, follow [these steps](docs/players.md#2-your-first-online-game).
 
 ## What we built
 
@@ -22,7 +22,7 @@
 - **A job for every unit.** Light cavalry needs supply only in enemy land, so it roams the middle and hunts Supply Columns and caravans. Spears hit cavalry harder than before, forts slow it down, siege breaks forts, and Scouts see the furthest, spot hidden troops and can take on barbarians.
 - **Spies and hired armies.** Spies arrive in the Medieval Era, and a skilled one is far more likely to succeed, though a capital is a hard target. The suzerain of a city-state hires its army for about half the gold. The World Congress is gone, so no votes interrupt the war.
 - **Computer players worth courting.** They expand, scout and trade more, start neutral toward both of you, and strike when you leave a city open.
-- **Tools for the two of you.** Lobby settings filled in for two rivals, the worth of each policy card when you hover over it, and a small test map to try the war rules in about ten turns.
+- **Tools for the two of you.** Lobby settings filled in for two rivals, the worth of each policy card when you hover over it, and a small test map, Border War, to try the war rules in about ten turns.
 
 ## What the other mods do
 
@@ -49,7 +49,7 @@ It also adds the **Barbarian Tribes** and victory settings you see when you crea
 - **Options:** you can set the distance between players, mountains, strategic resources and more.
 - **Natural wonders:** it adds about 20 new ones.
 
-**On Rivals, only the natural wonders apply.** Our map places both players and their resources itself. The rest is for when you want a different map.
+**You don't need it for Rivals or Border War, so leave it off there.** Both maps place the players and their resources themselves. On Rivals it would only add the natural wonders. Turn it on when you want a different map. We haven't yet started a game with it and our mods together.
 
 ### Better Report Screen: the numbers
 

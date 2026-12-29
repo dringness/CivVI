@@ -106,26 +106,25 @@ fetch() {
 }
 
 do_install() {
-  local pkg="$SOURCE" d n repo commit size want version all="" own="mods drafts" from
+  local pkg="$SOURCE" d n repo commit size want version all=""
   if [ -z "$pkg" ]; then
     say "Downloading the mod list..."
     pkg="$WORK/package"; fetch "$PACKAGE_URL" "$pkg"
   fi
   [ -f "$pkg/VERSION" ] || die "The package is incomplete. Your installed mods were not changed."
   version=$(tr -d '[:space:]' < "$pkg/VERSION")
-  if [ "$BASE" = 1 ]; then version="$version base"; own=""; fi
+  if [ "$BASE" = 1 ]; then version="$version base"; fi
 
   # Get and verify everything beside the Mods folder first, so any failure changes nothing.
   mkdir "$WORK/new" "$WORK/want"
-  for from in $own; do # our own mods, stored in the package: tested ones in mods, the rest in drafts
-    for d in "$pkg/$from"/*/; do
+  if [ "$BASE" != 1 ]; then # our own mods, stored in the package
+    for d in "$pkg/mods"/*/; do
       [ -d "$d" ] || continue
       n=$(basename "$d")
-      [ ! -e "$WORK/new/$n" ] || die "The package has $n twice. Your installed mods were not changed."
-      fingerprint "$pkg/$from" "$n" > "$WORK/want/$n"
-      cp -R "$pkg/$from/$n" "$WORK/new/$n"
+      fingerprint "$pkg/mods" "$n" > "$WORK/want/$n"
+      cp -R "$pkg/mods/$n" "$WORK/new/$n"
     done
-  done
+  fi
   while read -r n repo commit size want; do # other authors' mods, from their own GitHub
     say "$want" > "$WORK/want/$n"
     if intact "$n" && [ "$(cat "$DATA/installed/$n")" = "$want" ]; then continue; fi
