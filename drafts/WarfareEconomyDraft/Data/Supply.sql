@@ -116,8 +116,11 @@ SELECT 'CIVVI_SUPPLY_ON_LAND', 'CIVVI_SUPPLY_ON_' || TerrainType FROM Terrains W
 --    out with a condition on its strength. It still ends when the source leaves, as with the Byzantine Tagma. What would make it
 --    stick is Permanent 1 on the MODIFIER that hands it out.
 -- 4. Riders have a copy of the three abilities, with another question: is this enemy land?
+-- 5. Whose land is it? The question is asked twice, and both answers must be "away". As SubjectRequirementSetId it looks at the tile
+--    under attack, so on its own it punished a Swordsman at home for hitting a unit just outside (seen on 2026-12-29). As
+--    OwnerRequirementSetId it looks at the tile the unit itself stands on. Better Balanced Game cured the same fault of the Cossack
+--    that way. So a unit at home may attack across the border, at any range, and a unit abroad may attack into its own land.
 -- Before you add a condition to a strength bonus, check the list of conditions that work, in AGENTS.md, How Civ VI mods work.
--- "Not at home" in a fight looks at the tile being attacked: an attack from home across the border counts as abroad.
 
 INSERT INTO UnitAbilities (UnitAbilityType, Name, Description, Inactive, Permanent) VALUES
 ('ABILITY_CIVVI_CUT_OFF', 'LOC_ABILITY_CIVVI_CUT_OFF_NAME', 'LOC_ABILITY_CIVVI_CUT_OFF_DESCRIPTION', 1, 1),
@@ -148,13 +151,13 @@ INSERT INTO Modifiers (ModifierId, ModifierType, OwnerRequirementSetId, SubjectR
 -- An empty or enemy-held Fort gives you nothing.
 ('CIVVI_SUPPLY_BASE_HOLDER', 'MODIFIER_PLAYER_UNITS_GRANT_ABILITY', 'CIVVI_SUPPLY_RULE_ACTIVE', 'CIVVI_SUPPLY_ON_BASE'),
 ('CIVVI_SUPPLY_FROM_BASE', 'MODIFIER_PLAYER_UNITS_GRANT_ABILITY', 'CIVVI_SUPPLY_ON_BASE', 'CIVVI_SUPPLY_NEIGHBOR'),
--- Fighting: the same question on both sides.
-('CIVVI_SUPPLY_CUT_OFF_STRENGTH', 'MODIFIER_UNIT_ADJUST_COMBAT_STRENGTH', NULL, 'CIVVI_SUPPLY_AWAY'),
-('CIVVI_SUPPLY_FULL_STRENGTH', 'MODIFIER_UNIT_ADJUST_COMBAT_STRENGTH', NULL, 'CIVVI_SUPPLY_AWAY'),
-('CIVVI_SUPPLY_HALF_STRENGTH', 'MODIFIER_UNIT_ADJUST_COMBAT_STRENGTH', NULL, 'CIVVI_SUPPLY_AWAY'),
-('CIVVI_SUPPLY_CUT_OFF_STRENGTH_RIDERS', 'MODIFIER_UNIT_ADJUST_COMBAT_STRENGTH', NULL, 'CIVVI_SUPPLY_RIDERS_AWAY'),
-('CIVVI_SUPPLY_FULL_STRENGTH_RIDERS', 'MODIFIER_UNIT_ADJUST_COMBAT_STRENGTH', NULL, 'CIVVI_SUPPLY_RIDERS_AWAY'),
-('CIVVI_SUPPLY_HALF_STRENGTH_RIDERS', 'MODIFIER_UNIT_ADJUST_COMBAT_STRENGTH', NULL, 'CIVVI_SUPPLY_RIDERS_AWAY'),
+-- Fighting: the same two questions for all three, so they cancel. First: is the unit away? Second: is the tile under attack away?
+('CIVVI_SUPPLY_CUT_OFF_STRENGTH', 'MODIFIER_UNIT_ADJUST_COMBAT_STRENGTH', 'CIVVI_SUPPLY_AWAY', 'CIVVI_SUPPLY_AWAY'),
+('CIVVI_SUPPLY_FULL_STRENGTH', 'MODIFIER_UNIT_ADJUST_COMBAT_STRENGTH', 'CIVVI_SUPPLY_AWAY', 'CIVVI_SUPPLY_AWAY'),
+('CIVVI_SUPPLY_HALF_STRENGTH', 'MODIFIER_UNIT_ADJUST_COMBAT_STRENGTH', 'CIVVI_SUPPLY_AWAY', 'CIVVI_SUPPLY_AWAY'),
+('CIVVI_SUPPLY_CUT_OFF_STRENGTH_RIDERS', 'MODIFIER_UNIT_ADJUST_COMBAT_STRENGTH', 'CIVVI_SUPPLY_RIDERS_AWAY', 'CIVVI_SUPPLY_RIDERS_AWAY'),
+('CIVVI_SUPPLY_FULL_STRENGTH_RIDERS', 'MODIFIER_UNIT_ADJUST_COMBAT_STRENGTH', 'CIVVI_SUPPLY_RIDERS_AWAY', 'CIVVI_SUPPLY_RIDERS_AWAY'),
+('CIVVI_SUPPLY_HALF_STRENGTH_RIDERS', 'MODIFIER_UNIT_ADJUST_COMBAT_STRENGTH', 'CIVVI_SUPPLY_RIDERS_AWAY', 'CIVVI_SUPPLY_RIDERS_AWAY'),
 -- Healing: these name the land they work in, so a unit at home never feels them. At sea a land unit heals nothing anyway, and
 -- taking 10 from nothing would hurt it, so they work on dry land only. The game asks for terrain the same way (Longship).
 ('CIVVI_SUPPLY_CUT_OFF_HEAL_ENEMY', 'MODIFIER_PLAYER_UNIT_ADJUST_HEAL_PER_TURN', NULL, 'CIVVI_SUPPLY_ON_LAND'),
