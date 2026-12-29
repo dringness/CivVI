@@ -56,7 +56,7 @@ INSERT INTO Requirements (RequirementId, RequirementType, Inverse) VALUES
 -- Who and when: human players, once the game reaches the Classical Era.
 ('CIVVI_SUPPLY_HUMAN', 'REQUIREMENT_PLAYER_IS_HUMAN', 0),
 ('CIVVI_SUPPLY_CLASSICAL', 'REQUIREMENT_GAME_ERA_ATLEAST_EXPANSION', 0),
--- Where. One question each, see "How it is built" below.
+-- Where. See "How it is built" below.
 ('CIVVI_SUPPLY_NOT_OWN_LAND', 'REQUIREMENT_UNIT_IN_OWNER_TERRITORY', 1),
 ('CIVVI_SUPPLY_ENEMY_LAND', 'REQUIREMENT_UNIT_IN_ENEMY_TERRITORY', 0),
 -- How far supply reaches.
@@ -107,24 +107,17 @@ INSERT INTO RequirementSetRequirements (RequirementSetId, RequirementId) VALUES
 INSERT INTO RequirementSetRequirements (RequirementSetId, RequirementId)
 SELECT 'CIVVI_SUPPLY_ON_LAND', 'CIVVI_SUPPLY_ON_' || TerrainType FROM Terrains WHERE Water = 0;
 
--- How it is built, and why. Three versions failed in real games.
--- First the penalty was handed out by whose land a unit stood on: nearly every unit had it, at home too. Then every unit had it
--- and the -10 asked four things in the fight: it never came. Then it asked one thing, like the Militia's penalty, and still never
--- came, while the Militia's did. What was left was the Permanent setting of our abilities. So now:
--- 1. AN ABILITY THAT IS HANDED OUT (Inactive 1) HAS Permanent 1, the game's default. All 19 abilities in the game and in
---    Better Balanced Game that are handed out with a condition on their strength have it. Permanent 0 belongs to the Great General
---    and the Great Admiral alone, and their bonuses have no conditions. With 0, ours showed up on the unit and did nothing.
---    Permanent 1 does not make an ability stick: the Byzantine Tagma and the Comandante General hand out such abilities by
---    distance, and they end when the source leaves. What would stick is Permanent 1 on the MODIFIER that hands it out.
--- 2. A human player's land units carry Needs Supply all the time, from the Classical Era on.
--- 3. EVERY STRENGTH BONUS ASKS ONE QUESTION, where the fight is. A question the game cannot answer in a fight switches the bonus
---    off without a word, so all other conditions go where an ability is handed out.
--- 4. A source hands out Supplied to the units in reach. Supplied gives +10 under the same question as the -10, so a supplied
+-- How it is built, and why. Both the -10 and the +10 were seen working in a new game on 2026-12-29.
+-- The first version handed the penalty out by whose land a unit stood on, and nearly every unit had it, at home too. So:
+-- 1. A human player's land units carry Needs Supply all the time, from the Classical Era on. The -10 itself asks where the fight is.
+-- 2. A source hands out Supplied to the units in reach. Supplied gives +10 under the same question as the -10, so a supplied
 --    unit ends at 0, and at home it gets nothing. The fight preview shows both lines.
--- 5. Riders have a copy of the three abilities, with the other question: is this enemy land? The game asks it for the Berserker's
---    speed. In a fight nobody has been seen asking it. If it fails, riders never need supply, and nothing else changes.
+-- 3. An ability that is handed out (Inactive 1) has Permanent 1, the game's default, like every ability in the game that is handed
+--    out with a condition on its strength. It still ends when the source leaves, as with the Byzantine Tagma. What would make it
+--    stick is Permanent 1 on the MODIFIER that hands it out.
+-- 4. Riders have a copy of the three abilities, with another question: is this enemy land?
+-- Before you add a condition to a strength bonus, check the list of conditions that work, in AGENTS.md, How Civ VI mods work.
 -- "Not at home" in a fight looks at the tile being attacked: an attack from home across the border counts as abroad.
--- The Border War test map adds eight test lines to the fight preview, for the questions this file leaves open.
 
 INSERT INTO UnitAbilities (UnitAbilityType, Name, Description, Inactive, Permanent) VALUES
 ('ABILITY_CIVVI_CUT_OFF', 'LOC_ABILITY_CIVVI_CUT_OFF_NAME', 'LOC_ABILITY_CIVVI_CUT_OFF_DESCRIPTION', 1, 1),
@@ -155,7 +148,7 @@ INSERT INTO Modifiers (ModifierId, ModifierType, OwnerRequirementSetId, SubjectR
 -- An empty or enemy-held Fort gives you nothing.
 ('CIVVI_SUPPLY_BASE_HOLDER', 'MODIFIER_PLAYER_UNITS_GRANT_ABILITY', 'CIVVI_SUPPLY_RULE_ACTIVE', 'CIVVI_SUPPLY_ON_BASE'),
 ('CIVVI_SUPPLY_FROM_BASE', 'MODIFIER_PLAYER_UNITS_GRANT_ABILITY', 'CIVVI_SUPPLY_ON_BASE', 'CIVVI_SUPPLY_NEIGHBOR'),
--- Fighting: one question each, the same on both sides.
+-- Fighting: the same question on both sides.
 ('CIVVI_SUPPLY_CUT_OFF_STRENGTH', 'MODIFIER_UNIT_ADJUST_COMBAT_STRENGTH', NULL, 'CIVVI_SUPPLY_AWAY'),
 ('CIVVI_SUPPLY_FULL_STRENGTH', 'MODIFIER_UNIT_ADJUST_COMBAT_STRENGTH', NULL, 'CIVVI_SUPPLY_AWAY'),
 ('CIVVI_SUPPLY_HALF_STRENGTH', 'MODIFIER_UNIT_ADJUST_COMBAT_STRENGTH', NULL, 'CIVVI_SUPPLY_AWAY'),

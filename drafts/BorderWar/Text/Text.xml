@@ -9,13 +9,5 @@
     <Replace Tag="LOC_CIVVI_BW_TILES_ON_DESC" Language="en_US"><Text>The tiles are ready from turn 1.</Text></Replace>
     <Replace Tag="LOC_CIVVI_BW_TILES_OFF" Language="en_US"><Text>Off</Text></Replace>
     <Replace Tag="LOC_CIVVI_BW_TILES_OFF_DESC" Language="en_US"><Text>Builders improve the tiles.</Text></Replace>
-    <Replace Tag="LOC_CIVVI_TEST_A" Language="en_US"><Text>+1 Test A</Text></Replace>
-    <Replace Tag="LOC_CIVVI_TEST_B" Language="en_US"><Text>+1 Test B</Text></Replace>
-    <Replace Tag="LOC_CIVVI_TEST_C" Language="en_US"><Text>+1 Test C</Text></Replace>
-    <Replace Tag="LOC_CIVVI_TEST_D" Language="en_US"><Text>+1 Test D</Text></Replace>
-    <Replace Tag="LOC_CIVVI_TEST_E" Language="en_US"><Text>+1 Test E</Text></Replace>
-    <Replace Tag="LOC_CIVVI_TEST_F" Language="en_US"><Text>+1 Test F</Text></Replace>
-    <Replace Tag="LOC_CIVVI_TEST_G" Language="en_US"><Text>+1 Test G</Text></Replace>
-    <Replace Tag="LOC_CIVVI_TEST_H" Language="en_US"><Text>+1 Test H</Text></Replace>
   </LocalizedText>
 </GameData>

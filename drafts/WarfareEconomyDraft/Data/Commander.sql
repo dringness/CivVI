@@ -35,7 +35,7 @@ INSERT OR IGNORE INTO TypeTags (Type, Tag)
 SELECT 'UNIT_CIVVI_COMMANDER', Tag FROM Tags
 WHERE Tag IN ('CLASS_CIVVI_HORSES', 'CLASS_CIVVI_FORT_HOLDER');
 -- Permanent 0 on the last two: they worked that way in a real game on 2026-12-29, and nothing they do has a condition.
--- Every other ability that is handed out needs 1, see Supply.sql.
+-- Every other ability that is handed out has 1, see Supply.sql.
 INSERT INTO UnitAbilities (UnitAbilityType, Name, Description, Inactive, Permanent) VALUES
 ('ABILITY_CIVVI_COMMANDER', 'LOC_ABILITY_CIVVI_COMMANDER_NAME', 'LOC_ABILITY_CIVVI_COMMANDER_DESCRIPTION', 0, 1),
 ('ABILITY_CIVVI_COMMANDER_STRENGTH', 'LOC_UNIT_CIVVI_COMMANDER_NAME', 'LOC_ABILITY_CIVVI_COMMANDER_STRENGTH_DESCRIPTION', 1, 0),
@@ -98,7 +98,7 @@ INSERT INTO RequirementArguments (RequirementId, Name, Value) VALUES
 ('CIVVI_COMMANDER_NO_TANK', 'UnitAbilityType', 'ABILITY_CIVVI_HALF_SUPPLIED'),
 ('CIVVI_COMMANDER_NO_SUPPLY_RIDERS', 'UnitAbilityType', 'ABILITY_CIVVI_SUPPLIED_RIDERS'),
 ('CIVVI_COMMANDER_NO_TANK_RIDERS', 'UnitAbilityType', 'ABILITY_CIVVI_HALF_SUPPLIED_RIDERS');
--- Who gets it is settled when it is handed out. In the fight a bonus asks at most where the fight is (Supply.sql says why).
+-- Who gets it is settled when it is handed out. In the fight a bonus only asks where the fight is.
 INSERT INTO RequirementSets (RequirementSetId, RequirementSetType) VALUES
 ('CIVVI_COMMANDER_AURA', 'REQUIREMENTSET_TEST_ALL'), ('CIVVI_COMMANDER_HOLDS_THEM', 'REQUIREMENTSET_TEST_ALL'),
 ('CIVVI_COMMANDER_AWAY', 'REQUIREMENTSET_TEST_ALL'), ('CIVVI_COMMANDER_RIDERS_AWAY', 'REQUIREMENTSET_TEST_ALL');

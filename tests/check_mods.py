@@ -47,7 +47,7 @@ WORKS_WITH_0 = {"ABILITY_CIVVI_COMMANDER_STRENGTH", "ABILITY_CIVVI_WIN_BARBARIAN
 def dead_abilities(sql):
     """Yield (line number, ability) for abilities that are handed out (Inactive 1) with Permanent 0.
 
-    In real games such an ability showed on the unit, and its strength bonus with a condition did nothing. AGENTS.md says more.
+    Every such ability in the game with a condition on its strength has Permanent 1, and so do ours that work. AGENTS.md says more.
     """
     for number, line in enumerate(sql.splitlines(), 1):
         for ability in re.findall(r"\('(ABILITY_\w+)'(?:, *'\w*')*, *1, *0\)", line.split("--")[0]):
