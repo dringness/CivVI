@@ -40,6 +40,21 @@ def quoted_numbers(sql):
             yield number, line.strip()
 
 
+# These two work in the game with Permanent 0: nothing they do has a condition.
+WORKS_WITH_0 = {"ABILITY_CIVVI_COMMANDER_STRENGTH", "ABILITY_CIVVI_WIN_BARBARIANS"}
+
+
+def dead_abilities(sql):
+    """Yield (line number, ability) for abilities that are handed out (Inactive 1) with Permanent 0.
+
+    In real games such an ability showed on the unit, and its strength bonus with a condition did nothing. AGENTS.md says more.
+    """
+    for number, line in enumerate(sql.splitlines(), 1):
+        for ability in re.findall(r"\('(ABILITY_\w+)'(?:, *'\w*')*, *1, *0\)", line.split("--")[0]):
+            if ability not in WORKS_WITH_0:
+                yield number, ability
+
+
 def load_orders(mod, actions):
     """Yield (label, files) for each combination of setup options that load different files.
 
@@ -128,6 +143,10 @@ def check(folder, options):
             ET.parse(folder / name)
         except ET.ParseError as error:
             problems.append("%s: %s" % (name, error))
+
+    for name in sorted(n for n in present if n.endswith(".sql")):
+        for number, ability in dead_abilities((folder / name).read_text(encoding="utf-8")):
+            problems.append("%s line %d: %s needs Permanent 1" % (name, number, ability))
 
     for section, database, label in (
         ("FrontEndActions", options.config, "config"),
