@@ -209,6 +209,7 @@ report() {
   say "  MATCH CODE: ${sum:0:4}-${sum:4:4}"
   say ""
   say "Both players must see the same match code before you start a game."
+  say "After an update, start a new game. A saved game keeps its old rules."
   if [ -n "$doubles" ]; then
     say "You also have a Steam Workshop copy of these. Unsubscribe from it on Steam so only one copy loads:"
     printf '%s' "$doubles"

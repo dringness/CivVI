@@ -96,9 +96,10 @@ INSERT INTO Modifiers (ModifierId, ModifierType, OwnerRequirementSetId, SubjectR
 ('CIVVI_CARAVAN_GUARDED_SEA', 'MODIFIER_PLAYER_UNIT_ADJUST_TRADE_ROUTE_PLUNDER_IMMUNITY', NULL, NULL),
 -- 3. +5 in its owner's land and -10 everywhere else, an ally's land included, against every enemy. So it is 10 below the era's
 -- infantry at home and 25 below it abroad. A fight depends on the difference in strength, so 5 is worth the same in every era.
--- Vietnam's own bonus uses the same two tests. Abroad this adds to the -10 for being cut off.
+-- Vietnam's own bonus uses the same two tests. Abroad this adds to the -10 for being cut off. Like that one, the penalty needs the
+-- Militia and the tile under attack to be abroad, so an attack from home across the border gets neither the +5 nor the -10.
 ('CIVVI_MILITIA_HOME_STRENGTH', 'MODIFIER_UNIT_ADJUST_COMBAT_STRENGTH', NULL, 'CIVVI_MILITIA_AT_HOME'),
-('CIVVI_MILITIA_AWAY_STRENGTH', 'MODIFIER_UNIT_ADJUST_COMBAT_STRENGTH', NULL, 'CIVVI_MILITIA_AWAY'),
+('CIVVI_MILITIA_AWAY_STRENGTH', 'MODIFIER_UNIT_ADJUST_COMBAT_STRENGTH', 'CIVVI_MILITIA_AWAY', 'CIVVI_MILITIA_AWAY'),
 -- 4. Every enemy it kills pays Gold equal to twice the victim's strength. Online speed pays half: 36 for a Horseman.
 ('CIVVI_MILITIA_BOUNTY', 'MODIFIER_UNIT_ADJUST_POST_COMBAT_YIELD', NULL, 'CIVVI_MILITIA_AT_HOME');
 INSERT INTO ModifierArguments (ModifierId, Name, Value) VALUES

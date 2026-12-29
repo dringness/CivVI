@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<Mod id="03d1a9c2-ec13-4eae-9e65-850cecb8c7e3" version="5">
+<Mod id="03d1a9c2-ec13-4eae-9e65-850cecb8c7e3" version="6">
   <Properties>
     <Name>Border War (play test scenario)</Name>
     <Teaser>A ready-made start for testing the new rules.</Teaser>
@@ -20,19 +20,6 @@
         <Value>CivviBorderWar.lua</Value>
       </ConfigurationValueMatches>
     </Criteria>
-    <Criteria id="BW_SupplyTest">
-      <RuleSetInUse>RULESET_EXPANSION_2</RuleSetInUse>
-      <ConfigurationValueMatches>
-        <Group>Map</Group>
-        <ConfigurationId>MAP_SCRIPT</ConfigurationId>
-        <Value>CivviBorderWar.lua</Value>
-      </ConfigurationValueMatches>
-      <ConfigurationValueMatches>
-        <Group>Game</Group>
-        <ConfigurationId>CIVVI_WE_LOGISTICS</ConfigurationId>
-        <Value>1</Value>
-      </ConfigurationValueMatches>
-    </Criteria>
   </ActionCriteria>
   <FrontEndActions>
     <UpdateText id="BW_SetupText"><File>Text/Text.xml</File></UpdateText>
@@ -46,16 +33,10 @@
       <Criteria>BW_OnThisMap</Criteria>
       <File>Data/Start.sql</File>
     </UpdateDatabase>
-    <UpdateDatabase id="BW_SupplyTestLines">
-      <Properties><LoadOrder>300001001</LoadOrder></Properties>
-      <Criteria>BW_SupplyTest</Criteria>
-      <File>Data/SupplyTest.sql</File>
-    </UpdateDatabase>
   </InGameActions>
   <Files>
     <File>Config/Setup.sql</File>
     <File>Data/Start.sql</File>
-    <File>Data/SupplyTest.sql</File>
     <File>Maps/CivviBorderWar.lua</File>
     <File>Text/Text.xml</File>
   </Files>
